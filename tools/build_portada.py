@@ -95,7 +95,9 @@ def pagina(lang):
                boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · simulacro cronometrado"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
                *([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1 final check", rel_root="rla/level-1/practice-8-3.html"),
                   boton("rla/level-2/practice-8-3.html", "Language arts · Level 2 final check", rel_root="rla/level-2/practice-8-3.html")] if en else
-                 [boton("artes-del-lenguaje/nivel-3/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 3", rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
+                 [boton("artes-del-lenguaje/nivel-1/practica-8-6.html", "Artes del lenguaje · evaluación final del Nivel 1", rel_root="es/artes-del-lenguaje/nivel-1/practica-8-6.html"),
+                  boton("artes-del-lenguaje/nivel-2/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 2", rel_root="es/artes-del-lenguaje/nivel-2/practica-8-3.html"),
+                  boton("artes-del-lenguaje/nivel-3/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 3", rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
                   boton("artes-del-lenguaje/nivel-4/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 4", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html"),
                   boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · simulacro de 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3 final check", "Matemáticas · evaluación final del Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
