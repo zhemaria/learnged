@@ -95,7 +95,7 @@ def lesson():
                             ["<strong>Read</strong> very common words at a glance.", "<strong>Learn</strong> tricky words that don't follow the rules.",
                              "<strong>Read</strong> sentences made of sight words smoothly."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 3 · Sound teams (sh, ch, th, wh) and endings -s, -ed, -ing (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("3-1", LN.title("3-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
