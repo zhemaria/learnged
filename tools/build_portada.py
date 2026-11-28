@@ -66,9 +66,9 @@ def pagina(lang):
         fila(T("Reading and writing", "Lectura y escritura"),
              [boton(T(f"es/artes-del-lenguaje/nivel-{k}/", f"artes-del-lenguaje/nivel-{k}/"), T(f"Level {k} · in Spanish", f"Nivel {k} · en español"),
                     T(f"Reading and writing in Spanish, level {k}", f"Lectura y escritura en español, nivel {k}"), rel_root=f"es/artes-del-lenguaje/nivel-{k}/") for k in (1, 2)] +
-             [boton(T("rla/level-1/", "../rla/level-1/"), T("Level 1 · in English", "Nivel 1 · en inglés"),
-                    T("Reading and writing in English, level 1", "Lectura y escritura en inglés, nivel 1"), rel_root="rla/level-1/")],
-             T("Two paths: reading and writing in Spanish and in English. Levels 1 and 2 of the Spanish path and Level 1 of the English path are complete.", "Dos caminos: lectura y escritura en español y en inglés. Los Niveles 1 y 2 del camino en español y el Nivel 1 del camino en inglés están completos."),
+             [boton(T(f"rla/level-{k}/", f"../rla/level-{k}/"), T(f"Level {k} · in English", f"Nivel {k} · en inglés"),
+                    T(f"Reading and writing in English, level {k}", f"Lectura y escritura en inglés, nivel {k}"), rel_root=f"rla/level-{k}/") for k in (1, 2)],
+             T("Two paths: reading and writing in Spanish and in English. Levels 1 and 2 of the Spanish path and Level 1 of the English path are complete; Level 2 in English is being written.", "Dos caminos: lectura y escritura en español y en inglés. Los Niveles 1 y 2 del camino en español y el Nivel 1 del camino en inglés están completos; el Nivel 2 en inglés se está escribiendo."),
              pronto=T("rla/#levels-1-2", "artes-del-lenguaje/#levels-1-2")),
     ]
     # ---------- Prepárese para el GED
