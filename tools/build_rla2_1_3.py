@@ -88,7 +88,7 @@ def lesson():
                             ["<strong>Know</strong> the meaning of common suffixes.", "<strong>Take apart</strong> long words: prefix, base, suffix.",
                              "<strong>Spell</strong> words with suffixes.", "<strong>Choose</strong> the right form of a word for a sentence."],
                             estd, connection, sections, homework, quiz, rows, closing,
-                            (None, 'Next: Topic 2 · Word meaning: context clues, cognates, and false friends (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("2-1", LN.title("2-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
