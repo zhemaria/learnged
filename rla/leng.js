@@ -371,11 +371,11 @@
     sel.innerHTML = G.map(function (g, k) { return '<option value="' + k + '">' + g.n + "</option>"; }).join("");
     function grupo() { return G[+sel.value].p; }
     function todas() { lista.innerHTML = grupo().map(function (w) { return '<button type="button" class="btn-voz mini" data-hablar="' + esc(w) + '">' + w + "</button>"; }).join(""); }
-    function pinta() { var g = grupo(); tarj.textContent = g[i]; est.textContent = "Palabra " + (i + 1) + " de " + g.length + ". Léala en voz alta."; }
+    function pinta() { var g = grupo(); tarj.textContent = g[i]; est.textContent = T("Word " + (i + 1) + " of " + g.length + ". Read it out loud.", "Palabra " + (i + 1) + " de " + g.length + ". Léala en voz alta."); }
     function para() { clearInterval(reloj); reloj = null; bP.disabled = false; bS.disabled = true; }
     bP.addEventListener("click", function () {
       i = 0; pinta(); bP.disabled = true; bS.disabled = false;
-      reloj = setInterval(function () { i++; if (i >= grupo().length) { para(); i = 0; est.textContent = "Terminó el grupo. Repítalo hasta leer cada palabra sin dudar."; return; } pinta(); }, +vel.value);
+      reloj = setInterval(function () { i++; if (i >= grupo().length) { para(); i = 0; est.textContent = T("You finished the group. Do it again until you read every word without stopping.", "Terminó el grupo. Repítalo hasta leer cada palabra sin dudar."); return; } pinta(); }, +vel.value);
     });
     bS.addEventListener("click", para);
     sel.addEventListener("change", function () { para(); i = 0; tarj.textContent = grupo()[0]; est.textContent = ""; todas(); });
