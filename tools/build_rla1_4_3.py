@@ -111,7 +111,7 @@ def lesson():
                             ["<strong>Tell apart</strong> statements, questions, commands, and exclamations.", "<strong>Read and follow</strong> commands on forms and labels.",
                              "<strong>Make</strong> questions with is, are, can, do, and does.", "<strong>Use</strong> the right end mark for each kind."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 5 · Everyday reading: labels, schedules, notices, and forms (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("5-1", LN.title("5-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
