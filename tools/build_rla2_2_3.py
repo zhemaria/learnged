@@ -97,7 +97,7 @@ def lesson():
                             ["<strong>Recognize</strong> common false friends.", "<strong>Avoid</strong> false friends that cause serious misunderstandings.",
                              "<strong>Use</strong> context to choose the meaning of words with many meanings.", "<strong>Answer</strong> “as used in the text” questions."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 3 · Verbs: subject–verb agreement and verb tenses (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("3-1", LN.title("3-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
