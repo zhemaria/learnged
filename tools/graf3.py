@@ -16,6 +16,8 @@ def _f(v, dec=None):
         s = f"{v:.{dec}f}"
     else:
         s = f"{v:g}"
+    if dec is None and float(v).is_integer() and abs(v) >= 10000:
+        s = f"{int(v):,}".replace(",", "\u00a0")  # RAE: espacio en los números de cinco cifras o más
     return s.replace("-", "−")
 
 
