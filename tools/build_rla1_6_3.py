@@ -96,7 +96,7 @@ def lesson():
                             ["<strong>Use</strong> sequence words to follow the order of events.", "<strong>Put</strong> events in order with logic when there are no signal words.",
                              "<strong>Tell</strong> the order events happened from the order you read them.", "<strong>Write</strong> events in order with sequence words."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 7 · Writing sentences and filling out forms (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("7-1", LN.title("7-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice

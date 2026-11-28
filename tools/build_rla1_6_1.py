@@ -62,7 +62,8 @@ def lesson():
 <li><strong>Nervous</strong> = <em>nervioso</em>, igual que en español.</li>
 <li><strong>Excited</strong> = <em>emocionado, entusiasmado</em>.</li>
 <li><strong>Proud</strong> = <em>orgulloso</em> (en sentido bueno).</li>
-</ul>''')}
+</ul>
+<p><strong>Un chiste para no olvidarlo.</strong> Un estadounidense recién mudado a un barrio hispano sale en ropa interior a recoger el periódico, y la puerta se le cierra. Justo pasa su vecina, doña Marta, que habla muy poco inglés. Él, rojo como un tomate y tapándose con el periódico, le grita: «<span lang="en">Oh, no! I'm so embarrassed!</span>». Doña Marta se lleva las manos a la boca, emocionada: «¡Ay, mijo, felicidades! ¿Y de cuántos meses estás?».</p>''')}
 {P("Check", "Why does Rosie say, “You are going to do fine here”?", ["Because Marco was kind and helped fast.", "Because Marco came late.", "Because Marco broke a glass."], 0,
    {1: "The story says he came in early.", 2: "The boy knocked the glass, not Marco."}, "The mother told Rosie <strong>what Marco did</strong>: he was kind and helpful.")}"""
 

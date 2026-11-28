@@ -663,35 +663,35 @@
     var clave = "learnged-taller-" + t.getAttribute("data-clave"), id = "tl-" + t.getAttribute("data-clave");
     var con = (t.getAttribute("data-conectores") || "").split("|").filter(Boolean), lista = (t.getAttribute("data-lista") || "").split("|").filter(Boolean);
     var mO = +t.getAttribute("data-oraciones") || 0, mP = +t.getAttribute("data-palabras") || 0;
-    t.innerHTML = '<label class="tl-etq" for="' + id + '">' + esc(t.getAttribute("data-etiqueta") || "Su texto") + '</label>' +
+    t.innerHTML = '<label class="tl-etq" for="' + id + '">' + esc(t.getAttribute("data-etiqueta") || T("Your text", "Su texto")) + '</label>' +
       (t.getAttribute("data-guia") ? '<p class="tl-guia">' + esc(t.getAttribute("data-guia")) + '</p>' : '') +
-      '<textarea id="' + id + '" class="tl-texto" rows="9" spellcheck="true" lang="es"></textarea>' +
+      '<textarea id="' + id + '" class="tl-texto" rows="9" spellcheck="true" lang="' + (ES ? "es" : "en") + '"></textarea>' +
       '<p class="tl-cuenta" aria-live="polite"></p><p class="tl-con"></p>' +
-      '<div class="fila-btn"><button type="button" class="btn-sec tl-oir">🔊 Escuchar mi texto</button><button type="button" class="btn-sec tl-copiar">📋 Copiar mi texto</button><button type="button" class="btn-sec tl-borrar">Borrar</button></div><p class="tl-nota">👂 <strong>Escuche con atención:</strong> la voz lee su texto <strong>exactamente como está escrito</strong>, con sus errores. Si falta una tilde, la palabra suena distinta («papa» no es «papá»; «termino» no es «terminó»). Si falta un punto o una coma, la voz no hace la pausa. Cuando algo no suene como usted quería decirlo, revise esa palabra o esa oración.</p><p class="tl-aviso" aria-live="polite"></p>' +
-      (lista.length ? '<fieldset class="tl-lista"><legend>Antes de entregar, revise:</legend>' + lista.map(function (x, i) { return '<label><input type="checkbox" data-i="' + i + '"> ' + esc(x) + '</label>'; }).join("") + '</fieldset>' : '');
+      '<div class="fila-btn"><button type="button" class="btn-sec tl-oir">' + T("🔊 Listen to my text", "🔊 Escuchar mi texto") + '</button><button type="button" class="btn-sec tl-copiar">' + T("📋 Copy my text", "📋 Copiar mi texto") + '</button><button type="button" class="btn-sec tl-borrar">' + T("Erase", "Borrar") + '</button></div><p class="tl-nota">' + T("👂 <strong>Listen carefully:</strong> the voice reads your text <strong>exactly as it is written</strong>, mistakes and all. If a period or a comma is missing, the voice does not pause. If a word is misspelled, it may sound different. When something does not sound the way you meant it, check that word or that sentence.", "👂 <strong>Escuche con atención:</strong> la voz lee su texto <strong>exactamente como está escrito</strong>, con sus errores. Si falta una tilde, la palabra suena distinta («papa» no es «papá»; «termino» no es «terminó»). Si falta un punto o una coma, la voz no hace la pausa. Cuando algo no suene como usted quería decirlo, revise esa palabra o esa oración.") + '</p><p class="tl-aviso" aria-live="polite"></p>' +
+      (lista.length ? '<fieldset class="tl-lista"><legend>' + T("Before you hand it in, check:", "Antes de entregar, revise:") + '</legend>' + lista.map(function (x, i) { return '<label><input type="checkbox" data-i="' + i + '"> ' + esc(x) + '</label>'; }).join("") + '</fieldset>' : '');
     var area = t.querySelector("textarea"), cuenta = t.querySelector(".tl-cuenta"), cn = t.querySelector(".tl-con"), aviso = t.querySelector(".tl-aviso");
     function guarda() { try { localStorage.setItem(clave, JSON.stringify({ t: area.value, c: Array.prototype.map.call(t.querySelectorAll(".tl-lista input"), function (c) { return c.checked; }) })); } catch (e) {} }
     function actualiza() {
       var x = area.value.trim(), pal = x ? x.split(/\s+/).length : 0, ora = (x.match(/[^.!?…]+[.!?…]+/g) || []).length;
-      cuenta.innerHTML = "Oraciones: <strong>" + ora + "</strong>" + (mO ? " de " + mO + " o más" : "") + " · Palabras: <strong>" + pal + "</strong>" + (mP ? " de " + mP + " o más" : "") +
-        ((mO && ora >= mO && (!mP || pal >= mP)) ? " · <span class=\"tl-ok\">✓ Ya tiene el largo pedido.</span>" : "");
+      cuenta.innerHTML = T("Sentences: ", "Oraciones: ") + "<strong>" + ora + "</strong>" + (mO ? T(" of " + mO + " or more", " de " + mO + " o más") : "") + T(" · Words: ", " · Palabras: ") + "<strong>" + pal + "</strong>" + (mP ? T(" of " + mP + " or more", " de " + mP + " o más") : "") +
+        ((mO && ora >= mO && (!mP || pal >= mP)) ? " · <span class=\"tl-ok\">" + T("✓ It is long enough.", "✓ Ya tiene el largo pedido.") + "</span>" : "");
       var low = " " + x.toLowerCase().replace(/[.,;:¿?¡!«»"]/g, " ") + " ", usados = con.filter(function (c) { return low.indexOf(" " + c + " ") >= 0; });
-      cn.innerHTML = con.length ? (usados.length ? "Conectores que usó (" + usados.length + "): " + usados.map(function (c) { return '<span class="tl-chip">' + esc(c) + "</span>"; }).join(" ") : "Todavía no usa conectores de la lista.") : "";
+      cn.innerHTML = con.length ? (usados.length ? T("Linking words you used (", "Conectores que usó (") + usados.length + "): " + usados.map(function (c) { return '<span class="tl-chip">' + esc(c) + "</span>"; }).join(" ") : T("You have not used any linking words from the list yet.", "Todavía no usa conectores de la lista.")) : "";
     }
     try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g) { area.value = g.t || ""; (g.c || []).forEach(function (v, i) { var c = t.querySelector('.tl-lista input[data-i="' + i + '"]'); if (c) c.checked = v; }); } } catch (e) {}
     area.addEventListener("input", function () { actualiza(); guarda(); });
     t.addEventListener("change", function (ev) { if (ev.target.matches(".tl-lista input")) guarda(); });
     t.querySelector(".tl-oir").addEventListener("click", function () {
-      if (!area.value.trim()) { aviso.textContent = "Primero escriba su texto."; return; }
-      aviso.textContent = "🔊 Escuche si cada palabra suena como usted quería: una tilde o un signo que falta cambian el sonido.";
+      if (!area.value.trim()) { aviso.textContent = T("First write your text.", "Primero escriba su texto."); return; }
+      aviso.textContent = T("🔊 Listen: does each sentence sound the way you meant it?", "🔊 Escuche si cada palabra suena como usted quería: una tilde o un signo que falta cambian el sonido.");
       hablar(area.value, 0.9);
     });
     t.querySelector(".tl-copiar").addEventListener("click", function () {
-      var v = area.value; if (!v.trim()) { aviso.textContent = "Primero escriba su texto."; return; }
-      function ok() { aviso.textContent = "✓ Copiado. Péguelo donde le pida su maestro (por ejemplo, en el foro del curso)."; }
+      var v = area.value; if (!v.trim()) { aviso.textContent = T("First write your text.", "Primero escriba su texto."); return; }
+      function ok() { aviso.textContent = T("✓ Copied. Paste it where you need it (an email, a message, a document).", "✓ Copiado. Péguelo donde le pida su maestro (por ejemplo, en el foro del curso)."); }
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { area.select(); document.execCommand("copy"); ok(); }); else { area.select(); document.execCommand("copy"); ok(); }
     });
-    t.querySelector(".tl-borrar").addEventListener("click", function () { if (confirm("¿Borrar su texto? No se puede deshacer.")) { area.value = ""; actualiza(); guarda(); } });
+    t.querySelector(".tl-borrar").addEventListener("click", function () { if (confirm(T("Erase your text? This cannot be undone.", "¿Borrar su texto? No se puede deshacer."))) { area.value = ""; actualiza(); guarda(); } });
     actualiza();
   }
 
