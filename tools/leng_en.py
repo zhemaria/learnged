@@ -165,6 +165,12 @@ def puente(cuerpo, titulo="Para hispanohablantes"):
             f'<span class="puente-sub">(opcional)</span></summary>{cuerpo}</details>')
 
 
+def _ver(rel):
+    """Short hash of a shared file, added to its link so browsers load the new version after a change."""
+    import hashlib
+    return hashlib.md5(open(os.path.join(C.ROOT, rel), "rb").read()).hexdigest()[:8]
+
+
 def construye(n, make_lesson, make_practice, horas="About 3 hours"):
     C.L = "en"
     R.L = "en"
@@ -173,6 +179,7 @@ def construye(n, make_lesson, make_practice, horas="About 3 hours"):
     for name, f in ((C.lec(n), make_lesson), (C.prac(n), make_practice)):
         html = f()
         html = _LE._ajusta(html, horas).replace("About 4 hours with practice and homework · take breaks", horas + " with practice and homework · take breaks")
+        html = html.replace('href="/rla/rla.css"', f'href="/rla/rla.css?v={_ver("rla/rla.css")}"').replace('src="/rla/leng.js"', f'src="/rla/leng.js?v={_ver("rla/leng.js")}"')
         path = os.path.join(folder, name)
         open(path, "w", encoding="utf-8").write(html)
         print("ok", os.path.relpath(path, C.ROOT))
