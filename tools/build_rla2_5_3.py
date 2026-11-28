@@ -91,7 +91,7 @@ def lesson():
                             ["<strong>Name</strong> common text features and what they do.", "<strong>Preview</strong> a text with its features.",
                              "<strong>Use</strong> features to find information fast.", "<strong>Find</strong> the main idea of an article with its title and headings."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 6 · Stories: character, setting, problem, and theme (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("6-1", LN.title("6-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
