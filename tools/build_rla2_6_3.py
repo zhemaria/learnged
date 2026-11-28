@@ -86,7 +86,7 @@ def lesson():
                             ["<strong>Tell</strong> a theme from a topic.", "<strong>Find</strong> the theme of a story.",
                              "<strong>Recognize</strong> irony.", "<strong>Support</strong> a theme with evidence."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 7 · The paragraph: topic sentence, details, and transitions (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("7-1", LN.title("7-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice

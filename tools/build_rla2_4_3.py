@@ -45,7 +45,7 @@ def lesson():
     s2 = f"""<p>More pairs and groups that confuse readers and writers:</p>
 {C.tabla("More confused words", ["Word", "Meaning and example"], rows2)}
 {C.caja("tip", "Memory tricks", "<p><strong>there</strong> has <em>here</em> inside it: both are places. <strong>too</strong> has <em>too many o's</em>. <strong>than</strong> and comp<strong>a</strong>re both have an <em>a</em>. <strong>lose</strong> lost an o.</p>")}
-{LN.puente('''<p>Como estas palabras suenan igual, el corrector del teléfono o de la computadora muchas veces <strong>no las marca</strong>: todas están bien escritas, solo que en el lugar equivocado. Por eso hay que revisarlas usted mismo. Truco: lea su texto buscando solo estas palabras, una por una.</p>''')}
+{LN.puente('''<p>Como estas palabras suenan igual, el corrector del teléfono o de la computadora muchas veces <strong>no las marca</strong>: todas están bien escritas, solo que en el lugar equivocado. Por eso debe revisarlas usted mismo. Truco: lea su texto buscando solo estas palabras, una por una.</p>''')}
 {P("Check", "Choose: <em>My son is taller ___ me.</em>", ["than", "then"], 0, {}, "<strong>than</strong>: it compares.")}"""
 
     s3 = f"""<p>Here is a step-by-step way to choose, for the most common group:</p>
