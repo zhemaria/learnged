@@ -89,7 +89,7 @@ def lesson():
                             ["<strong>Choose</strong> their, there, or they're.", "<strong>Use</strong> the contraction test for your/you're and its/it's.",
                              "<strong>Use</strong> to/too/two, then/than, were/where/we're, accept/except, lose/loose.", "<strong>Edit</strong> a message for confused words."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 5 · Main idea and details in informational texts (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("5-1", LN.title("5-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
