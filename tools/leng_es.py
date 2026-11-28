@@ -53,6 +53,15 @@ NIVELES = {
         6: "Leer en las materias: datos, procedimientos y multimedia",
         7: "Escritura argumentada e informativa con análisis",
         8: "Investigación, oralidad y proyecto final"}),
+    4: ("Dominio del GED y escritura argumentativa", {
+        1: "Sintaxis compleja y control experto de convenciones",
+        2: "Vocabulario avanzado y lenguaje figurado",
+        3: "Comprensión crítica: temas en interacción e inferencia compleja",
+        4: "Estructura, retórica y estilo",
+        5: "Evaluar argumentos y sintetizar fuentes",
+        6: "Análisis cuantitativo y científico en las materias",
+        7: "Escritura argumentativa y disciplinar",
+        8: "Investigación extensa, oralidad y preparación GED"}),
 }
 
 # Lecciones del Nivel 1 (las mismas de GEDparaHispanos; la 1.3 corresponde a la fluidez lectora)
@@ -152,6 +161,32 @@ LECCIONES = {
         "8-1": "Proyecto de investigación corto: fuentes, notas y paráfrasis",
         "8-2": "Discusiones colegiadas y comprensión auditiva",
         "8-3": "Presentación multimedia, proyecto final y evaluación del nivel",
+    },
+    4: {
+        "1-1": "Sintaxis compleja: las proposiciones subordinadas",
+        "1-2": "Estructura paralela y control de las convenciones",
+        "1-3": "Raya, paréntesis, punto y coma y ortografía académica",
+        "2-1": "Contexto, etimología y diccionarios especializados",
+        "2-2": "Ironía, sátira, paradoja y eufemismo",
+        "2-3": "Connotación, matices y la palabra precisa",
+        "3-1": "Dos o más temas en interacción",
+        "3-2": "Evidencia sólida e inferencias complejas",
+        "3-3": "Resumen objetivo e incertidumbre del texto",
+        "4-1": "Tramas paralelas y retrospección",
+        "4-2": "Retórica y estilo del autor",
+        "4-3": "Punto de vista y técnicas de persuasión",
+        "5-1": "Validez, relevancia y suficiencia de un argumento",
+        "5-2": "Documentos fundacionales y análisis crítico de fuentes",
+        "5-3": "Integrar fuentes de varios formatos",
+        "6-1": "Del texto a la gráfica y de la gráfica al texto",
+        "6-2": "Hipótesis, datos y conclusiones",
+        "6-3": "Sintetizar fuentes científicas diversas",
+        "7-1": "Ensayo argumentativo: afirmación, contrargumento y refutación",
+        "7-2": "Texto explicativo complejo con análisis",
+        "7-3": "Escritura disciplinar y revisión independiente",
+        "8-1": "Investigación extensa: credibilidad, citación y plagio",
+        "8-2": "Estrategias y formatos de preguntas del GED",
+        "8-3": "Respuesta extendida, proyecto final y evaluación del nivel",
     },
 }
 

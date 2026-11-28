@@ -170,7 +170,7 @@ def leccion():
         ("Mi presentación", "Hablo con registro formal, despacio y comentando las diapositivas.", "Leo bastante del papel.", "Me pongo nervioso y me pierdo (<a href=\"#s3\">repase la sección 3</a>)."),
         ("Evaluación", "Llegué al 80 % o hice mi plan de repaso.", "Hice la evaluación, pero sin plan.", "No la he hecho (<a href=\"#s6\">vea la sección 6</a>)."),
     ]
-    cierre = "<p>¡Terminó el Nivel 3 de Artes del lenguaje! En el Nivel 4 se preparará directamente para el examen GED: el análisis crítico de los argumentos, la síntesis de varias fuentes, la ironía y la sátira, y la respuesta extendida.</p>"
+    cierre = "<p>¡Terminó el Nivel 3 de Artes del lenguaje! En el <a href=\"/es/artes-del-lenguaje/nivel-4/\">Nivel 4</a> se preparará directamente para el examen GED: el análisis crítico de los argumentos, la síntesis de varias fuentes, la ironía y la sátira, y la respuesta extendida.</p>"
     glosario = [("Presentación multimedia", "Exposición oral apoyada en imágenes, gráficas, diagramas o sonido."), ("Guion", "Lo que se va a decir, ordenado por diapositivas."),
                 ("Registro formal", "Forma de hablar cuidada, propia de la escuela o el trabajo."), ("Muletilla", "Palabra que se repite sin necesidad: «este», «o sea», «tipo»."),
                 ("Autoevaluación", "Calificar el propio trabajo con criterios claros.")]
@@ -180,7 +180,7 @@ def leccion():
     return C.pagina_leccion(N, LE.titulo(N), "Investigar, presentar y medir el camino recorrido.", ["Proyecto final", "Presentación", "Evaluación del nivel"],
                             ["<strong>Organizar</strong> una investigación en una presentación con apoyo visual.", "<strong>Adaptar</strong> el habla al público y al contexto.",
                              "<strong>Aplicar</strong> estrategias de examen con textos y gráficas.", "<strong>Medir</strong> lo aprendido en los ocho temas con la evaluación final."],
-                            estd, conexion, secciones, tarea, quiz, filas, cierre, (None, 'Siguiente: el Nivel 4 de Artes del lenguaje (en preparación). Mientras tanto, <a href="/es/artes-del-lenguaje/nivel-3/">vuelva al índice del Nivel 3</a> para repasar.'), glosario, P)
+                            estd, conexion, secciones, tarea, quiz, filas, cierre, (None, 'Siguiente: <a href="/es/artes-del-lenguaje/nivel-4/">Nivel 4 de Artes del lenguaje · Dominio del GED y escritura argumentativa</a>'), glosario, P)
 
 
 def banco():
