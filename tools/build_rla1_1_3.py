@@ -131,7 +131,7 @@ def lesson():
                             ["<strong>Read</strong> common signs: OPEN, CLOSED, PUSH, PULL, ENTRANCE, EXIT.", "<strong>Use</strong> the words, color, and shape of a sign to understand it.",
                              "<strong>Know</strong> the safety words DANGER, CAUTION, POISON, and FLAMMABLE.", "<strong>Decide</strong> what to do when you read a sign."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 2 · Long vowels, silent e, and the most common words (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("2-1", LN.title("2-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
