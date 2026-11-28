@@ -103,7 +103,7 @@ def lesson():
                             ["<strong>Read and write</strong> words with -s and -es.", "<strong>Say</strong> -ed with its three sounds: /t/, /d/, /id/.",
                              "<strong>Add</strong> -ing with the right spelling rule.", "<strong>Use</strong> endings to know when something happens."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 4 · The sentence: capital letters, end marks, subject and verb (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("4-1", LN.title("4-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
