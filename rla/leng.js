@@ -221,12 +221,12 @@
       arriba.appendChild(el); arriba.appendChild(bE.parentNode); arriba.appendChild(res);
       tx.parentNode.insertBefore(arriba, tx);
     }
-    var barra = document.createElement("div"); barra.className = "crono-barra"; barra.hidden = true; barra.setAttribute("role", "region"); barra.setAttribute("aria-label", "Cronómetro de lectura");
-    barra.innerHTML = '<span class="crono-barra-t" aria-hidden="true">0:00</span> <button type="button" class="btn">⏹ Terminar</button>';
+    var barra = document.createElement("div"); barra.className = "crono-barra"; barra.hidden = true; barra.setAttribute("role", "region"); barra.setAttribute("aria-label", T("Reading timer", "Cronómetro de lectura"));
+    barra.innerHTML = '<span class="crono-barra-t" aria-hidden="true">0:00</span> <button type="button" class="btn">⏹ ' + T("Stop", "Terminar") + '</button>';
     document.body.appendChild(barra);
     var bt2 = barra.querySelector(".crono-barra-t");
     bE.addEventListener("click", function () {
-      callar(); inicio = Date.now(); el.textContent = bt2.textContent = "0:00"; res.textContent = "Lea en voz alta. Pulse «Terminar» al llegar al final.";
+      callar(); inicio = Date.now(); el.textContent = bt2.textContent = "0:00"; res.textContent = T("Read out loud. Press “Stop” when you reach the end.", "Lea en voz alta. Pulse «Terminar» al llegar al final.");
       bE.disabled = true; bT.disabled = false; barra.hidden = false;
       var y = tx.getBoundingClientRect().top + window.scrollY - 90;
       if (tx.getBoundingClientRect().top > 160) window.scrollTo({ top: y, behavior: "smooth" });
@@ -236,12 +236,13 @@
     bT.addEventListener("click", function () {
       clearInterval(reloj); barra.hidden = true; var s = (Date.now() - inicio) / 1000; bE.disabled = false; bT.disabled = true;
       var r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (s < 15) { res.textContent = "Fueron solo " + Math.round(s) + " segundos: parece que no leyó el texto completo. Inténtelo otra vez."; return; }
+      if (s < 15) { res.textContent = T("Only " + Math.round(s) + " seconds: it looks like you did not read the whole text. Try again.", "Fueron solo " + Math.round(s) + " segundos: parece que no leyó el texto completo. Inténtelo otra vez."); return; }
       n++; var ppm = Math.round(palabras / s * 60);
       if (n === 1) tb.innerHTML = "";
       var tr = document.createElement("tr"); tr.innerHTML = '<th scope="row">' + n + "</th><td>" + fmt(s) + "</td><td>" + ppm + "</td>"; tb.appendChild(tr);
-      res.textContent = "Pasada " + n + ": " + fmt(s) + ", unas " + ppm + " palabras por minuto (" + palabras + " palabras). " + (n < 3 ? "Prepárese para la siguiente pasada." : "Completó las tres pasadas. Compare sus resultados.");
-      bE.textContent = n < 3 ? "Empezar la pasada " + (n + 1) : "Empezar otra pasada";
+      res.textContent = ES ? "Pasada " + n + ": " + fmt(s) + ", unas " + ppm + " palabras por minuto (" + palabras + " palabras). " + (n < 3 ? "Prepárese para la siguiente pasada." : "Completó las tres pasadas. Compare sus resultados.")
+        : "Reading " + n + ": " + fmt(s) + ", about " + ppm + " words per minute (" + palabras + " words). " + (n < 3 ? "Get ready for the next reading." : "You did all three readings. Compare your results.");
+      bE.textContent = ES ? (n < 3 ? "Empezar la pasada " + (n + 1) : "Empezar otra pasada") : (n < 3 ? "Start reading " + (n + 1) : "Start another reading");
     });
   }
 
@@ -716,11 +717,11 @@
   /* Grabadora: <div class="grabadora" data-nombre="mi-presentacion"></div>. La grabación queda en el equipo hasta que se descarga. */
   function grabadora(g) {
     var nombre = g.getAttribute("data-nombre") || "mi-grabacion";
-    g.innerHTML = '<p class="gr-reloj" aria-live="off">0:00</p><p class="gr-estado" aria-live="polite">Listo para grabar.</p>' +
-      '<p><button type="button" class="btn-sec gr-rec">🎙️ Grabar</button><button type="button" class="btn-sec gr-stop" disabled>⏹️ Detener</button></p>' +
-      '<audio class="gr-audio" controls hidden></audio><p><a class="gr-bajar btn-sec" hidden>⬇️ Descargar mi grabación</a></p>';
+    g.innerHTML = '<p class="gr-reloj" aria-live="off">0:00</p><p class="gr-estado" aria-live="polite">' + T("Ready to record.", "Listo para grabar.") + '</p>' +
+      '<p><button type="button" class="btn-sec gr-rec">🎙️ ' + T("Record", "Grabar") + '</button><button type="button" class="btn-sec gr-stop" disabled>⏹️ ' + T("Stop", "Detener") + '</button></p>' +
+      '<audio class="gr-audio" controls hidden></audio><p><a class="gr-bajar btn-sec" hidden>⬇️ ' + T("Download my recording", "Descargar mi grabación") + '</a></p>';
     var rec, trozos = [], t0, int, reloj = g.querySelector(".gr-reloj"), est = g.querySelector(".gr-estado"), bR = g.querySelector(".gr-rec"), bS = g.querySelector(".gr-stop"), au = g.querySelector(".gr-audio"), dl = g.querySelector(".gr-bajar");
-    if (!navigator.mediaDevices || !window.MediaRecorder) { est.textContent = "Este navegador no permite grabar. Use la grabadora de voz de su celular."; bR.disabled = true; return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { est.textContent = T("This browser can't record. Use the voice recorder on your phone.", "Este navegador no permite grabar. Use la grabadora de voz de su celular."); bR.disabled = true; return; }
     bR.addEventListener("click", function () {
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
         trozos = []; rec = new MediaRecorder(s);
@@ -729,11 +730,11 @@
           s.getTracks().forEach(function (x) { x.stop(); });
           var tipo = rec.mimeType || "audio/webm", blob = new Blob(trozos, { type: tipo }), url = URL.createObjectURL(blob);
           au.src = url; au.hidden = false; dl.href = url; dl.download = nombre + (tipo.indexOf("mp4") >= 0 ? ".m4a" : tipo.indexOf("ogg") >= 0 ? ".ogg" : ".webm"); dl.hidden = false;
-          est.textContent = "Grabación lista. Escúchela y, si le gusta, descárguela para entregarla.";
+          est.textContent = T("Your recording is ready. Listen to it and, if you like it, download it.", "Grabación lista. Escúchela y, si le gusta, descárguela para entregarla.");
         };
-        rec.start(); t0 = Date.now(); bR.disabled = true; bS.disabled = false; est.textContent = "Grabando… hable con calma.";
+        rec.start(); t0 = Date.now(); bR.disabled = true; bS.disabled = false; est.textContent = T("Recording… speak calmly.", "Grabando… hable con calma.");
         int = setInterval(function () { var s2 = Math.floor((Date.now() - t0) / 1000); reloj.textContent = Math.floor(s2 / 60) + ":" + ("0" + s2 % 60).slice(-2); }, 250);
-      }, function () { est.textContent = "No se pudo usar el micrófono. Revise el permiso del navegador o use la grabadora del celular."; });
+      }, function () { est.textContent = T("The microphone could not be used. Check the browser permission or use your phone's recorder.", "No se pudo usar el micrófono. Revise el permiso del navegador o use la grabadora del celular."); });
     });
     bS.addEventListener("click", function () { if (rec && rec.state !== "inactive") rec.stop(); clearInterval(int); bR.disabled = false; bS.disabled = true; });
   }

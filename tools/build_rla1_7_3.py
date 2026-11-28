@@ -105,7 +105,7 @@ def lesson():
                             ["<strong>Choose</strong> formal or informal words for the reader.", "<strong>Write</strong> an email with all its parts.",
                              "<strong>Write</strong> a short note and a clear subject line.", "<strong>Say</strong> the main point in the first sentence."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 8 · Reading fluency and final project (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("8-1", LN.title("8-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
