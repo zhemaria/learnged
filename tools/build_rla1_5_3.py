@@ -122,7 +122,7 @@ def lesson():
                             ["<strong>Read</strong> a notice and find who, what, when, and what to do.", "<strong>Tell</strong> the event date from the deadline.",
                              "<strong>Know</strong> the words on common forms.", "<strong>Check</strong> a form for mistakes before handing it in."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 6 · Short stories: who, what, where, and in what order (coming soon). <a href="./">All Level 1 lessons</a>'), glossary, P)
+                            ("6-1", LN.title("6-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice

@@ -133,7 +133,7 @@ def bank_command():
              ("The form asks you to print your name. Which is the command?", "Print your name.", ["I print my name.", "Who prints the name?"]),
              ("The nurse wants you to wait. Which is the command?", "Please wait here.", ["She waits here.", "Can she wait here?"]),
              ("The directions tell you to turn right. Which is the command?", "Turn right on Elm Street.", ["We turn right on Elm.", "Is it right on Elm Street?"])]
-    return [{"enun": e, "ops": [ok] + w, "ok": 0, "pista": "A command starts with the verb (or with please) and tells you what to do.", "exp": f"<strong>{ok}</strong>"} for e, ok, w in items]
+    return [{"enun": e, "ops": [ok] + w, "ok": 0, "pista": "A command starts with the verb (or with please) and tells you what to do.", "exp": f"<strong>{ok}</strong>" + ("" if ok[-1] in ".?!" else ".")} for e, ok, w in items]
 
 
 def bank_mark():

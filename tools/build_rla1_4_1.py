@@ -155,7 +155,7 @@ def bank_fix():
              ("After work on Friday.", "We can meet after work on Friday.", ["After work on Friday or Saturday.", "Right after work on Friday night."]),
              ("Running to catch the bus.", "She is running to catch the bus.", ["Running fast to catch the city bus.", "Running to catch the bus at six."])]
     return [{"enun": f"How do you fix this fragment? <em>{f}</em>", "ops": [ok] + w, "ok": 0, "pista": "Ask: who or what? does what? Is the idea finished?",
-             "exp": f"<strong>{ok}</strong>"} for f, ok, w in items]
+             "exp": f"<strong>{ok}</strong>" + ("" if ok[-1] in ".?!" else ".")} for f, ok, w in items]
 
 
 def practice():
