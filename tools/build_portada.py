@@ -66,7 +66,7 @@ def pagina(lang):
         fila(T("Reading and writing", "Lectura y escritura"),
              [boton(T(f"es/artes-del-lenguaje/nivel-{k}/", f"artes-del-lenguaje/nivel-{k}/"), T(f"Level {k} · in Spanish", f"Nivel {k} · en español"),
                     T(f"Reading and writing in Spanish, level {k}", f"Lectura y escritura en español, nivel {k}"), rel_root=f"es/artes-del-lenguaje/nivel-{k}/") for k in (1, 2)],
-             T("Two paths: reading and writing in Spanish and in English. The Spanish path is being published topic by topic.", "Dos caminos: lectura y escritura en español y en inglés. El camino en español se está publicando tema por tema."),
+             T("Two paths: reading and writing in Spanish and in English. Levels 1 and 2 of the Spanish path are complete.", "Dos caminos: lectura y escritura en español y en inglés. Los Niveles 1 y 2 del camino en español están completos."),
              pronto=T("rla/#levels-1-2", "artes-del-lenguaje/#levels-1-2")),
     ]
     # ---------- Prepárese para el GED
@@ -84,13 +84,18 @@ def pagina(lang):
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
              T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED.")),
-        fila(T("Reasoning through language arts", "Razonamiento a través de las artes del lenguaje"), [], pronto=T("rla/#levels-3-4", "artes-del-lenguaje/#levels-3-4")),
+        fila(T("Reasoning through language arts", "Razonamiento a través de las artes del lenguaje"),
+             [boton(T("es/artes-del-lenguaje/nivel-3/", "artes-del-lenguaje/nivel-3/"), T("Level 3 · in Spanish", "Nivel 3 · en español"),
+                    T("Reasoning through language arts in Spanish, level 3", "Razonamiento a través de las artes del lenguaje en español, nivel 3"), rel_root="es/artes-del-lenguaje/nivel-3/")],
+             T("Analysis, evidence, and argument: reading and writing as on the GED test. Level 4 is in preparation.", "Análisis, evidencia y argumentación: leer y escribir como en el examen GED. El Nivel 4 está en preparación."),
+             pronto=T("rla/#levels-3-4", "artes-del-lenguaje/#levels-3-4")),
         fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.")),
         fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.")),
     ]
     # ---------- Practique
     pruebas = [boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Science · timed practice test", "Ciencias · simulacro cronometrado"), rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")),
                boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · simulacro cronometrado"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
+               boton(T("es/artes-del-lenguaje/nivel-3/practica-8-3.html", "artes-del-lenguaje/nivel-3/practica-8-3.html"), T("Language arts (Spanish) · Level 3 final check", "Artes del lenguaje · evaluación final del Nivel 3"), rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3 final check", "Matemáticas · evaluación final del Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4 final check", "Matemáticas · evaluación final del Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
     juegos = [boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
