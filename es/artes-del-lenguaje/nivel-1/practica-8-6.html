@@ -100,7 +100,7 @@ var EVL = {"1-1": "El alfabeto: letras mayúsculas y minúsculas", "1-2": "La di
     var links = Object.keys(rep).sort(function (a, b) { var x = a.split("-"), y = b.split("-"); return x[0] - y[0] || x[1] - y[1]; })
       .map(function (l) { return '<li><a href="leccion-' + l + '.html">Lección ' + l.replace("-", ".") + ' · ' + (EVL[l] || "") + '</a></li>'; }).join("");
     res.innerHTML = '<div class="evf-resumen"><p class="evf-total">' + total + ' de ' + sel.length + ' (' + pct + ' %)</p><p>' +
-      (pct >= 80 ? "🎉 <strong>¡Domina el Nivel 1!</strong> Está listo para el Nivel 2." : "Va por buen camino. Repase los temas marcados y repita la evaluación: la meta es el 80 % (26 preguntas).") +
+      (pct >= 80 ? "🎉 <strong>¡Domina el Nivel 1!</strong> Está listo para el <a href=\"/es/artes-del-lenguaje/nivel-2/\">Nivel 2</a>." : "Va por buen camino. Repase los temas marcados y repita la evaluación: la meta es el 80 % (26 preguntas).") +
       '</p><table class="tabla-ej"><caption>Resultado por tema</caption><thead><tr><th scope="col">Tema</th><th scope="col">Aciertos</th><th scope="col">Estado</th></tr></thead><tbody>' + filas + '</tbody></table>' +
       (links ? '<p><strong>Lecciones para repasar:</strong></p><ul>' + links + '</ul>' : '') + '</div>';
     document.getElementById("evf-imp").hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });

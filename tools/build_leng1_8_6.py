@@ -52,7 +52,7 @@ def leccion():
 <p class="nota-fina">Fuente de los tiempos y del puntaje: GED Testing Service (ged.com). Consultado en noviembre de 2026.</p>
 <h3>Por qué este nivel importa</h3>
 <p>El Nivel 1 es el primer escalón hacia el examen de Artes del Lenguaje: aquí construyó la base (leer con comprensión, escribir oraciones y párrafos, leer una gráfica, dar una opinión con razones). En los niveles siguientes lo profundizará hasta llegar al ensayo del examen. Y lo que aprendió en el Tema 6 (mapas, tablas y gráficas) y en el Tema 7 (tipos de texto) le sirve también para Ciencia y Estudios Sociales.</p>
-<p><strong>El siguiente paso:</strong> el Nivel 2 de Artes del Lenguaje. ¡Felicidades por llegar hasta aquí!</p>"""
+<p><strong>El siguiente paso:</strong> el <a href=\"/es/artes-del-lenguaje/nivel-2/\">Nivel 2 de Artes del lenguaje</a>. ¡Felicidades por llegar hasta aquí!</p>"""
 
     secciones = [("s1", "Mi presentación final", s1), ("s2", "La evaluación final del Nivel 1", s2), ("s3", "¿Qué es el GED?", s3)]
     tarea = [("Mi presentación.", "Grábese presentando su proyecto (de 3 a 4 minutos) y califíquese con las estrellas de la sección 1."),
@@ -76,7 +76,7 @@ def leccion():
         ("Evaluación", "Llegué al 80 % o hice mi plan de repaso.", "Hice la evaluación, pero sin plan.", "No la he hecho (<a href=\"#s2\">vea la sección 2</a>)."),
         ("El GED", "Sé cuáles son los cuatro exámenes y dónde informarme.", "Conozco algunos datos.", "No lo tengo claro (<a href=\"#s3\">repase la sección 3</a>)."),
     ]
-    cierre = "<p>¡Terminó el Nivel 1 de Artes del Lenguaje! Siga con el Nivel 2, a su ritmo.</p>"
+    cierre = "<p>¡Terminó el Nivel 1 de Artes del Lenguaje! Siga con el <a href=\"/es/artes-del-lenguaje/nivel-2/\">Nivel 2</a>, a su ritmo.</p>"
     glosario = [("GED", "General Educational Development: credencial equivalente a la secundaria de los EE. UU."), ("Credencial", "Documento que certifica lo que alguien sabe hacer."),
                 ("Autoevaluación", "Calificar el propio trabajo con criterios claros.")]
     conexion = ("<p>Cuando empezó este nivel, quizá se preguntaba qué es el GED y si podría prepararlo. Hoy va a presentar un proyecto que reúne todo lo aprendido, hacer una evaluación de los ocho temas y ver con claridad el camino que sigue.</p>"
@@ -85,7 +85,7 @@ def leccion():
     return C.pagina_leccion(N, LE.titulo(N), "Mirar lo recorrido y el camino que sigue.", ["Evaluación final", "Camino al GED"],
                             ["<strong>Presentar</strong> el proyecto final y evaluarse.", "<strong>Medir</strong> lo aprendido en los ocho temas con la evaluación final.",
                              "<strong>Conocer</strong> los cuatro exámenes del GED y dónde informarse."],
-                            estd, conexion, secciones, tarea, quiz, filas, cierre, (None, "Siguiente: Nivel 2 de Artes del Lenguaje (en preparación)."), glosario, P)
+                            estd, conexion, secciones, tarea, quiz, filas, cierre, (None, 'Siguiente: <a href="/es/artes-del-lenguaje/nivel-2/">Nivel 2 de Artes del lenguaje · Conectando ideas y textos</a>'), glosario, P)
 
 
 def banco():
@@ -171,7 +171,7 @@ def practica():
     var links = Object.keys(rep).sort(function (a, b) { var x = a.split("-"), y = b.split("-"); return x[0] - y[0] || x[1] - y[1]; })
       .map(function (l) { return '<li><a href="leccion-' + l + '.html">Lección ' + l.replace("-", ".") + ' · ' + (EVL[l] || "") + '</a></li>'; }).join("");
     res.innerHTML = '<div class="evf-resumen"><p class="evf-total">' + total + ' de ' + sel.length + ' (' + pct + ' %)</p><p>' +
-      (pct >= 80 ? "🎉 <strong>¡Domina el Nivel 1!</strong> Está listo para el Nivel 2." : "Va por buen camino. Repase los temas marcados y repita la evaluación: la meta es el 80 % (26 preguntas).") +
+      (pct >= 80 ? "🎉 <strong>¡Domina el Nivel 1!</strong> Está listo para el <a href=\"/es/artes-del-lenguaje/nivel-2/\">Nivel 2</a>." : "Va por buen camino. Repase los temas marcados y repita la evaluación: la meta es el 80 % (26 preguntas).") +
       '</p><table class="tabla-ej"><caption>Resultado por tema</caption><thead><tr><th scope="col">Tema</th><th scope="col">Aciertos</th><th scope="col">Estado</th></tr></thead><tbody>' + filas + '</tbody></table>' +
       (links ? '<p><strong>Lecciones para repasar:</strong></p><ul>' + links + '</ul>' : '') + '</div>';
     document.getElementById("evf-imp").hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });

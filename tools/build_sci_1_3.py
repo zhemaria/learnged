@@ -277,7 +277,7 @@ def leccion():
          t("<strong>Find</strong> the central idea of a science text without mixing it up with a supporting detail.", "<strong>Identificar</strong> la idea central de un texto científico sin confundirla con un detalle de apoyo."),
          t("<strong>Recognize</strong> how the author organized the text: sequence, cause and effect, or compare and contrast.", "<strong>Reconocer</strong> la estructura del texto: secuencia, causa y efecto, o comparación.")],
         estd, conexion, secciones, tarea, quiz, filas, cierre,
-        (None, t("Next: Topic 2 · Quantitative reasoning in science (being written).", "Siguiente: Tema 2 · Razonamiento cuantitativo en ciencias (en preparación).")), glosario, P)
+        ("2-1", t("Scientific notation, units, and the TI-30XS calculator", "Notación científica, unidades y la calculadora TI-30XS")), glosario, P)
 
 
 # ---------------------------------------------------------------- práctica
