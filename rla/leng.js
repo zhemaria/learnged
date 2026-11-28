@@ -387,7 +387,7 @@
      Un botón fijo («🔊 Leer en voz alta») pone un altavoz junto a cada párrafo, título, pregunta y
      lista, y un botón «Escuchar las opciones» debajo de cada grupo de opciones. Pensado para quien
      todavía no lee con soltura. Encendido de entrada en el Nivel 1; la elección se recuerda. */
-  var L11 = /\/nivel-1\/(leccion|practica)-1-1\.html/.test(location.pathname), EN1 = /\/rla\/level-1\//.test(location.pathname);
+  var L11 = /\/nivel-1\/(leccion|practica)-1-1\.html/.test(location.pathname), EN1 = /\/rla\/level-1\/(lesson|practice)-[1-3]-/.test(location.pathname);
   var CLAVE_VOZ = L11 ? "learnged-voz-1-1" : EN1 ? "learnged-voice-en1" : ES ? "learnged-voz" : "learnged-voice", vozOn = false, obs = null;
   var SEL_TXT = ".envoltura h2, .envoltura h3, .envoltura p, .envoltura li, .envoltura dt, .envoltura dd," +
     " .contenedor h1, .contenedor h2, .contenedor h3, .contenedor p, .contenedor li, main h1, main h2, main h3, main p, main li, .enun, .pregunta, .pregunta-int, .etiqueta";
