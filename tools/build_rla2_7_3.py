@@ -83,7 +83,7 @@ def lesson():
                             ["<strong>Know</strong> the jobs of common transitions.", "<strong>Choose</strong> the right transition for the relationship between ideas.",
                              "<strong>Punctuate</strong> transitions correctly.", "<strong>Write</strong> a paragraph that flows."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 8 · Reading at work (graphs, emails, memos) and final project (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("8-1", LN.title("8-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice

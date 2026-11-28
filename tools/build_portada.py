@@ -68,7 +68,7 @@ def pagina(lang):
                     T(f"Reading and writing in Spanish, level {k}", f"Lectura y escritura en español, nivel {k}"), rel_root=f"es/artes-del-lenguaje/nivel-{k}/") for k in (1, 2)] +
              [boton(T(f"rla/level-{k}/", f"../rla/level-{k}/"), T(f"Level {k} · in English", f"Nivel {k} · en inglés"),
                     T(f"Reading and writing in English, level {k}", f"Lectura y escritura en inglés, nivel {k}"), rel_root=f"rla/level-{k}/") for k in (1, 2)],
-             T("Two paths: reading and writing in Spanish and in English. Levels 1 and 2 of the Spanish path and Level 1 of the English path are complete; Level 2 in English is being written.", "Dos caminos: lectura y escritura en español y en inglés. Los Niveles 1 y 2 del camino en español y el Nivel 1 del camino en inglés están completos; el Nivel 2 en inglés se está escribiendo."),
+             T("Two paths: reading and writing in Spanish and in English. The four levels of the Spanish path and Levels 1 and 2 of the English path are complete; Level 3 in English is being written.", "Dos caminos: lectura y escritura en español y en inglés. Los cuatro niveles del camino en español y los Niveles 1 y 2 del camino en inglés están completos; el Nivel 3 en inglés se está escribiendo."),
              pronto=T("rla/#levels-1-2", "artes-del-lenguaje/#levels-1-2")),
     ]
     # ---------- Prepárese para el GED
@@ -101,6 +101,7 @@ def pagina(lang):
                boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · simulacro cronometrado"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
                boton(T("es/artes-del-lenguaje/nivel-3/practica-8-3.html", "artes-del-lenguaje/nivel-3/practica-8-3.html"), T("Language arts (Spanish) · Level 3 final check", "Artes del lenguaje · evaluación final del Nivel 3"), rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
                boton(T("rla/level-1/practice-8-3.html", "../rla/level-1/practice-8-3.html"), T("Language arts (English) · Level 1 final check", "Artes del lenguaje (inglés) · evaluación final del Nivel 1"), rel_root="rla/level-1/practice-8-3.html"),
+               boton(T("rla/level-2/practice-8-3.html", "../rla/level-2/practice-8-3.html"), T("Language arts (English) · Level 2 final check", "Artes del lenguaje (inglés) · evaluación final del Nivel 2"), rel_root="rla/level-2/practice-8-3.html"),
                boton(T("es/artes-del-lenguaje/nivel-4/practica-8-3.html", "artes-del-lenguaje/nivel-4/practica-8-3.html"), T("Language arts (Spanish) · Level 4 final check", "Artes del lenguaje · evaluación final del Nivel 4"), rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html"),
                boton(T("es/artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro"), T("Language arts (Spanish) · 15-question practice test", "Artes del lenguaje · simulacro de 15 preguntas"), rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html"),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3 final check", "Matemáticas · evaluación final del Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),

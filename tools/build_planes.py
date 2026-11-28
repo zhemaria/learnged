@@ -398,9 +398,9 @@ def rla(lang):
         if en else
         "Lectura, gramática y escritura: el examen del GED que le pide comprender textos, corregir oraciones y escribir un ensayo breve que analice dos argumentos. LearnGED tendrá <strong>dos caminos</strong>: lectura y escritura <strong>en español</strong>, y lectura y escritura <strong>en inglés</strong>."))
     c.append(estado(lang,
-        "<strong>In progress.</strong> The Spanish path is complete. Level 1 of the English path is complete; Levels 2 to 4 are being written topic by topic. This page shows the plan for both paths."
+        "<strong>In progress.</strong> The Spanish path is complete. Levels 1 and 2 of the English path are complete; Levels 3 and 4 are being written topic by topic. This page shows the plan for both paths."
         if en else
-        "<strong>En curso.</strong> El camino en español está completo. El Nivel 1 del camino en inglés está completo; los Niveles 2 a 4 se están escribiendo tema por tema. Esta página muestra el plan de los dos caminos."))
+        "<strong>En curso.</strong> El camino en español está completo. Los Niveles 1 y 2 del camino en inglés están completos; los Niveles 3 y 4 se están escribiendo tema por tema. Esta página muestra el plan de los dos caminos."))
     c.append(indice(lang, [("organization", "How it is organized" if en else "Cómo se organiza"),
                            ("levels-1-2", "Levels 1 and 2" if en else "Niveles 1 y 2"),
                            ("levels-3-4", "Levels 3 and 4" if en else "Niveles 3 y 4"),
