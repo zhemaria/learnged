@@ -83,7 +83,7 @@ def lesson():
                             ["<strong>Use</strong> simple present, present continuous, past, and future.", "<strong>Talk</strong> about the future with will and going to.",
                              "<strong>Keep</strong> the same time in a paragraph.", "<strong>Use</strong> time words as signals."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: Topic 4 · Pronouns and confusing words (coming soon). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            ("4-1", LN.title("4-1")), glossary, P)
 
 
 # ---------------------------------------------------------------- practice
