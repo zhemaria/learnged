@@ -56,6 +56,33 @@ def pasaje(t):
     return f'<div class="texto-lectura"><p>{t}</p></div>'
 
 
+MONTANA = "".join(f'<li class="pl-{i}"><strong>{t}</strong></li>' for i, t in enumerate(["Inicio", "El problema crece", "Momento de mayor tensión", "Hacia la solución", "Desenlace"]))
+LEON = ["Un león dormía a la sombra de un árbol. Un ratón pasó corriendo por encima de su nariz y lo despertó. El león lo atrapó con su enorme pata.",
+        "—Por favor, déjeme ir —le suplicó el ratón—. Algún día podré ayudarlo.",
+        "El león se rio: ¿cómo iba a ayudarlo un animal tan pequeño? Pero le pareció gracioso y lo dejó ir.",
+        "Días después, el león cayó en la red de unos cazadores. Rugía y tiraba, pero no podía soltarse. El ratón oyó sus rugidos, llegó corriendo y royó las cuerdas, una por una, hasta que el león quedó libre.",
+        "—Usted se rio de mí —le dijo el ratón—, pero ya ve: hasta un ratón puede ayudar a un león."]
+TEMAS = [("Un niño mentía todos los días diciendo que venía el lobo. Cuando el lobo llegó de verdad, nadie le creyó.",
+          ["Quien miente pierde la confianza de los demás.", "Los lobos son peligrosos para los rebaños.", "Un niño cuidaba ovejas cerca del pueblo."], 0,
+          "Lo que le pasa al niño enseña algo sobre la confianza."),
+         ("Dos hermanos se pelearon por la herencia del padre. Gastaron todo en abogados y, al final, ninguno de los dos recibió nada.",
+          ["Pelear por una herencia cuesta muy caro.", "Por pelear, a veces todos pierden.", "Los abogados cobran mucho dinero."], 1,
+          "El tema vale para cualquier pelea, no solo por una herencia."),
+         ("Una hormiga trabajó todo el verano guardando comida. La cigarra cantaba y se reía de ella. Cuando llegó el invierno, la cigarra no tenía nada que comer.",
+          ["La cigarra cantaba todo el verano mientras la hormiga trabajaba.", "Hay que prepararse hoy para lo que viene mañana.", "Las hormigas guardan comida en verano."], 1,
+          "La hormiga se preparó; la cigarra, no."),
+         ("Doña Rosa ayudó durante años a sus vecinos sin pedir nada. Cuando se enfermó, el barrio entero se turnó para cuidarla.",
+          ["Doña Rosa se enfermó y la cuidaron.", "El bien que hacemos vuelve a nosotros.", "Los vecinos se turnan en el barrio."], 1,
+          "Lo que dio, lo recibió: el tema es una idea general."),
+         ("Una tortuga desafió a una liebre a una carrera. La liebre, segura de ganar, se echó a dormir a mitad del camino. La tortuga siguió, paso a paso, y llegó primero.",
+          ["La constancia vence a la confianza excesiva.", "Las liebres son más rápidas que las tortugas.", "Una tortuga ganó una carrera en el bosque."], 0,
+          "La tortuga no se detuvo; la liebre se confió."),
+         ("Un hombre encontró una gallina que ponía huevos de oro. Quiso todo el oro de una vez, la abrió por dentro y no encontró nada. Se quedó sin gallina y sin huevos.",
+          ["El hombre quería todo el oro de la gallina de una sola vez.", "La gallina era del hombre más rico del pueblo.", "La avaricia puede hacernos perder lo que tenemos."], 2,
+          "Quiso más y perdió lo que tenía.")]
+OPS_TEMA = ["Una sola palabra, como «amistad»", "Una oración completa con una enseñanza general", "El resumen de lo que pasa en la historia"]
+
+
 def leccion():
     P = C.Practicas()
     s1 = f"""<p>En la Lección 4.1 aprendió a encontrar la idea principal. Pero no todos los textos se leen igual: una historia no se organiza como una noticia, y un anuncio no busca lo mismo que una receta. Hoy aprenderá dos herramientas: el <strong>mapa de la historia</strong>, para entender cualquier relato, y la pregunta del <strong>propósito</strong>: ¿para qué escribió esto el autor? En el GED, esa pregunta aparece una y otra vez.</p>
@@ -64,7 +91,9 @@ def leccion():
          [["1 · Inicio", "<strong>Personajes</strong>: quiénes participan. <strong>Escenario</strong>: dónde y cuándo ocurre. <strong>Situación inicial</strong>: cómo están las cosas al empezar."],
           ["2 · Desarrollo", "<strong>Problema o conflicto</strong>: lo que se complica. <strong>Acciones</strong>: lo que hacen los personajes. <strong>Momento de mayor tensión</strong>: el punto en que todo se decide."],
           ["3 · Desenlace", "<strong>Solución</strong>: cómo termina el problema. A veces, una enseñanza o un cambio en el personaje."]])}
-<p class="formula">La tensión <strong>sube</strong> durante el desarrollo, llega a su punto más alto y <strong>baja</strong> en el desenlace.</p>
+<p>La tensión <strong>sube</strong> durante el desarrollo, llega a su punto más alto y <strong>baja</strong> en el desenlace. Por eso la trama se suele dibujar como una montaña:</p>
+<ol class="trama-montana" aria-label="Diagrama de la trama: inicio, el problema crece, momento de mayor tensión, hacia la solución, desenlace">{MONTANA}</ol>
+<p class="nota-fina">La subida y la cima son el <strong>desarrollo</strong>; la bajada y el final son el <strong>desenlace</strong>.</p>
 {C.caja("tip", "La pregunta clave es el problema", "<p>Si encuentra el problema, encuentra la historia. Pregúntese: ¿qué quiere el personaje? ¿Qué se lo impide? Todo lo demás gira alrededor de eso.</p>")}
 <p>Estos hechos son de una historia sobre una familia que se muda. ¿En qué parte va cada uno?</p>
 {P("Compruebe", "«La familia Ortiz vive en un apartamento pequeño de Pilsen con sus tres hijos».", PARTES, 0, {1: "Todavía no hay ningún problema.", 2: "No resuelve nada: presenta."}, "<strong>Inicio</strong>: presenta a los personajes y el escenario.")}
@@ -115,9 +144,27 @@ def leccion():
 <ul><li>Qué es y quién lo escribió.</li><li>Su propósito principal: informar, entretener o persuadir.</li><li>Dos pistas del texto que lo demuestran.</li></ul>
 <p>Si tiene con quién practicar, miren juntos los anuncios de la televisión o del celular y descubran qué quieren que hagan: ¿comprar?, ¿votar?, ¿llamar? ¿Qué palabras usan para convencer?</p></div>"""
 
-    secciones = [("s1", "Las partes de una historia", s1), ("s2", "El orden de los hechos", s2), ("s3", "El propósito del autor", s3), ("s4", "Lectura: «La entrevista de Marisol»", s4)]
+    s5 = f"""<p>Ya sabe <strong>qué pasa</strong> en una historia. Ahora falta otra pregunta: <strong>¿qué nos enseña?</strong> Esa enseñanza es el <strong>tema</strong> de la historia, su mensaje sobre la vida. Casi nunca se dice directamente: el lector lo descubre al ver qué le pasa al personaje.</p>
+{C.tabla("Asunto y tema", ["", "Asunto", "Tema"], [["Qué es", "De qué trata la historia", "Qué enseña la historia sobre la vida"],
+        ["Cómo se dice", "Con una o dos palabras", "Con una oración completa"], ["En «La entrevista de Marisol»", "La búsqueda de trabajo", "Ante un problema, hay que buscar una solución en lugar de rendirse."]])}
+{C.caja("tip", "Cómo encontrar el tema", "<ol><li>¿Cuál era el <strong>problema</strong> del personaje?</li><li>¿Qué <strong>hizo</strong> y cómo terminó?</li><li>¿Qué <strong>aprendió</strong> él (o qué aprende el lector)?</li><li>Escríbalo como una oración que sirva para <strong>cualquier persona</strong>, no solo para el personaje.</li></ol>")}
+{C.caja("ojo", "Tres errores frecuentes", "<ul><li><strong>Una sola palabra</strong> («la amistad») es el asunto, no el tema.</li><li><strong>Contar la trama</strong> («Marisol camina y consigue el trabajo») es un resumen, no el tema.</li><li><strong>Una orden</strong> («Nunca esperes el autobús») se queda corta: el tema es una idea, no un consejo para un caso.</li></ul>")}
+<p>Lea esta fábula de Esopo, contada aquí con palabras sencillas:</p>
+{LE.escuchar(" ".join(LEON), "Escuchar la fábula")}
+<div class="texto-lectura"><p><strong>El león y el ratón</strong></p>{"".join(f"<p>{p}</p>" for p in LEON)}</div>
+<p class="nota-fina">Versión escrita para esta lección de una fábula de Esopo (Grecia, siglo VI a. C.), de dominio público.</p>
+{P("Compruebe", "¿Cuál es el <strong>asunto</strong> de la fábula?", ["La ayuda entre un animal grande y uno pequeño", "Nadie es tan pequeño que no pueda ayudar a otro.", "El león cae en una red y el ratón lo libera."], 0,
+   {1: "Eso es una enseñanza: es el tema.", 2: "Eso cuenta lo que pasa: es la trama."}, "El asunto se dice en pocas palabras: <strong>la ayuda entre un grande y un pequeño</strong>.")}
+{P("Compruebe", "¿Cuál es el <strong>tema</strong> de la fábula?", ["El león se rio del ratón cuando este le pidió ayuda.", "Nadie es tan pequeño que no pueda ayudar a otro.", "Los cazadores ponen redes para atrapar a los leones."], 1,
+   {0: "Es un detalle de la trama.", 2: "Es un detalle, no una enseñanza."}, "Una oración completa, con una enseñanza que vale para <strong>cualquier persona</strong>.")}
+{P("Compruebe", "Un tema bien escrito es…", OPS_TEMA, 1, {0: "Eso es el asunto.", 2: "Eso es un resumen de la trama."}, "Una <strong>oración completa</strong> con una enseñanza <strong>general</strong>.")}
+{C.caja("tip", "En el examen GED", "<p>Las preguntas de tema suelen decir: «¿Cuál es el tema del cuento?», «¿Qué mensaje transmite el autor?» o «¿Qué enseñanza se puede sacar del fragmento?». Busque la opción que sirva para cualquier persona y que se apoye en lo que le pasa al personaje. Descarte las que solo cuentan un detalle.</p>")}"""
+
+    secciones = [("s1", "Las partes de una historia", s1), ("s2", "El orden de los hechos", s2), ("s3", "El propósito del autor", s3), ("s4", "Lectura: «La entrevista de Marisol»", s4),
+                 ("s5", "El tema: el mensaje de la historia", s5)]
     tarea = [("Mi película favorita.", "Haga el mapa de la historia de una película o una telenovela que conozca bien: personajes, escenario, problema, momento de mayor tensión y desenlace."),
              ("Tres propósitos.", "Escriba tres textos cortos (3 o 4 oraciones) sobre un mismo tema, por ejemplo su comida favorita: uno para informar, uno para persuadir y uno para entretener."),
+             ("El tema de mi película.", "Escriba en una oración completa el tema de la película o la telenovela de la primera tarea: ¿qué enseña sobre la vida?"),
              ("El final de Marisol.", "Escriba un final distinto para el cuento: ¿qué habría pasado si Marisol hubiera seguido esperando el autobús?")]
     quiz = [
         ("¿En qué parte de una historia aparece el problema o conflicto?", ["En el desarrollo", "En el desenlace", "En el título"], 0, {1: "En el desenlace se resuelve.", 2: "El título no cuenta la historia."}, "En el <strong>desarrollo</strong>."),
@@ -129,22 +176,26 @@ def leccion():
         (pasaje(P2) + "¿Qué pista muestra mejor ese propósito?", ["«Inscríbete esta semana y la primera clase es gratis».", "El texto habla de aprender a nadar.", "El texto menciona que son diez clases."], 0, {1: "El tema no muestra el propósito.", 2: "Es un dato."}, "Una <strong>llamada a la acción</strong> con una oferta."),
         ("Un cuento con personajes, un problema y un final feliz tiene como propósito principal…", ["entretener", "informar", "persuadir"], 0, {1: "No da datos.", 2: "No pide nada."}, "<strong>Entretener.</strong>"),
         ("Unas instrucciones para armar un mueble tienen como propósito…", ["informar, explicando cómo se hace algo", "entretener con una historia divertida", "persuadir al lector de comprar más muebles"], 0, {1: "No hay historia.", 2: "No intentan convencer."}, "<strong>Informar.</strong>"),
+        ("El <strong>tema</strong> de una historia es…", ["la enseñanza o el mensaje sobre la vida", "el lugar y el momento en que ocurre", "el nombre del personaje principal"], 0, {1: "Eso es el escenario.", 2: "Eso es un dato del inicio."}, "La <strong>enseñanza</strong> o el mensaje."),
+        ("¿Cuál está escrito como un <strong>tema</strong>?", ["La honestidad", "Decir la verdad nos da la confianza de los demás.", "Juan le dice la verdad a su jefe."], 1, {0: "Una palabra es el asunto.", 2: "Eso cuenta la trama."}, "Una <strong>oración completa</strong> y general."),
         ("¿Qué se necesita para justificar el propósito del autor?", ["Señalar pistas del texto que lo demuestren", "Saber cómo se llama el autor del texto", "Leer solamente el título del texto"], 0, {1: "El nombre no dice el propósito.", 2: "El título no basta."}, "Las <strong>pistas del texto</strong>."),
     ]
     filas = [
         ("Mapa de la historia", "Encuentro los personajes, el escenario, el problema, el momento de mayor tensión y el desenlace.", "Encuentro el problema, pero dudo con el momento de mayor tensión.", "No distingo las partes (<a href=\"#s1\">repase la sección 1</a>)."),
         ("Orden de los hechos", "Ordeno los hechos con las palabras de tiempo y las causas.", "Me confundo cuando la causa aparece después.", "No sigo el orden (<a href=\"#s2\">repase la sección 2</a>)."),
+        ("Tema", "Escribo el tema como una oración completa y general, y lo apoyo en lo que le pasa al personaje.", "Confundo a veces el tema con el asunto o con la trama.", "No sé encontrar el tema (<a href=\"#s5\">repase la sección 5</a>)."),
         ("Propósito", "Digo si el texto informa, entretiene o persuade, y lo justifico con pistas.", "Lo digo, pero no doy pistas.", "No lo distingo (<a href=\"#s3\">repase la sección 3</a>)."),
     ]
-    cierre = "<p>Ya sabe trazar el mapa de una historia y reconocer para qué escribe un autor. En la próxima lección leerá con <strong>ilustraciones y características del texto</strong>: títulos, subtítulos, negritas y pies de foto.</p>"
+    cierre = "<p>Ya sabe trazar el mapa de una historia, reconocer para qué escribe un autor y encontrar el tema de un cuento. En la próxima lección leerá con <strong>ilustraciones y características del texto</strong>: títulos, subtítulos, negritas y pies de foto.</p>"
     glosario = [("Escenario", "Dónde y cuándo ocurre una historia."), ("Conflicto", "El problema que mueve la historia."),
-                ("Desenlace", "Parte final en la que se resuelve el problema."), ("Propósito del autor", "Para qué escribió el texto: informar, entretener o persuadir.")]
-    conexion = ("<p>En el Nivel 1 conoció a los personajes, el escenario y las palabras de secuencia. Hoy los unirá en un mapa de la historia, y se preguntará para qué escribe cada autor.</p>"
+                ("Desenlace", "Parte final en la que se resuelve el problema."), ("Propósito del autor", "Para qué escribió el texto: informar, entretener o persuadir."),
+                ("Asunto", "De qué trata una historia, en una o dos palabras."), ("Tema", "La enseñanza o el mensaje de una historia sobre la vida, dicho en una oración completa.")]
+    conexion = ("<p>En el Nivel 1 conoció a los personajes, el escenario y las palabras de secuencia. Hoy los unirá en un mapa de la historia, se preguntará para qué escribe cada autor y descubrirá el tema: lo que una historia enseña.</p>"
                 "<p><strong>Lo que necesita:</strong> el cuaderno.</p>")
-    estd = LE.estandares(["R.3.1", "R.6.1"], base=["R.3.2"])
+    estd = LE.estandares(["R.3.1", "R.6.1", "R.2.6"], base=["R.3.2"])
     return C.pagina_leccion(N, LE.titulo(N), "Cómo se arma una historia y para qué escribe el autor.", ["Lectura", "Estructura y propósito"],
                             ["<strong>Reconocer</strong> el inicio, el desarrollo y el desenlace de una historia.", "<strong>Ordenar</strong> los hechos con las palabras de tiempo y las causas.",
-                             "<strong>Identificar</strong> el propósito del autor: informar, entretener o persuadir.", "<strong>Justificar</strong> el propósito con pistas del texto."],
+                             "<strong>Identificar</strong> el propósito del autor: informar, entretener o persuadir.", "<strong>Justificar</strong> el propósito con pistas del texto.", "<strong>Encontrar</strong> el tema de una historia y escribirlo como una oración completa."],
                             estd, conexion, secciones, tarea, quiz, filas, cierre, ("4-3", LE.titulo("4-3")), glosario, P)
 
 
@@ -160,11 +211,13 @@ def practica():
            "pista": "¿Presenta algo, complica algo o lo resuelve?", "exp": f"<strong>{PARTES[k]}</strong>. {x}"} for h, e, k, x in EN_PARTE]
     pr = [{"enun": pasaje(f"«{t}»") + "<strong>¿Cuál es el propósito principal?</strong>", "ops": PROP, "ok": k, "enOrden": True,
            "pista": "Busque las pistas: ¿hay datos, hay personajes o hay frases para convencer?", "exp": f"<strong>{PROP[k]}</strong>. Pista: {x}"} for t, k, x in PROPOSITOS]
+    te = [{"enun": pasaje(f"«{t}»") + "<strong>¿Cuál es el tema de la historia?</strong>", "ops": o, "ok": k, "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.", "exp": f"<strong>{o[k]}</strong> {x}"} for t, o, k, x in TEMAS]
     mods = [("orden", "Ordene la historia", C.orden("m1", "Ponga los hechos en el orden en que ocurrieron.")),
             ("partes", "¿En qué parte va?", C.om("m2", "Diga si el hecho es del inicio, del desarrollo o del desenlace.")),
-            ("proposito", "El propósito del autor", C.om("m3", "Lea el texto y elija su propósito principal."))]
-    js = C.js_datos("OR", orden) + C.js_datos("PA", pa) + C.js_datos("PR", pr) + 'creaOrden("m1", OR);\ncreaBanco("m2", PA);\ncreaBanco("m3", PR);\n'
-    return C.pagina_practica(N, LE.titulo(N), "Tres actividades · los ejercicios cambian cada vez · dos intentos en cada uno", mods, js)
+            ("proposito", "El propósito del autor", C.om("m3", "Lea el texto y elija su propósito principal.")),
+            ("tema", "El tema de la historia", C.om("m4", "Lea la historia y elija su enseñanza."))]
+    js = C.js_datos("OR", orden) + C.js_datos("PA", pa) + C.js_datos("PR", pr) + C.js_datos("TE", te) + 'creaOrden("m1", OR);\ncreaBanco("m2", PA);\ncreaBanco("m3", PR);\ncreaBanco("m4", TE);\n'
+    return C.pagina_practica(N, LE.titulo(N), "Cuatro actividades · los ejercicios cambian cada vez · dos intentos en cada uno", mods, js)
 
 
 if __name__ == "__main__":

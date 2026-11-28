@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="/science/science.css"><link rel="stylesheet" href="/rla/rla.css">
 </head>
 <body data-area="leng2">
-<nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED" height="34"></a><a class="lg-link lg-inicio" href="/es/" style="margin-left:auto;border:1.5px solid #1E3A5F;border-radius:999px;padding:3px 12px"><span aria-hidden="true">🏠 </span>Inicio</a><a class="lg-link" href="./">Artes del lenguaje · Nivel 2 · todas las lecciones</a></nav>
+<nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED" height="34"></a><a class="lg-link" href="./">Artes del lenguaje · Nivel 2 · todas las lecciones</a></nav>
 <a class="saltar" href="#titulo-indice">Saltar al índice</a>
 <div class="contenedor">
   <header class="principal">
     <div class="ruta">Artes del lenguaje · Nivel 2 · Tema 4 · Idea principal y estructura del texto</div>
     <h1>Práctica · Lección 4.2 · Estructura de la historia y propósito del autor</h1>
-    <div class="meta">Tres actividades · los ejercicios cambian cada vez · dos intentos en cada uno</div>
+    <div class="meta">Cuatro actividades · los ejercicios cambian cada vez · dos intentos en cada uno</div>
   </header>
   <nav class="indice" aria-labelledby="titulo-indice">
     <h2 id="titulo-indice">En esta página</h2>
@@ -26,6 +26,7 @@
       <li><a href="#orden">Ordene la historia</a></li>
       <li><a href="#partes">¿En qué parte va?</a></li>
       <li><a href="#proposito">El propósito del autor</a></li>
+      <li><a href="#tema">El tema de la historia</a></li>
     </ol>
     <div class="controles-todo">
       <button type="button" class="btn-sec" id="abrir-todo">Abrir todo</button>
@@ -81,6 +82,23 @@
         </div>
         <div class="fb" id="m3-fb" role="status"></div>
         <p class="marcador" id="m3-marcador"></p>
+      </div>
+      <a class="volver" href="#titulo-indice">↑ Volver al índice</a>
+    </div>
+  </details>
+
+  <details class="modulo" id="tema">
+    <summary><span class="num" aria-hidden="true">4</span><h2>El tema de la historia</h2><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="cuerpo">
+      <p>Lea la historia y elija su enseñanza.</p>
+      <div class="practica" id="m4">
+        <div class="enun" id="m4-enun"></div>
+        <div class="opciones" id="m4-opciones"></div>
+        <div class="fila-btn">
+          <button type="button" class="btn-sec" id="m4-nuevo">Otro ejercicio</button>
+        </div>
+        <div class="fb" id="m4-fb" role="status"></div>
+        <p class="marcador" id="m4-marcador"></p>
       </div>
       <a class="volver" href="#titulo-indice">↑ Volver al índice</a>
     </div>
@@ -510,9 +528,78 @@ var PR = [
   "exp": "<strong>Entretener</strong>. Pista: Una historia con un personaje."
  }
 ];
+var TE = [
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Un niño mentía todos los días diciendo que venía el lobo. Cuando el lobo llegó de verdad, nadie le creyó.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "Quien miente pierde la confianza de los demás.",
+   "Los lobos son peligrosos para los rebaños.",
+   "Un niño cuidaba ovejas cerca del pueblo."
+  ],
+  "ok": 0,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>Quien miente pierde la confianza de los demás.</strong> Lo que le pasa al niño enseña algo sobre la confianza."
+ },
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Dos hermanos se pelearon por la herencia del padre. Gastaron todo en abogados y, al final, ninguno de los dos recibió nada.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "Pelear por una herencia cuesta muy caro.",
+   "Por pelear, a veces todos pierden.",
+   "Los abogados cobran mucho dinero."
+  ],
+  "ok": 1,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>Por pelear, a veces todos pierden.</strong> El tema vale para cualquier pelea, no solo por una herencia."
+ },
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Una hormiga trabajó todo el verano guardando comida. La cigarra cantaba y se reía de ella. Cuando llegó el invierno, la cigarra no tenía nada que comer.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "La cigarra cantaba todo el verano mientras la hormiga trabajaba.",
+   "Hay que prepararse hoy para lo que viene mañana.",
+   "Las hormigas guardan comida en verano."
+  ],
+  "ok": 1,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>Hay que prepararse hoy para lo que viene mañana.</strong> La hormiga se preparó; la cigarra, no."
+ },
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Doña Rosa ayudó durante años a sus vecinos sin pedir nada. Cuando se enfermó, el barrio entero se turnó para cuidarla.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "Doña Rosa se enfermó y la cuidaron.",
+   "El bien que hacemos vuelve a nosotros.",
+   "Los vecinos se turnan en el barrio."
+  ],
+  "ok": 1,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>El bien que hacemos vuelve a nosotros.</strong> Lo que dio, lo recibió: el tema es una idea general."
+ },
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Una tortuga desafió a una liebre a una carrera. La liebre, segura de ganar, se echó a dormir a mitad del camino. La tortuga siguió, paso a paso, y llegó primero.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "La constancia vence a la confianza excesiva.",
+   "Las liebres son más rápidas que las tortugas.",
+   "Una tortuga ganó una carrera en el bosque."
+  ],
+  "ok": 0,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>La constancia vence a la confianza excesiva.</strong> La tortuga no se detuvo; la liebre se confió."
+ },
+ {
+  "enun": "<div class=\"texto-lectura\"><p>«Un hombre encontró una gallina que ponía huevos de oro. Quiso todo el oro de una vez, la abrió por dentro y no encontró nada. Se quedó sin gallina y sin huevos.»</p></div><strong>¿Cuál es el tema de la historia?</strong>",
+  "ops": [
+   "El hombre quería todo el oro de la gallina de una sola vez.",
+   "La gallina era del hombre más rico del pueblo.",
+   "La avaricia puede hacernos perder lo que tenemos."
+  ],
+  "ok": 2,
+  "pista": "Busque la enseñanza que sirva para cualquier persona, no un detalle.",
+  "exp": "<strong>La avaricia puede hacernos perder lo que tenemos.</strong> Quiso más y perdió lo que tenía."
+ }
+];
 creaOrden("m1", OR);
 creaBanco("m2", PA);
 creaBanco("m3", PR);
+creaBanco("m4", TE);
 iniciaNavegacion();
 </script>
 </body>
