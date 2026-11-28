@@ -53,8 +53,8 @@ def leccion():
     P = C.Practicas()
     s1 = f"""<p>Un texto <strong>de opinión</strong> presenta lo que el autor piensa sobre un tema y lo <strong>defiende con razones</strong>. Está en los editoriales, las reseñas, las cartas a una empresa o al gobierno y los ensayos.</p>
 {C.tabla("Los cuatro escalones del texto de opinión", ["Escalón", "Pregunta", "Ejemplo"],
-         [["🎯 1 · Presentar el tema", "¿De qué voy a opinar?", "«El transporte público de Chicago…»"], ["💭 2 · Dar una opinión clara", "¿Qué pienso?", "«…me parece muy útil para los trabajadores.»"],
-          ["🔗 3 · Dar razones", "¿Por qué lo pienso?", "«Algunas líneas funcionan las 24 horas y conectan los barrios con el centro.»"], ["✅ 4 · Concluir", "¿Cómo cierro?", "«Por eso, considero que es un servicio indispensable.»"]])}
+         [["🎯 1 · Presentar el tema", "¿De qué voy a opinar?", "«El transporte público de Chicago…»"], ["💭 2 · Dar una opinión clara", "¿Qué pienso?", "«…me parece muy útil para los trabajadores»."],
+          ["🔗 3 · Dar razones", "¿Por qué lo pienso?", "«Algunas líneas funcionan las 24 horas y conectan los barrios con el centro»."], ["✅ 4 · Concluir", "¿Cómo cierro?", "«Por eso, considero que es un servicio indispensable»."]])}
 <p class="hamb-ley"><span class="op-op">Opinión</span> <span class="op-ra">Razones</span> <span class="op-ci">Conclusión</span></p>
 {coloreado(*OPINIONES[0])}
 {C.tabla("Frases útiles", ["Para…", "Frases"],

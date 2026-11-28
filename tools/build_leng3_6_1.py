@@ -108,17 +108,17 @@ def leccion():
 
     s5 = f"""<p>En el GED, muchas preguntas de gráficas terminan igual: «¿Qué conclusión apoyan los datos?». Las opciones incorrectas suelen caer en una de estas trampas:</p>
 {C.tabla("Trampas comunes al sacar conclusiones de una gráfica", ["Trampa", "Ejemplo con los datos del censo"],
-         [["Va más allá de los datos", "«Chicago seguirá creciendo hasta 2030.» Los datos llegan a 2020; no dicen nada del futuro."],
-          ["Inventa una causa", "«Phoenix creció porque tiene mejor clima.» La tabla dice cuánto creció, no por qué."],
-          ["Confunde números y porcentaje", "«Houston creció más que Phoenix.» En personas, sí; en porcentaje, no."],
-          ["Generaliza de más", "«Todas las ciudades de los Estados Unidos crecieron.» La tabla solo tiene cinco ciudades."]])}
+         [["Va más allá de los datos", "«Chicago seguirá creciendo hasta 2030». Los datos llegan a 2020; no dicen nada del futuro."],
+          ["Inventa una causa", "«Phoenix creció porque tiene mejor clima». La tabla dice cuánto creció, no por qué."],
+          ["Confunde números y porcentaje", "«Houston creció más que Phoenix». En personas, sí; en porcentaje, no."],
+          ["Generaliza de más", "«Todas las ciudades de los Estados Unidos crecieron». La tabla solo tiene cinco ciudades."]])}
 <p>Una <strong>conclusión válida</strong> dice solo lo que se puede comprobar en la gráfica o en la tabla, y muchas veces compara dos series:</p>
-<div class="texto-breve"><p>«Las cinco ciudades crecieron entre 2010 y 2020, pero Chicago fue la que menos creció, tanto en personas como en porcentaje.»</p></div>
+<div class="texto-breve"><p>«Las cinco ciudades crecieron entre 2010 y 2020, pero Chicago fue la que menos creció, tanto en personas como en porcentaje».</p></div>
 {P("Conclusión 1", "¿Qué conclusión respaldan los datos del censo?", ["Chicago creció poco porque mucha gente se mudó a Phoenix.", "Las cinco ciudades seguirán creciendo igual hasta el año 2030.", "Las cinco ciudades crecieron, y Chicago fue la que menos creció."], 2,
    {0: "Inventa una causa: la tabla no dice por qué.", 1: "Va más allá de los datos: habla del futuro."}, "Se comprueba en la tabla.")}
 {P("Conclusión 2", "¿Qué conclusión respaldan los datos de temperatura?", ["En Chicago, el mes más caluroso del año es julio.", "En Chicago hace más calor cada año que pasa.", "Los veranos de Chicago son más calurosos que los de Phoenix."], 0,
    {1: "La gráfica muestra promedios por mes, no años distintos.", 2: "La gráfica no tiene datos de Phoenix."}, "La gráfica muestra <strong>julio</strong> como el mes más alto en las dos series.")}
-{P("Conclusión 3", "«Todas las grandes ciudades de los Estados Unidos crecieron más de un 1&nbsp;%.» ¿Qué trampa tiene?", ["Inventa una causa que la tabla no da", "Generaliza de más: la tabla solo tiene cinco ciudades", "Confunde el cambio en números con el porcentaje"], 1,
+{P("Conclusión 3", "«Todas las grandes ciudades de los Estados Unidos crecieron más de un 1&nbsp;%». ¿Qué trampa tiene?", ["Inventa una causa que la tabla no da", "Generaliza de más: la tabla solo tiene cinco ciudades", "Confunde el cambio en números con el porcentaje"], 1,
    {0: "No habla de causas.", 2: "Usa el porcentaje correctamente."}, "Para las cinco ciudades de la tabla es cierto, pero no se sabe nada de las demás: <strong>generaliza de más</strong>.")}
 <h3>Una nota sobre los mapas temáticos</h3>
 <p>Un <strong>mapa temático</strong> pinta cada estado o condado según un dato; por ejemplo, de claro a oscuro según su población. Se lee igual que una gráfica: primero el título y la leyenda (qué valor corresponde a cada tono), y después el mapa. Las mismas trampas valen: un mapa dice <em>dónde</em>, no <em>por qué</em>.</p>
@@ -139,7 +139,7 @@ def leccion():
         ("¿Qué muestra el cambio <strong>en porcentaje</strong>?", ["Cuánto creció algo comparado con lo que tenía", "Cuántas personas exactas se sumaron en total", "La población total que había al final del periodo"], 0, {1: "Eso es el cambio en números.", 2: "Eso es la población de 2020."}, "Cuánto creció <strong>comparado con lo que tenía</strong>."),
         ("Según la tabla, ¿qué ciudad creció menos en porcentaje?", ["Chicago", "Los Ángeles", "Phoenix"], 0, {1: "Los Ángeles creció 2.8&nbsp;%.", 2: "Phoenix creció más que todas."}, "<strong>Chicago</strong>: 1.9&nbsp;%."),
         ("¿Cuál es el primer paso para leer una tabla de varias columnas?", ["Leer los encabezados de las columnas", "Sumar todos los números de la tabla", "Buscar el número más grande de todos"], 0, {1: "No hace falta sumar.", 2: "Primero hay que saber qué mide cada columna."}, "Leer los <strong>encabezados</strong>."),
-        ("«Phoenix creció porque tiene mucho sol.» ¿Por qué no es una conclusión válida?", ["Los datos dicen cuánto creció, no por qué", "Phoenix no creció entre 2010 y 2020", "La tabla dice que Phoenix tiene poco sol"], 0, {1: "Phoenix sí creció.", 2: "La tabla no habla del sol."}, "Inventa una <strong>causa</strong>."),
+        ("«Phoenix creció porque tiene mucho sol». ¿Por qué no es una conclusión válida?", ["Los datos dicen cuánto creció, no por qué", "Phoenix no creció entre 2010 y 2020", "La tabla dice que Phoenix tiene poco sol"], 0, {1: "Phoenix sí creció.", 2: "La tabla no habla del sol."}, "Inventa una <strong>causa</strong>."),
         ("¿Qué conclusión respalda la tabla del censo?", ["Houston sumó más personas que Phoenix, pero creció menos en porcentaje.", "Houston creció más que Phoenix en personas y también en porcentaje.", "Houston y Phoenix serán más grandes que Chicago en el año 2030."], 0, {1: "En porcentaje creció más Phoenix.", 2: "Habla del futuro."}, "Distingue <strong>números y porcentaje</strong>."),
         ("En un mapa temático que pinta los estados de claro a oscuro, ¿qué se lee primero?", ["El título y la leyenda de los tonos", "El estado que tiene el color más oscuro", "El nombre de la capital de cada estado"], 0, {1: "Sin la leyenda no se sabe qué significa el tono.", 2: "No es lo que mide el mapa."}, "El <strong>título y la leyenda</strong>."),
     ]

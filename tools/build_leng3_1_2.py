@@ -85,7 +85,7 @@ def linea(frase, pasos):
 def leccion():
     P = C.Practicas()
     s1 = f"""<p>Lea estas dos oraciones:</p>
-<ul><li>«Cuando llegué a la parada, el autobús <strong>salió</strong>.»</li><li>«Cuando llegué a la parada, el autobús ya <strong>había salido</strong>.»</li></ul>
+<ul><li>«Cuando llegué a la parada, el autobús <strong>salió</strong>».</li><li>«Cuando llegué a la parada, el autobús ya <strong>había salido</strong>».</li></ul>
 <p>En la primera, usted llegó justo a tiempo de verlo irse. En la segunda, cuando llegó ya no había autobús. Un solo verbo cambia toda la historia. Esta lección le enseña a usar los tiempos que ordenan las acciones, una destreza que el GED pone a prueba en las preguntas de corrección.</p>
 <p>Los <strong>tiempos simples</strong> se forman con una sola palabra. Ya los conoce:</p>
 {C.tabla("Tiempos simples del verbo trabajar", ["Tiempo", "Ejemplo", "Se usa para…"],
@@ -124,8 +124,8 @@ def leccion():
 {linea("Estaba cocinando cuando sonó el teléfono.", [("1.º", "Empecé a cocinar: estaba cocinando…"), ("2.º", "…y en medio sonó el teléfono."), ("Ahora", "Lo cuento.")])}
 {linea("Para diciembre habré terminado el curso.", [("Ahora", "Estoy en el curso."), ("1.º", "El curso habrá terminado…"), ("2.º", "…antes de que llegue diciembre.")])}</div>
 {C.caja("tip", "La pista de «ya»", "<p>La palabra <strong>ya</strong> suele acompañar al pluscuamperfecto y al futuro perfecto: «ya había salido», «ya habré terminado». Es una pista de que una acción terminó antes que otra.</p>")}
-{P("Primero 1", "«Cuando la policía llegó, el ladrón ya había escapado.» ¿Qué pasó primero?", ["La policía llegó.", "El ladrón escapó."], 1, {0: "<em>Había escapado</em> es anterior."}, "<em>Había escapado</em> ocurrió antes de que llegara la policía.")}
-{P("Primero 2", "«Estábamos cenando cuando tocaron a la puerta.» ¿Qué empezó primero?", ["Empezamos a cenar.", "Tocaron a la puerta."], 0, {1: "La cena ya estaba en marcha."}, "La cena estaba en marcha cuando tocaron.")}"""
+{P("Primero 1", "«Cuando la policía llegó, el ladrón ya había escapado». ¿Qué pasó primero?", ["La policía llegó.", "El ladrón escapó."], 1, {0: "<em>Había escapado</em> es anterior."}, "<em>Había escapado</em> ocurrió antes de que llegara la policía.")}
+{P("Primero 2", "«Estábamos cenando cuando tocaron a la puerta». ¿Qué empezó primero?", ["Empezamos a cenar.", "Tocaron a la puerta."], 0, {1: "La cena ya estaba en marcha."}, "La cena estaba en marcha cuando tocaron.")}"""
 
     s5 = f"""<p>En inglés la forma <em>-ing</em> se usa muchísimo, y a veces se pasa al español donde no corresponde. En la escritura formal, y en el GED, estas son las formas correctas:</p>
 {C.tabla("Usos del gerundio que vienen del inglés y su forma correcta", ["Se oye…", "En buen español", "Por qué"],
@@ -147,11 +147,11 @@ def leccion():
 <p class="fuente">Rosa es un personaje creado para esta lección.</p>
 <script>(function(){{var b=document.getElementById("btn-v12"),t=document.getElementById("lect-12"),l=document.getElementById("ley-12");b.addEventListener("click",function(){{var on=t.classList.toggle("ver-cl");l.classList.toggle("ver",on);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Ocultar los verbos":"Mostrar los verbos";}});}})();</script>
 <h3>¿Cuándo pasó cada cosa?</h3>
-{P("Rosa 1", "«La noche anterior había planchado su blusa.» ¿Qué pasó primero?", ["Despertarse a las seis", "Planchar la blusa", "Llegar a la oficina"], 1, {0: "<em>Había planchado</em> es anterior a despertarse.", 2: "Llegar a la oficina fue después."}, "El pluscuamperfecto <em>había planchado</em> indica que fue antes de despertarse.")}
+{P("Rosa 1", "«La noche anterior había planchado su blusa». ¿Qué pasó primero?", ["Despertarse a las seis", "Planchar la blusa", "Llegar a la oficina"], 1, {0: "<em>Había planchado</em> es anterior a despertarse.", 2: "Llegar a la oficina fue después."}, "El pluscuamperfecto <em>había planchado</em> indica que fue antes de despertarse.")}
 {P("Rosa 2", "Cuando Rosa llegó, los otros candidatos «ya estaban esperando». Eso significa que…", ["empezaron a esperar después que ella", "se fueron en cuanto ella llegó", "esperaban desde antes de que ella llegara"], 2, {0: "<em>Ya</em> indica que la espera había empezado.", 1: "Seguían esperando."}, "La forma progresiva muestra una acción en marcha cuando ella llegó.")}
 {P("Rosa 3", "«He trabajado cinco años en almacenes»: ¿de qué habla Rosa?", ["De su experiencia hasta hoy", "De un trabajo que hará pronto", "De algo que hizo una sola vez"], 0, {1: "No es futuro.", 2: "Fueron cinco años."}, "El pretérito perfecto conecta el pasado con el presente: es la experiencia que tiene hoy.")}
 {P("Rosa 4", "«Para junio habré terminado los cuatro exámenes» significa que…", ["en junio empezará los cuatro exámenes", "en junio los exámenes ya estarán terminados", "terminó los exámenes el junio pasado"], 1, {0: "<em>Habré terminado</em>: terminado antes de junio.", 2: "Es futuro."}, "El futuro perfecto: algo terminado antes de un momento futuro.")}
-{P("Rosa 5", "«Le habían dado el trabajo.» ¿Cuándo le dieron el trabajo?", ["Durante la entrevista", "Después de la llamada", "Antes de la llamada"], 2, {0: "La gerente solo le dio las gracias.", 1: "<em>Habían dado</em> es anterior a la llamada."}, "<em>Habían dado</em>: la decisión ya estaba tomada cuando la llamaron.")}
+{P("Rosa 5", "«Le habían dado el trabajo». ¿Cuándo le dieron el trabajo?", ["Durante la entrevista", "Después de la llamada", "Antes de la llamada"], 2, {0: "La gerente solo le dio las gracias.", 1: "<em>Habían dado</em> es anterior a la llamada."}, "<em>Habían dado</em>: la decisión ya estaba tomada cuando la llamaron.")}
 {C.caja("tip", "Si tiene con quién practicar", "<p>Túrnense para decir una oración con <em>cuando</em> y dos acciones del día («Cuando llegué a casa, mi hijo ya había comido»). El otro dice cuál pasó primero.</p>")}"""
 
     secciones = [("s1", "Repaso: los tiempos simples", s1), ("s2", "Los tiempos compuestos: haber + participio", s2), ("s3", "La forma progresiva: estar + gerundio", s3),
@@ -159,16 +159,16 @@ def leccion():
     tarea = [("Mi historia en dos tiempos.", "Escriba un párrafo de cinco o seis oraciones sobre un día importante de su vida (su llegada a este país, su primer trabajo, el nacimiento de un hijo). Use al menos un pluscuamperfecto (<em>había…</em>) y un pasado progresivo (<em>estaba…</em>)."),
              ("Mis metas.", "Escriba tres oraciones con el futuro perfecto sobre lo que habrá logrado en un año: «Para octubre del año que viene, habré…»."),
              ("Corrija.", "Reescriba bien: «Habían muchos niños en el parque» · «Le estaremos llamando la próxima semana» · «Mi hijo ha rompido la ventana» · «Espero que haiga suficiente comida». "
-              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«Había muchos niños en el parque.» · «Le llamaremos la próxima semana.» · «Mi hijo ha roto la ventana.» · «Espero que haya suficiente comida.»</p></details>")]
+              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«Había muchos niños en el parque». · «Le llamaremos la próxima semana». · «Mi hijo ha roto la ventana». · «Espero que haya suficiente comida».</p></details>")]
     quiz = [
         ("¿Cómo se forma un tiempo compuesto?", ["haber + participio", "estar + gerundio", "ser + infinitivo"], 0, {1: "Esa es la forma progresiva.", 2: "No."}, "<strong>Haber + participio.</strong>"),
         ("¿Cuál es el participio de <em>escribir</em>?", ["escrito", "escribido", "escribiendo"], 0, {1: "Es irregular.", 2: "Ese es el gerundio."}, "<strong>Escrito.</strong>"),
-        (hueco("Complete: «Cuando llegué a la parada, el autobús ya ___.»"), ["había salido", "ha salido", "habrá salido"], 0, {1: "La llegada es pasada.", 2: "No es futuro."}, "<strong>Había salido.</strong>"),
-        (hueco("Complete: «Para el año próximo, ya ___ el GED.»"), ["habré aprobado", "había aprobado", "he aprobado"], 0, {1: "Es futuro.", 2: "Es futuro."}, "<strong>Habré aprobado.</strong>"),
+        (hueco("Complete: «Cuando llegué a la parada, el autobús ya ___»."), ["había salido", "ha salido", "habrá salido"], 0, {1: "La llegada es pasada.", 2: "No es futuro."}, "<strong>Había salido.</strong>"),
+        (hueco("Complete: «Para el año próximo, ya ___ el GED»."), ["habré aprobado", "había aprobado", "he aprobado"], 0, {1: "Es futuro.", 2: "Es futuro."}, "<strong>Habré aprobado.</strong>"),
         ("¿Cuál oración está bien escrita?", ["Había mucha gente en la tienda.", "Habían mucha gente en la tienda.", "Habíamos mucha gente en la tienda."], 0, {1: "<em>Haber</em> como «existir» va en singular.", 2: "<em>Haber</em> como «existir» va en singular."}, "<strong>Había.</strong>"),
         ("¿Cuál oración usa la forma progresiva?", ["Estoy leyendo un libro muy bueno.", "He leído un libro muy bueno.", "Leí ayer un libro muy bueno."], 0, {1: "Es un tiempo compuesto.", 2: "Es un tiempo simple."}, "<strong>Estoy leyendo.</strong>"),
         ("¿Cuál es el gerundio de <em>leer</em>?", ["leyendo", "leendo", "leído"], 0, {1: "La <em>i</em> se vuelve <em>y</em>.", 2: "Es el participio."}, "<strong>Leyendo.</strong>"),
-        ("«Estaba durmiendo cuando sonó la alarma.» ¿Qué acción interrumpe a la otra?", ["Sonó la alarma", "Estaba durmiendo", "Ninguna, son a la vez"], 0, {1: "Esa es la que estaba en marcha.", 2: "Una corta a la otra."}, "<strong>Sonó la alarma.</strong>"),
+        ("«Estaba durmiendo cuando sonó la alarma». ¿Qué acción interrumpe a la otra?", ["Sonó la alarma", "Estaba durmiendo", "Ninguna, son a la vez"], 0, {1: "Esa es la que estaba en marcha.", 2: "Una corta a la otra."}, "<strong>Sonó la alarma.</strong>"),
         ("¿Cuál es la forma más natural en español?", ["Le enviaremos la factura mañana.", "Le estaremos enviando la factura mañana.", "Le vamos a estar enviando la factura."], 0, {1: "Viene del inglés.", 2: "Viene del inglés."}, "<strong>Le enviaremos.</strong>"),
         ("¿Cuál dice bien que el viaje es mañana?", ["Mañana salgo de viaje.", "Mañana estoy saliendo de viaje.", "Mañana estaré saliendo de viaje."], 0, {1: "El progresivo no anuncia planes.", 2: "El progresivo no anuncia planes."}, "<strong>Mañana salgo.</strong>"),
         ("¿Qué indica «Hoy he comido poco»?", ["Algo pasó en un día que aún sigue", "Algo que va a pasar más tarde hoy", "Una costumbre de un tiempo pasado"], 0, {1: "Ya pasó.", 2: "No es una costumbre."}, "Un tiempo que <strong>todavía sigue</strong>."),

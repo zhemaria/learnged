@@ -24,14 +24,14 @@ CAT = [("agua", "El calor del sol convierte el agua de los lagos en vapor.", 0, 
        ("seres", "Se mueven de un lugar a otro para buscar alimento.", 1, "Los animales se desplazan."), ("colon", "En las colonias del sur, grandes plantaciones cultivaban tabaco y arroz.", 0, "Habla del trabajo y la economía."),
        ("colon", "Muchos colonos de Nueva Inglaterra llegaron buscando libertad para practicar su fe.", 1, "Habla de religión."), ("colon", "Algunas colonias elegían asambleas que aprobaban leyes locales.", 2, "Habla de gobierno.")]
 DO = ["Dato", "Opinión"]
-DATOP = [("«El corazón humano tiene cuatro cavidades.»", 0, "Se comprueba en cualquier libro de biología."), ("«Las ciencias son la materia más aburrida de la escuela.»", 1, "«Más aburrida» es un gusto personal."),
-         ("«Abraham Lincoln fue el decimosexto presidente de los Estados Unidos.»", 0, "Se comprueba en los registros históricos."), ("«Lincoln dio el discurso más emocionante de la historia.»", 1, "«Más emocionante» depende de quien lo escuche."),
-         ("«El agua se congela a 32 grados Fahrenheit.»", 0, "Se comprueba con un termómetro."), ("«Los días de nieve son terribles.»", 1, "«Terribles» es una opinión."),
-         ("«México se independizó de España en el siglo XIX.»", 0, "Es un hecho histórico."), ("«La comida mexicana es la más sabrosa del mundo.»", 1, "«La más sabrosa» depende del gusto."),
-         ("«El Sol es una estrella.»", 0, "Es un dato de la ciencia."), ("«Todos deberían aprender astronomía.»", 1, "«Deberían» expresa una opinión."),
-         ("«La biblioteca presta libros sin costo a los residentes.»", 0, "Se comprueba preguntando en la biblioteca."), ("«La biblioteca de mi barrio es increíble.»", 1, "«Increíble» expresa un sentimiento."),
-         ("«Las abejas ayudan a polinizar muchos cultivos.»", 0, "Se ha estudiado y comprobado."), ("«Creo que las abejas son los insectos más interesantes.»", 1, "«Creo que» anuncia una opinión."),
-         ("«La Declaración de Independencia se firmó en 1776.»", 0, "Lo dicen los documentos."), ("«Chicago tiene el mejor transporte público del país.»", 1, "«El mejor» se puede discutir.")]
+DATOP = [("«El corazón humano tiene cuatro cavidades».", 0, "Se comprueba en cualquier libro de biología."), ("«Las ciencias son la materia más aburrida de la escuela».", 1, "«Más aburrida» es un gusto personal."),
+         ("«Abraham Lincoln fue el decimosexto presidente de los Estados Unidos».", 0, "Se comprueba en los registros históricos."), ("«Lincoln dio el discurso más emocionante de la historia».", 1, "«Más emocionante» depende de quien lo escuche."),
+         ("«El agua se congela a 32 grados Fahrenheit».", 0, "Se comprueba con un termómetro."), ("«Los días de nieve son terribles».", 1, "«Terribles» es una opinión."),
+         ("«México se independizó de España en el siglo XIX».", 0, "Es un hecho histórico."), ("«La comida mexicana es la más sabrosa del mundo».", 1, "«La más sabrosa» depende del gusto."),
+         ("«El Sol es una estrella».", 0, "Es un dato de la ciencia."), ("«Todos deberían aprender astronomía».", 1, "«Deberían» expresa una opinión."),
+         ("«La biblioteca presta libros sin costo a los residentes».", 0, "Se comprueba preguntando en la biblioteca."), ("«La biblioteca de mi barrio es increíble».", 1, "«Increíble» expresa un sentimiento."),
+         ("«Las abejas ayudan a polinizar muchos cultivos».", 0, "Se ha estudiado y comprobado."), ("«Creo que las abejas son los insectos más interesantes».", 1, "«Creo que» anuncia una opinión."),
+         ("«La Declaración de Independencia se firmó en 1776».", 0, "Lo dicen los documentos."), ("«Chicago tiene el mejor transporte público del país».", 1, "«El mejor» se puede discutir.")]
 CONC = [("los tres estados de la materia", ["En conclusión, la materia puede ser sólida, líquida o gaseosa, y cambia de estado con la temperatura.", "En conclusión, el hielo es mucho más divertido que el vapor para los niños pequeños y para los grandes.", "En conclusión, el mercurio es un metal muy curioso, porque es líquido a temperatura ambiente."], 0, "Resume las categorías. Las otras opinan o traen un dato nuevo."),
         ("los beneficios del ejercicio", ["En resumen, el gimnasio de mi barrio es el más moderno y el más barato de la ciudad.", "En resumen, hacer ejercicio fortalece el corazón, mejora el ánimo y ayuda a dormir mejor.", "En resumen, los Juegos Olímpicos modernos empezaron en Atenas en el año 1896."], 1, "Vuelve al tema y resume."),
         ("las causas de la Revolución estadounidense", ["En síntesis, los colonos no tenían ninguna razón para quejarse de los impuestos.", "En síntesis, George Washington fue más tarde el primer presidente del país.", "En síntesis, los impuestos y la falta de representación llevaron a los colonos a rebelarse."], 2, "Resume las causas sin opinar ni añadir datos nuevos."),
@@ -74,7 +74,7 @@ def leccion():
 <div><p class="esq-cat">Tecnología</p><ul><li>Computadoras con internet</li><li>Impresoras</li><li>Conexión inalámbrica (definición)</li></ul></div>
 <div><p class="esq-cat">Programas</p><ul><li>Cuentos para niños</li><li>Clases de inglés</li><li>Talleres de empleo</li></ul></div></div></div>
 {C.caja("tip", "Fíjese", "<p>La introducción anuncia las tres categorías, cada párrafo trata solo una y empieza con su oración temática, y la conclusión repite las tres sin añadir nada nuevo. En todo el texto no aparece ni una opinión del tipo «creo que».</p>")}
-{P("Modelo 1", "¿Cuál es la oración temática del párrafo 3?", ["«Hay computadoras con internet, impresoras…»", "«En segundo lugar, la biblioteca ofrece tecnología.»", "«…es decir, internet sin cables…»"], 1, {0: "Es un detalle.", 2: "Es una definición."}, "La primera oración dice de qué trata el párrafo.")}
+{P("Modelo 1", "¿Cuál es la oración temática del párrafo 3?", ["«Hay computadoras con internet, impresoras…»", "«En segundo lugar, la biblioteca ofrece tecnología».", "«…es decir, internet sin cables…»"], 1, {0: "Es un detalle.", 2: "Es una definición."}, "La primera oración dice de qué trata el párrafo.")}
 {P("Modelo 2", "¿Qué palabra se define en el texto?", ["Audiolibros", "Inalámbrica", "Talleres"], 1, {0: "No se explica.", 2: "No se explica."}, "«…conexión inalámbrica, es decir, internet sin cables…».")}"""
 
     pod = [("Está formado por el Senado y la Cámara de Representantes.", 0, "Es el Congreso."), ("Lo encabeza el presidente.", 1, "El presidente dirige el poder ejecutivo."),
@@ -88,8 +88,8 @@ def leccion():
 <p>Un <strong>dato</strong> se puede comprobar: con un número, un documento, un experimento o una fuente. Una <strong>opinión</strong> dice lo que alguien piensa o siente, y otra persona puede pensar distinto. En un texto informativo solo van datos.</p>
 {C.tabla("Datos y opiniones", ["Dato", "Opinión"], [["El lago Míchigan es uno de los cinco Grandes Lagos.", "El lago Míchigan es el más bonito de todos."], ["El agua hierve a 212 °F al nivel del mar.", "El té sabe mejor con el agua muy caliente."]], fila_th=False)}
 {C.caja("ojo", "Palabras que delatan una opinión", "<p><em>mejor, peor, bonito, feo, increíble, terrible, debería, creo, me parece.</em> Si una oración tiene una de ellas, revise si es un dato.</p>")}
-{P("¿Dato u opinión? 1", "«La Constitución de los Estados Unidos se firmó en 1787.»", DO, 0, {1: "Se puede comprobar en los documentos."}, "<strong>Dato.</strong>")}
-{P("¿Dato u opinión? 2", "«El invierno es la peor estación del año.»", DO, 1, {0: "«La peor» depende de quien lo diga."}, "<strong>Opinión.</strong>")}"""
+{P("¿Dato u opinión? 1", "«La Constitución de los Estados Unidos se firmó en 1787».", DO, 0, {1: "Se puede comprobar en los documentos."}, "<strong>Dato.</strong>")}
+{P("¿Dato u opinión? 2", "«El invierno es la peor estación del año».", DO, 1, {0: "«La peor» depende de quien lo diga."}, "<strong>Opinión.</strong>")}"""
 
     s3 = f"""<p>La misma estructura sirve para las materias del GED. Lea este texto y busque las categorías.</p>
 {LE.escuchar(" ".join(MAT), "Escuchar el texto")}
@@ -132,7 +132,7 @@ def leccion():
         ("¿Cuál de estas oraciones es un <strong>dato</strong>?", ["La Tierra gira alrededor del Sol.", "El verano es la mejor época del año.", "Los gatos son más simpáticos que los perros."], 0, {1: "«La mejor» es opinión.", 2: "«Más simpáticos» es opinión."}, "Se puede comprobar."),
         ("¿Cuál de estas oraciones es una <strong>opinión</strong>?", ["El museo de ciencias es el más interesante de la ciudad.", "El museo de ciencias abre a las nueve y media.", "El museo de ciencias está junto al lago."], 0, {1: "Es un dato.", 2: "Es un dato."}, "«El más interesante» es opinión."),
         ("Según el texto de la materia, los líquidos…", ["toman la forma del recipiente", "tienen forma propia", "no tienen volumen propio"], 0, {1: "Eso es de los sólidos.", 2: "Eso es de los gases."}, "Toman la forma del <strong>recipiente</strong>."),
-        ("«La fotosíntesis, ___, el proceso con el que las plantas fabrican su alimento, necesita luz.»", ["es decir", "por último", "en cambio"], 0, {1: "No ordena.", 2: "No compara."}, "<strong>es decir</strong>: define."),
+        ("«La fotosíntesis, ___, el proceso con el que las plantas fabrican su alimento, necesita luz».", ["es decir", "por último", "en cambio"], 0, {1: "No ordena.", 2: "No compara."}, "<strong>es decir</strong>: define."),
         ("Al revisar su texto informativo encuentra «creo que es la mejor fiesta». ¿Qué hace?", ["La cambio por un dato sobre la fiesta", "La dejo, porque da más fuerza al texto", "La paso a la introducción del texto"], 0, {1: "Un texto informativo no lleva opiniones.", 2: "Sigue siendo una opinión."}, "La cambia por un <strong>dato</strong>."),
     ]
     filas = [

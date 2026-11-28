@@ -68,13 +68,13 @@ def leccion():
     P = C.Practicas()
     s1 = f"""<p>Si alguien le dice «ese carro me costó un ojo de la cara», no se preocupe por su vista: quiere decir que el carro fue muy caro. Usamos expresiones así todos los días sin pensarlo, y las entendemos porque las conocemos desde niños. Pero en un texto escrito, sobre todo si la expresión es nueva o de otro país, pueden confundir.</p>
 {C.tabla("Sentido literal y sentido figurado", ["Sentido", "Qué significa", "Ejemplo"],
-         [["Literal", "Las palabras significan exactamente lo que dicen.", "«La pulsera es de oro.»"], ["Figurado", "Las palabras significan otra cosa, por comparación o por costumbre.", "«Mi abuela tiene un corazón de oro.» = es muy buena."]])}
+         [["Literal", "Las palabras significan exactamente lo que dicen.", "«La pulsera es de oro»."], ["Figurado", "Las palabras significan otra cosa, por comparación o por costumbre.", "«Mi abuela tiene un corazón de oro». = es muy buena."]])}
 <p>Muchas palabras cotidianas tienen un uso figurado: <em>el pie de la montaña</em> (la parte de abajo), <em>una lluvia de preguntas</em> (muchas preguntas), <em>tener la cabeza dura</em> (ser terco).</p>
 {C.caja("tip", "Cómo darse cuenta", "<p>Imagine la frase al pie de la letra. Si lo que imagina es imposible, absurdo o exagerado (una persona con un corazón hecho de metal), la frase es figurada.</p>")}
-{P("¿Literal o figurado? 1", "«Hay una <strong>fiebre</strong> por las bicicletas eléctricas: todos quieren una.»", LF, 1, {0: "Las bicicletas no se enferman."}, "<strong>Figurado</strong>: significa una moda muy fuerte.")}
-{P("¿Literal o figurado? 2", "«Mi hijo tiene <strong>fiebre</strong> y le duele la garganta.»", LF, 0, {1: "Habla de una fiebre de verdad."}, "<strong>Literal.</strong>")}
-{P("¿Literal o figurado? 3", "«La paciencia es la <strong>llave</strong> del éxito.»", LF, 1, {0: "La paciencia no abre puertas de verdad."}, "<strong>Figurado</strong>: lo que permite conseguir algo.")}
-{P("¿Literal o figurado? 4", "«Ese hombre es <strong>una roca</strong>: nunca se rinde.»", LF, 1, {0: "Un hombre no es una piedra."}, "<strong>Figurado</strong>: es fuerte y firme.")}"""
+{P("¿Literal o figurado? 1", "«Hay una <strong>fiebre</strong> por las bicicletas eléctricas: todos quieren una».", LF, 1, {0: "Las bicicletas no se enferman."}, "<strong>Figurado</strong>: significa una moda muy fuerte.")}
+{P("¿Literal o figurado? 2", "«Mi hijo tiene <strong>fiebre</strong> y le duele la garganta».", LF, 0, {1: "Habla de una fiebre de verdad."}, "<strong>Literal.</strong>")}
+{P("¿Literal o figurado? 3", "«La paciencia es la <strong>llave</strong> del éxito».", LF, 1, {0: "La paciencia no abre puertas de verdad."}, "<strong>Figurado</strong>: lo que permite conseguir algo.")}
+{P("¿Literal o figurado? 4", "«Ese hombre es <strong>una roca</strong>: nunca se rinde».", LF, 1, {0: "Un hombre no es una piedra."}, "<strong>Figurado</strong>: es fuerte y firme.")}"""
 
     s2 = f"""<p>Un <strong>modismo</strong> es una expresión de varias palabras cuyo significado no se puede deducir de las palabras sueltas. Hay que conocerlo, como se conoce una palabra.</p>
 <ul><li><em>Meter la pata</em> no tiene que ver con patas: significa <strong>equivocarse</strong>.</li><li><em>Echar una mano</em> no es lanzar nada: es <strong>ayudar</strong>.</li>
@@ -86,9 +86,9 @@ def leccion():
 
     s3 = f"""<p>La misma frase puede ser literal o figurada según el contexto. Por eso, como en la Lección 5.2, hay que mirar alrededor:</p>
 {C.tabla("El contexto decide", ["Literal", "Figurado"],
-         [["«Los pescadores rompieron el hielo del lago para pescar.»", "«Para <strong>romper el hielo</strong>, la maestra contó un chiste el primer día.» = quitar la tensión e iniciar la conversación."],
-          ["«Lávese bien las manos antes de cocinar.»", "«El gerente <strong>se lavó las manos</strong>: dijo que el problema no era suyo.» = no quiso hacerse responsable."]], fila_th=False)}
-{P("Compruebe", "Su compañero está a punto de dejar sus estudios. ¿Qué le dice?", ["«No tires la toalla.»", "«Estás en las nubes.»", "«Diste en el clavo.»"], 0, {1: "Eso es decirle que está distraído.", 2: "Eso es decirle que acertó."}, "<strong>No tires la toalla</strong>: no te rindas.")}
+         [["«Los pescadores rompieron el hielo del lago para pescar».", "«Para <strong>romper el hielo</strong>, la maestra contó un chiste el primer día». = quitar la tensión e iniciar la conversación."],
+          ["«Lávese bien las manos antes de cocinar».", "«El gerente <strong>se lavó las manos</strong>: dijo que el problema no era suyo». = no quiso hacerse responsable."]], fila_th=False)}
+{P("Compruebe", "Su compañero está a punto de dejar sus estudios. ¿Qué le dice?", ["«No tires la toalla».", "«Estás en las nubes».", "«Diste en el clavo»."], 0, {1: "Eso es decirle que está distraído.", 2: "Eso es decirle que acertó."}, "<strong>No tires la toalla</strong>: no te rindas.")}
 <h3>Lectura: «Una semana para olvidar»</h3>
 <p>Lea el texto como un «cazador de modismos». En su cuaderno, copie cada expresión figurada que encuentre y escriba al lado lo que significa. <strong>Hay ocho.</strong> Después compruebe y responda las preguntas.</p>
 {LE.escuchar(" ".join(plano(p) for p in SEMANA), "Escuchar el texto")}
@@ -109,13 +109,13 @@ def leccion():
              ("Cazador de modismos.", "Mire un programa de televisión en español o escuche una canción, y anote tres expresiones figuradas con su significado.")]
     quiz = [
         ("Una expresión tiene <strong>sentido figurado</strong> cuando…", ["significa otra cosa distinta de lo que dicen sus palabras", "significa exactamente lo que dicen sus palabras", "está escrita en otro idioma distinto del español"], 0, {1: "Eso es literal.", 2: "No tiene que ver con el idioma."}, "Significa <strong>otra cosa</strong>."),
-        ("«Mi abuela tiene un corazón de oro.» ¿Qué quiere decir?", ["Que es muy buena persona", "Que tiene un problema en el corazón", "Que tiene mucho dinero guardado"], 0, {1: "No es literal.", 2: "No habla de dinero."}, "Que es <strong>muy buena</strong>."),
+        ("«Mi abuela tiene un corazón de oro». ¿Qué quiere decir?", ["Que es muy buena persona", "Que tiene un problema en el corazón", "Que tiene mucho dinero guardado"], 0, {1: "No es literal.", 2: "No habla de dinero."}, "Que es <strong>muy buena</strong>."),
         ("¿Cuál de estas oraciones es <strong>literal</strong>?", ["El anillo es de oro.", "Tiene un corazón de oro.", "Es una oportunidad de oro."], 0, {1: "Es figurada.", 2: "Es figurada."}, "<strong>El anillo es de oro.</strong>"),
         ("Un <strong>modismo</strong> es…", ["una expresión cuyo significado no sale de sus palabras sueltas", "una palabra muy larga y difícil de escribir", "una palabra que siempre se escribe con tilde"], 0, {1: "No depende del largo.", 2: "No tiene que ver con la tilde."}, "Una expresión que <strong>hay que conocer</strong>."),
-        ("«Ese viaje me costó un ojo de la cara.» Significa que el viaje…", ["fue muy caro", "fue peligroso", "le dañó la vista"], 0, {1: "No habla de peligro.", 2: "No es literal."}, "Fue <strong>muy caro</strong>."),
+        ("«Ese viaje me costó un ojo de la cara». Significa que el viaje…", ["fue muy caro", "fue peligroso", "le dañó la vista"], 0, {1: "No habla de peligro.", 2: "No es literal."}, "Fue <strong>muy caro</strong>."),
         ("¿Qué significa <em>echar una mano</em>?", ["Ayudar", "Saludar", "Pelear"], 0, {1: "No es saludar.", 2: "Es lo contrario."}, "<strong>Ayudar.</strong>"),
         ("Si un trabajo es <em>pan comido</em>, es…", ["muy fácil", "muy pesado", "de panadería"], 0, {1: "Es lo contrario.", 2: "No es literal."}, "<strong>Muy fácil.</strong>"),
-        ("«En la fiesta, mi hija estaba como pez en el agua.» Significa que…", ["se sentía muy cómoda", "tenía mucha sed", "nadó en la piscina"], 0, {1: "No es literal.", 2: "No es literal."}, "Se sentía <strong>cómoda</strong>."),
+        ("«En la fiesta, mi hija estaba como pez en el agua». Significa que…", ["se sentía muy cómoda", "tenía mucha sed", "nadó en la piscina"], 0, {1: "No es literal.", 2: "No es literal."}, "Se sentía <strong>cómoda</strong>."),
         ("¿Cómo se diría «me quedé en blanco» en un texto formal?", ["Olvidé lo que iba a decir.", "Me quedé blanquísimo.", "Me pinté de blanco."], 0, {1: "Sigue siendo figurado.", 2: "Es literal y cambia el sentido."}, "<strong>Olvidé lo que iba a decir.</strong>"),
         ("¿Qué decide si una frase es literal o figurada?", ["El contexto en que aparece", "La longitud de la frase", "El número de palabras con tilde"], 0, {1: "El largo no importa.", 2: "La tilde no importa."}, "El <strong>contexto</strong>."),
     ]

@@ -18,7 +18,7 @@ def K(t):
 
 
 MARCO = [f"Don Ernesto {K('llegaba siempre media hora antes')} que los demás. Se sentaba en la primera fila, sacaba unos {K('lentes sujetos con cinta adhesiva')} y {K('repasaba un cuaderno')} lleno de fracciones y fechas de historia, escrito con letra apretada.",
-         f"Tenía las {K('manos grandes y ásperas, con cicatrices en los nudillos')}. Una vez, la maestra le preguntó a qué se había dedicado. «Cuarenta años poniendo ladrillos», contestó. «{K('Esta ciudad tiene un poquito de mí en cada esquina')}.»",
+         f"Tenía las {K('manos grandes y ásperas, con cicatrices en los nudillos')}. Una vez, la maestra le preguntó a qué se había dedicado. «Cuarenta años poniendo ladrillos», contestó. «{K('Esta ciudad tiene un poquito de mí en cada esquina')}».",
          f"Le gustaba contar que en la pared de su cocina había {K('un marco vacío')}. «{K('Ahí va a ir algo')}», decía, y no explicaba más.",
          f"El día del examen de práctica, sus compañeros lo vieron {K('borrar y volver a escribir la misma respuesta tres veces')}. Al salir {K('no habló con nadie')}. Se quedó un largo rato en la parada, aunque {K('pasaron dos autobuses que lo llevaban a su casa')}.",
          f"Tres semanas después entró al salón con {K('una corbata que nadie le había visto nunca')}. No dijo nada. Abrió un sobre, sacó una hoja y {K('la levantó con las dos manos para que todos la vieran')}. Al día siguiente, le contó a la maestra que {K('el marco de la cocina ya no estaba vacío')}."]
@@ -33,7 +33,7 @@ D = ["Los vecinos del edificio llevaban un mes sin agua caliente. Juntaron firma
 E = ["Sofía practicó su discurso frente al espejo toda la semana. La noche antes de la graduación casi no cenó, y se levantó tres veces a repasar sus tarjetas.",
      "Cuando la llamaron al escenario, le temblaban las manos. Al terminar, el público se puso de pie y su madre lloraba en la tercera fila."]
 PI = [(A, "El señor Vargas tiene dificultad para caminar.", ["Se apoyaba en un bastón y se detuvo dos veces a descansar.", "La enfermera dijo su nombre en voz alta en la sala.", "Ya llevaba dos horas esperando sentado en la clínica."], "El bastón y las pausas muestran la dificultad."),
-      (A, "El señor Vargas estaba cansado de esperar.", ["«Por fin, ya llevaba dos horas aquí.»", "Entró a la clínica apoyándose en un bastón.", "Se levantó despacio cuando lo llamaron."], "«Por fin» y las dos horas muestran su cansancio de esperar."),
+      (A, "El señor Vargas estaba cansado de esperar.", ["«Por fin, ya llevaba dos horas aquí».", "Entró a la clínica apoyándose en un bastón.", "Se levantó despacio cuando lo llamaron."], "«Por fin» y las dos horas muestran su cansancio de esperar."),
       (B, "Alguien entró a robar al apartamento.", ["La lámpara estaba en el suelo y los cajones, revueltos.", "Ana volvió del trabajo a su apartamento por la tarde.", "Ana llamó a su hermana por teléfono en cuanto llegó."], "El desorden y la puerta abierta sugieren un robo."),
       (B, "Ana tenía miedo.", ["Habló con la voz temblorosa y no se atrevió a entrar.", "Encontró la puerta de su apartamento abierta al volver.", "Los cajones del escritorio de la sala estaban revueltos."], "La voz temblorosa y no entrar son señales de miedo."),
       (Cx, "Miguel trabaja en la construcción.", ["Volvió con las botas cubiertas de polvo de cemento.", "Se levantó a las cuatro de la mañana para salir de casa.", "Su esposa le sirvió la cena cuando volvió por la tarde."], "El polvo de cemento apunta a una obra. Madrugar no dice en qué trabaja."),
@@ -64,9 +64,9 @@ def leccion():
 <p>Una inferencia es una conclusión razonable que se saca juntando dos cosas:</p>
 <p class="formula">pista del texto + lo que ya sé = inferencia</p>
 {C.tabla("Ejemplos de pista, conocimiento previo e inferencia", ["Pista del texto", "Lo que ya sé", "Inferencia"],
-         [["«Marta miró el reloj por quinta vez y tamborileó los dedos en la mesa.»", "La gente mira mucho el reloj y mueve los dedos cuando está impaciente.", "Marta está impaciente o esperando a alguien que se retrasa."],
-          ["«Al abrir la puerta, el olor a pan recién horneado llenó el pasillo.»", "El pan recién hecho huele así justo al salir del horno.", "Alguien acaba de hornear pan."],
-          ["«Pedro guardó la carta sin abrirla y se le quebró la voz al hablar.»", "Cuando algo nos emociona o nos duele, a veces la voz se quiebra.", "La carta le provoca una emoción fuerte."]])}
+         [["«Marta miró el reloj por quinta vez y tamborileó los dedos en la mesa».", "La gente mira mucho el reloj y mueve los dedos cuando está impaciente.", "Marta está impaciente o esperando a alguien que se retrasa."],
+          ["«Al abrir la puerta, el olor a pan recién horneado llenó el pasillo».", "El pan recién hecho huele así justo al salir del horno.", "Alguien acaba de hornear pan."],
+          ["«Pedro guardó la carta sin abrirla y se le quebró la voz al hablar».", "Cuando algo nos emociona o nos duele, a veces la voz se quiebra.", "La carta le provoca una emoción fuerte."]])}
 {C.caja("tip", "Una inferencia no es una adivinanza", "<p>Cualquier persona que lea las mismas pistas debería poder llegar a la misma conclusión, o a una muy parecida. Si solo usted puede llegar a ella, probablemente está poniendo algo que no está en el texto.</p>")}"""
 
     s2 = f"""{C.tabla("Clases de inferencia con sus preguntas", ["Se infiere…", "Preguntas típicas del GED"],
@@ -74,19 +74,19 @@ def leccion():
           ["La causa de algo que pasa", "¿Qué provocó…? ¿Por qué ocurre…?"], ["Lo que pasará (una predicción)", "¿Qué es más probable que haga X después?"],
           ["El sentido de un detalle", "¿Qué sugiere el detalle de…? ¿Por qué el autor incluye…?"]])}
 {C.caja("tip", "Las palabras de la pregunta", "<p>Cuando una pregunta dice <em>sugiere, implica, se puede concluir, es probable que, revela</em>, le está pidiendo una inferencia. La respuesta no estará escrita tal cual en el texto.</p>")}
-{P("Inferir 1", "«Las hojas de los árboles estaban amarillas y la gente caminaba con bufandas.» ¿En qué estación es más probable que ocurra?", ["En verano", "En primavera", "En otoño"], 2, {0: "En verano no se usan bufandas.", 1: "En primavera las hojas son verdes."}, "Hojas amarillas y bufandas: <strong>otoño</strong>.")}"""
+{P("Inferir 1", "«Las hojas de los árboles estaban amarillas y la gente caminaba con bufandas». ¿En qué estación es más probable que ocurra?", ["En verano", "En primavera", "En otoño"], 2, {0: "En verano no se usan bufandas.", 1: "En primavera las hojas son verdes."}, "Hojas amarillas y bufandas: <strong>otoño</strong>.")}"""
 
     s3 = f"""<p>Pase cada inferencia por tres preguntas:</p>
 <ol class="proceso"><li><strong>¿Hay pistas en el texto que la apoyan?</strong> Si no puede señalar ninguna, está inventada.</li>
 <li><strong>¿Algo del texto la contradice?</strong> Si una sola oración la desmiente, no vale.</li>
 <li><strong>¿Va más lejos de lo que permiten las pistas?</strong> Las palabras <em>siempre, nunca, todos, nadie</em> o una conclusión enorme a partir de una pista pequeña son señales de alarma.</li></ol>
-<p>Ejemplo: «Marta miró el reloj por quinta vez y tamborileó los dedos en la mesa.»</p>
+<p>Ejemplo: «Marta miró el reloj por quinta vez y tamborileó los dedos en la mesa».</p>
 {C.tabla("Inferencias sobre Marta y si son válidas", ["Inferencia", "¿Válida?"],
          [["Marta está impaciente.", "✓ Sí: las dos pistas la apoyan."], ["Marta espera a su novio.", "✗ No hay ninguna pista de quién es la persona."],
           ["Marta es una persona impaciente que nunca sabe esperar.", "✗ Va demasiado lejos: una escena no dice cómo es Marta siempre."], ["Marta está tranquila y relajada.", "✗ Lo contradicen las pistas."]])}
-{P("Válida 1", "«Rosa abrió el refrigerador, suspiró y volvió a cerrarlo. Luego revisó su cartera y contó las monedas dos veces.» ¿Qué inferencia está mejor apoyada?", ["Rosa está a dieta y no quiere comer nada.", "Rosa tiene poco dinero y poca comida en casa.", "Rosa siempre ha sido pobre en su vida."], 1,
+{P("Válida 1", "«Rosa abrió el refrigerador, suspiró y volvió a cerrarlo. Luego revisó su cartera y contó las monedas dos veces». ¿Qué inferencia está mejor apoyada?", ["Rosa está a dieta y no quiere comer nada.", "Rosa tiene poco dinero y poca comida en casa.", "Rosa siempre ha sido pobre en su vida."], 1,
    {0: "Contar las monedas no tiene que ver con una dieta.", 2: "<em>Siempre</em> va demasiado lejos."}, "El refrigerador y las monedas apoyan la segunda. La tercera va demasiado lejos.")}
-{P("Válida 2", "«El jefe entró, cerró la puerta de su oficina con fuerza y no saludó a nadie.» ¿Qué se infiere?", ["El jefe va a despedir a todos.", "El jefe es siempre una persona grosera.", "El jefe está molesto por algo."], 2,
+{P("Válida 2", "«El jefe entró, cerró la puerta de su oficina con fuerza y no saludó a nadie». ¿Qué se infiere?", ["El jefe va a despedir a todos.", "El jefe es siempre una persona grosera.", "El jefe está molesto por algo."], 2,
    {0: "Ninguna pista dice qué va a hacer.", 1: "Una escena no dice cómo es siempre."}, "Las pistas apoyan el enojo de ese momento.")}
 {P("Válida 3", "«Cuando sonó el timbre, los niños corrieron hacia la puerta gritando “¡Llegó la abuela!”» ¿Qué se infiere?", ["La abuela vive en la misma casa que ellos.", "Los niños esperaban con alegría a su abuela.", "Los niños tenían miedo de abrir la puerta."], 1,
    {0: "Tocó el timbre: no vive allí.", 2: "Corrieron gritando su nombre."}, "Correr y gritar su nombre muestran alegría y espera.")}"""
@@ -101,7 +101,7 @@ def leccion():
 <h3>Lea entre líneas</h3>
 {P("Marco 1", "¿Qué se puede inferir de los lentes «sujetos con cinta adhesiva»?", ["Don Ernesto tiene tan mala vista que casi no puede leer nada", "Don Ernesto no gasta en cosas nuevas o no tiene dinero para hacerlo", "A don Ernesto no le importa nada cómo se ve delante de los demás"], 1,
    {0: "La cinta habla de los lentes, no de su vista.", 2: "Va más lejos de lo que dice la pista."}, "Arreglar unos lentes con cinta en lugar de comprar otros sugiere ahorro o poco dinero.")}
-{P("Marco 2", "«Esta ciudad tiene un poquito de mí en cada esquina.» ¿Qué revela esta frase?", ["Quiere mudarse pronto a otra ciudad más tranquila", "Le molesta mucho haber trabajado tanto tiempo", "Está orgulloso de lo que construyó con su trabajo"], 2,
+{P("Marco 2", "«Esta ciudad tiene un poquito de mí en cada esquina». ¿Qué revela esta frase?", ["Quiere mudarse pronto a otra ciudad más tranquila", "Le molesta mucho haber trabajado tanto tiempo", "Está orgulloso de lo que construyó con su trabajo"], 2,
    {0: "Nada en el texto lo sugiere.", 1: "El tono no es de queja."}, "Habla de los edificios que levantó con sus manos: es orgullo.")}
 {P("Marco 3", "¿Qué pista muestra que el examen de práctica lo dejó preocupado?", ["Se sentaba siempre en la primera fila del salón", "Dejó pasar dos autobuses que lo llevaban a casa", "Tenía las manos grandes y llenas de cicatrices"], 1,
    {0: "Eso pasaba siempre, no ese día.", 2: "Habla de su trabajo, no del examen."}, "Quedarse en la parada sin subir sugiere que estaba pensando, preocupado o triste.")}
@@ -125,13 +125,13 @@ def leccion():
     quiz = [
         ("Una inferencia se forma con…", ["una pista del texto y lo que usted ya sabe", "su opinión y lo que le gustaría", "las palabras exactas del texto"], 0, {1: "Eso no se apoya en el texto.", 2: "Eso es lo explícito."}, "<strong>Pista + lo que ya sé.</strong>"),
         ("¿Qué palabra de una pregunta avisa que hay que inferir?", ["sugiere", "dice", "nombra"], 0, {1: "Pide lo explícito.", 2: "Pide lo explícito."}, "<strong>Sugiere.</strong>"),
-        ("«Pedro bostezó, se frotó los ojos y apoyó la cabeza en la mesa.» ¿Qué inferencia está mejor apoyada?", ["Pedro tiene sueño.", "Pedro está enfermo de gravedad.", "Pedro nunca duerme por las noches."], 0, {1: "Va demasiado lejos.", 2: "<em>Nunca</em> es una señal de alarma."}, "<strong>Tiene sueño.</strong>"),
+        ("«Pedro bostezó, se frotó los ojos y apoyó la cabeza en la mesa». ¿Qué inferencia está mejor apoyada?", ["Pedro tiene sueño.", "Pedro está enfermo de gravedad.", "Pedro nunca duerme por las noches."], 0, {1: "Va demasiado lejos.", 2: "<em>Nunca</em> es una señal de alarma."}, "<strong>Tiene sueño.</strong>"),
         ("¿Qué hace inválida a una inferencia?", ["Que no haya pistas que la apoyen", "Que la apoyen dos pistas distintas", "Que sea una conclusión muy breve"], 0, {1: "Eso la hace más fuerte.", 2: "El largo no importa."}, "Que <strong>no haya pistas</strong>."),
         ("¿Por qué «Marta nunca sabe esperar» va demasiado lejos?", ["Una sola escena no dice cómo es Marta siempre", "Porque el texto dice que Marta es paciente", "Porque la palabra nunca es una mala palabra"], 0, {1: "El texto no dice eso.", 2: "No es por la palabra en sí."}, "Una escena no dice cómo es <strong>siempre</strong>."),
         ("Una buena inferencia…", ["la sacarían otros lectores con las mismas pistas", "solo la puede sacar quien tiene imaginación", "no necesita ninguna pista del texto"], 0, {1: "No es una adivinanza.", 2: "Siempre necesita pistas."}, "Otros lectores llegarían a ella."),
         ("Si una sola oración del texto contradice una inferencia, la inferencia…", ["no vale", "sigue valiendo", "se vuelve explícita"], 0, {1: "No.", 2: "No."}, "<strong>No vale.</strong>"),
         ("¿Cuál de estas palabras es una señal de alarma en una inferencia?", ["siempre", "parece", "probablemente"], 0, {1: "Es prudente.", 2: "Es prudente."}, "<strong>Siempre</strong> suele exagerar."),
-        ("«La niña apretaba la mano de su madre y no soltaba su peluche en la sala de espera del dentista.» ¿Qué se infiere?", ["La niña está nerviosa o tiene miedo.", "La niña nunca ha ido al dentista.", "La madre es dentista en esa clínica."], 0, {1: "<em>Nunca</em> va demasiado lejos.", 2: "Nada lo sugiere."}, "Las pistas muestran <strong>miedo o nervios</strong>."),
+        ("«La niña apretaba la mano de su madre y no soltaba su peluche en la sala de espera del dentista». ¿Qué se infiere?", ["La niña está nerviosa o tiene miedo.", "La niña nunca ha ido al dentista.", "La madre es dentista en esa clínica."], 0, {1: "<em>Nunca</em> va demasiado lejos.", 2: "Nada lo sugiere."}, "Las pistas muestran <strong>miedo o nervios</strong>."),
         ("¿Qué es lo más probable que haga alguien que mira el cielo nublado y saca el paraguas antes de salir?", ["Prepararse por si llueve", "Ir a la playa a tomar el sol", "Vender paraguas en la calle"], 0, {1: "Lo contradice el cielo nublado.", 2: "Nada lo sugiere."}, "<strong>Prepararse por si llueve.</strong>"),
     ]
     filas = [

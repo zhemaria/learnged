@@ -93,9 +93,9 @@ def leccion():
          [["estado", "Forma de la materia: sólido, líquido o gaseoso", "Un país o una de sus partes (el estado de Illinois)"], ["cámara", "Espacio cerrado (la cámara de un experimento)", "Grupo de legisladores (la Cámara de Representantes)"],
           ["poder", "Energía o fuerza de algo (el poder del viento)", "Autoridad para gobernar (el poder ejecutivo)"], ["revolución", "Una vuelta completa (la Tierra alrededor del Sol)", "Un cambio político profundo (la Revolución mexicana)"],
           ["corte", "Una sección (el corte de una hoja al microscopio)", "Un tribunal (la Corte Suprema)"]])}
-{P("Dos materias 1", "«El hielo es agua en <strong>estado</strong> sólido.»", ["Forma de la materia", "Parte de un país"], 0, {1: "Habla del hielo."}, "Sólido, líquido o gaseoso.")}
-{P("Dos materias 2", "«La Tierra tarda un año en completar una <strong>revolución</strong> alrededor del Sol.»", ["Una vuelta completa", "Un cambio político"], 0, {1: "Habla de la Tierra y el Sol."}, "En ciencias: una vuelta.")}
-{P("Dos materias 3", "«El proyecto de ley pasó a la <strong>Cámara</strong> de Representantes.»", ["Un espacio cerrado", "Un grupo de legisladores"], 1, {0: "Habla de una ley."}, "Es una parte del Congreso.")}"""
+{P("Dos materias 1", "«El hielo es agua en <strong>estado</strong> sólido».", ["Forma de la materia", "Parte de un país"], 0, {1: "Habla del hielo."}, "Sólido, líquido o gaseoso.")}
+{P("Dos materias 2", "«La Tierra tarda un año en completar una <strong>revolución</strong> alrededor del Sol».", ["Una vuelta completa", "Un cambio político"], 0, {1: "Habla de la Tierra y el Sol."}, "En ciencias: una vuelta.")}
+{P("Dos materias 3", "«El proyecto de ley pasó a la <strong>Cámara</strong> de Representantes».", ["Un espacio cerrado", "Un grupo de legisladores"], 1, {0: "Habla de una ley."}, "Es una parte del Congreso.")}"""
 
     s3 = f"""<p>Los textos de ciencias e historia suelen explicar sus palabras difíciles. Busque estas cuatro pistas, que ya conoce de la Lección 5.2:</p>
 {C.tabla("Pistas del contexto en ciencias e historia", ["Pista", "Señales", "Ejemplo"],
@@ -104,13 +104,13 @@ def leccion():
           ["Sinónimo", "una palabra parecida cerca", "La antigua ley fue derogada; el gobierno la anuló y dejó de aplicarse."],
           ["Contraste", "pero, en cambio, a diferencia de", "Unos estados eran esclavistas; en cambio, otros prohibían la esclavitud."]])}
 {C.caja("tip", "Compruebe su adivinanza", "<p>Cambie la palabra difícil por el significado que cree y lea la oración otra vez. Si tiene sentido, acertó.</p>")}
-{P("Contexto 1", "«El rey era un <strong>tirano</strong>; en cambio, su hijo gobernó con justicia.» ¿Qué significa «tirano»?", ["Un gobernante cruel e injusto", "Un gobernante joven y nuevo", "Un gobernante rico y poderoso"], 0, {1: "Busque el contraste.", 2: "Busque el contraste."}, "Contraste: lo opuesto de «con justicia».")}
-{P("Contexto 2", "«La sequía fue <strong>devastadora</strong>: destruyó casi todas las cosechas.» ¿Qué significa «devastadora»?", ["Que causa mucho daño", "Que dura muy poco", "Que llega sin avisar"], 0, {1: "Lea lo que sigue a los dos puntos.", 2: "Lea lo que sigue a los dos puntos."}, "«Destruyó casi todas» lo explica.")}
+{P("Contexto 1", "«El rey era un <strong>tirano</strong>; en cambio, su hijo gobernó con justicia». ¿Qué significa «tirano»?", ["Un gobernante cruel e injusto", "Un gobernante joven y nuevo", "Un gobernante rico y poderoso"], 0, {1: "Busque el contraste.", 2: "Busque el contraste."}, "Contraste: lo opuesto de «con justicia».")}
+{P("Contexto 2", "«La sequía fue <strong>devastadora</strong>: destruyó casi todas las cosechas». ¿Qué significa «devastadora»?", ["Que causa mucho daño", "Que dura muy poco", "Que llega sin avisar"], 0, {1: "Lea lo que sigue a los dos puntos.", 2: "Lea lo que sigue a los dos puntos."}, "«Destruyó casi todas» lo explica.")}
 <h3>Lectura: el ciclo del agua</h3>
 {LE.escuchar(CICLO, "Escuchar el texto")}
 <div class="texto-lectura"><p>{CICLO.replace("evaporación", "<strong>evaporación</strong>", 1).replace("condensación", "<strong>condensación</strong>").replace("precipitación", "<strong>precipitación</strong>")}</p></div>
 <p class="fuente">Texto escrito para esta lección.</p>
-{P("Ciclo 1", "¿Qué es la <strong>evaporación</strong>, según el texto?", ["El agua que cae como lluvia", "El agua que se convierte en vapor por el calor", "El agua que se filtra en el suelo"], 1, {0: "Eso es la precipitación.", 2: "Eso pasa al final del ciclo."}, "«…parte del agua se convierte en vapor. Este proceso se llama evaporación.»")}
+{P("Ciclo 1", "¿Qué es la <strong>evaporación</strong>, según el texto?", ["El agua que cae como lluvia", "El agua que se convierte en vapor por el calor", "El agua que se filtra en el suelo"], 1, {0: "Eso es la precipitación.", 2: "Eso pasa al final del ciclo."}, "«…parte del agua se convierte en vapor. Este proceso se llama evaporación».")}
 {P("Ciclo 2", "¿Qué pista usa el texto para explicar la <strong>condensación</strong>?", ["Un contraste con «pero»", "Una definición con «es decir»", "Un ejemplo con «como»"], 1, {0: "No hay «pero».", 2: "No hay «como»."}, "«…es decir, se produce la condensación».")}
 {P("Ciclo 3", "¿Qué significa <strong>diminutas</strong> en «gotas diminutas»?", ["Muy frías", "Muy pequeñas", "Muy pesadas"], 1, {0: "El texto no lo dice así.", 2: "Si pesaran, no flotarían."}, "Forman nubes: son tan pequeñas que flotan.")}
 <p>Si tiene con quién practicar, escojan un artículo corto de ciencias o de historia. Cada uno subraya tres palabras de dominio y explica al otro qué pista usó para entenderlas.</p>"""
@@ -126,9 +126,9 @@ def leccion():
         ("En un experimento, la <strong>variable</strong> es…", ["lo que cambia o se mide", "el nombre del científico", "el lugar donde se hace"], 0, {1: "No es una persona.", 2: "No es un lugar."}, "Lo que <strong>cambia</strong>."),
         ("<strong>Democracia</strong> significa…", ["gobierno del pueblo", "gobierno de los ricos", "gobierno de un rey"], 0, {1: "demo- es pueblo.", 2: "demo- es pueblo."}, "Gobierno del <strong>pueblo</strong>."),
         ("Una persona sale de Honduras para vivir en otro país. Desde el punto de vista de Honduras, esa persona…", ["emigra", "inmigra", "se coloniza"], 0, {1: "Eso es desde el país al que llega.", 2: "No existe ese uso."}, "<strong>Emigra</strong>: sale."),
-        ("«El vapor es agua en <strong>estado</strong> gaseoso.» Aquí «estado» significa…", ["forma de la materia", "parte de un país", "situación de ánimo"], 0, {1: "Habla del vapor.", 2: "Habla del vapor."}, "<strong>Forma de la materia.</strong>"),
-        ("«La Revolución mexicana comenzó en 1910.» Aquí «revolución» significa…", ["un cambio político profundo", "una vuelta alrededor del Sol", "un movimiento de una máquina"], 0, {1: "Eso es en ciencias.", 2: "No habla de máquinas."}, "Un <strong>cambio político</strong>."),
-        ("«Los <strong>roedores</strong>, como el ratón y la ardilla, tienen dientes que crecen siempre.» ¿Qué pista del contexto hay?", ["Ejemplo", "Contraste", "Sinónimo"], 0, {1: "No hay nada contrario.", 2: "No hay otra palabra igual."}, "<strong>Ejemplo</strong>: «como»."),
+        ("«El vapor es agua en <strong>estado</strong> gaseoso». Aquí «estado» significa…", ["forma de la materia", "parte de un país", "situación de ánimo"], 0, {1: "Habla del vapor.", 2: "Habla del vapor."}, "<strong>Forma de la materia.</strong>"),
+        ("«La Revolución mexicana comenzó en 1910». Aquí «revolución» significa…", ["un cambio político profundo", "una vuelta alrededor del Sol", "un movimiento de una máquina"], 0, {1: "Eso es en ciencias.", 2: "No habla de máquinas."}, "Un <strong>cambio político</strong>."),
+        ("«Los <strong>roedores</strong>, como el ratón y la ardilla, tienen dientes que crecen siempre». ¿Qué pista del contexto hay?", ["Ejemplo", "Contraste", "Sinónimo"], 0, {1: "No hay nada contrario.", 2: "No hay otra palabra igual."}, "<strong>Ejemplo</strong>: «como»."),
         ("Según el texto del ciclo del agua, las nubes se forman por…", ["la condensación", "la precipitación", "la filtración"], 0, {1: "La precipitación es la caída.", 2: "La filtración es en el suelo."}, "La <strong>condensación</strong>."),
     ]
     filas = [

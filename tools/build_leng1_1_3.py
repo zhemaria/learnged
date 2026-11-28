@@ -81,8 +81,8 @@ def leccion():
           ["No quiero agua.", "No quiere agua.", LE.escuchar("No quiero agua.", "Escuchar", 0.8)],
           ["Juan, mi vecino vino.", "Le hablo a Juan para contarle que vino mi vecino.", LE.escuchar("Juan, mi vecino vino.", "Escuchar", 0.8)],
           ["Juan, mi vecino, vino.", "Vino Juan, que es mi vecino.", LE.escuchar("Juan, mi vecino, vino.", "Escuchar", 0.8)]])}
-{P("Compruebe", "«María, la doctora, llamó.» ¿Qué quiere decir?", ["Le hablo a María para contarle que llamó la doctora.", "Llamó María, que es la doctora."], 1, {},
-   "Las dos comas encierran una explicación: <strong>María es la doctora</strong>. Con una sola coma («María, la doctora llamó.») le estaría hablando a María.")}"""
+{P("Compruebe", "«María, la doctora, llamó». ¿Qué quiere decir?", ["Le hablo a María para contarle que llamó la doctora.", "Llamó María, que es la doctora."], 1, {},
+   "Las dos comas encierran una explicación: <strong>María es la doctora</strong>. Con una sola coma («María, la doctora llamó») le estaría hablando a María.")}"""
 
     s3 = f"""<p>La <strong>entonación</strong> es la música de la voz: sube, baja o se hace más fuerte. En español, los signos de pregunta y de exclamación se escriben <strong>al principio y al final</strong>, para que usted sepa desde dónde cambiar el tono.</p>
 {C.tabla("Tipos de oración y su entonación", ["Tipo", "Qué hace la voz", "Ejemplo"],
@@ -134,7 +134,7 @@ def leccion():
     quiz = [
         ("¿Cuáles son las tres partes de la fluidez?", ["Velocidad, volumen y memoria", "Precisión, ritmo y expresión", "Letras, sílabas y palabras"], 1, {0: "La velocidad sola no es fluidez, y el volumen no cuenta.", 2: "Eso son partes de las palabras, no de la lectura."}, "<strong>Precisión, ritmo y expresión.</strong>"),
         ("La <strong>coma</strong> pide…", ["La pausa más larga", "Que la voz suba", "Una pausa breve"], 2, {0: "La pausa más larga es la del punto y aparte.", 1: "La voz sube en las preguntas de sí o no."}, "Una <strong>pausa breve</strong>, como para tomar aire."),
-        ("«No, quiero agua.» Quien lo dice…", ["Sí quiere agua", "No quiere agua"], 0, {}, "La coma separa el «no» de lo que pide: <strong>sí quiere agua</strong>."),
+        ("«No, quiero agua». Quien lo dice…", ["Sí quiere agua", "No quiere agua"], 0, {}, "La coma separa el «no» de lo que pide: <strong>sí quiere agua</strong>."),
         ("En una pregunta de sí o no, al final la voz…", ["Baja", "Sube", "Se queda igual"], 1, {0: "Baja en las afirmaciones.", 2: "La voz plana suena a robot."}, "<strong>Sube</strong> al final."),
         ("¿Para qué sirve el signo <strong>¿</strong> al principio de la pregunta?", ["Avisa desde dónde empieza la pregunta", "Indica que la voz debe bajar", "Separa dos palabras largas"], 0, {1: "La voz sube o cambia en la pregunta.", 2: "Para separar palabras hay espacios y comas."}, "Avisa <strong>desde dónde</strong> cambiar el tono."),
         (f"Escuche esta lectura. ¿Cómo es? {LE.escuchar(rob, 'Escuchar', 0.9)}", ["Fluida", "Entrecortada, palabra por palabra"], 0, {}, "Es <strong>fluida</strong>: suena como alguien que habla."),

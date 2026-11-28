@@ -85,8 +85,8 @@ def hueco(t):
 def leccion():
     P = C.Practicas()
     s1 = f"""<p>Compare estas dos versiones:</p>
-<ul><li>«Tengo un vecino. El hijo de mi vecino arregla computadoras. Mi vecino vive en el segundo piso.»</li>
-<li>«Mi vecino del segundo piso, cuyo hijo arregla computadoras, me ayudó ayer.»</li></ul>
+<ul><li>«Tengo un vecino. El hijo de mi vecino arregla computadoras. Mi vecino vive en el segundo piso».</li>
+<li>«Mi vecino del segundo piso, cuyo hijo arregla computadoras, me ayudó ayer».</li></ul>
 <p>La segunda no repite <em>vecino</em> tres veces: lo une todo con un <strong>pronombre relativo</strong>. En el GED, muchas preguntas de corrección piden justamente esto: unir ideas con la palabra precisa y la puntuación correcta.</p>
 <p>En el Nivel 2 aprendió que una <strong>oración compleja</strong> tiene una <strong>cláusula principal</strong>, que se sostiene sola, y una <strong>cláusula subordinada</strong>, que depende de ella y empieza con una palabra de enlace:</p>
 {C.tabla("Cláusula principal y cláusula subordinada", ["Cláusula principal", "Cláusula subordinada"],
@@ -115,9 +115,9 @@ def leccion():
 {C.tabla("La cláusula de relativo sin comas y entre comas", ["Oración", "Qué significa"],
          [["Los empleados que trabajaron el sábado cobrarán extra.", "Solo algunos trabajaron el sábado, y solo esos cobrarán extra. La cláusula <strong>separa</strong> a un grupo del resto."],
           ["Los empleados, que trabajaron el sábado, cobrarán extra.", "Todos los empleados trabajaron el sábado, y todos cobrarán extra. La cláusula solo <strong>añade un dato</strong>."]])}
-{C.caja("tip", "La prueba del paréntesis", "<p>Si puede quitar la cláusula y la oración sigue hablando de las mismas personas o cosas, va entre comas. «Mi madre, que vive en Durango, me llama cada domingo.» Usted tiene una sola madre: la cláusula añade un dato, así que va entre comas.</p>")}
-{P("Comas 1", "«Los vecinos que tienen perro pagan una cuota extra.» ¿Qué significa?", ["Todos los vecinos tienen perro y pagan.", "Solo pagan los vecinos que tienen perro."], 1, {0: "Sin comas, la cláusula separa a un grupo."}, "Sin comas, la cláusula separa a los que tienen perro del resto.")}
-{P("Comas 2", "«Mi hermana, que vive en Houston, es maestra.» ¿Qué significa?", ["Tengo una sola hermana y añado dónde vive.", "Tengo varias hermanas; hablo de la de Houston."], 0, {1: "Las comas indican que solo se añade un dato."}, "Entre comas, la cláusula solo añade un dato.")}"""
+{C.caja("tip", "La prueba del paréntesis", "<p>Si puede quitar la cláusula y la oración sigue hablando de las mismas personas o cosas, va entre comas. «Mi madre, que vive en Durango, me llama cada domingo». Usted tiene una sola madre: la cláusula añade un dato, así que va entre comas.</p>")}
+{P("Comas 1", "«Los vecinos que tienen perro pagan una cuota extra». ¿Qué significa?", ["Todos los vecinos tienen perro y pagan.", "Solo pagan los vecinos que tienen perro."], 1, {0: "Sin comas, la cláusula separa a un grupo."}, "Sin comas, la cláusula separa a los que tienen perro del resto.")}
+{P("Comas 2", "«Mi hermana, que vive en Houston, es maestra». ¿Qué significa?", ["Tengo una sola hermana y añado dónde vive.", "Tengo varias hermanas; hablo de la de Houston."], 0, {1: "Las comas indican que solo se añade un dato."}, "Entre comas, la cláusula solo añade un dato.")}"""
 
     s4 = f"""<p>Las <strong>conjunciones subordinantes</strong> unen una cláusula a la principal y dicen qué relación hay entre las dos. Conviene aprenderlas por grupos, según lo que expresan:</p>
 {C.tabla("Conjunciones subordinantes agrupadas por lo que expresan", ["Expresan…", "Conjunciones", "Ejemplo"],
@@ -128,7 +128,7 @@ def leccion():
           ["Finalidad: para qué", "para que, a fin de que", "Le dejo la llave <strong>para que</strong> pueda entrar."]])}
 {C.caja("ojo", "Las que piden subjuntivo", "<p>Después de <em>para que, antes de que, a menos que</em> y <em>en caso de que</em>, el verbo va siempre en subjuntivo: <strong>para que venga</strong> (no «para que viene»), <strong>antes de que salga</strong>, <strong>a menos que llueva</strong>.</p>")}
 {C.caja("ojo", "«Pienso de que…»: sobra el de", "<p>Este error se llama <strong>dequeísmo</strong> y aparece en el GED. Haga la prueba de cambiar la cláusula por <em>eso</em>: «pienso eso» (sin <em>de</em>), así que «pienso <strong>que</strong>…»; pero «estoy seguro de eso», así que «estoy seguro <strong>de que</strong>…».</p>")}
-{C.caja("tip", "La coma", "<p>Como en el Nivel 2: si la cláusula subordinada va primero, se separa con coma. «Como había tráfico<strong>,</strong> llegué tarde.»</p>")}
+{C.caja("tip", "La coma", "<p>Como en el Nivel 2: si la cláusula subordinada va primero, se separa con coma. «Como había tráfico<strong>,</strong> llegué tarde».</p>")}
 {P("Conjunción 1", hueco("Le dejo la llave ___ pueda entrar."), ["porque", "para que", "si bien"], 1, {0: "No es la causa: es para qué.", 2: "<em>Si bien</em> es un obstáculo."}, "Finalidad: <em>para que</em>, con subjuntivo (<em>pueda</em>).")}
 {P("Conjunción 2", hueco("Llegué tarde ___ salí muy temprano."), ["ya que", "para que", "aunque"], 2, {0: "Salir temprano no causa llegar tarde.", 1: "No expresa finalidad."}, "Salir temprano no impidió llegar tarde: obstáculo, <em>aunque</em>.")}
 {P("Conjunción 3", hueco("Lea el contrato ___ lo firme."), ["antes de que", "ya que", "aunque"], 0, {1: "No es una causa: es un momento.", 2: "No es un obstáculo."}, "Tiempo: <em>antes de que</em>, con subjuntivo (<em>firme</em>).")}"""
@@ -154,31 +154,31 @@ def leccion():
 <li>Hacía frío. Salimos a caminar. → obstáculo (<em>aunque</em>, al principio)</li>
 <li>El jefe felicitó a Marta. Marta terminó el proyecto a tiempo. → relativo de persona (<em>quien</em>, entre comas)</li></ol>
 <details class="transc"><summary>Ver las respuestas</summary><p>Tengo una vecina cuyo hijo arregla computadoras. · Visité la escuela donde estudié de niño. · Ahorro cada semana para que mis hijos estudien. · Aunque hacía frío, salimos a caminar. · El jefe felicitó a Marta, quien terminó el proyecto a tiempo.</p></details>
-{P("La mejor unión 1", "«El tráfico era terrible. Llegamos a tiempo.» ¿Cuál es la mejor manera de unirlas?", ["Como el tráfico era terrible, llegamos a tiempo.", "A pesar de que el tráfico era terrible llegamos, a tiempo.", "A pesar de que el tráfico era terrible, llegamos a tiempo."], 2,
+{P("La mejor unión 1", "«El tráfico era terrible. Llegamos a tiempo». ¿Cuál es la mejor manera de unirlas?", ["Como el tráfico era terrible, llegamos a tiempo.", "A pesar de que el tráfico era terrible llegamos, a tiempo.", "A pesar de que el tráfico era terrible, llegamos a tiempo."], 2,
    {0: "<em>Como</em> expresa causa: cambia el sentido.", 1: "La coma va después de la cláusula que va primero."}, "Obstáculo, y la coma después de la cláusula que va primero.")}
-{P("La mejor unión 2", "«Mis padres viven en Cicero. Vinieron de Jalisco.» ¿Cuál es la mejor manera de unirlas?", ["Mis padres quien vinieron de Jalisco viven en Cicero.", "Mis padres, quienes vinieron de Jalisco, viven en Cicero.", "Mis padres, cuyos vinieron de Jalisco, viven en Cicero."], 1,
+{P("La mejor unión 2", "«Mis padres viven en Cicero. Vinieron de Jalisco». ¿Cuál es la mejor manera de unirlas?", ["Mis padres quien vinieron de Jalisco viven en Cicero.", "Mis padres, quienes vinieron de Jalisco, viven en Cicero.", "Mis padres, cuyos vinieron de Jalisco, viven en Cicero."], 1,
    {0: "Son dos personas (plural) y faltan las comas.", 2: "<em>Cuyos</em> indica posesión."}, "Personas en plural, entre comas porque solo se añade un dato.")}
-{C.caja("tip", "Si tiene con quién practicar", "<p>Uno dice dos oraciones cortas («Tengo un primo. Mi primo maneja un tráiler.») y el otro las une en voz alta con un relativo («Tengo un primo que maneja un tráiler»). Luego cambien de papel.</p>")}"""
+{C.caja("tip", "Si tiene con quién practicar", "<p>Uno dice dos oraciones cortas («Tengo un primo. Mi primo maneja un tráiler») y el otro las une en voz alta con un relativo («Tengo un primo que maneja un tráiler»). Luego cambien de papel.</p>")}"""
 
     secciones = [("s1", "Repaso: la oración compleja", s1), ("s2", "Los pronombres relativos", s2), ("s3", "Con comas o sin comas: cambia el sentido", s3),
                  ("s4", "Las conjunciones subordinantes", s4), ("s5", "Lectura: «El Gran Incendio de Chicago»", s5), ("s6", "Una con precisión", s6)]
     tarea = [("Tres oraciones complejas.", "Escriba sobre su barrio o su trabajo una oración con <em>que</em>, otra con <em>cuyo</em> (o <em>cuya</em>) y otra con una conjunción subordinante de esta lección. Subraye la cláusula subordinada."),
              ("Corrija.", "Reescriba bien estas oraciones: «La señora que su carro está mal estacionado debe moverlo» · «Le llamo para que me ayuda» · «Pienso de que el examen será fácil» · «La caja quien llegó ayer está rota». "
-              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«La señora cuyo carro está mal estacionado debe moverlo.» · «Le llamo para que me ayude.» · «Pienso que el examen será fácil.» · «La caja que llegó ayer está rota.»</p></details>"),
+              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«La señora cuyo carro está mal estacionado debe moverlo». · «Le llamo para que me ayude». · «Pienso que el examen será fácil». · «La caja que llegó ayer está rota».</p></details>"),
              ("Con y sin comas.", "Escriba un par de oraciones como las de la <a href=\"#s3\">sección 3</a> (una con comas y otra sin ellas) y explique en una línea qué cambia.")]
     quiz = [
         ("¿Qué relativo se usa <strong>solo para personas</strong>?", ["quien", "cuyo", "donde"], 0, {1: "Indica posesión.", 2: "Indica lugar."}, "<strong>Quien.</strong>"),
-        (hueco("Complete: «La mujer ___ carro está mal estacionado debe moverlo.»"), ["cuyo", "cuya", "que su"], 0, {1: "Concuerda con <em>carro</em>, no con <em>mujer</em>.", 2: "Es de la conversación."}, "<strong>Cuyo</strong>, que concuerda con <em>carro</em>."),
+        (hueco("Complete: «La mujer ___ carro está mal estacionado debe moverlo»."), ["cuyo", "cuya", "que su"], 0, {1: "Concuerda con <em>carro</em>, no con <em>mujer</em>.", 2: "Es de la conversación."}, "<strong>Cuyo</strong>, que concuerda con <em>carro</em>."),
         ("¿Cuál oración está bien escrita?", ["El vecino cuyo perro ladra se mudó.", "El vecino que su perro ladra se mudó.", "El vecino quien perro ladra se mudó."], 0, {1: "«Que su» se cambia por <em>cuyo</em>.", 2: "<em>Quien</em> no indica posesión."}, "Con <strong>cuyo</strong>."),
-        ("«Los alumnos que aprobaron recibirán un diploma.» ¿Quiénes lo recibirán?", ["Solo los alumnos que aprobaron", "Todos los alumnos, sin excepción", "Los que todavía no aprobaron"], 0, {1: "Sin comas, la cláusula separa a un grupo.", 2: "No."}, "Solo <strong>los que aprobaron</strong>."),
-        ("«Los alumnos, que aprobaron, recibirán un diploma.» Las comas indican que…", ["todos los alumnos aprobaron", "solo algunos alumnos aprobaron", "ningún alumno aprobó todavía"], 0, {1: "Eso sería sin comas.", 2: "No."}, "<strong>Todos</strong> aprobaron."),
-        (hueco("Complete: «Ese es el banco en ___ abrí mi cuenta.»"), ["el cual", "quien", "cuyo"], 0, {1: "<em>Quien</em> no sirve para cosas.", 2: "No hay posesión."}, "<strong>En el cual.</strong>"),
+        ("«Los alumnos que aprobaron recibirán un diploma». ¿Quiénes lo recibirán?", ["Solo los alumnos que aprobaron", "Todos los alumnos, sin excepción", "Los que todavía no aprobaron"], 0, {1: "Sin comas, la cláusula separa a un grupo.", 2: "No."}, "Solo <strong>los que aprobaron</strong>."),
+        ("«Los alumnos, que aprobaron, recibirán un diploma». Las comas indican que…", ["todos los alumnos aprobaron", "solo algunos alumnos aprobaron", "ningún alumno aprobó todavía"], 0, {1: "Eso sería sin comas.", 2: "No."}, "<strong>Todos</strong> aprobaron."),
+        (hueco("Complete: «Ese es el banco en ___ abrí mi cuenta»."), ["el cual", "quien", "cuyo"], 0, {1: "<em>Quien</em> no sirve para cosas.", 2: "No hay posesión."}, "<strong>En el cual.</strong>"),
         ("¿Qué expresa <strong>aunque</strong>?", ["Un obstáculo que no impide la acción", "La causa por la que algo sucede", "El momento en que algo sucede"], 0, {1: "Eso es <em>porque</em>.", 2: "Eso es <em>cuando</em>."}, "Un <strong>obstáculo</strong>."),
-        (hueco("Complete: «Le mando el mapa para que no se ___.»"), ["pierda", "pierde", "perdió"], 0, {1: "<em>Para que</em> pide subjuntivo.", 2: "<em>Para que</em> pide subjuntivo."}, "<strong>Pierda</strong> (subjuntivo)."),
+        (hueco("Complete: «Le mando el mapa para que no se ___»."), ["pierda", "pierde", "perdió"], 0, {1: "<em>Para que</em> pide subjuntivo.", 2: "<em>Para que</em> pide subjuntivo."}, "<strong>Pierda</strong> (subjuntivo)."),
         ("¿Qué conjunción expresa <strong>causa</strong>?", ["ya que", "a menos que", "para que"], 0, {1: "Expresa condición.", 2: "Expresa finalidad."}, "<strong>Ya que.</strong>"),
         ("¿Cuál oración está bien escrita?", ["Creo que mañana va a llover.", "Creo de que mañana va a llover.", "Creo que de mañana va a llover."], 0, {1: "Dequeísmo: «creo eso», sin <em>de</em>.", 2: "Sobra el <em>de</em>."}, "<strong>Creo que…</strong>"),
         ("En «El taller donde trabajo cierra a las seis», ¿cuál es la cláusula principal?", ["El taller cierra a las seis", "Trabajo en un taller", "Donde trabajo hasta las seis"], 0, {1: "Esa idea está en la subordinada.", 2: "Empieza con un relativo: es subordinada."}, "<strong>El taller cierra a las seis.</strong>"),
-        ("¿Cuál es la mejor manera de unir «Llovía mucho. El partido no se suspendió.»?", ["A pesar de que llovía mucho, el partido no se suspendió.", "Como llovía mucho, el partido no se suspendió por eso.", "Para que lloviera mucho, el partido no se suspendió."], 0, {1: "<em>Como</em> expresa causa: no tiene sentido.", 2: "<em>Para que</em> expresa finalidad: no tiene sentido."}, "Con <strong>a pesar de que</strong>."),
+        ("¿Cuál es la mejor manera de unir «Llovía mucho. El partido no se suspendió».?", ["A pesar de que llovía mucho, el partido no se suspendió.", "Como llovía mucho, el partido no se suspendió por eso.", "Para que lloviera mucho, el partido no se suspendió."], 0, {1: "<em>Como</em> expresa causa: no tiene sentido.", 2: "<em>Para que</em> expresa finalidad: no tiene sentido."}, "Con <strong>a pesar de que</strong>."),
     ]
     filas = [
         ("Relativos", "Elijo que, quien, el cual, cuyo y donde, y evito «que su».", "Dudo con cuyo y el cual.", "Me confundo (<a href=\"#s2\">repase la sección 2</a>)."),

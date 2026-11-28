@@ -97,7 +97,7 @@ def leccion():
         ("«Honesto, tímido y generoso» son rasgos…", ["de personalidad", "físicos", "de la forma de hablar"], 0, {1: "No dicen cómo se ve.", 2: "No dicen cómo habla."}, "<strong>De personalidad.</strong>"),
         ("«Alto, de pelo canoso y con anteojos» son rasgos…", ["físicos", "de personalidad", "de la forma de hablar"], 0, {1: "Dicen cómo se ve, no cómo es por dentro.", 2: "No dicen cómo habla."}, "<strong>Físicos.</strong>"),
         ("Un conflicto <strong>interno</strong> ocurre…", ["dentro del personaje: miedo, duda, culpa", "entre dos países", "siempre contra la naturaleza"], 0, {1: "Eso es externo.", 2: "Eso es externo."}, "<strong>Dentro</strong> del personaje."),
-        ("«Un huracán destruye la casa de la familia Pérez.» ¿Qué conflicto es?", ["Interno", "Externo"], 1, {}, "<strong>Externo</strong>: contra la naturaleza."),
+        ("«Un huracán destruye la casa de la familia Pérez». ¿Qué conflicto es?", ["Interno", "Externo"], 1, {}, "<strong>Externo</strong>: contra la naturaleza."),
         ("En el cuento de Marta, ¿cuál es su conflicto principal?", ["El miedo a equivocarse", "Una tormenta", "Un jefe injusto"], 0, {1: "No hay tormenta en el cuento.", 2: "El cuento no habla de un jefe."}, "<strong>El miedo a equivocarse</strong>: un conflicto interno."),
         ("¿Por qué importa el conflicto en una historia?", ["Pone en marcha la historia y hace cambiar al personaje", "Hace la historia más corta", "Presenta a todos los personajes"], 0, {1: "No tiene que ver con el largo.", 2: "Eso no es el conflicto."}, "Es el <strong>motor</strong> de la historia."),
     ]

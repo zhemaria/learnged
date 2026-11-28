@@ -116,7 +116,7 @@ def leccion():
            ("La Línea Azul del tren llega hasta el aeropuerto O’Hare.", False, "Es cierto, pero no habla de ahorro."), ("Tampoco hay gastos de seguro ni de reparaciones del carro.", True, "Otra razón del ahorro."),
            ("A muchas personas les gusta escuchar música en el tren.", False, "No tiene relación con el dinero."), ("Una familia puede ahorrar cientos de dólares al año.", True, "Resume el beneficio con un dato.")]
     s3 = f"""<p>Los <strong>detalles de apoyo</strong> explican o demuestran la idea principal. Pueden ser ejemplos, datos (números, fechas), razones o explicaciones. Para saber si una oración es un detalle de apoyo, pregúntese: <em>¿esto ayuda a demostrar la idea principal?</em> Si no, es información secundaria o no tiene relación.</p>
-<p class="formula">Idea principal: <strong>«Usar el transporte público ayuda a ahorrar dinero.»</strong></p>
+<p class="formula">Idea principal: <strong>«Usar el transporte público ayuda a ahorrar dinero».</strong></p>
 <p>En su cuaderno, escriba <strong>A</strong> (apoya) o <strong>N</strong> (no la apoya) junto a cada oración:</p>
 <ol>{"".join(f"<li>{t}</li>" for t, _, _ in det)}</ol>
 <details class="caja caja-tip"><summary><strong>Ver las respuestas</strong></summary><ol>{"".join(f"<li><strong>{'Apoya' if a else 'No la apoya'}.</strong> {e}</li>" for _, a, e in det)}</ol></details>
@@ -127,11 +127,11 @@ def leccion():
 {C.tabla("Organizador para un texto de varios párrafos", ["Párrafo", "Su idea, en una oración"], [["1", "…"], ["2", "…"], ["3", "…"], ["Todo el texto", "¿Qué une las oraciones de arriba?"]])}
 <p>Copie este organizador en su cuaderno: lo usará en la sección 4 y en muchas lecciones más.</p>"""
 
-    tr = [("«Las abejas son necesarias para que muchos cultivos produzcan alimentos.»", "Correcta", "Cubre todo el párrafo, está en el texto y dice lo mismo."),
-          ("«Los insectos son importantes para la naturaleza.»", "Muy amplia", "Es verdad, pero sirve para cualquier texto sobre insectos."),
-          ("«Las almendras necesitan a las abejas.»", "Solo un detalle", "Está en el texto, pero es solo un ejemplo."),
-          ("«La miel de abeja es muy nutritiva.»", "No está en el texto", "Puede ser cierto, pero el párrafo no habla de la miel."),
-          ("«Las abejas dañan los cultivos de manzana.»", "Contraria", "Dice lo contrario: las abejas ayudan a los cultivos.")]
+    tr = [("«Las abejas son necesarias para que muchos cultivos produzcan alimentos».", "Correcta", "Cubre todo el párrafo, está en el texto y dice lo mismo."),
+          ("«Los insectos son importantes para la naturaleza».", "Muy amplia", "Es verdad, pero sirve para cualquier texto sobre insectos."),
+          ("«Las almendras necesitan a las abejas».", "Solo un detalle", "Está en el texto, pero es solo un ejemplo."),
+          ("«La miel de abeja es muy nutritiva».", "No está en el texto", "Puede ser cierto, pero el párrafo no habla de la miel."),
+          ("«Las abejas dañan los cultivos de manzana».", "Contraria", "Dice lo contrario: las abejas ayudan a los cultivos.")]
     s4 = f"""<p>En los exámenes, la pregunta «¿Cuál es la idea principal?» suele tener una respuesta correcta y varias trampas que parecen buenas. Si conoce las trampas, las descarta rápido:</p>
 {C.tabla("Las trampas de las opciones", ["Trampa", "Cómo es", "Cómo la reconoce"],
          [["Muy amplia", "Es verdad, pero sirve para muchos textos.", "Podría ser la idea de un libro entero."], ["Solo un detalle", "Está en el texto, pero es una parte pequeña.", "Solo sirve para una oración o un párrafo."],

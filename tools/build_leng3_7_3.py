@@ -93,8 +93,8 @@ def leccion():
           ["Los jueces dijeron que estaba mal y punto.", "Los jueces sostuvieron que las escuelas separadas eran desiguales.", "Verbo preciso (<em>sostuvieron</em>) y la idea exacta."]], fila_th=False)}
 <p><strong>Verbos útiles para presentar lo que dice una fuente:</strong> <em>afirma, sostiene, concluye, explica, señala, plantea, muestra, indica.</em></p>
 {P("Tono 1", "«¡Qué vergüenza que hubiera escuelas separadas!» ¿Qué tono tiene?", ["Objetivo", "Subjetivo"], 1, {0: "Exclamación y emoción: no informa nada comprobable."}, "<strong>Subjetivo</strong>.")}
-{P("Tono 2", "«Los datos del experimento indican que la luz influyó en el color de las hojas.» ¿Qué tono tiene?", ["Objetivo", "Subjetivo"], 0, {1: "Usa un verbo preciso y una relación comprobable."}, "<strong>Objetivo</strong>: verbo preciso (<em>indican</em>) y una relación que se puede comprobar.")}
-{P("Tono 3", "«Obviamente, cualquiera sabe que las plantas necesitan luz.» ¿Qué tono tiene?", ["Objetivo", "Subjetivo"], 1, {0: "«Obviamente» y «cualquiera sabe» sustituyen a la evidencia."}, "<strong>Subjetivo</strong>.")}"""
+{P("Tono 2", "«Los datos del experimento indican que la luz influyó en el color de las hojas». ¿Qué tono tiene?", ["Objetivo", "Subjetivo"], 0, {1: "Usa un verbo preciso y una relación comprobable."}, "<strong>Objetivo</strong>: verbo preciso (<em>indican</em>) y una relación que se puede comprobar.")}
+{P("Tono 3", "«Obviamente, cualquiera sabe que las plantas necesitan luz». ¿Qué tono tiene?", ["Objetivo", "Subjetivo"], 1, {0: "«Obviamente» y «cualquiera sabe» sustituyen a la evidencia."}, "<strong>Subjetivo</strong>.")}"""
 
     s6 = f"""<p>Revisar no es «pasarle el corrector». Cada herramienta encuentra un tipo distinto de problema:</p>
 {C.tabla("Herramientas digitales de revisión y para qué sirve cada una", ["Herramienta", "Encuentra…", "Ojo con…"],

@@ -101,7 +101,7 @@ def leccion():
 <div class="caja caja-tip"><span class="etiqueta et-verde">Actividad · en voz alta y en su cuaderno</span>
 <p>Escriba cómo ir desde mi casa hasta el hospital, con los puntos cardinales y los nombres de las calles. Léalo en voz alta mientras sigue la ruta con el dedo.</p></div>
 <details class="caja caja-tip"><summary><strong>Ya escribí mi ruta: ver un modelo</strong></summary>
-<p>«Salgo de mi casa y camino hacia el norte por la Avenida Sol hasta la Calle Pino. Doblo hacia el este por la Calle Pino y paso al lado del parque, que queda al sur. Cruzo la Avenida Luna. El hospital queda al norte de la Calle Pino, en la esquina con la Avenida Luna.»</p>
+<p>«Salgo de mi casa y camino hacia el norte por la Avenida Sol hasta la Calle Pino. Doblo hacia el este por la Calle Pino y paso al lado del parque, que queda al sur. Cruzo la Avenida Luna. El hospital queda al norte de la Calle Pino, en la esquina con la Avenida Luna».</p>
 <p>Hay otras rutas. Lo importante es usar los puntos cardinales para que otra persona pueda seguirla sin perderse.</p></details>"""
 
     secciones = [("s1", "¿Qué es un mapa?", s1), ("s2", "Los cuatro elementos", s2), ("s3", "Práctica: el barrio Las Flores", s3)]

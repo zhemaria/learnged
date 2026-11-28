@@ -62,15 +62,15 @@ def leccion():
 <h3>¿Qué se puede concluir?</h3>
 <p>Las preguntas más difíciles no piden un número, sino una conclusión: «¿Qué afirmación apoya la gráfica?». Una conclusión es válida solo si los datos la demuestran. Hay tres trampas frecuentes:</p>
 {C.tabla("Trampas en las conclusiones sobre gráficas", ["Trampa", "Ejemplo con la gráfica de la biblioteca"],
-         [["Habla de algo que la gráfica no mide", "«La gente lee más los sábados.» La gráfica cuenta visitas, no libros leídos."],
-          ["Inventa una causa", "«Hay más visitas el sábado porque la gente no trabaja.» Puede ser cierto, pero la gráfica no lo dice."],
-          ["Es una opinión", "«La biblioteca debería cerrar los viernes.» Es una recomendación, no un dato."]])}
+         [["Habla de algo que la gráfica no mide", "«La gente lee más los sábados». La gráfica cuenta visitas, no libros leídos."],
+          ["Inventa una causa", "«Hay más visitas el sábado porque la gente no trabaja». Puede ser cierto, pero la gráfica no lo dice."],
+          ["Es una opinión", "«La biblioteca debería cerrar los viernes». Es una recomendación, no un dato."]])}
 {C.caja("tip", "La prueba", "<p>Pregúntese: «¿puedo señalar en la gráfica el dato que lo demuestra?». Si puede, la conclusión es válida. Si tiene que suponer algo, no lo es.</p>")}
 <p>Todas estas se refieren a la gráfica de la biblioteca:</p>
-{P("¿Válida? 1", "«El sábado hubo el doble de visitas que el viernes.»", ["Válida", "No válida"], 0, {1: "Compare: 160 y 80."}, "160 es el doble de 80.")}
-{P("¿Válida? 2", "«La gente lee más libros los sábados.»", ["Válida", "No válida"], 1, {0: "¿La gráfica cuenta libros?"}, "La gráfica cuenta visitas, no libros leídos.")}
-{P("¿Válida? 3", "«Los viernes viene poca gente porque llueve.»", ["Válida", "No válida"], 1, {0: "¿La gráfica habla del clima?"}, "Inventa una causa: la gráfica no habla del clima.")}
-{P("¿Válida? 4", "«La biblioteca debería cerrar los viernes.»", ["Válida", "No válida"], 1, {0: "¿Es un dato o una recomendación?"}, "Es una opinión, no un dato.")}
+{P("¿Válida? 1", "«El sábado hubo el doble de visitas que el viernes».", ["Válida", "No válida"], 0, {1: "Compare: 160 y 80."}, "160 es el doble de 80.")}
+{P("¿Válida? 2", "«La gente lee más libros los sábados».", ["Válida", "No válida"], 1, {0: "¿La gráfica cuenta libros?"}, "La gráfica cuenta visitas, no libros leídos.")}
+{P("¿Válida? 3", "«Los viernes viene poca gente porque llueve».", ["Válida", "No válida"], 1, {0: "¿La gráfica habla del clima?"}, "Inventa una causa: la gráfica no habla del clima.")}
+{P("¿Válida? 4", "«La biblioteca debería cerrar los viernes».", ["Válida", "No válida"], 1, {0: "¿Es un dato o una recomendación?"}, "Es una opinión, no un dato.")}
 <p>Si tiene con quién practicar, busquen juntos una gráfica en una noticia o un folleto. Cada uno escribe una conclusión válida y otra que no lo sea; luego el otro adivina cuál es cuál.</p>"""
 
     secciones = [("s1", "Leer una gráfica y las gráficas de barras", s1), ("s2", "Gráficas de líneas y circulares", s2), ("s3", "Tablas y conclusiones", s3)]

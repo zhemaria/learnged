@@ -62,7 +62,7 @@ VBm = VB.replace("porque la", "<strong>porque</strong> la").replace("rápido y",
 
 def leccion():
     P = C.Practicas()
-    s1 = f"""<p>Lea esto: «Me levanté tarde. Perdí el autobús. Llegué tarde al trabajo. Mi jefe no se enojó.» Se entiende, pero suena entrecortado, como un telegrama. Ahora lea esto: «Como me levanté tarde, perdí el autobús y llegué tarde al trabajo, pero mi jefe no se enojó.» Es la misma información, unida con <strong>conectores</strong>. Unir ideas así es una destreza clave para la escritura del GED.</p>
+    s1 = f"""<p>Lea esto: «Me levanté tarde. Perdí el autobús. Llegué tarde al trabajo. Mi jefe no se enojó». Se entiende, pero suena entrecortado, como un telegrama. Ahora lea esto: «Como me levanté tarde, perdí el autobús y llegué tarde al trabajo, pero mi jefe no se enojó». Es la misma información, unida con <strong>conectores</strong>. Unir ideas así es una destreza clave para la escritura del GED.</p>
 <p>Una <strong>oración simple</strong> tiene un solo verbo conjugado. Puede ser corta o larga, pero expresa una sola acción o un solo estado:</p>
 <ul><li><em>Mi hermano trabaja.</em></li><li><em>Mi hermano trabaja todas las noches en un taller de la calle 26.</em></li>
 <li><em>Mañana voy a estudiar en la biblioteca.</em> (<em>Voy a estudiar</em> funciona como un solo verbo: solo <em>voy</em> está conjugado).</li></ul>

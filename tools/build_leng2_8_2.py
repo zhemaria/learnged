@@ -78,19 +78,19 @@ def leccion():
 <ul><li><strong>Verbos y frases de opinión:</strong> creo que, pienso que, me parece, en mi opinión, debería.</li><li><strong>Palabras que valoran:</strong> lo mejor, lo peor, maravilloso, terrible, increíble.</li>
 <li><strong>El tono de voz:</strong> más emoción, más fuerza en ciertas palabras.</li></ul>
 {C.caja("ojo", "Cuidado", "<p>Una noticia puede citar una opinión. «La señora Ruiz dijo que es lo mejor del barrio» es un hecho (es verdad que lo dijo), pero <strong>lo que ella dice</strong> es una opinión.</p>")}
-{P("¿Hecho u opinión? 1", "«El personal habla inglés y español.»", HO, 0, {1: "Se puede comprobar en la clínica."}, "<strong>Hecho.</strong>")}
-{P("¿Hecho u opinión? 2", "«Es lo mejor que le ha pasado a este barrio en muchos años.»", HO, 1, {0: "«Lo mejor» es una valoración."}, "<strong>Opinión</strong> de la señora Ruiz.")}
+{P("¿Hecho u opinión? 1", "«El personal habla inglés y español».", HO, 0, {1: "Se puede comprobar en la clínica."}, "<strong>Hecho.</strong>")}
+{P("¿Hecho u opinión? 2", "«Es lo mejor que le ha pasado a este barrio en muchos años».", HO, 1, {0: "«Lo mejor» es una valoración."}, "<strong>Opinión</strong> de la señora Ruiz.")}
 <h3>Causa y efecto</h3>
 <p>La <strong>causa</strong> es por qué pasa algo; el <strong>efecto</strong> es lo que pasa como resultado.</p>
 {C.tabla("Señales de causa y de efecto", ["Señales de causa", "Señales de efecto"], [["porque, ya que, debido a, a causa de, como…", "por eso, por lo tanto, como resultado, así que, en consecuencia"]], fila_th=False)}
 <p>En la noticia: «La clínica se construyó <strong>porque</strong> los vecinos tenían que viajar más de una hora». Causa: el viaje largo. Efecto: se construyó la clínica. Y otra: «<strong>Como resultado</strong>, muchas familias dejaban de ir a sus citas».</p>
-{C.caja("tip", "Prueba rápida", "<p>Una las dos partes con «por eso». «Los vecinos tenían que viajar mucho, por eso se construyó la clínica.» Lo que va antes de «por eso» es la causa.</p>")}
-{P("Causa y efecto", "«Debido a la lluvia, se suspendió el partido.» ¿Cuál es la causa?", ["La lluvia", "La suspensión del partido", "El partido"], 0, {1: "Eso es el efecto.", 2: "Busque la señal «debido a»."}, "«Debido a» marca la causa.")}
+{C.caja("tip", "Prueba rápida", "<p>Una las dos partes con «por eso». «Los vecinos tenían que viajar mucho, por eso se construyó la clínica». Lo que va antes de «por eso» es la causa.</p>")}
+{P("Causa y efecto", "«Debido a la lluvia, se suspendió el partido». ¿Cuál es la causa?", ["La lluvia", "La suspensión del partido", "El partido"], 0, {1: "Eso es el efecto.", 2: "Busque la señal «debido a»."}, "«Debido a» marca la causa.")}
 <h3>Audio 2: una entrevista</h3>
 {audio("Entrevista: «El huerto de la calle Quince»", ent_txt, "".join(f"<p><strong>{q}:</strong> {t}</p>" for q, t in ENTREVISTA), "Entrevista inventada para la lección.")}
 {P("Entrevista 1", "¿Cómo estaba el terreno hace tres años?", ["Ya tenía un huerto pequeño", "Lleno de basura", "Era un parque con juegos"], 1, {0: "Escuche la primera respuesta.", 2: "Escuche la primera respuesta."}, "«Estaba lleno de basura».")}
 {P("Entrevista 2", "Según Tomás, ¿por qué los vecinos se conocen mejor?", ["Porque hacen fiestas cada mes", "Porque pasan más tiempo afuera", "Porque tienen un grupo de mensajes"], 1, {0: "No lo dice.", 2: "No lo dice."}, "Causa: pasan más tiempo afuera.")}
-{P("Entrevista 3", "¿Cuál de estas frases de Tomás es una <strong>opinión</strong>?", ["«Todos los barrios deberían tener un huerto.»", "«Cada familia cuida su propia parcela.»", "«Hace tres años el terreno tenía basura.»"], 0, {1: "Es un dato.", 2: "Es un dato."}, "«Deberían» señala una opinión.")}"""
+{P("Entrevista 3", "¿Cuál de estas frases de Tomás es una <strong>opinión</strong>?", ["«Todos los barrios deberían tener un huerto».", "«Cada familia cuida su propia parcela».", "«Hace tres años el terreno tenía basura»."], 0, {1: "Es un dato.", 2: "Es un dato."}, "«Deberían» señala una opinión.")}"""
 
     s3 = f"""<p>Va a contar en unos tres minutos una experiencia suya: su primer trabajo en este país, un viaje, un logro, un día difícil que terminó bien. Use lo que aprendió de la narración (Lección 7.3): escenario, hechos en orden y detalles.</p>
 {C.tabla("Guion de «Cuento mi experiencia»", ["Parte", "Qué decir"],
@@ -122,8 +122,8 @@ def leccion():
         (NQ + "¿Hasta qué hora atiende la clínica?", ["Hasta las ocho de la noche", "Hasta las seis de la tarde", "Hasta la medianoche"], 0, {1: "Escuche otra vez.", 2: "Escuche otra vez."}, "<strong>Hasta las ocho de la noche.</strong>"),
         (NQ + "¿Cómo se decide el precio de las consultas?", ["Según los ingresos de cada familia", "Es el mismo precio para todos", "Es gratis solo los sábados"], 0, {1: "Depende de algo.", 2: "No lo dice."}, "Según los <strong>ingresos</strong>."),
         (NQ + "¿Por qué se construyó la clínica?", ["Porque los vecinos viajaban más de una hora para ver a un médico", "Porque la ciudad tenía dinero que le había sobrado ese año", "Porque la directora vive en el barrio Las Flores desde niña"], 0, {1: "No lo dice.", 2: "No lo dice."}, "Busque «porque» en la noticia."),
-        (NQ + "«Es lo mejor que le ha pasado a este barrio.» Esto es…", ["una opinión de la señora Ruiz", "un hecho comprobado por la clínica", "un dato de la directora"], 0, {1: "«Lo mejor» es una valoración.", 2: "Lo dijo una vecina."}, "<strong>Opinión.</strong>"),
-        ("«A causa del accidente, el tráfico se detuvo.» ¿Cuál es el <strong>efecto</strong>?", ["El tráfico se detuvo", "El accidente", "La causa del accidente"], 0, {1: "Esa es la causa.", 2: "No es un efecto."}, "El tráfico <strong>se detuvo</strong>."),
+        (NQ + "«Es lo mejor que le ha pasado a este barrio». Esto es…", ["una opinión de la señora Ruiz", "un hecho comprobado por la clínica", "un dato de la directora"], 0, {1: "«Lo mejor» es una valoración.", 2: "Lo dijo una vecina."}, "<strong>Opinión.</strong>"),
+        ("«A causa del accidente, el tráfico se detuvo». ¿Cuál es el <strong>efecto</strong>?", ["El tráfico se detuvo", "El accidente", "La causa del accidente"], 0, {1: "Esa es la causa.", 2: "No es un efecto."}, "El tráfico <strong>se detuvo</strong>."),
         ("¿Qué palabra señala un <strong>efecto</strong>?", ["por eso", "porque", "debido a"], 0, {1: "Señala la causa.", 2: "Señala la causa."}, "<strong>Por eso.</strong>"),
         ("¿Qué señal suele anunciar una opinión al escuchar?", ["«creo que»", "«el lunes»", "«ciento veinte»"], 0, {1: "Es un dato.", 2: "Es un dato."}, "<strong>Creo que.</strong>"),
         ("Antes de grabar una presentación, lo mejor es…", ["ensayarla en voz alta dos o tres veces", "leer el guion lo más rápido posible", "grabarla sin prepararla, para que sea natural"], 0, {1: "Se entiende peor.", 2: "Se desordena."}, "<strong>Ensayar.</strong>"),

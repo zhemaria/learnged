@@ -60,7 +60,7 @@ def leccion():
 <div class="texto-lectura"><p><strong>El primer día</strong></p>{"".join(f"<p>{p}</p>" for p in PRIMER)}</div>
 <p class="fuente">Texto escrito para esta lección.</p>
 {P("Modelo 1", "¿Dónde y cuándo pasa la historia?", ["En el salón 214, un martes de septiembre por la tarde", "En un autobús, un sábado de septiembre por la noche", "En una cafetería, un martes de septiembre por la mañana"], 0, {1: "El autobús aparece solo al final.", 2: "El muchacho trabaja en una cafetería, pero la historia no pasa allí."}, "Lo dice la primera oración: es el escenario.")}
-{P("Modelo 2", "¿Qué oración <strong>muestra</strong> que Rosa estaba nerviosa?", ["«Rosa se sentó en la última fila.»", "«Rosa sintió que el corazón le golpeaba las costillas.»", "«Hacía veinte años que no pisaba una escuela.»"], 1, {0: "Es un hecho, no muestra el sentimiento.", 2: "Explica su situación."}, "No dice «nerviosa», pero lo hace sentir.")}
+{P("Modelo 2", "¿Qué oración <strong>muestra</strong> que Rosa estaba nerviosa?", ["«Rosa se sentó en la última fila».", "«Rosa sintió que el corazón le golpeaba las costillas».", "«Hacía veinte años que no pisaba una escuela»."], 1, {0: "Es un hecho, no muestra el sentimiento.", 2: "Explica su situación."}, "No dice «nerviosa», pero lo hace sentir.")}
 {P("Modelo 3", "¿Qué hecho es el de mayor tensión?", ["Rosa se presenta delante de todos", "La maestra escribe su nombre", "Llegan dos señoras y se abrazan"], 0, {1: "Es un detalle.", 2: "Es un detalle."}, "Nadie se atreve, y Rosa habla.")}"""
 
     s2 = f"""<p>Una narración avanza en el tiempo. Los conectores de tiempo le dicen al lector cuándo pasa cada cosa:</p>
@@ -74,9 +74,9 @@ def leccion():
 <li>Las palabras del narrador van entre rayas; si empiezan con un verbo de decir, van en minúscula: <em>—Buenas tardes —dijo.</em></li>
 <li>Si el personaje sigue hablando, el punto va después de la segunda raya: <em>—Buenas tardes —dijo—. Me llamo Elena.</em></li></ol>
 {C.caja("tip", "Más allá de «dijo»", "<p>Para que el diálogo tenga vida, varíe los verbos: <em>preguntó, respondió, susurró, gritó, explicó, añadió</em>. Y cuide que cada personaje hable como él: el muchacho bromea, la maestra habla con calma.</p>")}
-{P("Raya 1", "«—Todavía no —respondí—. Llegué tarde del trabajo.»", ["Bien puntuado", "Mal puntuado"], 0, {1: "Raya pegada, verbo en minúscula y punto después de la segunda raya."}, "<strong>Bien puntuado.</strong>")}
-{P("Raya 2", "«\"Ven a comer\", dijo mi madre.»", ["Bien puntuado", "Mal puntuado"], 1, {0: "En una narración, el diálogo va con raya."}, "Se escribe: —Ven a comer —dijo mi madre.")}
-{P("Raya 3", "«—Ahora voy —Dije yo.»", ["Bien puntuado", "Mal puntuado"], 1, {0: "Mire el verbo de decir."}, "«dije» va en minúscula: —Ahora voy —dije yo.")}"""
+{P("Raya 1", "«—Todavía no —respondí—. Llegué tarde del trabajo».", ["Bien puntuado", "Mal puntuado"], 0, {1: "Raya pegada, verbo en minúscula y punto después de la segunda raya."}, "<strong>Bien puntuado.</strong>")}
+{P("Raya 2", "«\"Ven a comer\", dijo mi madre».", ["Bien puntuado", "Mal puntuado"], 1, {0: "En una narración, el diálogo va con raya."}, "Se escribe: —Ven a comer —dijo mi madre.")}
+{P("Raya 3", "«—Ahora voy —Dije yo».", ["Bien puntuado", "Mal puntuado"], 1, {0: "Mire el verbo de decir."}, "«dije» va en minúscula: —Ahora voy —dije yo.")}"""
 
     s3 = f"""<p>Los escritores siguen un proceso de revisión:</p>
 <ol class="proceso"><li>Escribir</li><li>Leer en voz alta</li><li>Recibir comentarios</li><li>Revisar</li></ol>
@@ -84,7 +84,7 @@ def leccion():
 <div class="dos-textos"><div class="texto-lectura"><p><strong>Borrador inicial</strong></p><p>Fui al mercado. Había mucha gente. Compré cosas. Una señora me habló. me dijo que los mangos estaban baratos. Volví a casa.</p></div>
 <div class="texto-lectura tb"><p><strong>Versión revisada</strong></p><p>El sábado por la mañana fui al mercado del barrio. Había tanta gente que casi no se podía caminar entre los puestos. Mientras escogía tomates, una señora mayor se acercó.</p><p>—Lleve mangos, señorita —me dijo—. Hoy están a dos por un dólar.</p><p>Le hice caso y compré seis. Al final, volví a casa cargada y contenta.</p></div></div>
 {C.tabla("Mejoras de la versión revisada", ["Qué mejoró", "Ejemplo"],
-         [["Escenario", "«El sábado por la mañana», «el mercado del barrio»"], ["Detalles", "«tanta gente que casi no se podía caminar»; «tomates» en lugar de «cosas»"], ["Diálogo con raya", "«—Lleve mangos, señorita —me dijo—.»"],
+         [["Escenario", "«El sábado por la mañana», «el mercado del barrio»"], ["Detalles", "«tanta gente que casi no se podía caminar»; «tomates» en lugar de «cosas»"], ["Diálogo con raya", "«—Lleve mangos, señorita —me dijo—»."],
           ["Conectores de tiempo", "«mientras», «al final»"], ["Corrección", "La mayúscula olvidada en «me dijo» ya no aparece"]])}
 <h3>Leer y comentar</h3>
 <p>Un buen comentario ayuda al escritor a mejorar sin desanimarlo. Debe ser <strong>amable, concreto y útil</strong>. Use estas frases:</p>
@@ -131,7 +131,7 @@ seguro=false;b.value=a.value;b.dispatchEvent(new Event("input"));av.textContent=
         ("¿Cuál está <strong>bien puntuado</strong>?", ["—Ya voy —dijo Ana—. Espérame un minuto.", "—Ya voy —dijo Ana. —Espérame un minuto.", "— Ya voy, dijo Ana, espérame un minuto."], 0, {1: "Falta la segunda raya antes del punto.", 2: "La raya va pegada y el narrador entre rayas."}, "El punto va después de la segunda raya."),
         ("En un diálogo, cada vez que habla un personaje distinto…", ["se empieza una línea nueva con raya", "se sigue escribiendo en la misma línea", "se usan comillas inglesas o latinas"], 0, {1: "No se sabría quién habla.", 2: "En la narración se usa raya."}, "Línea nueva con <strong>raya</strong>."),
         ("¿Cuál es el orden del proceso de revisión?", ["Escribir, leer en voz alta, recibir comentarios, revisar", "Revisar, escribir, recibir comentarios, publicar", "Recibir comentarios, escribir, publicar, leer"], 0, {1: "No se revisa antes de escribir.", 2: "Primero hay que escribir."}, "Escribir → leer → comentar → revisar."),
-        ("Borrador: «Comimos cosas.» Revisado: «Comimos tamales de pollo y arroz con frijoles.» ¿Qué mejoró?", ["Los detalles concretos", "La puntuación del diálogo", "El escenario de la historia"], 0, {1: "No hay diálogo.", 2: "No dice dónde ni cuándo."}, "Los <strong>detalles concretos</strong>."),
+        ("Borrador: «Comimos cosas». Revisado: «Comimos tamales de pollo y arroz con frijoles». ¿Qué mejoró?", ["Los detalles concretos", "La puntuación del diálogo", "El escenario de la historia"], 0, {1: "No hay diálogo.", 2: "No dice dónde ni cuándo."}, "Los <strong>detalles concretos</strong>."),
         ("Un buen comentario debe ser…", ["amable, concreto y útil", "corto, general y rápido", "largo, duro y detallado"], 0, {1: "General no ayuda.", 2: "Duro desanima."}, "<strong>Amable, concreto y útil.</strong>"),
     ]
     filas = [

@@ -53,12 +53,12 @@ def leccion():
 <p>🗣️ <strong>María:</strong> Porque trabajo de día y solo tengo dos noches por semana para estudiar.</p>
 <p>👂 <strong>Carlos:</strong> Entonces, lo que dices es que tu horario te limita. Quiero añadir que a mí me pasa igual con el segundo turno.</p></div>
 <p>Carlos primero muestra que escuchó («estoy de acuerdo», «entonces, lo que dices es…») y después añade lo suyo. Eso es escucha activa.</p>
-{P("Compruebe", "«Si entendí bien, usted prefiere estudiar de noche.» ¿Qué hace esta frase?", FUN, 3, {0: "No dice si está de acuerdo.", 1: "No añade nada nuevo.", 2: "No pregunta: repite con otras palabras."}, "<strong>Parafrasea</strong>: repite con sus palabras para confirmar.")}"""
+{P("Compruebe", "«Si entendí bien, usted prefiere estudiar de noche». ¿Qué hace esta frase?", FUN, 3, {0: "No dice si está de acuerdo.", 1: "No añade nada nuevo.", 2: "No pregunta: repite con otras palabras."}, "<strong>Parafrasea</strong>: repite con sus palabras para confirmar.")}"""
 
     s3 = f"""{C.tabla("Tres canales", ["Canal", "Qué es"],
          [["🔤 Verbal", "Las palabras que decimos."], ["🙋 No verbal", "Los gestos, la postura, la mirada y la cara."], ["🎤 Paraverbal", "El tono, el volumen, la velocidad y las pausas de la voz."]])}
 {C.tabla("Gestos que muestran escucha", ["Gesto", "Lo que dice"],
-         [["👀 Mirar a los ojos", "«Le presto atención.»"], ["🙆 Asentir con la cabeza", "«Le sigo, entiendo.»"], ["🪑 Postura abierta", "«Estoy disponible.»"], ["😊 Cara amable", "«Lo que dice me interesa.»"]])}
+         [["👀 Mirar a los ojos", "«Le presto atención»."], ["🙆 Asentir con la cabeza", "«Le sigo, entiendo»."], ["🪑 Postura abierta", "«Estoy disponible»."], ["😊 Cara amable", "«Lo que dice me interesa»."]])}
 {C.caja("tip", "Idea clave", "<p>Si las palabras dicen una cosa y el cuerpo otra, la gente suele creerle más al cuerpo. Brazos cruzados o mirada perdida dicen «no me interesa», aunque la boca diga «sí, le escucho».</p>")}
 {C.tabla("La escucha en la vida diaria", ["Situación", "Clave"],
          [["🩺 Cita médica", "Lleve sus preguntas escritas. Al final, repita con sus palabras lo que entendió: «Entonces, tomo la medicina dos veces al día con comida, ¿verdad?»."],

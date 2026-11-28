@@ -29,13 +29,13 @@ POSTURA_Q = [(["La ciudad debería poner más paradas de autobús en el barrio."
              (["Todos los adultos deberían aprender primeros auxilios.", "Los primeros auxilios se enseñan en algunos cursos.", "La Cruz Roja es una organización internacional."], "Es una afirmación que se puede defender con razones."),
              (["La biblioteca debería abrir los domingos.", "La biblioteca está en la calle principal.", "No sé si la biblioteca debería abrir más días."], "Las dudas no son una postura.")]
 AS = ["Con apoyo", "Sin apoyo"]
-RAZ = [("«Es obvio que los perros son mejores mascotas que los gatos.»", 1, "«Es obvio» no prueba nada."), ("«Los perros ayudan a hacer ejercicio, porque hay que sacarlos a caminar todos los días.»", 0, "Da un hecho comprobable."),
-       ("«Las bicicletas son el mejor transporte del mundo y punto.»", 1, "«Y punto» cierra sin explicar."), ("«La bicicleta ahorra dinero: no necesita gasolina, seguro ni estacionamiento.»", 0, "Enumera hechos concretos."),
-       ("«Todo el mundo sabe que el café es malo.»", 1, "«Todo el mundo sabe» es una señal vacía."), ("«Beber agua en lugar de refrescos reduce el azúcar que consumimos, porque los refrescos llevan mucho azúcar añadido.»", 0, "Explica con un hecho."),
-       ("«Las clases en línea son malísimas.»", 1, "Solo repite la opinión con más fuerza."), ("«Las clases en línea permiten estudiar a quienes trabajan, ya que pueden conectarse por la noche.»", 0, "Da una razón comprobable."),
-       ("«Los médicos recomiendan que los adultos duerman al menos siete horas para que el cuerpo se recupere.»", 0, "Cita lo que dicen los expertos."), ("«Dormir es lo más importante, sin ninguna duda.»", 1, "«Sin ninguna duda» no es un apoyo."),
-       ("«Un huerto en casa ahorra dinero: un sobre de semillas suele costar menos que los tomates que se compran en un mes.»", 0, "Compara precios."), ("«Los huertos son bonitos y a todos les encantan.»", 1, "«A todos les encantan» no se puede comprobar."),
-       ("«Leer el periódico nos mantiene informados sobre las decisiones del gobierno local.»", 0, "Explica qué se gana."), ("«Cualquier persona inteligente estaría de acuerdo conmigo.»", 1, "Ataca a quien no piensa igual, pero no da razones.")]
+RAZ = [("«Es obvio que los perros son mejores mascotas que los gatos».", 1, "«Es obvio» no prueba nada."), ("«Los perros ayudan a hacer ejercicio, porque hay que sacarlos a caminar todos los días».", 0, "Da un hecho comprobable."),
+       ("«Las bicicletas son el mejor transporte del mundo y punto».", 1, "«Y punto» cierra sin explicar."), ("«La bicicleta ahorra dinero: no necesita gasolina, seguro ni estacionamiento».", 0, "Enumera hechos concretos."),
+       ("«Todo el mundo sabe que el café es malo».", 1, "«Todo el mundo sabe» es una señal vacía."), ("«Beber agua en lugar de refrescos reduce el azúcar que consumimos, porque los refrescos llevan mucho azúcar añadido».", 0, "Explica con un hecho."),
+       ("«Las clases en línea son malísimas».", 1, "Solo repite la opinión con más fuerza."), ("«Las clases en línea permiten estudiar a quienes trabajan, ya que pueden conectarse por la noche».", 0, "Da una razón comprobable."),
+       ("«Los médicos recomiendan que los adultos duerman al menos siete horas para que el cuerpo se recupere».", 0, "Cita lo que dicen los expertos."), ("«Dormir es lo más importante, sin ninguna duda».", 1, "«Sin ninguna duda» no es un apoyo."),
+       ("«Un huerto en casa ahorra dinero: un sobre de semillas suele costar menos que los tomates que se compran en un mes».", 0, "Compara precios."), ("«Los huertos son bonitos y a todos les encantan».", 1, "«A todos les encantan» no se puede comprobar."),
+       ("«Leer el periódico nos mantiene informados sobre las decisiones del gobierno local».", 0, "Explica qué se gana."), ("«Cualquier persona inteligente estaría de acuerdo conmigo».", 1, "Ataca a quien no piensa igual, pero no da razones.")]
 CON = [("Prefiero cocinar en casa ___ es más barato y más sano.", ["porque", "sin embargo", "en conclusión"], "Explica la causa."), ("El parque es grande. ___, tiene canchas de fútbol y de básquetbol.", ["Además", "Por lo tanto", "Aunque"], "Añade información."),
        ("La tienda cerró temprano; ___, no pude comprar la leche.", ["por eso", "además", "en primer lugar"], "Muestra la consecuencia."), ("Es cierto que el curso es difícil; ___, vale la pena.", ["sin embargo", "por lo tanto", "también"], "Responde a una objeción."),
        ("___, el transporte público mejora la vida de toda la ciudad.", ["En conclusión", "Porque", "Por ejemplo"], "Cierra el texto."), ("___, hacer ejercicio mejora la salud. En segundo lugar, reduce el estrés.", ["En primer lugar", "Sin embargo", "Por lo tanto"], "Ordena la primera razón."),
@@ -94,15 +94,15 @@ def leccion():
           ["Caminar es muy, muy saludable.", "Caminar es saludable: los CDC recomiendan a los adultos unos 150 minutos de actividad moderada a la semana, como caminar rápido."]], fila_th=False)}
 <p class="fuente">Dato de los CDC (Centros para el Control y la Prevención de Enfermedades de los EE. UU.), recomendaciones de actividad física para adultos. Consultado el 28 de noviembre de 2026.</p>
 {C.caja("ojo", "Cuidado con las señales vacías", "<p>«Todo el mundo sabe», «es obvio», «y punto», «sin duda» no prueban nada. Pregúntese siempre: <strong>«¿Y cómo lo sé?»</strong>. La respuesta a esa pregunta es el apoyo.</p>")}
-{P("¿Con apoyo? 1", "«Los parques mejoran la salud: dan un lugar gratuito para caminar y hacer ejercicio.»", AS, 0, {1: "Da un hecho que se puede comprobar."}, "<strong>Con apoyo.</strong>")}
-{P("¿Con apoyo? 2", "«Todo el mundo sabe que la comida rápida es mala.»", AS, 1, {0: "«Todo el mundo sabe» no prueba nada."}, "<strong>Sin apoyo</strong>: señal vacía.")}
+{P("¿Con apoyo? 1", "«Los parques mejoran la salud: dan un lugar gratuito para caminar y hacer ejercicio».", AS, 0, {1: "Da un hecho que se puede comprobar."}, "<strong>Con apoyo.</strong>")}
+{P("¿Con apoyo? 2", "«Todo el mundo sabe que la comida rápida es mala».", AS, 1, {0: "«Todo el mundo sabe» no prueba nada."}, "<strong>Sin apoyo</strong>: señal vacía.")}
 <h3>Conectores</h3>
 {C.tabla("Conectores para el texto de opinión", ["Para…", "Conectores"],
          [["Dar la postura", "creo que, en mi opinión, considero que, pienso que"], ["Explicar la causa", "porque, ya que, puesto que"], ["Ordenar y añadir razones", "en primer lugar, en segundo lugar, además, también, por otra parte"],
           ["Mostrar la consecuencia", "por lo tanto, por eso, así que"], ["Reconocer una objeción", "es cierto que…; sin embargo, aunque"], ["Concluir", "en conclusión, en resumen, por todo esto"]])}
 {C.caja("tip", "Puntuación", "<p>Los conectores como <em>además, sin embargo, por lo tanto, en conclusión</em> llevan coma detrás cuando empiezan la oración: «Además, …». Lo vio en la Lección 3.1.</p>")}
-{P("Conector 1", "«El alquiler sube cada año. ___, muchas familias se mudan a las afueras.»", ["Por lo tanto", "Además", "En primer lugar"], 0, {1: "No añade: muestra un resultado.", 2: "No ordena razones."}, "Muestra una consecuencia.")}
-{P("Conector 2", "«Es cierto que la ciudad es ruidosa; ___, ofrece más trabajo.»", ["por eso", "sin embargo", "también"], 1, {0: "No es una consecuencia.", 2: "No suma: contrasta."}, "Responde a la objeción.")}"""
+{P("Conector 1", "«El alquiler sube cada año. ___, muchas familias se mudan a las afueras».", ["Por lo tanto", "Además", "En primer lugar"], 0, {1: "No añade: muestra un resultado.", 2: "No ordena razones."}, "Muestra una consecuencia.")}
+{P("Conector 2", "«Es cierto que la ciudad es ruidosa; ___, ofrece más trabajo».", ["por eso", "sin embargo", "también"], 1, {0: "No es una consecuencia.", 2: "No suma: contrasta."}, "Responde a la objeción.")}"""
 
     s3 = f"""<p>Este segundo texto no tiene marcas. Léalo y responda.</p>
 {LE.escuchar(" ".join(RECICLAR), "Escuchar el texto")}
@@ -137,8 +137,8 @@ def leccion():
         ("¿Dónde conviene poner la postura?", ["Al principio del texto", "En medio de las razones", "Solo en la conclusión"], 0, {1: "El lector se pierde.", 2: "La conclusión la repite."}, "Al <strong>principio</strong>."),
         ("¿Cuál es una <strong>razón con apoyo</strong>?", ["Las vacunas protegen: gracias a ellas se erradicó la viruela.", "Las vacunas son buenas, eso lo sabe todo el mundo.", "Las vacunas son lo mejor, sin ninguna duda."], 0, {1: "Señal vacía.", 2: "Señal vacía."}, "Da un <strong>hecho</strong>."),
         ("La pregunta que le ayuda a encontrar el apoyo de una razón es…", ["¿Y cómo lo sé?", "¿Me gusta esta idea?", "¿Es corta la oración?"], 0, {1: "El gusto no es apoyo.", 2: "El largo no importa."}, "<strong>¿Y cómo lo sé?</strong>"),
-        ("«Llovió toda la semana; ___, el partido se suspendió.»", ["por lo tanto", "además", "en primer lugar"], 0, {1: "No suma.", 2: "No ordena."}, "Consecuencia."),
-        ("«El curso es gratuito. ___, se puede tomar en línea.»", ["Además", "Sin embargo", "En conclusión"], 0, {1: "No hay contraste.", 2: "No es el cierre."}, "Añade."),
+        ("«Llovió toda la semana; ___, el partido se suspendió».", ["por lo tanto", "además", "en primer lugar"], 0, {1: "No suma.", 2: "No ordena."}, "Consecuencia."),
+        ("«El curso es gratuito. ___, se puede tomar en línea».", ["Además", "Sin embargo", "En conclusión"], 0, {1: "No hay contraste.", 2: "No es el cierre."}, "Añade."),
         ("¿Qué conector sirve para responder a una objeción?", ["sin embargo", "además", "por ejemplo"], 0, {1: "Suma.", 2: "Da ejemplos."}, "<strong>Sin embargo.</strong>"),
         ("¿Cuál es la mejor <strong>conclusión</strong> para un texto que defiende los huertos comunitarios?", ["En resumen, un huerto comunitario da comida fresca y une a los vecinos.", "Las zanahorias del huerto tardan un par de meses en crecer.", "Mi vecina, que vive en el tercer piso, tiene un perro que ladra mucho."], 0, {1: "Es un detalle.", 2: "No tiene relación."}, "Retoma la postura."),
         ("Antes de entregar un texto de opinión, conviene…", ["leerlo en voz alta y revisar la lista", "hacerlo más largo con frases repetidas", "quitar todos los conectores"], 0, {1: "Repetir no ayuda.", 2: "Los conectores ayudan."}, "<strong>Leerlo y revisarlo.</strong>"),

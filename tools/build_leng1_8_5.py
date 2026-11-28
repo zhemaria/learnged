@@ -21,7 +21,7 @@ HORAS = [("Enero", 8), ("Febrero", 12), ("Marzo", 15), ("Abril", 18), ("Mayo", 2
 # Preguntas tipo GED sobre el modelo: (pregunta, correcta, distractores, explicación)
 GED = [("¿Cuál es la idea principal del proyecto de Ana?", "Nunca es tarde para volver a estudiar y cumplir metas.", ["Ana trabajó quince años en una panadería.", "Pilsen es un barrio de Chicago."], "Las demás son detalles; la idea que une todo es que nunca es tarde."),
        ("¿Por qué dejó Ana la escuela?", "Para ayudar a su familia.", ["Porque no le gustaba estudiar.", "Porque emigró a Chicago."], "Lo dice el primer párrafo: «tuve que dejar los estudios para ayudar a mi familia»."),
-       ("¿Qué le dio a Ana el valor para regresar a estudiar?", "Ver avanzar a sus hijos.", ["Perder su trabajo.", "Un consejo de su iglesia."], "«Verlos avanzar me dio el valor para regresar yo también a las aulas.»"),
+       ("¿Qué le dio a Ana el valor para regresar a estudiar?", "Ver avanzar a sus hijos.", ["Perder su trabajo.", "Un consejo de su iglesia."], "«Verlos avanzar me dio el valor para regresar yo también a las aulas»."),
        ("Según la gráfica, ¿cuántas horas estudió Ana por semana en marzo?", "15", ["12", "18"], "La barra de marzo llega a 15."),
        ("¿Qué muestra la gráfica en conjunto?", "Ana estudia cada mes más horas por semana.", ["Ana estudia cada mes menos horas.", "Ana estudia siempre las mismas horas."], "Las barras suben de 8 a 22 horas."),
        ("¿Cuál es la meta de Ana a largo plazo?", "Dar charlas a otras mujeres hispanas.", ["Aprobar el GED en dos años.", "Trabajar en una panadería."], "Aprobar el GED es su meta a mediano plazo; las charlas son a largo plazo."),
@@ -96,9 +96,9 @@ def leccion():
 <div class="texto-lectura"><p><strong>Mi historia, mis metas</strong> · por Ana Rodríguez (personaje de ejemplo)</p>{"".join(f"<p>{p}</p>" for p in ANA_HIST + ANA_METAS)}</div>
 {barras("Mis horas de estudio por semana", "Mes", "Horas por semana", HORAS)}
 <p class="nota-fina">Datos de ejemplo: registro personal de Ana (de enero a mayo).</p>
-<div class="texto-lectura"><p><strong>🚀 Apertura:</strong> «Buenas tardes. Soy Ana Rodríguez y hoy quiero contarles mi historia: de dónde vengo, dónde estoy y a dónde voy.»</p>
+<div class="texto-lectura"><p><strong>🚀 Apertura:</strong> «Buenas tardes. Soy Ana Rodríguez y hoy quiero contarles mi historia: de dónde vengo, dónde estoy y a dónde voy».</p>
 <p><strong>💡 Desarrollo:</strong> mi historia en Puebla; los quince años de panadería; el regreso a las aulas con el ejemplo de mis hijos. Aquí muestra la gráfica.</p>
-<p><strong>🎯 Cierre:</strong> «Vengo de lejos, estoy avanzando y voy a ser asistente médica. Si yo puedo, ustedes también pueden. Muchas gracias.»</p></div>
+<p><strong>🎯 Cierre:</strong> «Vengo de lejos, estoy avanzando y voy a ser asistente médica. Si yo puedo, ustedes también pueden. Muchas gracias».</p></div>
 <h3>Preguntas tipo GED sobre el modelo</h3>
 <p>El examen GED hace preguntas sobre textos y gráficas. Estas siguen ese formato, a nivel básico.</p>
 {"".join(P(f"Pregunta {i + 1}", q, [ok] + d, 0, {1: "Vuelva al texto: no es lo que dice.", 2: "Vuelva al texto: no es lo que dice."}, f"<strong>{ok}</strong> {e}") for i, (q, ok, d, e) in enumerate(GED[:5]))}

@@ -41,7 +41,7 @@ QUE_ES = [("Va arriba de todo, en letra grande, y dice el tema del texto complet
           ("Varios elementos uno debajo del otro, con puntos o números.", 4), ("Un cuadro de color, aparte del texto, con un dato curioso.", 5),
           ("Datos organizados en filas y columnas.", 6), ("Una lista de palabras difíciles con su significado, al final del texto.", 7),
           ("En una receta, los ingredientes escritos uno debajo del otro.", 4), ("«¿Sabía que…?», en un cuadro aparte con fondo amarillo.", 5),
-          ("El horario de los autobuses con las horas de salida y de llegada de cada parada.", 6), ("«Figura 2. El corazón tiene cuatro cavidades.»", 3)]
+          ("El horario de los autobuses con las horas de salida y de llegada de cada parada.", 6), ("«Figura 2. El corazón tiene cuatro cavidades».", 3)]
 FUENTE = ('<p class="fuente">Fuente del dato del agua: Ready.gov, de la Agencia Federal para el Manejo de Emergencias (FEMA), «Build a Kit»: un galón de agua por persona y por día, para beber y para la higiene. '
           'Consultado el 28 de noviembre de 2026. La tabla multiplica ese dato por tres días.</p>')
 

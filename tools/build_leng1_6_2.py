@@ -17,8 +17,8 @@ CUAL = [("Está arriba de todo, en letra grande, y anuncia el tema del artículo
         ("«1. Cómo se forman los volcanes», en negrita, en medio del artículo.", 1), ("«Qué comer para cuidar los dientes», en negrita antes de un párrafo.", 1),
         ("Son palabras cortas dentro de la imagen, con una flecha que señala una parte.", 2), ("Dentro del dibujo de un diente, la palabra «esmalte» con una línea que señala la capa de afuera.", 2),
         ("En el dibujo de un volcán, la palabra «cráter» escrita en la punta.", 2), ("En un diagrama del corazón, las palabras «aurícula» y «ventrículo» junto a cada parte.", 2),
-        ("Está debajo de la foto y explica qué se ve, dónde y cuándo.", 3), ("«Figura 2: El volcán de Fuego, en Guatemala, durante la erupción de 2018.» Debajo de una foto.", 3),
-        ("«Una dentista revisa a un niño en la clínica del barrio.» En letra pequeña debajo de la imagen.", 3), ("«Voluntarios plantan árboles en el parque el 22 de abril.» En cursiva, debajo de la foto.", 3)]
+        ("Está debajo de la foto y explica qué se ve, dónde y cuándo.", 3), ("«Figura 2: El volcán de Fuego, en Guatemala, durante la erupción de 2018». Debajo de una foto.", 3),
+        ("«Una dentista revisa a un niño en la clínica del barrio». En letra pequeña debajo de la imagen.", 3), ("«Voluntarios plantan árboles en el parque el 22 de abril». En cursiva, debajo de la foto.", 3)]
 # Artículos de práctica: (título, subtítulo, secciones, emojis, descripción, rótulos, pie)
 ARTS = [("Los árboles de la ciudad", "Por qué refrescan las calles en verano", ["La sombra", "El agua de las hojas"], "🌳 🏘️ 🌳", "Una calle con árboles.", ["sombra", "hojas", "raíces"],
          "Figura 1: Una calle con árboles puede estar varios grados más fresca que una calle sin ellos."),
@@ -86,7 +86,7 @@ def leccion():
         ("¿Dónde está el título?", ["Arriba, en letra grande", "Debajo de la foto", "Dentro de la imagen"], 0, {1: "Ese es el pie de foto.", 2: "Ese es el rótulo."}, "<strong>Arriba, en letra grande.</strong>"),
         ("¿Qué hace un subtítulo de sección?", ["Dice de qué trata esa parte", "Explica la foto", "Nombra una parte del dibujo"], 0, {1: "Eso hace el pie de foto.", 2: "Eso hace el rótulo."}, "Dice de qué trata <strong>esa parte</strong>."),
         ("La palabra «cráter» en la punta del dibujo de un volcán es…", PISTAS, 2, {0: "No anuncia el tema.", 1: "No divide el artículo.", 3: "No está debajo de la imagen."}, "Un <strong>rótulo</strong>."),
-        ("«Figura 1: Vecinos limpian el parque el sábado.» Debajo de una foto. Es…", PISTAS, 3, {0: "No está arriba.", 1: "No divide el artículo.", 2: "No está dentro de la imagen."}, "El <strong>pie de foto</strong>."),
+        ("«Figura 1: Vecinos limpian el parque el sábado». Debajo de una foto. Es…", PISTAS, 3, {0: "No está arriba.", 1: "No divide el artículo.", 2: "No está dentro de la imagen."}, "El <strong>pie de foto</strong>."),
         ("Si una pregunta dice «según la figura», ¿qué conviene leer?", ["El pie de foto y los rótulos", "Solo el título"], 0, {}, "El <strong>pie de foto y los rótulos</strong>."),
         ("En un mapa, ¿qué es la leyenda?", ["El cuadro que explica los símbolos", "El título del mapa"], 0, {}, "El cuadro que <strong>explica los símbolos</strong>."),
         ("¿Qué se lee primero en un artículo informativo?", ["Las pistas visuales", "El último párrafo"], 0, {}, "Las <strong>pistas visuales</strong>: son el mapa del artículo."),

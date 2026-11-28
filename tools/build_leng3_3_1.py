@@ -135,7 +135,7 @@ def leccion():
    {0: "Es un detalle que apoya la idea.", 2: "Es un detalle: una fecha."}, "Las enfermedades y la fecha son detalles que apoyan esa idea.")}
 {P("Agua 4", "¿Para qué sirve el párrafo 5 dentro del texto?", ["Explica cómo funcionan por dentro las plantas de purificación", "Muestra que el problema del agua todavía no está resuelto del todo", "Cuenta la historia de las primeras tuberías de la ciudad"], 1,
    {0: "Eso está en el párrafo 4.", 2: "Habla de las tuberías de hoy, no de su historia."}, "Con «Sin embargo, el trabajo no ha terminado» el autor añade la última parte del tema central.")}
-{P("Agua 5", "«La planta junto a Navy Pier es la más grande del mundo.» ¿Qué es esta información en el texto?", ["El tema central del texto", "La idea principal del párrafo 1", "Un detalle de apoyo del párrafo 4"], 2,
+{P("Agua 5", "«La planta junto a Navy Pier es la más grande del mundo». ¿Qué es esta información en el texto?", ["El tema central del texto", "La idea principal del párrafo 1", "Un detalle de apoyo del párrafo 4"], 2,
    {0: "Es demasiado concreta para todo el texto.", 1: "Está en el párrafo 4."}, "Apoya la idea de que hoy el sistema es más grande y seguro.")}"""
 
     s5 = f"""<p>Un <strong>resumen objetivo</strong> cuenta lo esencial de un texto como lo contaría un testigo imparcial. Tiene cinco reglas:</p>

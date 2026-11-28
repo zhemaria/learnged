@@ -81,7 +81,7 @@ def leccion():
         ("En la hamburguesa, el pan de arriba es…", PARTES, 0, {1: "Eso es el relleno.", 2: "Eso es el pan de abajo."}, "La <strong>oración principal</strong>."),
         ("¿Qué hacen las oraciones de apoyo?", ["Dan detalles, ejemplos o explicaciones", "Anuncian el tema", "Cierran el párrafo"], 0, {1: "Eso es la principal.", 2: "Eso es el cierre."}, "Dan <strong>detalles</strong>."),
         ("¿Cuántas oraciones conviene escribir en este nivel?", ["De 4 a 6", "Una", "Más de 15"], 0, {1: "Una sola no es párrafo.", 2: "Demasiadas para empezar."}, "<strong>De 4 a 6.</strong>"),
-        ("<em>«Sin duda, es el mejor día de la semana.»</em> Al final de un párrafo, es…", PARTES, 2, {0: "No anuncia: cierra.", 1: "No da un detalle."}, "La <strong>oración de cierre</strong>."),
+        ("<em>«Sin duda, es el mejor día de la semana».</em> Al final de un párrafo, es…", PARTES, 2, {0: "No anuncia: cierra.", 1: "No da un detalle."}, "La <strong>oración de cierre</strong>."),
         ("¿Cuál es la oración más general de un párrafo?", ["La principal", "Una de apoyo"], 0, {}, "La <strong>principal</strong>."),
         ("<em>Mi abuela es la persona que más admiro. Crio a seis hijos ella sola. Las tortugas viven muchos años.</em> ¿Qué oración sobra?", ["Las tortugas viven muchos años.", "Crio a seis hijos ella sola.", "Mi abuela es la persona que más admiro."], 0,
          {1: "Esta apoya la idea.", 2: "Esta es la principal."}, "<strong>Las tortugas…</strong> no habla de la abuela."),

@@ -93,7 +93,7 @@ def leccion():
 <li><strong>Junte los significados</strong> en una idea: «descripción del agua».</li>
 <li><strong>Compruebe con el contexto:</strong> «La hidrografía de México incluye ríos, lagos y lagunas». Sí: es la descripción de las aguas de un lugar.</li></ol>
 {C.caja("ojo", "Una pista, no una prueba", "<p>Las raíces le dan una idea, pero el significado exacto lo confirma el contexto o el diccionario. Por ejemplo, <em>economía</em> tiene <em>eco</em> (casa), pero hoy no significa «reglas de la casa», sino el manejo del dinero y los recursos.</p>")}
-{P("Descomponer", "«La <em>hidrografía</em> de la región incluye tres ríos y un lago.» ¿Qué es la hidrografía?", ["El estudio del calor de una región", "La descripción de las aguas de un lugar", "El mapa de las montañas de la región"], 1, {0: "El calor sería <em>termo</em>.", 2: "Ríos y lagos no son montañas."}, "<em>hidro</em> (agua) + <em>grafía</em> (descripción), y el contexto lo confirma.")}"""
+{P("Descomponer", "«La <em>hidrografía</em> de la región incluye tres ríos y un lago». ¿Qué es la hidrografía?", ["El estudio del calor de una región", "La descripción de las aguas de un lugar", "El mapa de las montañas de la región"], 1, {0: "El calor sería <em>termo</em>.", 2: "Ríos y lagos no son montañas."}, "<em>hidro</em> (agua) + <em>grafía</em> (descripción), y el contexto lo confirma.")}"""
 
     s5 = f"""<p>Una buena definición tiene dos partes: la <strong>categoría</strong> a la que pertenece la palabra y el <strong>rasgo</strong> que la distingue de las demás de esa categoría.</p>
 {C.tabla("Definiciones con categoría y rasgo", ["Palabra", "Categoría", "Rasgo que la distingue"],

@@ -30,7 +30,7 @@ MODELO = [
 
 def leccion():
     P = C.Practicas()
-    s1 = f"""<p>«La planta come luz.» «La planta hace la fotosíntesis: usa la energía de la luz para fabricar su alimento.» Las dos oraciones hablan de lo mismo, pero la segunda es la de alguien que sabe del tema. La diferencia está en las <strong>palabras precisas</strong> y en la <strong>explicación</strong>. En esta lección va a escribir como escriben los textos de ciencias y de estudios sociales del GED y, de paso, va a entender por qué las tres macetas del experimento de la Lección 6.3 crecieron como crecieron.</p>
+    s1 = f"""<p>«La planta come luz». «La planta hace la fotosíntesis: usa la energía de la luz para fabricar su alimento». Las dos oraciones hablan de lo mismo, pero la segunda es la de alguien que sabe del tema. La diferencia está en las <strong>palabras precisas</strong> y en la <strong>explicación</strong>. En esta lección va a escribir como escriben los textos de ciencias y de estudios sociales del GED y, de paso, va a entender por qué las tres macetas del experimento de la Lección 6.3 crecieron como crecieron.</p>
 <p>Un <strong>texto informativo</strong> (o explicativo) enseña algo al lector: qué es, cómo funciona, por qué ocurre. No intenta convencer, como el argumentado de la Lección 7.1.</p>
 {C.tabla("Diferencias entre el texto argumentado y el informativo", ["", "Texto argumentado", "Texto informativo"],
          [["Propósito", "Convencer.", "Explicar."], ["Idea central", "Una tesis: lo que el autor defiende.", "El tema y lo que se va a explicar de él."],
@@ -50,7 +50,7 @@ def leccion():
    {0: "Eso es el párrafo 4.", 2: "Eso es el párrafo 3."}, "Cloroplastos, clorofila y el <strong>color verde</strong>.")}
 {P("Modelo 2", "¿Por qué puede germinar un frijol en la oscuridad?", ["Porque hace la fotosíntesis sin necesitar la luz", "Porque la oscuridad le da más clorofila a la planta", "Porque usa el alimento guardado en sus cotiledones"], 2,
    {0: "La fotosíntesis necesita luz.", 1: "Es al revés: sin luz no hay clorofila."}, "Párrafo 3: mientras dura la <strong>reserva</strong>, crece sin luz.")}
-{P("Modelo 3", "¿Qué oración del texto es <strong>análisis</strong> y no solo un dato?", ["«Por eso las hojas sanas se ven verdes: el verde es la luz que la planta no usa.»", "«La fotosíntesis ocurre en los cloroplastos, en las células de las hojas.»", "«Como resultado de la fotosíntesis, las plantas liberan oxígeno.»"], 0,
+{P("Modelo 3", "¿Qué oración del texto es <strong>análisis</strong> y no solo un dato?", ["«Por eso las hojas sanas se ven verdes: el verde es la luz que la planta no usa».", "«La fotosíntesis ocurre en los cloroplastos, en las células de las hojas».", "«Como resultado de la fotosíntesis, las plantas liberan oxígeno»."], 0,
    {1: "Es un dato: dice dónde ocurre.", 2: "Es un dato: dice qué se libera."}, "Explica <strong>por qué</strong>: une el dato (refleja el verde) con lo que vemos.")}"""
 
     s3 = f"""<p>El <strong>vocabulario de dominio</strong> son las palabras propias de una materia. En la Lección 2.3 vio el vocabulario académico, que sirve en todas las materias (<em>analizar, factor, proceso</em>). El de dominio es más específico:</p>
@@ -61,18 +61,18 @@ def leccion():
 <ol class="pasos"><li><strong>Defínalo la primera vez que lo use:</strong> «la clorofila, el pigmento que captura la luz», «la etiolación, es decir, …», «un movimiento llamado fototropismo».</li>
 <li><strong>Úselo siempre igual.</strong> Si empezó con <em>cotiledones</em>, no lo cambie después por <em>pedacitos del frijol</em>.</li>
 <li><strong>No lo amontone.</strong> Tres o cuatro términos bien explicados valen más que diez sin explicar.</li></ol>
-{P("Dominio 1", "«El tallo que se inclina hacia la ventana muestra el ___.»", ["fototropismo", "fotosíntesis", "etiolación"], 0,
+{P("Dominio 1", "«El tallo que se inclina hacia la ventana muestra el ___».", ["fototropismo", "fotosíntesis", "etiolación"], 0,
    {1: "La fotosíntesis fabrica alimento.", 2: "La etiolación es estirarse en la oscuridad."}, "<strong>Fototropismo</strong>: movimiento hacia la luz.")}
-{P("Dominio 2", "«Una vacuna enseña al ___ a reconocer un virus antes de enfermarnos.»", ["sistema digestivo", "sistema nervioso", "sistema inmunitario"], 2,
+{P("Dominio 2", "«Una vacuna enseña al ___ a reconocer un virus antes de enfermarnos».", ["sistema digestivo", "sistema nervioso", "sistema inmunitario"], 2,
    {0: "Ese digiere los alimentos.", 1: "Ese lleva las señales del cerebro."}, "El <strong>sistema inmunitario</strong> defiende al cuerpo de los microbios.")}
-{P("Dominio 3", "«Si los precios suben y el salario no, baja el ___ de las familias.»", ["producto interno", "poder adquisitivo", "presupuesto federal"], 1,
+{P("Dominio 3", "«Si los precios suben y el salario no, baja el ___ de las familias».", ["producto interno", "poder adquisitivo", "presupuesto federal"], 1,
    {0: "Ese mide lo que produce un país.", 2: "Ese es del gobierno, no de las familias."}, "<strong>Poder adquisitivo</strong>: lo que se puede comprar con el dinero que se tiene.")}"""
 
     s4 = f"""<p>Un texto informativo es claro cuando el lector lo entiende a la primera. Fíjese en estos cambios:</p>
 {C.tabla("Explicaciones vagas y su versión clara", ["✖️ Vago", "✔️ Claro", "Qué cambió"],
-         [["«La planta hace una cosa con la luz.»", "«La planta usa la luz para hacer la fotosíntesis.»", "Cambió <em>cosa</em> por el término exacto."],
-          ["«Eso pasa por lo otro.»", "«Las hojas salen pálidas porque sin luz no se forma clorofila.»", "Nombró qué pasa y por qué."],
-          ["«El tallo se pone raro.»", "«El tallo se alarga y queda delgado y débil.»", "Describió con palabras observables."]], fila_th=False)}
+         [["«La planta hace una cosa con la luz».", "«La planta usa la luz para hacer la fotosíntesis».", "Cambió <em>cosa</em> por el término exacto."],
+          ["«Eso pasa por lo otro».", "«Las hojas salen pálidas porque sin luz no se forma clorofila».", "Nombró qué pasa y por qué."],
+          ["«El tallo se pone raro».", "«El tallo se alarga y queda delgado y débil».", "Describió con palabras observables."]], fila_th=False)}
 <ul><li><strong>Una idea por párrafo</strong>, anunciada en la primera oración (la oración temática).</li>
 <li><strong>Evite las palabras comodín:</strong> <em>cosa, algo, eso, hacer, poner, raro</em>.</li>
 <li><strong>Del concepto general al detalle:</strong> primero qué es la fotosíntesis; después dónde ocurre; después qué pasa sin luz.</li></ul>
@@ -87,9 +87,9 @@ def leccion():
          [["Dato", "La clorofila absorbe la luz roja y la azul, y refleja la verde."], ["Explicación (¿por qué?)", "Por eso las hojas sanas se ven verdes."],
           ["Importancia (¿qué significa?)", "Una hoja amarilla nos avisa de que a la planta le falta clorofila, y sin clorofila no puede fabricar alimento."]])}
 <p><strong>Frases que anuncian análisis:</strong> <em>por eso…, esto significa que…, como resultado…, es decir…, esto explica por qué…, la razón es que…</em></p>
-{P("Análisis 1", "Dato: <em>«Los huracanes pierden fuerza al llegar a tierra.»</em> ¿Qué oración añade análisis?", ["Los huracanes también se llaman ciclones o tifones, según la región.", "Esto ocurre porque sobre tierra ya no tienen el agua tibia del océano que los alimenta.", "Los huracanes tienen nombres de persona que se eligen con años de anticipación."], 1,
+{P("Análisis 1", "Dato: <em>«Los huracanes pierden fuerza al llegar a tierra».</em> ¿Qué oración añade análisis?", ["Los huracanes también se llaman ciclones o tifones, según la región.", "Esto ocurre porque sobre tierra ya no tienen el agua tibia del océano que los alimenta.", "Los huracanes tienen nombres de persona que se eligen con años de anticipación."], 1,
    {0: "Es otro dato suelto.", 2: "Es otro dato suelto."}, "Explica <strong>por qué</strong>.")}
-{P("Análisis 2", "Dato: <em>«La planta C creció más alta, pero tenía hojas amarillas.»</em> ¿Qué oración añade análisis?", ["Esto significa que la altura sola no basta para saber si una planta está sana.", "La planta C estaba dentro de una caja de cartón con la tapa cerrada.", "La planta C fue la tercera de las tres macetas del experimento."], 0,
+{P("Análisis 2", "Dato: <em>«La planta C creció más alta, pero tenía hojas amarillas».</em> ¿Qué oración añade análisis?", ["Esto significa que la altura sola no basta para saber si una planta está sana.", "La planta C estaba dentro de una caja de cartón con la tapa cerrada.", "La planta C fue la tercera de las tres macetas del experimento."], 0,
    {1: "Es un dato del procedimiento.", 2: "Es un dato sin explicación."}, "Dice qué <strong>significa</strong> el dato.")}"""
 
     s6 = f"""<p>La conclusión de un texto informativo no repite palabra por palabra ni abre un tema nuevo. Hace tres cosas: <strong>retoma</strong> la idea central, la <strong>resume</strong> en pocas palabras y dice <strong>por qué importa</strong>.</p>
@@ -130,7 +130,7 @@ def leccion():
         ("¿Por qué se ven verdes las hojas sanas?", ["Porque la clorofila refleja la luz verde", "Porque la clorofila absorbe la luz verde", "Porque las hojas guardan agua verde dentro"], 0, {1: "Es al revés.", 2: "No."}, "La clorofila <strong>refleja</strong> el verde."),
         ("¿Qué es la <strong>etiolación</strong>?", ["El tallo largo, delgado y pálido de una planta en la oscuridad", "La forma en que el tallo se inclina hacia la ventana", "El alimento que guardan las mitades de la semilla"], 0, {1: "Eso es el fototropismo.", 2: "Eso son los cotiledones."}, "Lo que le pasó a la <strong>maceta C</strong>."),
         ("¿Cuál es la mejor manera de presentar un término de dominio?", ["Definirlo la primera vez que se usa", "Usarlo muchas veces sin explicarlo", "Cambiarlo por un sinónimo cada vez"], 0, {1: "El lector se pierde.", 2: "Confunde al lector."}, "<strong>Definirlo</strong> la primera vez."),
-        ("«El vapor de agua se enfría en las nubes: es la ___.»", ["condensación", "evaporación", "infiltración"], 0, {1: "Es al revés: de líquido a vapor.", 2: "Es entrar en el suelo."}, "<strong>Condensación</strong>."),
+        ("«El vapor de agua se enfría en las nubes: es la ___».", ["condensación", "evaporación", "infiltración"], 0, {1: "Es al revés: de líquido a vapor.", 2: "Es entrar en el suelo."}, "<strong>Condensación</strong>."),
         ("¿Cuál de estas palabras conviene evitar en un texto informativo claro?", ["cosa", "clorofila", "porque"], 0, {1: "Es un término preciso.", 2: "Explica la causa."}, "<strong>Cosa</strong>: es una palabra comodín."),
         ("¿Qué hace el <strong>análisis</strong> en un texto informativo?", ["Explica por qué ocurre algo y qué significa", "Repite los mismos datos con otras palabras", "Da la opinión personal del autor sobre el tema"], 0, {1: "Eso no añade nada.", 2: "El informativo no opina."}, "Explica <strong>por qué</strong> y <strong>qué significa</strong>."),
         ("¿Qué frase anuncia un análisis?", ["Esto significa que…", "Otro dato es que…", "Además, hay que decir que…"], 0, {1: "Añade un dato.", 2: "Añade información."}, "<strong>Esto significa que…</strong>"),

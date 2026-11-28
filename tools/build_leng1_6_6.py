@@ -57,10 +57,10 @@ def leccion():
 
     s2 = f"""<p>Cuando no tenga diccionario, el texto suele dar pistas: son las <strong>claves de contexto</strong> de la Lección 4.5, ahora con palabras de Ciencias y de Estudios Sociales.</p>
 {C.tabla("Tres claves de contexto", ["Clave", "Ejemplo", "Qué le dice"],
-         [["🔍 Definición", "«La <strong>altitud</strong>, es decir, la altura sobre el nivel del mar, influye en la temperatura.»", "El autor explica la palabra justo después, con comas o con <em>es decir</em>."],
-          ["🔍 Ejemplos", "«Los <strong>cítricos</strong>, como la naranja, el limón y la toronja, tienen vitamina C.»", "Los ejemplos muestran que son frutas ácidas."],
-          ["🔍 Contraste", "«Algunas regiones son <strong>áridas</strong>, pero otras son muy húmedas y llenas de plantas.»", "Lo opuesto (húmedas) dice que <em>áridas</em> es secas."]])}
-{P("Compruebe", "«El <strong>censo</strong>, es decir, el conteo oficial de la población, se hace cada diez años.» ¿Qué clave ayuda?", ["Una definición", "Unos ejemplos", "Un contraste"], 0,
+         [["🔍 Definición", "«La <strong>altitud</strong>, es decir, la altura sobre el nivel del mar, influye en la temperatura».", "El autor explica la palabra justo después, con comas o con <em>es decir</em>."],
+          ["🔍 Ejemplos", "«Los <strong>cítricos</strong>, como la naranja, el limón y la toronja, tienen vitamina C».", "Los ejemplos muestran que son frutas ácidas."],
+          ["🔍 Contraste", "«Algunas regiones son <strong>áridas</strong>, pero otras son muy húmedas y llenas de plantas».", "Lo opuesto (húmedas) dice que <em>áridas</em> es secas."]])}
+{P("Compruebe", "«El <strong>censo</strong>, es decir, el conteo oficial de la población, se hace cada diez años». ¿Qué clave ayuda?", ["Una definición", "Unos ejemplos", "Un contraste"], 0,
    {1: "No hay una lista de ejemplos.", 2: "No hay un opuesto."}, "Una <strong>definición</strong>: «es decir» la anuncia.")}
 {P("Compruebe", "¿Qué palabra significa <em>la línea que separa dos países o estados</em>?", ["Frontera", "Latitud", "Leyenda"], 0, {1: "La latitud es la distancia al ecuador.", 2: "La leyenda explica los símbolos."}, "<strong>Frontera.</strong>")}"""
 
@@ -70,10 +70,10 @@ def leccion():
 <p class="nota-fina">Fuente: NOAA, normales climáticas 1991–2020, estación del aeropuerto O'Hare. Valores redondeados. Consultado en noviembre de 2026.</p>
 <div class="caja caja-tip"><span class="etiqueta et-verde">Actividad · en su cuaderno</span>
 <p>Complete la plantilla con los datos de la gráfica:</p>
-<ol><li>«La gráfica muestra ____ en Chicago durante las cuatro estaciones del año.»</li><li>«La temperatura más alta es en ____, con ____ °F.»</li>
-<li>«En cambio, la más baja es en ____, con apenas ____ °F.»</li><li>«Esto quiere decir que ____.»</li></ol></div>
+<ol><li>«La gráfica muestra ____ en Chicago durante las cuatro estaciones del año».</li><li>«La temperatura más alta es en ____, con ____ °F».</li>
+<li>«En cambio, la más baja es en ____, con apenas ____ °F».</li><li>«Esto quiere decir que ____».</li></ol></div>
 <details class="caja caja-tip"><summary><strong>Ya escribí el mío: ver un ejemplo</strong></summary>
-<p>«La gráfica muestra la temperatura promedio en Chicago durante las cuatro estaciones del año. La temperatura más alta es en verano, con 73 °F. En cambio, la más baja es en invierno, con apenas 28 °F. Esto quiere decir que en Chicago hay una gran diferencia entre el verano y el invierno: unos 45 grados.»</p>
+<p>«La gráfica muestra la temperatura promedio en Chicago durante las cuatro estaciones del año. La temperatura más alta es en verano, con 73 °F. En cambio, la más baja es en invierno, con apenas 28 °F. Esto quiere decir que en Chicago hay una gran diferencia entre el verano y el invierno: unos 45 grados».</p>
 <p>Fíjese en que usa el título, nombra el valor más alto y el más bajo con sus números, compara con <em>en cambio</em> y termina con una conclusión.</p></details>"""
 
     secciones = [("s1", "El vocabulario de dominio", s1), ("s2", "Claves de contexto", s2), ("s3", "Práctica escrita: describir una gráfica", s3)]
@@ -86,7 +86,7 @@ def leccion():
         ("¿Qué significa <strong>latitud</strong>?", ["La distancia al norte o al sur del ecuador", "La altura sobre el mar", "El clima"], 0, {1: "Eso es la altitud.", 2: "No."}, "<strong>La distancia al ecuador.</strong>"),
         ("¿Qué significa <strong>altitud</strong>?", ["La altura sobre el nivel del mar", "La distancia al ecuador", "La temperatura"], 0, {1: "Eso es la latitud.", 2: "No."}, "<strong>La altura sobre el nivel del mar.</strong>"),
         ("«Los <strong>cítricos</strong>, como la naranja y el limón…» ¿Qué clave ayuda?", ["Ejemplos", "Definición", "Contraste"], 0, {1: "No hay «es decir».", 2: "No hay un opuesto."}, "<strong>Ejemplos.</strong>"),
-        ("«Unas zonas son <strong>áridas</strong>, pero otras son húmedas.» ¿Qué significa áridas?", ["Secas", "Húmedas", "Frías"], 0, {1: "Es lo contrario: «pero» marca el contraste.", 2: "No se habla del frío."}, "<strong>Secas</strong>: lo dice el contraste con húmedas."),
+        ("«Unas zonas son <strong>áridas</strong>, pero otras son húmedas». ¿Qué significa áridas?", ["Secas", "Húmedas", "Frías"], 0, {1: "Es lo contrario: «pero» marca el contraste.", 2: "No se habla del frío."}, "<strong>Secas</strong>: lo dice el contraste con húmedas."),
         ("En la gráfica de Chicago, ¿qué estación es la más fría?", ["Invierno", "Otoño", "Primavera"], 0, {1: "El otoño tiene 54 °F.", 2: "La primavera tiene 50 °F."}, "<strong>Invierno</strong>, con 28 °F."),
         ("¿Qué debe tener un buen párrafo que describe una gráfica?", ["El tema, el dato más alto y el más bajo, y una conclusión", "Solo el título", "Solo la opinión de quien escribe"], 0, {1: "Falta lo más importante.", 2: "Hay que usar los datos."}, "<strong>Tema, datos y conclusión.</strong>"),
         ("¿Qué significa <strong>censo</strong>?", ["El conteo oficial de la población", "El clima de un lugar"], 0, {}, "<strong>El conteo oficial de la población.</strong>"),

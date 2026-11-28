@@ -45,7 +45,7 @@ def leccion():
     s1 = f"""<p>En el GED, sobre todo en Ciencias y en Estudios Sociales, muchas preguntas vienen con fotos, ilustraciones, mapas, tablas o gráficas. Saber leerlas se llama <strong>alfabetización visual</strong>, y es tan importante como leer letras.</p>
 <p>Cuando leemos, el cerebro hace dos trabajos a la vez: <strong>descifrar</strong> las palabras y <strong>entender</strong> lo que quieren decir. Si las palabras son difíciles, casi toda la energía se va en descifrar. Una buena imagen ayuda con el segundo trabajo: muestra de qué se habla.</p>
 {C.tabla("El mismo texto, sin imagen y con imagen", ["Sin imagen", "Con imagen"],
-         [["«La célula procariota no tiene un núcleo definido; su material genético está suelto en el citoplasma, a diferencia de la célula eucariota.»<br>⚠️ Cuesta más entenderlo.",
+         [["«La célula procariota no tiene un núcleo definido; su material genético está suelto en el citoplasma, a diferencia de la célula eucariota».<br>⚠️ Cuesta más entenderlo.",
            f"{escena('🦠 ⟷ 🔵', 'Dos células: una sin núcleo y otra con un núcleo en el centro.')}<br><strong>Procariota:</strong> sin núcleo · <strong>Eucariota:</strong> con núcleo.<br>✅ Cuesta menos entenderlo."]])}
 {C.caja("tip", "Idea central", "<p>La ilustración no es un adorno. Dirige la atención a lo importante y le da al cerebro un apoyo para comprender. No lee por usted, pero le ayuda a entender lo que lee.</p>")}"""
 

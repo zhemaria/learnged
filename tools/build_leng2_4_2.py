@@ -48,8 +48,8 @@ MARISOL = ["Marisol llevaba tres meses buscando trabajo. Había enviado su solic
            "Llegó a las nueve menos cinco, un poco cansada, pero a tiempo. La entrevistadora le preguntó por qué quería ese trabajo, y Marisol le habló de los años en que cuidó a su abuela enferma. Al final, la señora sonrió y le dijo:",
            "—Me gusta su actitud. Cuando hay un problema, usted busca una solución. ¿Puede empezar el lunes?",
            "Esa noche, Marisol celebró con su familia. El trabajo era nuevo, pero la lección ya la conocía: cuando el autobús no llega, hay que caminar."]
-P1 = "«El jueves se inaugura la nueva biblioteca del barrio, en la calle 26. Tendrá 40 computadoras, una sala para niños y clases gratuitas de inglés. Abrirá de 9 a 8, de lunes a sábado.»"
-P2 = "«¿Todavía no sabes nadar? ¡Nunca es tarde! En nuestra academia aprenderás en solo diez clases, con los mejores instructores. Inscríbete esta semana y la primera clase es gratis.»"
+P1 = "«El jueves se inaugura la nueva biblioteca del barrio, en la calle 26. Tendrá 40 computadoras, una sala para niños y clases gratuitas de inglés. Abrirá de 9 a 8, de lunes a sábado»."
+P2 = "«¿Todavía no sabes nadar? ¡Nunca es tarde! En nuestra academia aprenderás en solo diez clases, con los mejores instructores. Inscríbete esta semana y la primera clase es gratis»."
 
 
 def pasaje(t):
@@ -67,17 +67,17 @@ def leccion():
 <p class="formula">La tensión <strong>sube</strong> durante el desarrollo, llega a su punto más alto y <strong>baja</strong> en el desenlace.</p>
 {C.caja("tip", "La pregunta clave es el problema", "<p>Si encuentra el problema, encuentra la historia. Pregúntese: ¿qué quiere el personaje? ¿Qué se lo impide? Todo lo demás gira alrededor de eso.</p>")}
 <p>Estos hechos son de una historia sobre una familia que se muda. ¿En qué parte va cada uno?</p>
-{P("Compruebe", "«La familia Ortiz vive en un apartamento pequeño de Pilsen con sus tres hijos.»", PARTES, 0, {1: "Todavía no hay ningún problema.", 2: "No resuelve nada: presenta."}, "<strong>Inicio</strong>: presenta a los personajes y el escenario.")}
-{P("Compruebe", "«El dueño les avisa que deben dejar el apartamento en un mes.»", PARTES, 1, {0: "Aquí aparece una complicación.", 2: "No se resuelve nada todavía."}, "<strong>Desarrollo</strong>: aparece el problema.")}
-{P("Compruebe", "«Faltando dos días, una vecina les cuenta que su hermano alquila una casa.»", PARTES, 1, {0: "La historia ya empezó hace rato.", 2: "Todavía no se han mudado."}, "<strong>Desarrollo</strong>: es el momento de mayor tensión, cuando todo se decide.")}
-{P("Compruebe", "«Se mudan a la casa nueva y los niños tienen, por fin, un patio.»", PARTES, 2, {0: "Es el final, no el comienzo.", 1: "El problema ya se resolvió."}, "<strong>Desenlace</strong>: el problema se resuelve.")}"""
+{P("Compruebe", "«La familia Ortiz vive en un apartamento pequeño de Pilsen con sus tres hijos».", PARTES, 0, {1: "Todavía no hay ningún problema.", 2: "No resuelve nada: presenta."}, "<strong>Inicio</strong>: presenta a los personajes y el escenario.")}
+{P("Compruebe", "«El dueño les avisa que deben dejar el apartamento en un mes».", PARTES, 1, {0: "Aquí aparece una complicación.", 2: "No se resuelve nada todavía."}, "<strong>Desarrollo</strong>: aparece el problema.")}
+{P("Compruebe", "«Faltando dos días, una vecina les cuenta que su hermano alquila una casa».", PARTES, 1, {0: "La historia ya empezó hace rato.", 2: "Todavía no se han mudado."}, "<strong>Desarrollo</strong>: es el momento de mayor tensión, cuando todo se decide.")}
+{P("Compruebe", "«Se mudan a la casa nueva y los niños tienen, por fin, un patio».", PARTES, 2, {0: "Es el final, no el comienzo.", 1: "El problema ya se resolvió."}, "<strong>Desenlace</strong>: el problema se resuelve.")}"""
 
     s2 = f"""<p>En una historia, los hechos están unidos por el <strong>tiempo</strong> y por la <strong>causa</strong>: uno pasa después del otro, y muchas veces por culpa del otro. Para seguir el orden, fíjese en las palabras que lo marcan:</p>
 {C.tabla("Palabras que marcan el orden", ["Para…", "Palabras"],
          [["Empezar", "primero, al principio, una mañana, hace años"], ["Continuar", "después, luego, más tarde, al día siguiente, entonces"], ["Al mismo tiempo", "mientras, en ese momento, a la vez"],
           ["Terminar", "al final, finalmente, por fin, desde entonces"]])}
 {C.caja("tip", "Causa y orden", "<p>Si un hecho causa otro, el que causa va primero. En «Como el autobús no llegó, Marisol caminó», primero el autobús no llega y después ella camina, aunque las palabras estén en otro orden.</p>")}
-{P("Compruebe", "«Como llovía mucho, cancelaron el partido.» ¿Qué pasó primero?", ["Llovía mucho", "Cancelaron el partido", "Las dos cosas a la vez"], 0, {1: "Lo cancelaron porque llovía: la lluvia vino antes.", 2: "Una es la causa de la otra."}, "Primero <strong>llovía</strong>: es la causa.")}"""
+{P("Compruebe", "«Como llovía mucho, cancelaron el partido». ¿Qué pasó primero?", ["Llovía mucho", "Cancelaron el partido", "Las dos cosas a la vez"], 0, {1: "Lo cancelaron porque llovía: la lluvia vino antes.", 2: "Una es la causa de la otra."}, "Primero <strong>llovía</strong>: es la causa.")}"""
 
     s3 = f"""<p>Todo texto se escribe para algo. Ese «para qué» es el <strong>propósito del autor</strong>. Los tres principales son:</p>
 {C.tabla("Propósitos del autor y sus pistas", ["Propósito", "El autor quiere…", "Pistas en el texto", "Ejemplos"],
@@ -95,8 +95,8 @@ def leccion():
 <details class="caja caja-tip"><summary><strong>Ver las respuestas</strong></summary>
 <ul><li><strong>A · Informar:</strong> datos (12 estaciones, 30 en total, 15 dólares), tono neutral, sin opiniones.</li><li><strong>B · Persuadir:</strong> una pregunta al lector, órdenes (<em>muévase, inscríbase</em>), beneficios y una oferta.</li>
 <li><strong>C · Entretener:</strong> un personaje, un problema (no sabe montar), humor y un diálogo.</li></ul></details>
-{P("Compruebe", "«Todos los vecinos deberían votar en la reunión del jueves: es nuestra oportunidad de mejorar el barrio.»", PROP, 2, {0: "No solo da datos: pide algo.", 1: "No cuenta una historia."}, "<strong>Persuadir</strong>: «deberían» y una razón para actuar.")}
-{P("Compruebe", "«Para hacer una buena salsa, primero ase los tomates y los chiles; después licúelos con ajo y sal.»", PROP, 0, {1: "No hay personajes ni historia.", 2: "No intenta convencer: explica."}, "<strong>Informar</strong>: explica cómo se hace algo.")}"""
+{P("Compruebe", "«Todos los vecinos deberían votar en la reunión del jueves: es nuestra oportunidad de mejorar el barrio».", PROP, 2, {0: "No solo da datos: pide algo.", 1: "No cuenta una historia."}, "<strong>Persuadir</strong>: «deberían» y una razón para actuar.")}
+{P("Compruebe", "«Para hacer una buena salsa, primero ase los tomates y los chiles; después licúelos con ajo y sal».", PROP, 0, {1: "No hay personajes ni historia.", 2: "No intenta convencer: explica."}, "<strong>Informar</strong>: explica cómo se hace algo.")}"""
 
     s4 = f"""<p>Copie en su cuaderno el mapa de la historia (inicio, desarrollo, desenlace). Lea el cuento y complételo. Después responda las preguntas.</p>
 {LE.escuchar(" ".join(MARISOL), "Escuchar el cuento")}
@@ -126,7 +126,7 @@ def leccion():
         ("¿Qué palabra suele indicar el final de una historia?", ["Finalmente", "Primero", "Mientras"], 0, {1: "Indica el comienzo.", 2: "Indica algo al mismo tiempo."}, "<strong>Finalmente.</strong>"),
         (pasaje(P1) + "¿Cuál es el propósito del texto?", PROP, 0, {1: "No hay personajes ni historia.", 2: "No pide nada al lector."}, "<strong>Informar</strong>: datos y horarios."),
         (pasaje(P2) + "¿Cuál es el propósito del texto?", PROP, 2, {0: "No solo da datos: pide algo.", 1: "No cuenta una historia."}, "<strong>Persuadir.</strong>"),
-        (pasaje(P2) + "¿Qué pista muestra mejor ese propósito?", ["«Inscríbete esta semana y la primera clase es gratis.»", "El texto habla de aprender a nadar.", "El texto menciona que son diez clases."], 0, {1: "El tema no muestra el propósito.", 2: "Es un dato."}, "Una <strong>llamada a la acción</strong> con una oferta."),
+        (pasaje(P2) + "¿Qué pista muestra mejor ese propósito?", ["«Inscríbete esta semana y la primera clase es gratis».", "El texto habla de aprender a nadar.", "El texto menciona que son diez clases."], 0, {1: "El tema no muestra el propósito.", 2: "Es un dato."}, "Una <strong>llamada a la acción</strong> con una oferta."),
         ("Un cuento con personajes, un problema y un final feliz tiene como propósito principal…", ["entretener", "informar", "persuadir"], 0, {1: "No da datos.", 2: "No pide nada."}, "<strong>Entretener.</strong>"),
         ("Unas instrucciones para armar un mueble tienen como propósito…", ["informar, explicando cómo se hace algo", "entretener con una historia divertida", "persuadir al lector de comprar más muebles"], 0, {1: "No hay historia.", 2: "No intentan convencer."}, "<strong>Informar.</strong>"),
         ("¿Qué se necesita para justificar el propósito del autor?", ["Señalar pistas del texto que lo demuestren", "Saber cómo se llama el autor del texto", "Leer solamente el título del texto"], 0, {1: "El nombre no dice el propósito.", 2: "El título no basta."}, "Las <strong>pistas del texto</strong>."),

@@ -25,14 +25,14 @@ T3 = ["Lucía revisó el pronóstico tres veces antes de salir. Guardó el parag
       "En el autobús, una señora le miró los pies y sonrió. Dos horas después, cuando Lucía salió de clase, caía un aguacero y las calles estaban inundadas."]
 T4 = ["El huracán tocó tierra el jueves por la noche. Al día siguiente, la ciudad amaneció sin electricidad y con árboles caídos en muchas calles.",
       "Las escuelas permanecieron cerradas toda la semana. Los voluntarios de la iglesia repartieron agua y comida en el estacionamiento, porque los supermercados no tenían luz para abrir."]
-DL = [(T1, "La panadería de don Julio es muy popular.", ["«A las seis ya hay fila en la puerta.»", "«Don Julio abre su panadería a las cinco.»", "«Nunca la ha escrito en un papel.»"], "La fila antes de que amanezca prueba que mucha gente va."),
-      (T1, "Don Julio aprendió a hacer pan de su familia.", ["«Mi abuela me enseñó la receta en Michoacán.»", "«Su pan de elote se acaba antes de las ocho.»", "«Cada mañana, don Julio abre su panadería.»"], "Lo dice él mismo en la cita."),
-      (T1, "El pan de elote es el que más se vende.", ["«Su pan de elote se acaba antes de las ocho.»", "«Mi abuela me enseñó la receta en Michoacán.»", "«A las seis ya hay fila en la puerta.»"], "Que se acabe tan temprano muestra que se vende mucho."),
-      (T2, "Mucha gente quería una computadora prestada.", ["«La lista de espera llegó a cien personas.»", "«La biblioteca empezó a prestar computadoras en marzo.»", "«Compró cincuenta computadoras más.»"], "Cien personas esperando prueban la demanda."),
-      (T2, "La biblioteca recibió ayuda de fuera.", ["«Con una donación de una empresa local.»", "«En el primer mes se prestaron doscientas.»", "«La bibliotecaria dice que todavía no alcanzan.»"], "La donación es ayuda de fuera."),
-      (T2, "El problema de la falta de computadoras no se ha resuelto del todo.", ["«La bibliotecaria dice que todavía no alcanzan.»", "«Compró cincuenta computadoras más.»", "«Se prestaron doscientas en el primer mes.»"], "Aunque compraron más, todavía faltan. La segunda opción, sola, haría pensar lo contrario."),
-      (T4, "El huracán causó daños en la ciudad.", ["«La ciudad amaneció sin electricidad y con árboles caídos.»", "«El huracán tocó tierra el jueves por la noche.»", "«Los voluntarios repartieron agua y comida.»"], "Sin luz y con árboles caídos: son los daños."),
-      (T4, "La comunidad se ayudó después del huracán.", ["«Los voluntarios de la iglesia repartieron agua y comida.»", "«Las escuelas permanecieron cerradas toda la semana.»", "«Los supermercados no tenían luz para abrir.»"], "Los voluntarios ayudando a los vecinos prueban la idea.")]
+DL = [(T1, "La panadería de don Julio es muy popular.", ["«A las seis ya hay fila en la puerta».", "«Don Julio abre su panadería a las cinco».", "«Nunca la ha escrito en un papel»."], "La fila antes de que amanezca prueba que mucha gente va."),
+      (T1, "Don Julio aprendió a hacer pan de su familia.", ["«Mi abuela me enseñó la receta en Michoacán».", "«Su pan de elote se acaba antes de las ocho».", "«Cada mañana, don Julio abre su panadería»."], "Lo dice él mismo en la cita."),
+      (T1, "El pan de elote es el que más se vende.", ["«Su pan de elote se acaba antes de las ocho».", "«Mi abuela me enseñó la receta en Michoacán».", "«A las seis ya hay fila en la puerta»."], "Que se acabe tan temprano muestra que se vende mucho."),
+      (T2, "Mucha gente quería una computadora prestada.", ["«La lista de espera llegó a cien personas».", "«La biblioteca empezó a prestar computadoras en marzo».", "«Compró cincuenta computadoras más»."], "Cien personas esperando prueban la demanda."),
+      (T2, "La biblioteca recibió ayuda de fuera.", ["«Con una donación de una empresa local».", "«En el primer mes se prestaron doscientas».", "«La bibliotecaria dice que todavía no alcanzan»."], "La donación es ayuda de fuera."),
+      (T2, "El problema de la falta de computadoras no se ha resuelto del todo.", ["«La bibliotecaria dice que todavía no alcanzan».", "«Compró cincuenta computadoras más».", "«Se prestaron doscientas en el primer mes»."], "Aunque compraron más, todavía faltan. La segunda opción, sola, haría pensar lo contrario."),
+      (T4, "El huracán causó daños en la ciudad.", ["«La ciudad amaneció sin electricidad y con árboles caídos».", "«El huracán tocó tierra el jueves por la noche».", "«Los voluntarios repartieron agua y comida»."], "Sin luz y con árboles caídos: son los daños."),
+      (T4, "La comunidad se ayudó después del huracán.", ["«Los voluntarios de la iglesia repartieron agua y comida».", "«Las escuelas permanecieron cerradas toda la semana».", "«Los supermercados no tenían luz para abrir»."], "Los voluntarios ayudando a los vecinos prueban la idea.")]
 EIX = [(T1, "Don Julio abre la panadería a las cinco.", 0, "Está escrito en la primera oración."),
        (T1, "Don Julio es de Michoacán o tiene familia allí.", 1, "Se deduce de que su abuela le enseñó la receta en Michoacán."),
        (T1, "Don Julio se sabe la receta de memoria.", 1, "Se deduce de que nunca la ha escrito."),
@@ -46,9 +46,9 @@ EIX = [(T1, "Don Julio abre la panadería a las cinco.", 0, "Está escrito en la
        (T4, "Las escuelas cerraron toda la semana.", 0, "Está escrito: «permanecieron cerradas toda la semana»."),
        (T4, "Muchas familias no tenían comida ni agua en casa.", 1, "Se deduce de que los voluntarios tuvieron que repartirlas.")]
 CI = [(T1, "Cita textual de lo que dice don Julio", ["Don Julio cuenta: «Mi abuela me enseñó la receta en Michoacán».", "Don Julio cuenta: «Mi abuela me enseñó la receta en Michoacán.»", "Don Julio cuenta: \"Mi abuela le enseñó la receta en Michoacán\"."], "Palabras exactas, comillas angulares y el punto después de cerrarlas. La tercera cambia una palabra (<em>le</em>)."),
-      (T1, "Paráfrasis del segundo párrafo", ["Según el texto, el pan de elote de don Julio se termina muy temprano.", "Según el texto, «el pan de elote de don Julio se termina muy temprano».", "Según el texto, «su pan de elote» se termina, «antes de las ocho.»"], "La paráfrasis va con sus palabras y sin comillas."),
+      (T1, "Paráfrasis del segundo párrafo", ["Según el texto, el pan de elote de don Julio se termina muy temprano.", "Según el texto, «el pan de elote de don Julio se termina muy temprano».", "Según el texto, «su pan de elote» se termina, «antes de las ocho»."], "La paráfrasis va con sus palabras y sin comillas."),
       (T2, "Cita textual corta dentro de una oración", ["La bibliotecaria opina que las computadoras «todavía no alcanzan».", "La bibliotecaria opina que las computadoras «todavía no alcanzan.»", "La bibliotecaria opina que las computadoras «todavía no son suficientes»."], "Solo la parte que prueba, exacta, y el punto fuera. La tercera cambia las palabras."),
-      (T2, "Paráfrasis con su fuente", ["En el primer párrafo, el texto dice que cien personas esperaban una computadora.", "«En el primer párrafo, cien personas esperaban una computadora prestada.»", "Cien personas esperaban, «una computadora», según el primer párrafo."], "Con sus palabras, diciendo de dónde sale."),
+      (T2, "Paráfrasis con su fuente", ["En el primer párrafo, el texto dice que cien personas esperaban una computadora.", "«En el primer párrafo, cien personas esperaban una computadora prestada».", "Cien personas esperaban, «una computadora», según el primer párrafo."], "Con sus palabras, diciendo de dónde sale."),
       (T3, "Cita textual del final", ["El texto dice que, al salir de clase, «caía un aguacero».", "El texto dice que, al salir de clase, «llovía muchísimo».", "El texto dice que, al salir de clase, caía un aguacero»."], "Exacta y con las dos comillas. La segunda cambia las palabras; la tercera olvida abrirlas."),
       (T4, "Cita textual con su párrafo", ["Según el segundo párrafo, las escuelas «permanecieron cerradas toda la semana».", "Según el segundo párrafo, las escuelas «estuvieron cerradas una semana».", "Según el segundo párrafo las escuelas permanecieron cerradas toda la semana»."], "Palabras exactas, comillas completas y el punto después.")]
 NOTA_T = '<p class="fuente">Historias y personajes creados para la práctica.</p>'
@@ -64,7 +64,7 @@ def leccion():
     s2 = f"""{C.tabla("Diferencia entre información explícita e inferida", ["", "Explícito", "Inferido"],
          [["Qué es", "Lo que el texto dice con palabras.", "Lo que no dice, pero se deduce de sus pistas."],
           ["Cómo se prueba", "Señalando la oración que lo dice.", "Señalando las pistas y explicando cómo llevan a la idea."],
-          ["Ejemplo: «Ana se puso el abrigo, los guantes y la bufanda antes de salir.»", "Ana se puso el abrigo antes de salir.", "Hace frío afuera."]])}
+          ["Ejemplo: «Ana se puso el abrigo, los guantes y la bufanda antes de salir».", "Ana se puso el abrigo antes de salir.", "Hace frío afuera."]])}
 {C.caja("tip", "La prueba", "<p>Busque la idea en el texto. Si la encuentra escrita, aunque sea con otras palabras, es explícita. Si tiene que juntar pistas para llegar a ella, es inferida.</p>")}
 {C.caja("ojo", "Inferido no es inventado", "<p>Una inferencia sale de las pistas del texto. «Ana va a esquiar» no es una inferencia válida: el texto no da ninguna pista de eso. En la Lección 3.3 practicará cómo distinguir una inferencia bien apoyada de una que va demasiado lejos.</p>")}"""
 
@@ -74,23 +74,23 @@ def leccion():
 <div class="articulo"><p><strong>Los libros de la lavandería</strong></p>{lect}</div>
 <p class="fuente">Historia y personajes creados para esta lección.</p>
 <h3>¿Lo dice el texto o se infiere?</h3>
-{P("Lavandería 1", "«Carmen trabajó veinte años en la lavandería.»", EI, 0, {1: "Busque en el párrafo 1."}, "<strong>Explícito</strong>: lo dice el párrafo 1.")}
-{P("Lavandería 2", "«A Carmen le importaba que otras personas pudieran leer.»", EI, 1, {0: "¿Lo dice con esas palabras?"}, "<strong>Inferido</strong>: se deduce de lo que hizo y de su respuesta del párrafo 5.")}
-{P("Lavandería 3", "«La dueña cambió de opinión sobre los libros.»", EI, 1, {0: "El texto no usa esas palabras."}, "<strong>Inferido</strong>: primero dijo que «estorbaban» y después compró estantes.")}
-{P("Lavandería 4", "«De niña, Carmen no tuvo acceso a libros.»", EI, 1, {0: "El texto no lo dice así."}, "<strong>Inferido</strong>: de «aprendí a leer de grande» y «tener hambre de un libro y no tener ninguno».")}
+{P("Lavandería 1", "«Carmen trabajó veinte años en la lavandería».", EI, 0, {1: "Busque en el párrafo 1."}, "<strong>Explícito</strong>: lo dice el párrafo 1.")}
+{P("Lavandería 2", "«A Carmen le importaba que otras personas pudieran leer».", EI, 1, {0: "¿Lo dice con esas palabras?"}, "<strong>Inferido</strong>: se deduce de lo que hizo y de su respuesta del párrafo 5.")}
+{P("Lavandería 3", "«La dueña cambió de opinión sobre los libros».", EI, 1, {0: "El texto no usa esas palabras."}, "<strong>Inferido</strong>: primero dijo que «estorbaban» y después compró estantes.")}
+{P("Lavandería 4", "«De niña, Carmen no tuvo acceso a libros».", EI, 1, {0: "El texto no lo dice así."}, "<strong>Inferido</strong>: de «aprendí a leer de grande» y «tener hambre de un libro y no tener ninguno».")}
 {P("Lavandería 5", "¿Cuál de estas ideas <strong>no</strong> tiene evidencia en el texto?", ["Carmen les leía cuentos a los niños.", "Carmen trajo los primeros libros.", "Carmen abrió una biblioteca pública."], 2, {0: "Lo dice el párrafo 4.", 1: "Lo dice el párrafo 2."}, "Ninguna pista habla de una biblioteca pública: sería inventar.")}"""
 
     s4 = f"""<p>Imagine la pregunta: «¿Qué detalle muestra que los clientes valoraron la idea de Carmen?». Mire tres posibles respuestas:</p>
 {C.tabla("Tres posibles evidencias y por qué sirven o no", ["Evidencia", "¿Sirve?"],
-         [["«Algunos clientes empezaron a llegar con bolsas de libros de sus casas.» (párrafo 3)", "✓ Sí. Prueba directamente que los clientes participaron por su cuenta."],
-          ["«Mientras las máquinas giraban, los clientes esperaban sentados.» (párrafo 2)", "✗ Habla de los clientes, pero no de lo que pensaban de los libros. Está relacionada, pero no prueba."],
-          ["«Durante dos semanas nadie tocó la caja.» (párrafo 3)", "✗ Muestra lo contrario: al principio no les interesó."]])}
+         [["«Algunos clientes empezaron a llegar con bolsas de libros de sus casas». (párrafo 3)", "✓ Sí. Prueba directamente que los clientes participaron por su cuenta."],
+          ["«Mientras las máquinas giraban, los clientes esperaban sentados». (párrafo 2)", "✗ Habla de los clientes, pero no de lo que pensaban de los libros. Está relacionada, pero no prueba."],
+          ["«Durante dos semanas nadie tocó la caja». (párrafo 3)", "✗ Muestra lo contrario: al principio no les interesó."]])}
 {C.caja("tip", "Tres trampas de las respuestas falsas", "<p>La evidencia que solo habla del <strong>mismo tema</strong>, la que es <strong>demasiado general</strong> y la que <strong>contradice</strong> la idea. La buena evidencia prueba la idea sin que usted tenga que añadir nada.</p>")}
-{P("Evidencia 1", "Idea: <em>Al principio, a los clientes no les interesaron los libros.</em> ¿Qué oración lo prueba?", ["«Los clientes esperaban sentados, mirando el celular.»", "«Durante dos semanas nadie tocó la caja.»", "«Carmen llevó de su casa una caja con diez libros.»"], 1,
+{P("Evidencia 1", "Idea: <em>Al principio, a los clientes no les interesaron los libros.</em> ¿Qué oración lo prueba?", ["«Los clientes esperaban sentados, mirando el celular».", "«Durante dos semanas nadie tocó la caja».", "«Carmen llevó de su casa una caja con diez libros»."], 1,
    {0: "Habla de los clientes, pero no de los libros.", 2: "Habla de Carmen, no del interés de los clientes."}, "Prueba directamente la falta de interés al principio.")}
-{P("Evidencia 2", "Idea: <em>La lavandería se convirtió en un lugar para las familias.</em> ¿Qué oración lo prueba?", ["«Algunos clientes empezaron a llegar con bolsas de libros.»", "«Carmen se jubiló en 2019, pero los estantes siguen allí.»", "«Los niños hacían la tarea entre los libros mientras sus madres esperaban la ropa.»"], 2,
+{P("Evidencia 2", "Idea: <em>La lavandería se convirtió en un lugar para las familias.</em> ¿Qué oración lo prueba?", ["«Algunos clientes empezaron a llegar con bolsas de libros».", "«Carmen se jubiló en 2019, pero los estantes siguen allí».", "«Los niños hacían la tarea entre los libros mientras sus madres esperaban la ropa»."], 2,
    {0: "Habla de los libros, no de las familias.", 1: "Habla de los estantes."}, "Muestra a madres e hijos usando el lugar.")}
-{P("Evidencia 3", "Idea: <em>El trabajo de Carmen era largo y pesado.</em> ¿Qué oración lo prueba?", ["«Carmen llegó a Chicago desde Guatemala en 1998.»", "«Doblando ropa ajena de seis de la mañana a seis de la tarde.»", "«Mientras las máquinas giraban, los clientes esperaban.»"], 1,
+{P("Evidencia 3", "Idea: <em>El trabajo de Carmen era largo y pesado.</em> ¿Qué oración lo prueba?", ["«Carmen llegó a Chicago desde Guatemala en 1998».", "«Doblando ropa ajena de seis de la mañana a seis de la tarde».", "«Mientras las máquinas giraban, los clientes esperaban»."], 1,
    {0: "Habla de su llegada.", 2: "Habla de los clientes."}, "Doce horas al día doblando ropa: prueba lo largo de la jornada.")}"""
 
     s5 = f"""<p>Hay dos maneras de usar la evidencia en sus respuestas escritas:</p>
@@ -102,7 +102,7 @@ def leccion():
 {C.caja("ojo", "Tres cuidados", "<p>La cita debe ser <strong>exacta</strong> (no cambie ni una palabra dentro de las comillas), <strong>corta</strong> (solo la parte que prueba) y <strong>explicada</strong> (después de citar, diga en una oración por qué prueba su idea). Y recuerde: el punto va después de cerrar las comillas.</p>")}
 {P("Citar 1", "¿Cuál es una cita textual bien escrita?", ["Carmen dice que sabe \"lo que es tener hambre de libros.\"", "Carmen dice que sabe «lo que es tener hambre de un libro».", "Carmen dice que sabe lo que es tener hambre de un libro»."], 1,
    {0: "Cambia las palabras y pone el punto dentro.", 2: "Falta la comilla de apertura."}, "Palabras exactas, comillas completas y el punto después.")}
-{P("Citar 2", "¿Cuál es una paráfrasis?", ["«Algunos clientes empezaron a llegar con bolsas de libros.»", "Algunos clientes «empezaron a llegar con bolsas».", "Según el párrafo 3, los clientes trajeron libros de sus casas."], 2,
+{P("Citar 2", "¿Cuál es una paráfrasis?", ["«Algunos clientes empezaron a llegar con bolsas de libros».", "Algunos clientes «empezaron a llegar con bolsas».", "Según el párrafo 3, los clientes trajeron libros de sus casas."], 2,
    {0: "Es una cita textual.", 1: "Mezcla una cita."}, "Con sus palabras, sin comillas y diciendo de dónde sale.")}
 {C.caja("tip", "Si tiene con quién practicar", "<p>Lean juntos una noticia. Uno dice algo sobre ella («el alcalde está preocupado») y el otro pregunta «¿dónde lo dice?». Hay que señalar la frase o explicar las pistas.</p>")}"""
 
@@ -114,7 +114,7 @@ def leccion():
              ("Una noticia real.", "Busque una noticia corta y escriba una paráfrasis y una cita textual de ella, con su frase de introducción.")]
     quiz = [
         ("¿Qué es la evidencia textual?", ["La parte del texto que prueba lo que usted dice", "Su opinión personal sobre lo que dice el texto", "El título y los subtítulos que tiene el texto"], 0, {1: "La opinión no prueba nada.", 2: "No."}, "La parte del texto que <strong>prueba</strong>."),
-        ("«Ana se puso el abrigo, los guantes y la bufanda.» ¿Qué se <strong>infiere</strong>?", ["Hace frío afuera.", "Ana se puso el abrigo.", "Ana va a esquiar."], 0, {1: "Está escrito: es explícito.", 2: "No hay pistas: sería inventar."}, "<strong>Hace frío</strong>: se deduce de las pistas."),
+        ("«Ana se puso el abrigo, los guantes y la bufanda». ¿Qué se <strong>infiere</strong>?", ["Hace frío afuera.", "Ana se puso el abrigo.", "Ana va a esquiar."], 0, {1: "Está escrito: es explícito.", 2: "No hay pistas: sería inventar."}, "<strong>Hace frío</strong>: se deduce de las pistas."),
         ("Una idea que se encuentra escrita en el texto, aunque con otras palabras, es…", ["explícita", "inferida", "inventada"], 0, {1: "No hace falta deducirla.", 2: "No."}, "<strong>Explícita.</strong>"),
         ("Una inferencia válida…", ["sale de las pistas del texto", "es lo que uno se imagina", "está escrita palabra por palabra"], 0, {1: "Eso sería inventar.", 2: "Eso es lo explícito."}, "Sale de las <strong>pistas</strong>."),
         ("Una evidencia que habla del mismo tema pero no prueba la idea es…", ["una trampa: está relacionada, pero no prueba", "la mejor evidencia que se puede elegir", "una cita textual perfecta para responder"], 0, {1: "No prueba.", 2: "No prueba."}, "Una <strong>trampa</strong>."),

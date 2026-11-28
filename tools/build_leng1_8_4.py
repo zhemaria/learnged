@@ -47,17 +47,17 @@ def leccion():
     s1 = f"""<p>En esta lección va a preparar una <strong>presentación oral de unos tres minutos</strong> sobre un tema personal. Será el ensayo del proyecto final (Lección 8.5). Como estudia por su cuenta, su público será su teléfono: se va a grabar, mirar y evaluar con la rúbrica. Si alguien de su casa quiere escucharle, ¡mejor!</p>
 {C.caja("tip", "Idea clave", "<p><strong>No se memoriza palabra por palabra.</strong> Se prepara un esquema y se ensaya en voz alta varias veces. Si memoriza todo y los nervios le borran una palabra, se cae el discurso; si domina la estructura, puede cambiar las palabras sin perder el rumbo.</p>")}
 {C.tabla("La estructura de cualquier presentación", ["Parte", "Tiempo (de 3 min)", "Qué hacer", "Ejemplo"],
-         [["🚀 Apertura", "30 segundos", "Saludar, presentarse y decir el tema. Enganchar al público.", "«Buenos días, soy María Pérez. Hoy les voy a contar por qué decidí volver a estudiar a los cincuenta años.»"],
+         [["🚀 Apertura", "30 segundos", "Saludar, presentarse y decir el tema. Enganchar al público.", "«Buenos días, soy María Pérez. Hoy les voy a contar por qué decidí volver a estudiar a los cincuenta años»."],
           ["💡 Desarrollo", "2 minutos", "Dos o tres ideas con ejemplos concretos. Mejor pocas ideas bien explicadas.", "«Mi primera razón fue darles el ejemplo a mis hijos. La segunda, conseguir un mejor trabajo…»"],
-          ["🎯 Cierre", "30 segundos", "Resumir en una frase y terminar con una frase memorable o una invitación. Nunca con «bueno… eso es todo».", "«Por eso digo siempre: nunca es tarde para volver a estudiar. Muchas gracias.»"]])}
+          ["🎯 Cierre", "30 segundos", "Resumir en una frase y terminar con una frase memorable o una invitación. Nunca con «bueno… eso es todo».", "«Por eso digo siempre: nunca es tarde para volver a estudiar. Muchas gracias»."]])}
 <h3>Un guion modelo: «Mi historia, mis metas»</h3>
-<div class="texto-lectura"><p><strong>🚀 Apertura.</strong> «Buenas tardes a todos. Soy José Martínez. Hoy quiero contarles tres cosas: de dónde vengo, dónde estoy y a dónde quiero llegar.» <em>(Voz firme, mirar al público, pausa de un segundo antes de empezar.)</em></p>
-<p><strong>💡 Idea 1.</strong> «Nací en Michoacán, México. Llegué a Chicago a los veinticinco años. Trabajé muchos años en la construcción y nunca pude terminar la escuela.»</p>
-<p><strong>💡 Idea 2.</strong> «Hoy estoy en el Nivel 1 de Artes del Lenguaje, preparándome para el GED. Mi familia me apoya. Usar la computadora ha sido un reto, pero ya estudio mis lecciones en línea.»</p>
-<p><strong>💡 Idea 3.</strong> «Mi meta es terminar el GED en dos años y entrar al programa de enfermería. Quiero ayudar a otros hispanos que llegan a este país sin conocer el sistema.» <em>(Pausa breve antes de cada idea.)</em></p>
-<p><strong>🎯 Cierre.</strong> «En resumen: vengo de lejos, avanzo paso a paso y voy a ser enfermero. Si yo puedo a los cuarenta y siete años, ustedes también pueden. Muchas gracias.»</p></div>
+<div class="texto-lectura"><p><strong>🚀 Apertura.</strong> «Buenas tardes a todos. Soy José Martínez. Hoy quiero contarles tres cosas: de dónde vengo, dónde estoy y a dónde quiero llegar». <em>(Voz firme, mirar al público, pausa de un segundo antes de empezar.)</em></p>
+<p><strong>💡 Idea 1.</strong> «Nací en Michoacán, México. Llegué a Chicago a los veinticinco años. Trabajé muchos años en la construcción y nunca pude terminar la escuela».</p>
+<p><strong>💡 Idea 2.</strong> «Hoy estoy en el Nivel 1 de Artes del Lenguaje, preparándome para el GED. Mi familia me apoya. Usar la computadora ha sido un reto, pero ya estudio mis lecciones en línea».</p>
+<p><strong>💡 Idea 3.</strong> «Mi meta es terminar el GED en dos años y entrar al programa de enfermería. Quiero ayudar a otros hispanos que llegan a este país sin conocer el sistema». <em>(Pausa breve antes de cada idea.)</em></p>
+<p><strong>🎯 Cierre.</strong> «En resumen: vengo de lejos, avanzo paso a paso y voy a ser enfermero. Si yo puedo a los cuarenta y siete años, ustedes también pueden. Muchas gracias».</p></div>
 <p>El guion no es un texto seguido: son frases cortas y notas de voz y gesto para mirar si se traba.</p>
-{P("Compruebe", "«Por eso digo siempre: nunca es tarde para estudiar. Muchas gracias.» ¿Qué parte es?", PARTES, 2, {0: "No saluda ni anuncia el tema.", 1: "No desarrolla una idea nueva."}, "El <strong>cierre</strong>: resume y agradece.")}"""
+{P("Compruebe", "«Por eso digo siempre: nunca es tarde para estudiar. Muchas gracias». ¿Qué parte es?", PARTES, 2, {0: "No saluda ni anuncia el tema.", 1: "No desarrolla una idea nueva."}, "El <strong>cierre</strong>: resume y agradece.")}"""
 
     s2 = f"""{C.tabla("Los cuatro aspectos de la voz", ["Aspecto", "Qué es", "Consejo"],
          [["🔊 Volumen", "Qué tan alto se habla.", "Imagine a una persona al fondo del cuarto y háblele a ella, sin gritar."],
@@ -93,7 +93,7 @@ def leccion():
         ("¿Conviene memorizar la presentación palabra por palabra?", ["No: se domina la estructura y se ensaya", "Sí, siempre"], 0, {}, "<strong>No</strong>: con los nervios, una palabra olvidada tumba todo."),
         ("¿Cuánto dura la apertura en una presentación de 3 minutos?", ["Unos 30 segundos", "Unos 2 minutos", "Unos 10 minutos"], 0, {1: "Eso es el desarrollo.", 2: "Demasiado."}, "Unos <strong>30 segundos</strong>."),
         ("¿Qué se hace en el desarrollo?", ["Explicar 2 o 3 ideas con ejemplos", "Saludar", "Dar las gracias"], 0, {1: "Eso es la apertura.", 2: "Eso es el cierre."}, "<strong>2 o 3 ideas con ejemplos.</strong>"),
-        ("¿Cuál es un mal cierre?", ["«Bueno… eso es todo.»", "«Nunca es tarde para estudiar. Gracias.»"], 0, {}, "<strong>«Bueno… eso es todo»</strong>: es débil."),
+        ("¿Cuál es un mal cierre?", ["«Bueno… eso es todo».", "«Nunca es tarde para estudiar. Gracias»."], 0, {}, "<strong>«Bueno… eso es todo»</strong>: es débil."),
         ("¿Qué es una muletilla?", ["Una palabra vacía como «eh…» o «o sea…»", "Una pausa bien usada"], 0, {}, "Una <strong>palabra vacía</strong>."),
         ("¿Qué hacer en vez de decir «eh…»?", ["Respirar y hacer silencio un segundo", "Decir «este…»", "Hablar más rápido"], 0, {1: "También es muletilla.", 2: "Empeora."}, "<strong>Respirar y callar un segundo.</strong>"),
         ("Hablar tan bajo que no se oye es un problema de…", ["volumen", "modulación", "estructura"], 0, {1: "La modulación son los cambios de tono.", 2: "No es de las partes."}, "<strong>Volumen.</strong>"),

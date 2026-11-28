@@ -75,7 +75,7 @@ def leccion():
 {P("Paso 3", "¿Qué conclusión se apoya en los datos?", ["En verano hay muchas más horas de luz que en invierno.", "En invierno hay más luz que en verano.", "Todos los meses tienen las mismas horas de luz."], 0,
    {1: "Enero tiene menos que julio.", 2: "Las barras son distintas."}, "En julio hay unas <strong>5 horas y media más</strong> de luz que en enero.")}
 <details class="caja caja-tip"><summary><strong>Ya escribí la mía: ver un ejemplo</strong></summary>
-<p>«La gráfica muestra cuántas horas de luz hay en Chicago el día 15 de cuatro meses del año. En julio hay unas 15 horas de luz, y en enero, solo unas 9 y media. Abril y octubre quedan en medio, con 13 y 11 horas. Por lo tanto, en verano hay muchas más horas de luz que en invierno.»</p></details>"""
+<p>«La gráfica muestra cuántas horas de luz hay en Chicago el día 15 de cuatro meses del año. En julio hay unas 15 horas de luz, y en enero, solo unas 9 y media. Abril y octubre quedan en medio, con 13 y 11 horas. Por lo tanto, en verano hay muchas más horas de luz que en invierno».</p></details>"""
 
     secciones = [("s1", "Antes de escribir: las tres listas", s1), ("s2", "Describir gráficas, mapas y tablas", s2), ("s3", "Práctica: describa una gráfica", s3)]
     tarea = [("Una foto de mi vida.", "Elija una foto de su barrio, su trabajo o su familia. Haga las tres listas: al menos cinco sustantivos, cinco verbos y cinco adjetivos."),

@@ -84,7 +84,7 @@ def leccion():
 {LE.escuchar("El autobús llegó tarde. ¿El autobús llegó tarde? ¿Cuándo llegó el autobús? ¡El autobús llegó tarde otra vez!", "Escuchar los cuatro ejemplos")}
 {C.caja("ojo", "Mire antes de leer", "<p>En español, los signos de pregunta y de exclamación se escriben al principio y al final. Cuando vea <strong>¿</strong> o <strong>¡</strong>, prepare la voz desde esa palabra.</p>")}
 <h3>El diálogo con raya</h3>
-<p>En español, el diálogo se marca con <strong>raya (—)</strong>. La raya al comienzo de la línea indica que alguien habla; las rayas del medio encierran las palabras del narrador: «—¡Pruebe este, señora! <em>—grita con alegría</em>.» Al leer, cambie un poco la voz entre el personaje y el narrador.</p>"""
+<p>En español, el diálogo se marca con <strong>raya (—)</strong>. La raya al comienzo de la línea indica que alguien habla; las rayas del medio encierran las palabras del narrador: «—¡Pruebe este, señora! <em>—grita con alegría</em>». Al leer, cambie un poco la voz entre el personaje y el narrador.</p>"""
 
     lecturas = "".join(f"<h3>{t}</h3>{texto_lectura('tx' + str(i), ps)}{LE.escuchar(' '.join(ps), 'Escuchar el modelo')}{crono('cr' + str(i), 'tx' + str(i))}" for i, (t, ps) in enumerate(TEXTOS[:1], 1))
     s3 = f"""<p>Escuche el modelo siguiendo el texto con la vista. Después lea en voz alta tres veces con el cronómetro: en cada pasada, mejore una cosa (menos tropiezos, mejores pausas o más expresión).</p>

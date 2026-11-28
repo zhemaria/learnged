@@ -91,8 +91,8 @@ def leccion():
           ["Causa y efecto", "Explica por qué pasa algo y qué consecuencias tiene.", "porque, por eso, por lo tanto, como resultado, debido a, provoca, en consecuencia"],
           ["Problema y solución", "Presenta un problema y una o varias maneras de resolverlo.", "el problema, la dificultad, una solución, para resolver, se propuso, gracias a"]])}
 {C.caja("ojo", "Mientras y también tienen dos usos", "<p><em>Mientras</em> puede indicar tiempo («mientras cocinaba») o contraste («Ana trabaja de día, mientras que Luis trabaja de noche»); <em>también</em> aparece en descripciones y en comparaciones. Las palabras señal son pistas, no pruebas: mire cómo se usan en el texto.</p>")}
-{P("Señal 1", "«<b class=\"marca\">Debido a</b> la lluvia, se suspendió el partido.» ¿A qué estructura apunta?", tres(3, 0, 4), 0, {1: "No describe cómo es algo.", 2: "No hay un problema con su solución."}, "<em>Debido a</em> introduce la causa.")}
-{P("Señal 2", "«Luis trabaja de día, <b class=\"marca\">mientras que</b> su esposa trabaja de noche.» ¿A qué estructura apunta?", tres(1, 2, 3), 1, {0: "Aquí <em>mientras que</em> no indica tiempo.", 2: "No hay una causa."}, "Aquí <em>mientras que</em> contrasta dos horarios.")}"""
+{P("Señal 1", "«<b class=\"marca\">Debido a</b> la lluvia, se suspendió el partido». ¿A qué estructura apunta?", tres(3, 0, 4), 0, {1: "No describe cómo es algo.", 2: "No hay un problema con su solución."}, "<em>Debido a</em> introduce la causa.")}
+{P("Señal 2", "«Luis trabaja de día, <b class=\"marca\">mientras que</b> su esposa trabaja de noche». ¿A qué estructura apunta?", tres(1, 2, 3), 1, {0: "Aquí <em>mientras que</em> no indica tiempo.", 2: "No hay una causa."}, "Aquí <em>mientras que</em> contrasta dos horarios.")}"""
 
     s3 = f"""<p>Un <strong>organizador gráfico</strong> es un dibujo sencillo que muestra cómo se relacionan las ideas. Cada estructura tiene el suyo:</p>
 {organizadores()}
@@ -126,14 +126,14 @@ def leccion():
     quiz = [
         ("¿Qué estructura responde a «¿en qué orden pasó?»?", ["Secuencia cronológica", "Descripción", "Problema y solución"], 0, {1: "Responde «¿cómo es?».", 2: "Responde «¿cómo se resuelve?»."}, "<strong>Secuencia cronológica.</strong>"),
         ("¿Qué palabras señal indican comparación y contraste?", ["en cambio, sin embargo, ambos", "primero, luego, finalmente", "porque, por eso, provoca"], 0, {1: "Son de secuencia.", 2: "Son de causa y efecto."}, "<strong>En cambio, sin embargo, ambos.</strong>"),
-        ("«Como resultado de la sequía, subió el precio del maíz.» ¿Qué estructura tiene?", ["Causa y efecto", "Descripción", "Secuencia cronológica"], 0, {1: "No describe.", 2: "No ordena fechas ni pasos."}, "<strong>Causa y efecto.</strong>"),
+        ("«Como resultado de la sequía, subió el precio del maíz». ¿Qué estructura tiene?", ["Causa y efecto", "Descripción", "Secuencia cronológica"], 0, {1: "No describe.", 2: "No ordena fechas ni pasos."}, "<strong>Causa y efecto.</strong>"),
         ("Un texto explica cómo es el sistema solar, planeta por planeta, con sus rasgos. ¿Qué estructura tiene?", ["Descripción", "Problema y solución", "Causa y efecto"], 0, {1: "No hay problema.", 2: "No hay causas."}, "<strong>Descripción.</strong>"),
         ("¿Qué organizador gráfico corresponde a la secuencia cronológica?", ["Una línea del tiempo", "Un diagrama de Venn", "Una tabla de dos columnas"], 0, {1: "Sirve para comparar.", 2: "Sirve para comparar."}, "Una <strong>línea del tiempo</strong>."),
         ("En una cadena de causa y efecto…", ["un efecto puede ser la causa del siguiente", "todas las causas ocurren a la vez", "el efecto siempre va antes de la causa"], 0, {1: "No.", 2: "Es al revés."}, "Un efecto puede ser la <strong>causa</strong> del siguiente."),
         ("Cuando un texto combina estructuras, ¿cuál es la principal?", ["La que organiza la mayor parte del texto", "La que aparece en la última oración", "La que tiene más palabras señal juntas"], 0, {1: "Puede ser solo el cierre.", 2: "Las palabras señal son pistas, no pruebas."}, "La que organiza la <strong>mayor parte</strong>."),
-        ("«Mientras cocinaba, escuchaba la radio.» Aquí <em>mientras</em> indica…", ["tiempo: dos acciones a la vez", "contraste entre dos personas", "la causa de una acción"], 0, {1: "No hay dos personas.", 2: "No."}, "<strong>Tiempo.</strong>"),
-        ("«Para resolver la falta de parques, el barrio convirtió un terreno en jardín.» ¿Qué estructura tiene?", ["Problema y solución", "Secuencia cronológica", "Comparación y contraste"], 0, {1: "No hay pasos ni fechas.", 2: "No compara."}, "<strong>Problema y solución.</strong>"),
-        ("«El colibrí se caracteriza por su tamaño pequeño y sus alas muy rápidas.» ¿Qué estructura tiene?", ["Descripción", "Causa y efecto", "Problema y solución"], 0, {1: "No hay causa.", 2: "No hay problema."}, "<strong>Descripción.</strong>"),
+        ("«Mientras cocinaba, escuchaba la radio». Aquí <em>mientras</em> indica…", ["tiempo: dos acciones a la vez", "contraste entre dos personas", "la causa de una acción"], 0, {1: "No hay dos personas.", 2: "No."}, "<strong>Tiempo.</strong>"),
+        ("«Para resolver la falta de parques, el barrio convirtió un terreno en jardín». ¿Qué estructura tiene?", ["Problema y solución", "Secuencia cronológica", "Comparación y contraste"], 0, {1: "No hay pasos ni fechas.", 2: "No compara."}, "<strong>Problema y solución.</strong>"),
+        ("«El colibrí se caracteriza por su tamaño pequeño y sus alas muy rápidas». ¿Qué estructura tiene?", ["Descripción", "Causa y efecto", "Problema y solución"], 0, {1: "No hay causa.", 2: "No hay problema."}, "<strong>Descripción.</strong>"),
     ]
     filas = [
         ("Estructuras", "Reconozco las cinco estructuras por la pregunta que responden.", "Confundo a veces dos de ellas.", "No las distingo (<a href=\"#s2\">repase la sección 2</a>)."),

@@ -38,18 +38,18 @@ SI = [("El proyecto <b>concluyó</b> en diciembre.", ["terminó", "empezó", "cr
       ("Hay que <b>verificar</b> los datos antes de publicar.", ["comprobar", "borrar", "inventar"], "<em>Verificar</em> es comprobar si algo es cierto."),
       ("Fue una decisión <b>difícil</b> para la familia.", ["complicada", "sencilla", "rápida"], "<em>Difícil</em> y <em>complicada</em> son sinónimos."),
       ("El incendio <b>destruyó</b> tres casas.", ["arrasó", "construyó", "visitó"], "<em>Arrasar</em> es destruir por completo.")]
-PP = [("En una carta formal: «Le escribo para ___ un permiso.»", ["solicitar", "exigir", "agarrar"], "Pedir de manera formal: <em>solicitar</em>."),
-      ("«Los trabajadores ___ un salario justo; dicen que es su derecho.»", ["exigen", "piden por favor", "sugieren"], "Pedir con fuerza, como un derecho: <em>exigir</em>."),
-      ("«El guardia ___ la entrada toda la noche.»", ["vigila", "observa", "mira"], "Mirar para cuidar o controlar: <em>vigilar</em>."),
-      ("«El nuevo hospital se ___ con una ceremonia el lunes.»", ["inaugura", "inicia", "empieza"], "Abrir algo nuevo con un acto público: <em>inaugurar</em>."),
-      ("«Las acciones de la empresa se ___ en un solo día: perdieron la mitad de su valor.»", ["desplomaron", "redujeron", "bajaron"], "Caer de golpe y mucho: <em>desplomarse</em>."),
-      ("«El acusado ___ haber estado en el lugar del robo.»", ["negó", "admitió", "sostuvo"], "Decir que algo no es cierto: <em>negar</em>."),
-      ("«Tras ver el video, el entrenador ___ que se había equivocado.»", ["reconoció", "negó", "advirtió"], "Aceptar algo, a su pesar: <em>reconocer</em>."),
-      ("«Las autoridades ___ que el agua del río no es potable.»", ["advierten", "sugieren", "admiten"], "Avisar de un peligro: <em>advertir</em>."),
-      ("«El informe ___ que podría haber más casos, pero no está claro.»", ["sugiere", "demuestra", "asegura"], "Proponer algo con poca seguridad: <em>sugerir</em>."),
-      ("«La investigadora ___ su teoría con datos de veinte años.»", ["sostiene", "sospecha", "supone"], "Afirmar y defender con pruebas: <em>sostener</em>."),
-      ("«El concejal ___ el alto costo del proyecto y pide explicaciones.»", ["cuestiona", "celebra", "admite"], "Mostrar duda o desacuerdo: <em>cuestionar</em>."),
-      ("«El calor ___ un apagón en todo el barrio.»", ["provocó", "calmó", "sugirió"], "Causar algo repentino y negativo: <em>provocar</em>.")]
+PP = [("En una carta formal: «Le escribo para ___ un permiso».", ["solicitar", "exigir", "agarrar"], "Pedir de manera formal: <em>solicitar</em>."),
+      ("«Los trabajadores ___ un salario justo; dicen que es su derecho».", ["exigen", "piden por favor", "sugieren"], "Pedir con fuerza, como un derecho: <em>exigir</em>."),
+      ("«El guardia ___ la entrada toda la noche».", ["vigila", "observa", "mira"], "Mirar para cuidar o controlar: <em>vigilar</em>."),
+      ("«El nuevo hospital se ___ con una ceremonia el lunes».", ["inaugura", "inicia", "empieza"], "Abrir algo nuevo con un acto público: <em>inaugurar</em>."),
+      ("«Las acciones de la empresa se ___ en un solo día: perdieron la mitad de su valor».", ["desplomaron", "redujeron", "bajaron"], "Caer de golpe y mucho: <em>desplomarse</em>."),
+      ("«El acusado ___ haber estado en el lugar del robo».", ["negó", "admitió", "sostuvo"], "Decir que algo no es cierto: <em>negar</em>."),
+      ("«Tras ver el video, el entrenador ___ que se había equivocado».", ["reconoció", "negó", "advirtió"], "Aceptar algo, a su pesar: <em>reconocer</em>."),
+      ("«Las autoridades ___ que el agua del río no es potable».", ["advierten", "sugieren", "admiten"], "Avisar de un peligro: <em>advertir</em>."),
+      ("«El informe ___ que podría haber más casos, pero no está claro».", ["sugiere", "demuestra", "asegura"], "Proponer algo con poca seguridad: <em>sugerir</em>."),
+      ("«La investigadora ___ su teoría con datos de veinte años».", ["sostiene", "sospecha", "supone"], "Afirmar y defender con pruebas: <em>sostener</em>."),
+      ("«El concejal ___ el alto costo del proyecto y pide explicaciones».", ["cuestiona", "celebra", "admite"], "Mostrar duda o desacuerdo: <em>cuestionar</em>."),
+      ("«El calor ___ un apagón en todo el barrio».", ["provocó", "calmó", "sugirió"], "Causar algo repentino y negativo: <em>provocar</em>.")]
 RE = [("<em>Página</em> es a <em>libro</em> como…", ["<em>ladrillo</em> es a <em>pared</em>", "<em>leer</em> es a <em>escribir</em>", "<em>libro</em> es a <em>biblioteca</em>"], "Parte y todo."),
       ("<em>Caliente</em> es a <em>frío</em> como…", ["<em>alto</em> es a <em>bajo</em>", "<em>agua</em> es a <em>hielo</em>", "<em>sol</em> es a <em>verano</em>"], "Antónimos graduales."),
       ("<em>Termómetro</em> es a <em>temperatura</em> como…", ["<em>reloj</em> es a <em>tiempo</em>", "<em>médico</em> es a <em>hospital</em>", "<em>fiebre</em> es a <em>gripe</em>"], "Instrumento y lo que mide."),
@@ -71,7 +71,7 @@ def hueco(t):
 def leccion():
     P = C.Practicas()
     s1 = f"""<p>Compare:</p>
-<ul><li>«El alcalde <strong>dijo</strong> que bajarán los impuestos.»</li><li>«El alcalde <strong>prometió</strong> que bajarán los impuestos.»</li><li>«El alcalde <strong>admitió</strong> que bajarán los impuestos.»</li></ul>
+<ul><li>«El alcalde <strong>dijo</strong> que bajarán los impuestos».</li><li>«El alcalde <strong>prometió</strong> que bajarán los impuestos».</li><li>«El alcalde <strong>admitió</strong> que bajarán los impuestos».</li></ul>
 <p>Las tres cuentan lo mismo, pero cada verbo deja ver algo distinto: una información, un compromiso o algo que el alcalde preferiría no tener que decir. En el GED, muchas preguntas de vocabulario preguntan justamente eso: qué matiz añade una palabra y por qué el autor la eligió.</p>
 <ul><li>Los <strong>sinónimos</strong> tienen un significado parecido: <em>empezar</em> y <em>comenzar</em>; <em>bonito</em> y <em>lindo</em>.</li>
 <li>Los <strong>antónimos</strong> tienen un significado opuesto: <em>subir</em> y <em>bajar</em>; <em>aumentar</em> y <em>disminuir</em>.</li></ul>
@@ -86,7 +86,7 @@ def leccion():
           ["disminuir · reducir · desplomarse", "<em>Disminuir</em> y <em>reducir</em> son neutros; <em>desplomarse</em> es caer de golpe y mucho."]])}
 {C.caja("tip", "La prueba del cambio", "<p>Ponga cada sinónimo en la oración y pregúntese si dice exactamente lo que quiere. «Los trabajadores <strong>exigen</strong> un aumento» no es lo mismo que «Los trabajadores <strong>piden</strong> un aumento».</p>")}
 {P("Matiz 1", "¿Qué palabra es más adecuada en una carta formal: «Quisiera ___ información sobre el curso»?", ["exigir", "solicitar", "agarrar"], 1, {0: "Es demasiado fuerte para pedir información.", 2: "Es muy informal y no significa pedir."}, "<em>Solicitar</em> es pedir de manera formal.")}
-{P("Matiz 2", hueco("«La científica ___ los pájaros durante horas para estudiar su conducta.»"), ["vigila", "ve", "observa"], 2, {0: "Vigilar es cuidar o controlar.", 1: "<em>Ver</em> no dice que mira con atención."}, "Mirar con atención para aprender: <em>observar</em>.")}"""
+{P("Matiz 2", hueco("«La científica ___ los pájaros durante horas para estudiar su conducta»."), ["vigila", "ve", "observa"], 2, {0: "Vigilar es cuidar o controlar.", 1: "<em>Ver</em> no dice que mira con atención."}, "Mirar con atención para aprender: <em>observar</em>.")}"""
 
     s3 = f"""<p>Cuando un texto cuenta lo que dijo otra persona, el verbo que elige el autor revela <strong>cómo</strong> lo dijo, y a veces lo que el autor piensa de ello. Estos verbos son muy frecuentes en las lecturas del GED:</p>
 {C.tabla("Verbos para citar y lo que revelan", ["Verbo", "Qué revela", "Ejemplo"],
@@ -97,8 +97,8 @@ def leccion():
           ["advierte, alerta", "Anuncia un peligro.", "El médico advierte que el calor es peligroso."],
           ["critica, cuestiona", "Muestra desacuerdo o duda.", "El concejal cuestiona el costo del proyecto."]])}
 {C.caja("tip", "En el GED", "<p>Si una pregunta dice «¿Qué sugiere la palabra <em>admitió</em> sobre el gerente?», la respuesta casi siempre tiene que ver con este matiz: que reconoció algo que no le convenía.</p>")}
-{P("Citar 1", "«El alcalde <strong>admitió</strong> que el proyecto costó más de lo previsto.» El verbo sugiere que el alcalde…", ["anunció algo de lo que estaba orgulloso", "reconoció algo que no le convenía", "prometió algo que piensa hacer"], 1, {0: "<em>Admitir</em> no transmite orgullo.", 2: "<em>Admitir</em> habla de algo que ya pasó."}, "<em>Admitir</em>: aceptar algo, a su pesar.")}
-{P("Citar 2", hueco("«El informe ___ que podría haber más casos, pero no está claro.»"), ["demuestra", "asegura", "sugiere"], 2, {0: "«No está claro»: no hay prueba.", 1: "«No está claro»: no hay seguridad."}, "Proponer algo con poca seguridad: <em>sugerir</em>.")}"""
+{P("Citar 1", "«El alcalde <strong>admitió</strong> que el proyecto costó más de lo previsto». El verbo sugiere que el alcalde…", ["anunció algo de lo que estaba orgulloso", "reconoció algo que no le convenía", "prometió algo que piensa hacer"], 1, {0: "<em>Admitir</em> no transmite orgullo.", 2: "<em>Admitir</em> habla de algo que ya pasó."}, "<em>Admitir</em>: aceptar algo, a su pesar.")}
+{P("Citar 2", hueco("«El informe ___ que podría haber más casos, pero no está claro»."), ["demuestra", "asegura", "sugiere"], 2, {0: "«No está claro»: no hay prueba.", 1: "«No está claro»: no hay seguridad."}, "Proponer algo con poca seguridad: <em>sugerir</em>.")}"""
 
     s4 = f"""{C.tabla("Clases de antónimos", ["Clase", "Cómo funcionan", "Ejemplos"],
          [["Complementarios", "Si es uno, no puede ser el otro. No hay punto medio.", "vivo / muerto · aprobado / reprobado"],
@@ -117,7 +117,7 @@ def leccion():
 <p>Una <strong>analogía</strong> compara dos pares de palabras que tienen la misma relación. Se lee «A es a B como C es a D»:</p>
 <p class="formula">Página es a libro como ladrillo es a pared.</p>
 {C.caja("tip", "El truco", "<p>Diga la relación del primer par en una oración («una página es una parte de un libro») y busque el par que cabe en la misma oración («un ladrillo es una parte de una pared»).</p>")}
-{P("Analogía 1", hueco("Complete: «<em>Tijeras</em> es a <em>cortar</em> como <em>termómetro</em> es a ___.»"), ["calentar", "medir", "fiebre"], 1, {0: "El termómetro no calienta.", 2: "La fiebre es lo que se mide, no el uso."}, "Instrumento y uso: el termómetro sirve para <strong>medir</strong>.")}
+{P("Analogía 1", hueco("Complete: «<em>Tijeras</em> es a <em>cortar</em> como <em>termómetro</em> es a ___»."), ["calentar", "medir", "fiebre"], 1, {0: "El termómetro no calienta.", 2: "La fiebre es lo que se mide, no el uso."}, "Instrumento y uso: el termómetro sirve para <strong>medir</strong>.")}
 {P("Analogía 2", "¿Qué relación hay entre <em>capítulo</em> y <em>novela</em>?", ["Causa y efecto", "Parte y todo", "Antónimos"], 1, {0: "El capítulo no causa la novela.", 2: "No son opuestos."}, "Un capítulo es una <strong>parte</strong> de la novela.")}"""
 
     texto = "".join(f"<p>{p}</p>" for p in TEXTO)
@@ -148,10 +148,10 @@ def leccion():
         ("¿Qué verbo presenta una idea con <strong>menos seguridad</strong>?", ["sugiere", "afirma", "sostiene"], 0, {1: "Es seguro.", 2: "Es seguro y lo defiende."}, "<strong>Sugiere.</strong>"),
         ("<em>Vivo</em> y <em>muerto</em> son antónimos…", ["complementarios: no hay punto medio", "graduales: hay puntos intermedios", "recíprocos: uno no existe sin el otro"], 0, {1: "No hay un punto medio.", 2: "No son dos caras de una acción."}, "<strong>Complementarios.</strong>"),
         ("<em>Barato</em> y <em>caro</em> son antónimos…", ["graduales", "complementarios", "recíprocos"], 0, {1: "Hay precios intermedios.", 2: "No son dos caras de una acción."}, "<strong>Graduales.</strong>"),
-        (hueco("Complete: «<em>Sequía</em> es a <em>escasez</em> como <em>lluvia</em> es a ___.»"), ["inundación", "nube", "paraguas"], 0, {1: "La nube es la causa, no el efecto.", 2: "Es un instrumento."}, "Causa y efecto: <strong>inundación</strong>."),
+        (hueco("Complete: «<em>Sequía</em> es a <em>escasez</em> como <em>lluvia</em> es a ___»."), ["inundación", "nube", "paraguas"], 0, {1: "La nube es la causa, no el efecto.", 2: "Es un instrumento."}, "Causa y efecto: <strong>inundación</strong>."),
         ("¿Qué palabra es una categoría que incluye a <em>casa</em> y <em>apartamento</em>?", ["vivienda", "cocina", "barrio"], 0, {1: "Es una parte.", 2: "Es un lugar más grande."}, "<strong>Vivienda.</strong>"),
-        (hueco("«Los trabajadores ___ un salario justo; dicen que es su derecho.»"), ["exigen", "piden por favor", "sugieren"], 0, {1: "No es suave: es su derecho.", 2: "Es demasiado suave."}, "<strong>Exigen.</strong>"),
-        (hueco("«Las autoridades ___ que el agua del río no es potable.»"), ["advierten", "sugieren", "admiten"], 0, {1: "Es un peligro, no una idea dudosa.", 2: "No reconocen algo propio."}, "<strong>Advierten</strong> de un peligro."),
+        (hueco("«Los trabajadores ___ un salario justo; dicen que es su derecho»."), ["exigen", "piden por favor", "sugieren"], 0, {1: "No es suave: es su derecho.", 2: "Es demasiado suave."}, "<strong>Exigen.</strong>"),
+        (hueco("«Las autoridades ___ que el agua del río no es potable»."), ["advierten", "sugieren", "admiten"], 0, {1: "Es un peligro, no una idea dudosa.", 2: "No reconocen algo propio."}, "<strong>Advierten</strong> de un peligro."),
         ("¿Qué relación hay entre <em>ejercicio</em> y <em>cansancio</em>?", ["Causa y efecto", "Categoría y ejemplo", "Sinónimos"], 0, {1: "El cansancio no es un ejercicio.", 2: "No significan lo mismo."}, "<strong>Causa y efecto.</strong>"),
     ]
     filas = [

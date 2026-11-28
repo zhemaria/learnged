@@ -52,7 +52,7 @@ def leccion():
     s1 = f"""<p>Dos veces al año, en los Estados Unidos, movemos el reloj una hora. ¿Para qué? Si lee un solo artículo, quizá se quede con una sola respuesta. Si lee dos, escritos desde ángulos distintos, empieza a ver el tema completo, con sus ventajas y sus costos. En el GED, varias preguntas presentan dos textos sobre el mismo asunto y piden juntar lo que dicen.</p>
 <p>En el Nivel 2 aprendió a <strong>comparar</strong> dos textos: en qué se parecen y en qué se diferencian. <strong>Integrar</strong> es un paso más: es juntar lo que dicen para construir una idea que ninguno de los dos dice solo.</p>
 {C.tabla("Diferencia entre comparar e integrar", ["Comparar", "Integrar"],
-         [["«El texto A habla de la historia; el texto B, de la salud.»", "«El cambio de hora se creó para ahorrar energía, pero hoy ahorra poca y afecta el sueño de millones de personas.»"]], fila_th=False)}"""
+         [["«El texto A habla de la historia; el texto B, de la salud».", "«El cambio de hora se creó para ahorrar energía, pero hoy ahorra poca y afecta el sueño de millones de personas»."]], fila_th=False)}"""
 
     s2 = f"""{C.tabla("Relaciones entre dos textos y frases para expresarlas", ["Relación", "Qué significa", "Frases para decirlo"],
          [["Coinciden", "Los dos dicen lo mismo, aunque con otras palabras.", "Ambos textos señalan que… · Los dos coinciden en…"],
@@ -69,10 +69,10 @@ def leccion():
 <div class="articulo"><p><strong>Texto B · El precio de mover el reloj</strong></p><p>{LE.escuchar(" ".join(TB), "Escuchar el texto B")}</p>{b}</div></div>
 <p class="fuente">Datos del texto B: Academia Estadounidense de Medicina del Sueño, declaración de postura de 2024 (aasm.org); Departamento de Energía de los EE. UU., informe al Congreso sobre el horario de verano extendido, octubre de 2008. Consultados en noviembre de 2026.</p>
 <h3>¿De qué texto sale?</h3>
-{P("Fuente 1", "«Estados Unidos adoptó el horario de verano en 1918.»", AB, 0, {1: "Busque en el texto A, párrafo 2.", 2: "El texto B no habla de la historia."}, "<strong>Texto A</strong>, párrafo 2.")}
-{P("Fuente 2", "«Después del cambio de primavera aumentan los accidentes de tránsito.»", AB, 1, {0: "El texto A no habla de accidentes.", 2: "Solo uno lo dice."}, "<strong>Texto B</strong>, párrafo 1.")}
-{P("Fuente 3", "«El cambio de hora se relaciona con el ahorro de energía.»", AB, 2, {0: "El texto B también habla de energía.", 1: "El texto A también habla de energía."}, "<strong>Los dos</strong>: A como la razón original y B para decir que el ahorro es pequeño.")}
-{P("Fuente 4", "«Un estado puede decidir no seguir el horario de verano.»", AB, 2, {0: "B da ejemplos de estados que no lo siguen.", 1: "A explica que la ley lo permite."}, "<strong>Los dos</strong>: A explica que la ley lo permite y B da los ejemplos de Hawái y Arizona.")}"""
+{P("Fuente 1", "«Estados Unidos adoptó el horario de verano en 1918».", AB, 0, {1: "Busque en el texto A, párrafo 2.", 2: "El texto B no habla de la historia."}, "<strong>Texto A</strong>, párrafo 2.")}
+{P("Fuente 2", "«Después del cambio de primavera aumentan los accidentes de tránsito».", AB, 1, {0: "El texto A no habla de accidentes.", 2: "Solo uno lo dice."}, "<strong>Texto B</strong>, párrafo 1.")}
+{P("Fuente 3", "«El cambio de hora se relaciona con el ahorro de energía».", AB, 2, {0: "El texto B también habla de energía.", 1: "El texto A también habla de energía."}, "<strong>Los dos</strong>: A como la razón original y B para decir que el ahorro es pequeño.")}
+{P("Fuente 4", "«Un estado puede decidir no seguir el horario de verano».", AB, 2, {0: "B da ejemplos de estados que no lo siguen.", 1: "A explica que la ley lo permite."}, "<strong>Los dos</strong>: A explica que la ley lo permite y B da los ejemplos de Hawái y Arizona.")}"""
 
     s4 = f"""<p>Una <strong>tabla de integración</strong> pone lado a lado lo que dice cada texto sobre cada aspecto y, en la última columna, lo que se entiende al juntarlos.</p>
 {C.tabla("Tabla de integración de los dos textos sobre el cambio de hora", ["Aspecto", "Texto A", "Texto B", "Juntos"],

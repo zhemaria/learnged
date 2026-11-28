@@ -75,7 +75,7 @@ def leccion():
     s1 = f"""<p>Mire este título como lo escribiría alguien acostumbrado al inglés: «El Viejo Y El Mar». En español se escribe <em>El viejo y el mar</em>: en cursiva y con mayúscula solo en la primera palabra. La puntuación y las mayúsculas cambian de un idioma a otro, y quien escribe en los dos suele mezclarlas. Esta lección le da las reglas del español para los casos que más se equivocan.</p>
 <p>En el Nivel 2 aprendió que en español:</p>
 <ul><li>El saludo de una carta lleva <strong>dos puntos</strong>, no coma: «Estimada señora Morales:».</li>
-<li>El diálogo se marca con <strong>raya</strong>: «—¿Vienes mañana? —preguntó Ana.»</li>
+<li>El diálogo se marca con <strong>raya</strong>: «—¿Vienes mañana? —preguntó Ana».</li>
 <li>Las <strong>mayúsculas</strong> van al principio de la oración y en los nombres propios.</li></ul>
 <p>Y en la Lección 1.3 vio que el <strong>punto y coma</strong> puede separar dos oraciones completas muy relacionadas. Hoy amplía esas herramientas.</p>"""
 
@@ -115,8 +115,8 @@ def leccion():
           ["Separar los elementos de una lista que ya tienen comas dentro.", "Vinieron Ana, de Puebla<strong>;</strong> Luis, de Lima<strong>;</strong> y Rosa, de Cali."],
           ["Antes de <em>sin embargo, por lo tanto, por eso, además</em> cuando unen dos oraciones (después va coma).", "Estudió mucho<strong>;</strong> sin embargo, no aprobó el examen."]])}
 {C.caja("tip", "¿Por qué en la lista?", "<p>Sin punto y coma, «Vinieron Ana, de Puebla, Luis, de Lima, y Rosa, de Cali» parece una lista de seis cosas. El punto y coma agrupa a cada persona con su ciudad.</p>")}
-{P("Signo 1", "«Estudió mucho ___ sin embargo, no aprobó.» ¿Qué signo va?", [SIG[","], SIG[";"], SIG[":"]], 1, {0: "Con coma sería una oración corrida.", 2: "No se anuncia nada."}, "Antes de <em>sin embargo</em> que une dos oraciones: punto y coma.")}
-{P("Signo 2", "«Para la receta necesita tres cosas ___ arroz, frijoles y cebolla.» ¿Qué signo va?", [SIG[";"], SIG[","], SIG[":"]], 2, {0: "No son dos oraciones completas.", 1: "«Tres cosas» anuncia la lista."}, "Una lista anunciada: dos puntos.")}"""
+{P("Signo 1", "«Estudió mucho ___ sin embargo, no aprobó». ¿Qué signo va?", [SIG[","], SIG[";"], SIG[":"]], 1, {0: "Con coma sería una oración corrida.", 2: "No se anuncia nada."}, "Antes de <em>sin embargo</em> que une dos oraciones: punto y coma.")}
+{P("Signo 2", "«Para la receta necesita tres cosas ___ arroz, frijoles y cebolla». ¿Qué signo va?", [SIG[";"], SIG[","], SIG[":"]], 2, {0: "No son dos oraciones completas.", 1: "«Tres cosas» anuncia la lista."}, "Una lista anunciada: dos puntos.")}"""
 
     s6 = f"""<p>El inglés usa muchas más mayúsculas que el español. Estas palabras van en <strong>minúscula</strong> en español:</p>
 {C.tabla("Palabras que van en minúscula en español y en mayúscula en inglés", ["En minúscula", "Ejemplo en español", "En inglés sería…"],
@@ -149,7 +149,7 @@ def leccion():
     tarea = [("Mis títulos.", "Escriba a mano el título de su libro favorito (subrayado), de una película (subrayado) y de una canción (entre comillas). Revise las mayúsculas."),
              ("Una cita.", "Escriba una oración que cite algo que le dijo alguien de su familia, con los dos puntos y las comillas en su sitio, y el punto después de las comillas."),
              ("Corrija.", "«Mi hijo nació el Martes 3 de Marzo» · «El Alcalde habló en Inglés y en Español» · «Para el viaje llevo: ropa, comida y agua» · «Leí \"Cien Años De Soledad.\"» "
-              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«Mi hijo nació el martes 3 de marzo.» · «El alcalde habló en inglés y en español.» · «Para el viaje llevo ropa, comida y agua.» (o «Para el viaje llevo tres cosas: ropa, comida y agua.») · «Leí <em>Cien años de soledad</em>.» (en cursiva o, a mano, subrayado; con mayúscula solo en la primera palabra; y el punto, al final).</p></details>")]
+              "<details class=\"transc\"><summary>Ver las respuestas</summary><p>«Mi hijo nació el martes 3 de marzo». · «El alcalde habló en inglés y en español». · «Para el viaje llevo ropa, comida y agua». (o «Para el viaje llevo tres cosas: ropa, comida y agua») · «Leí <em>Cien años de soledad</em>». (en cursiva o, a mano, subrayado; con mayúscula solo en la primera palabra; y el punto, al final).</p></details>")]
     quiz = [
         ("¿Cómo se escribe correctamente el título de un libro en la computadora?", ["<em>Cuentos de la selva</em>", "«Cuentos De La Selva»", "<em>Cuentos De La Selva</em>"], 0, {1: "Un libro va en cursiva y sobran mayúsculas.", 2: "Sobran mayúsculas."}, "<em>Cuentos de la selva</em>."),
         ("¿Cómo se escribe el título de un artículo de periódico?", ["Entre comillas", "En cursiva", "En mayúsculas"], 0, {1: "La cursiva es para obras completas.", 2: "No."}, "<strong>Entre comillas.</strong>"),

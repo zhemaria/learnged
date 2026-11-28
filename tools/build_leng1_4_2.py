@@ -59,13 +59,13 @@ def leccion():
 <ol><li><strong>La idea principal:</strong> ¿de qué se trata? Esa es su primera oración.</li><li><strong>Dos o tres detalles importantes:</strong> los que explican la idea principal.</li>
 <li><strong>Deje fuera lo secundario:</strong> ejemplos pequeños, repeticiones.</li><li><strong>Escriba con sus palabras.</strong></li></ol>
 <div class="texto-lectura"><p>{SUENO}</p></div>
-<div class="caja caja-tip"><span class="etiqueta et-verde">✍️ Resumen en dos oraciones</span><p>«El sueño es muy importante porque el cuerpo descansa y el cerebro guarda lo aprendido. Los doctores recomiendan dormir entre siete y nueve horas cada noche para no enfermarse.»</p>
+<div class="caja caja-tip"><span class="etiqueta et-verde">✍️ Resumen en dos oraciones</span><p>«El sueño es muy importante porque el cuerpo descansa y el cerebro guarda lo aprendido. Los doctores recomiendan dormir entre siete y nueve horas cada noche para no enfermarse».</p>
 <p>Dice lo más importante, pero no copia ninguna oración entera: cambian las palabras y el orden; la idea es la misma.</p></div>
 <h3>Ahora resuma usted</h3>
 <p>Lea este texto y escriba en su cuaderno un resumen de dos oraciones con los cuatro pasos. Después compare.</p>
 <div class="texto-lectura"><p>{AGUA}</p></div>
 <details class="caja caja-tip"><summary><strong>Ya escribí mi resumen: ver un resumen modelo</strong></summary>
-<p>«El agua es necesaria para que el cuerpo funcione bien: controla la temperatura y ayuda a la digestión y a los riñones. Si no tomamos suficiente, nos cansamos y nos duele la cabeza, así que conviene beberla durante todo el día.»</p>
+<p>«El agua es necesaria para que el cuerpo funcione bien: controla la temperatura y ayuda a la digestión y a los riñones. Si no tomamos suficiente, nos cansamos y nos duele la cabeza, así que conviene beberla durante todo el día».</p>
 <p>Su resumen no tiene que ser igual. Revise que diga la idea principal y uno o dos detalles importantes, con sus palabras.</p></details>"""
 
     s3 = f"""<p>Vuelva a leer el cuento de la Lección 4.1, esta vez con las dos estrategias nuevas.</p>
@@ -81,7 +81,7 @@ def leccion():
 <h3>Resumir el cuento</h3>
 <p>Escriba en su cuaderno un resumen en dos oraciones: <strong>quién</strong>, <strong>qué pasó</strong> y <strong>cómo terminó</strong>.</p>
 <details class="caja caja-tip"><summary><strong>Ya escribí mi resumen: ver un resumen posible</strong></summary>
-<p>«Lucía y su abuela encontraron una caja vieja con las cartas que el abuelo escribió cuando trabajaba lejos. Al leerlas se emocionaron, y decidieron guardar la caja como el tesoro de la familia.»</p></details>"""
+<p>«Lucía y su abuela encontraron una caja vieja con las cartas que el abuelo escribió cuando trabajaba lejos. Al leerlas se emocionaron, y decidieron guardar la caja como el tesoro de la familia».</p></details>"""
 
     secciones = [("s1", "Aclarar: qué hacer cuando algo no se entiende", s1), ("s2", "Resumir: contar lo leído con sus palabras", s2), ("s3", "De vuelta al cuento: aclare y resuma", s3)]
     tarea = [("Complete «Mis tres preguntas».", "Agregue a lo que escribió en la Lección 4.1 una palabra que aclaró en el cuento, su significado y la estrategia que usó."),

@@ -60,8 +60,8 @@ def leccion():
 <p class="fuente">Fuente: registro de los voluntarios del huerto. Datos de ejemplo para la lección.</p>
 <h3>🎤 Parte 4 · El guion de la presentación</h3>
 {C.tabla("Guion de Ana", ["Parte", "Qué dice"],
-         [["Inicio", "«Buenas tardes. Hoy les voy a hablar de los huertos comunitarios y de por qué creo que ayudan a un barrio entero.»"],
-          ["Desarrollo", "«Consulté dos fuentes: una entrevista a un voluntario y una guía de la biblioteca. Encontré tres beneficios… (explica cada uno y muestra la gráfica). Fíjense en la barra de los tomates: es la más alta, con 120 libras.»"],
+         [["Inicio", "«Buenas tardes. Hoy les voy a hablar de los huertos comunitarios y de por qué creo que ayudan a un barrio entero»."],
+          ["Desarrollo", "«Consulté dos fuentes: una entrevista a un voluntario y una guía de la biblioteca. Encontré tres beneficios… (explica cada uno y muestra la gráfica). Fíjense en la barra de los tomates: es la más alta, con 120 libras»."],
           ["Cierre", "«En resumen, un huerto da comida, une y enseña. ¿Tienen alguna pregunta?»"]])}
 <h3>Analice el proyecto de Ana</h3>
 {P("Proyecto 1", "¿Qué tipo de fuente es la entrevista a Tomás?", ["Secundaria: la escribió un periodista", "Primaria: él participa en el huerto", "Ninguna: es solo una opinión suya"], 1,
@@ -87,7 +87,7 @@ def leccion():
    {0: "Exagera («el mejor… de todos») y el texto no lo dice.", 2: "Es solo un detalle."}, "Está en el párrafo 1 y se repite en la conclusión. <strong>Estrategia 3:</strong> elimine la opción que exagera y la que es solo un detalle.")}
 {P("Modelo 3", "¿Qué afirmación apoyan los datos de la gráfica?", ["El cilantro es el cultivo más difícil", "Se cosecharon más chiles que cilantro", "Los vecinos prefieren las calabazas"], 1,
    {0: "La gráfica no habla de dificultad.", 2: "La gráfica no habla de gustos."}, "45 es más que 15. <strong>Estrategia 2:</strong> vuelva a la gráfica; las otras opciones inventan causas o gustos.")}
-{P("Modelo 4", "¿Qué evidencia apoya que el huerto une a los vecinos?", ["«…se cultivan tomates, chiles, calabazas y cilantro.»", "«…los vecinos nos conocemos mejor.»", "«…el producto más abundante del verano fue el tomate.»"], 1,
+{P("Modelo 4", "¿Qué evidencia apoya que el huerto une a los vecinos?", ["«…se cultivan tomates, chiles, calabazas y cilantro».", "«…los vecinos nos conocemos mejor».", "«…el producto más abundante del verano fue el tomate»."], 1,
    {0: "Habla de alimentos, no de unión.", 2: "Habla de alimentos, no de unión."}, "Es la cita de Tomás en el párrafo 3. <strong>Estrategia 2:</strong> busque la cita que demuestra directamente la afirmación.")}
 {P("Modelo 5", "¿Cuál es el propósito del texto de Ana?", ["Entretener con una historia", "Vender productos del huerto", "Informar sobre los huertos"], 2,
    {0: "No cuenta una historia.", 1: "No ofrece nada en venta."}, "Explica qué son los huertos y sus beneficios. Si duda, piense qué hace el texto en general, no un párrafo suelto.")}"""

@@ -55,7 +55,7 @@ def leccion():
 <div class="caja caja-tip"><span class="etiqueta et-verde">Actividad · técnica 1-2-4</span>
 <p><strong>Pregunta:</strong> ¿cuál es la idea más importante que el autor quiere transmitir, y qué podría hacer su familia para fortalecer la conexión con los abuelos? Siga las tres fases.</p></div>
 <details class="caja caja-tip"><summary><strong>Ya escribí mi respuesta: ver un modelo</strong></summary>
-<p>«El autor quiere decir que los abuelos guardan la memoria de la familia y que, si no hablamos con ellos, esa historia se pierde. Mi familia podría hacer una videollamada cada domingo y pedirle a la abuela que nos cuente una historia o nos enseñe una receta. También podríamos escribir esas historias en un cuaderno.»</p></details>
+<p>«El autor quiere decir que los abuelos guardan la memoria de la familia y que, si no hablamos con ellos, esa historia se pierde. Mi familia podría hacer una videollamada cada domingo y pedirle a la abuela que nos cuente una historia o nos enseñe una receta. También podríamos escribir esas historias en un cuaderno».</p></details>
 {P("Compruebe", "¿Cuál es la idea principal del texto?", ["Los abuelos guardan la memoria de la familia, y si no hablamos con ellos se pierde", "Los abuelos cocinan muy bien", "Las familias emigran a otros países"], 0,
    {1: "Las recetas son un ejemplo, no la idea principal.", 2: "Es parte del contexto, no la idea principal."}, "Los abuelos son <strong>guardianes de la memoria</strong> familiar.")}"""
 
@@ -72,7 +72,7 @@ def leccion():
 
     s3 = f"""<p>Muchas conversaciones hoy son por escrito: el grupo de mensajes de la familia, un correo del trabajo, los comentarios de una noticia. Ahí también se nota quién escucha: responde a lo que el otro dijo, confirma lo importante y pregunta lo que falta.</p>
 <div class="texto-lectura"><p><strong>Mensaje:</strong> «Mañana la reunión cambia a las 3:00. Traiga el informe de ventas».</p>
-<p>❌ «Bueno.»</p><p>✅ «Entendido: la reunión es mañana a las 3:00 y llevo el informe de ventas. ¿Se hace en la misma sala?»</p></div>
+<p>❌ «Bueno».</p><p>✅ «Entendido: la reunión es mañana a las 3:00 y llevo el informe de ventas. ¿Se hace en la misma sala?»</p></div>
 <p>La buena respuesta <strong>parafrasea</strong> (repite la hora y lo que hay que llevar) y <strong>pide aclaración</strong> (la sala).</p>
 <div class="caja caja-tip"><span class="etiqueta et-verde">Actividad · en su cuaderno</span>
 <p>Copie un mensaje real que haya recibido esta semana (sin datos privados) y escriba una respuesta con escucha activa: confirme lo importante y haga una pregunta.</p></div>"""
@@ -85,7 +85,7 @@ def leccion():
         ("¿Qué se hace en la fase 1 de la técnica 1-2-4?", ["Pensar solo y escribir la respuesta", "Escuchar a todo el grupo", "Copiar la respuesta modelo"], 0, {1: "Eso va después.", 2: "Primero va su idea."}, "<strong>Pensar solo.</strong>"),
         ("¿Por qué su idea va primero?", ["Para no repetir lo que oyó de otros", "Para ganar la discusión"], 0, {}, "Para formar <strong>su propia opinión</strong>."),
         ("¿Qué se hace en la última fase?", ["Escribir una conclusión con lo mejor de las respuestas", "Decir quién ganó"], 0, {}, "<strong>Concluir.</strong>"),
-        ("«El texto dice que los abuelos guardan la memoria de la familia.» ¿Qué papel es?", PAPELES, 1, {0: "No abre la conversación.", 2: "No pregunta.", 3: "No concluye la conversación del grupo."}, "<strong>Quien resume.</strong>"),
+        ("«El texto dice que los abuelos guardan la memoria de la familia». ¿Qué papel es?", PAPELES, 1, {0: "No abre la conversación.", 2: "No pregunta.", 3: "No concluye la conversación del grupo."}, "<strong>Quien resume.</strong>"),
         ("¿Cómo deben ser las preguntas de «quien pregunta»?", ["Que no se respondan con sí o no", "Muy cortas, de sí o no"], 0, {}, "Preguntas <strong>abiertas</strong>."),
         ("Marta dice: «Eso es una tontería, tú nunca sabes nada». ¿Qué acuerdo rompe?", ["Criticamos ideas, no personas", "Cuidamos el tiempo", "Una voz a la vez"], 0, {1: "No es un problema de tiempo.", 2: "No habla a la vez que otro."}, "<strong>Criticamos ideas, no personas.</strong>"),
         ("Si no entiende algo en la conversación, ¿qué acuerdo le ayuda?", ["Pedimos aclaración si no entendemos", "Todos hablamos al menos una vez"], 0, {}, "<strong>Pedir aclaración.</strong>"),

@@ -24,16 +24,16 @@ PARES = [
     ("Leer libros en papel es un placer: se puede subrayar, se descansa la vista y no se necesita batería. Además, un libro bonito se puede regalar.",
      "Leer en el celular es práctico: se lleva una biblioteca entera en el bolsillo y muchos libros son gratis. Pero cansa la vista y depende de la batería.",
      [("No necesita batería.", 0), ("Muchos libros son gratis.", 2), ("Habla de la vista.", 1), ("Se lleva una biblioteca en el bolsillo.", 2), ("Se puede regalar.", 0)])]
-SD = [("El ejercicio", "«Caminar media hora al día mejora la salud del corazón.»", "«Un paseo diario de treinta minutos protege el corazón.»", 0, "Dicen lo mismo con otras palabras."),
-      ("La comida rápida", "«La comida rápida es barata y práctica para quien trabaja.»", "«La comida rápida parece barata, pero a la larga daña la salud.»", 1, "El primero la defiende; el segundo, no."),
-      ("El teléfono en clase", "«El celular distrae a los estudiantes.»", "«El celular puede ser una buena herramienta para aprender.»", 1, "Ven el celular de manera opuesta."),
-      ("El reciclaje", "«Reciclar reduce la basura que llega a los vertederos.»", "«Gracias al reciclaje, hay menos desechos en los basureros.»", 0, "Es la misma idea."),
-      ("El invierno", "«El invierno en Chicago es duro por el viento y la nieve.»", "«Los inviernos de Chicago son difíciles: el viento helado y la nieve no perdonan.»", 0, "Coinciden en que es duro y en las razones."),
-      ("El trabajo nocturno", "«Trabajar de noche paga mejor.»", "«El turno de noche afecta el sueño y la salud.»", 1, "Uno ve una ventaja; el otro, un problema."),
-      ("Las bibliotecas", "«Las bibliotecas son un servicio gratuito para todos.»", "«Cualquier persona puede usar la biblioteca sin pagar.»", 0, "Dicen lo mismo."),
-      ("Comprar en línea", "«Comprar en línea ahorra tiempo.»", "«Comprar en la tienda permite ver y tocar el producto antes de pagar.»", 1, "Cada uno defiende una forma distinta de comprar."),
-      ("Los abuelos", "«Los abuelos transmiten la lengua y las tradiciones.»", "«Gracias a los abuelos, muchos niños aprenden el español y las costumbres de la familia.»", 0, "La misma idea, con un ejemplo."),
-      ("El transporte", "«El autobús es lento y casi siempre llega tarde.»", "«El autobús es una forma cómoda y puntual de moverse.»", 1, "Opiniones opuestas sobre el mismo servicio.")]
+SD = [("El ejercicio", "«Caminar media hora al día mejora la salud del corazón».", "«Un paseo diario de treinta minutos protege el corazón».", 0, "Dicen lo mismo con otras palabras."),
+      ("La comida rápida", "«La comida rápida es barata y práctica para quien trabaja».", "«La comida rápida parece barata, pero a la larga daña la salud».", 1, "El primero la defiende; el segundo, no."),
+      ("El teléfono en clase", "«El celular distrae a los estudiantes».", "«El celular puede ser una buena herramienta para aprender».", 1, "Ven el celular de manera opuesta."),
+      ("El reciclaje", "«Reciclar reduce la basura que llega a los vertederos».", "«Gracias al reciclaje, hay menos desechos en los basureros».", 0, "Es la misma idea."),
+      ("El invierno", "«El invierno en Chicago es duro por el viento y la nieve».", "«Los inviernos de Chicago son difíciles: el viento helado y la nieve no perdonan».", 0, "Coinciden en que es duro y en las razones."),
+      ("El trabajo nocturno", "«Trabajar de noche paga mejor».", "«El turno de noche afecta el sueño y la salud».", 1, "Uno ve una ventaja; el otro, un problema."),
+      ("Las bibliotecas", "«Las bibliotecas son un servicio gratuito para todos».", "«Cualquier persona puede usar la biblioteca sin pagar».", 0, "Dicen lo mismo."),
+      ("Comprar en línea", "«Comprar en línea ahorra tiempo».", "«Comprar en la tienda permite ver y tocar el producto antes de pagar».", 1, "Cada uno defiende una forma distinta de comprar."),
+      ("Los abuelos", "«Los abuelos transmiten la lengua y las tradiciones».", "«Gracias a los abuelos, muchos niños aprenden el español y las costumbres de la familia».", 0, "La misma idea, con un ejemplo."),
+      ("El transporte", "«El autobús es lento y casi siempre llega tarde».", "«El autobús es una forma cómoda y puntual de moverse».", 1, "Opiniones opuestas sobre el mismo servicio.")]
 CONEC = [("___ textos hablan del mismo tema.", ["Ambos", "En cambio", "Mientras que"]), ("Ana prefiere el campo; Luis, ___, prefiere la ciudad.", ["en cambio", "también", "al igual que"]),
          ("___ su madre, Rosa es enfermera.", ["Al igual que", "A diferencia de", "Sin embargo"]), ("El texto A da datos, ___ el texto B cuenta una historia.", ["mientras que", "ambos", "también"]),
          ("___ el perro, el gato no necesita paseos.", ["A diferencia de", "Al igual que", "Tanto"]), ("Los dos autores hablan del dinero. ___, sus opiniones son distintas.", ["Sin embargo", "Además", "Ambos"]),
@@ -43,8 +43,8 @@ TA = "Desde hace un año trabajo desde casa tres días por semana, y mi vida cam
 TB = "En mi oficina, la mitad del equipo trabaja desde casa tres días por semana. Reconozco que así se ahorra tiempo de transporte. Pero he notado algunos problemas: varios empleados se sienten solos, y es más difícil resolver una duda rápida cuando no se tiene a un compañero al lado. Además, no todos tienen en casa un espacio tranquilo para trabajar. Pienso que el trabajo desde casa funciona, pero solo si la empresa ayuda a cada empleado a organizarse."
 VENN = [("Se trabaja desde casa tres días por semana.", 1), ("Se ahorra tiempo de transporte.", 1), ("Se ahorra dinero en transporte y en comida.", 0), ("En casa hay menos ruido y uno se concentra mejor.", 0),
         ("Algunos empleados se sienten solos.", 2), ("No todos tienen en casa un espacio tranquilo.", 2), ("Todas las empresas que puedan deberían ofrecerlo.", 0), ("Funciona solo si la empresa ayuda a organizarse.", 2)]
-U = ('<div class="dos-textos"><div class="texto-lectura"><p><strong>Texto 1:</strong> «Los uniformes escolares ahorran dinero a las familias: no hay que comprar tanta ropa. Además, los niños no compiten por quién tiene la ropa más cara. Las escuelas deberían exigirlos.»</p></div>'
-     '<div class="texto-lectura tb"><p><strong>Texto 2:</strong> «Los uniformes escolares pueden ahorrar algo de dinero, pero no dejan que los niños expresen su personalidad. Prefiero que cada familia decida cómo vestir a sus hijos.»</p></div></div>')
+U = ('<div class="dos-textos"><div class="texto-lectura"><p><strong>Texto 1:</strong> «Los uniformes escolares ahorran dinero a las familias: no hay que comprar tanta ropa. Además, los niños no compiten por quién tiene la ropa más cara. Las escuelas deberían exigirlos».</p></div>'
+     '<div class="texto-lectura tb"><p><strong>Texto 2:</strong> «Los uniformes escolares pueden ahorrar algo de dinero, pero no dejan que los niños expresen su personalidad. Prefiero que cada familia decida cómo vestir a sus hijos».</p></div></div>')
 
 
 def dos(a, b, ta="Texto A", tb="Texto B"):
@@ -90,8 +90,8 @@ def leccion():
 {C.caja("tip", "El punto de vista", "<p>Es la posición del autor frente al tema. Se descubre en las palabras que muestran su opinión: <em>creo, pienso, debería, por desgracia, por suerte, lo mejor, el problema es…</em> Dos autores pueden dar los mismos datos y llegar a opiniones distintas.</p>")}
 {P("Compruebe", "<strong>Contrastar</strong> dos textos es…", ["buscar sus diferencias", "buscar sus semejanzas", "resumir los dos en una oración"], 0, {1: "Eso es comparar.", 2: "Eso es resumir."}, "Buscar sus <strong>diferencias</strong>.")}"""
 
-    cx = [("«Ambos autores viven en Chicago.»", 0, "<em>Ambos</em> señala algo en común."), ("«Ana prefiere el tren; Luis, en cambio, maneja.»", 1, "<em>en cambio</em> marca una diferencia."),
-          ("«Al igual que su hermana, Marta estudia de noche.»", 0, "<em>al igual que</em>: semejanza."), ("«El primer texto da datos, mientras que el segundo cuenta una historia.»", 1, "<em>mientras que</em>: diferencia.")]
+    cx = [("«Ambos autores viven en Chicago».", 0, "<em>Ambos</em> señala algo en común."), ("«Ana prefiere el tren; Luis, en cambio, maneja».", 1, "<em>en cambio</em> marca una diferencia."),
+          ("«Al igual que su hermana, Marta estudia de noche».", 0, "<em>al igual que</em>: semejanza."), ("«El primer texto da datos, mientras que el segundo cuenta una historia».", 1, "<em>mientras que</em>: diferencia.")]
     s2 = f"""{C.tabla("Conectores para comparar y contrastar", ["Para señalar semejanzas", "Para señalar diferencias"],
          [["<strong>ambos, los dos:</strong> Ambos textos hablan del trabajo.", "<strong>en cambio:</strong> Gloria está contenta; Raúl, en cambio, ve problemas."],
           ["<strong>al igual que:</strong> Al igual que Gloria, Raúl reconoce el ahorro de tiempo.", "<strong>mientras que:</strong> Gloria lo ve fácil, mientras que Raúl ve dificultades."],
@@ -136,7 +136,7 @@ def leccion():
         (U + "¿Qué idea aparece solo en el texto 2?", ["Los uniformes no dejan expresar la personalidad", "Los uniformes ahorran algo de dinero", "Las escuelas deberían exigirlos"], 0, {1: "Lo dicen los dos.", 2: "Lo dice el texto 1."}, "La <strong>personalidad</strong>."),
         (U + "¿Qué oración compara bien los dos textos?", ["El texto 1 quiere uniformes obligatorios, mientras que el texto 2 prefiere que decida cada familia.", "Los dos textos están completamente de acuerdo sobre los uniformes escolares.", "El texto 2 dice que los uniformes son demasiado caros para las familias."], 0,
          {1: "Tienen opiniones distintas.", 2: "El texto 2 no dice eso."}, "Usa <strong>mientras que</strong> y resume bien las dos posturas."),
-        ("Complete: «Tanto Gloria como Raúl ___ en una oficina.»", ["trabajan", "trabaja", "trabajamos"], 0, {1: "Son dos personas.", 2: "No incluye a «nosotros»."}, "<strong>trabajan</strong>: plural."),
+        ("Complete: «Tanto Gloria como Raúl ___ en una oficina».", ["trabajan", "trabaja", "trabajamos"], 0, {1: "Son dos personas.", 2: "No incluye a «nosotros»."}, "<strong>trabajan</strong>: plural."),
     ]
     filas = [
         ("Aspectos", "Comparo tema, información, punto de vista, propósito y tipo de texto.", "Comparo el tema y la información.", "Solo resumo cada texto por separado (<a href=\"#s1\">repase la sección 1</a>)."),
