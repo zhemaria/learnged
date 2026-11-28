@@ -398,9 +398,9 @@ def rla(lang):
         if en else
         "Lectura, gramática y escritura: el examen del GED que le pide comprender textos, corregir oraciones y escribir un ensayo breve que analice dos argumentos. LearnGED tendrá <strong>dos caminos</strong>: lectura y escritura <strong>en español</strong>, y lectura y escritura <strong>en inglés</strong>."))
     c.append(estado(lang,
-        "<strong>Coming soon.</strong> This page shows the plan for both paths, so you (and the teachers who review LearnGED) can see what is coming."
+        "<strong>In progress.</strong> The Spanish path is complete. The English path is being written topic by topic, starting with Level 1. This page shows the plan for both paths."
         if en else
-        "<strong>Próximamente.</strong> Esta página muestra el plan de los dos caminos, para que usted (y los profesores que revisan LearnGED) pueda ver lo que viene."))
+        "<strong>En curso.</strong> El camino en español está completo. El camino en inglés se está escribiendo tema por tema, empezando por el Nivel 1. Esta página muestra el plan de los dos caminos."))
     c.append(indice(lang, [("organization", "How it is organized" if en else "Cómo se organiza"),
                            ("levels-1-2", "Levels 1 and 2" if en else "Niveles 1 y 2"),
                            ("levels-3-4", "Levels 3 and 4" if en else "Niveles 3 y 4"),
@@ -412,8 +412,8 @@ def rla(lang):
         "<strong>Dos idiomas, dos cursos.</strong> A diferencia de Matemáticas, los dos caminos no son traducciones el uno del otro: el inglés y el español tienen sonidos, ortografía, gramática y puntuación distintos, así que cada camino tiene sus propias lecciones, textos y ejercicios.",
         "<strong>Reading and writing in Spanish</strong> comes from the complete course of GEDparaHispanos (four levels, already finished), adapted to LearnGED." if en else
         "<strong>Lectura y escritura en español</strong> viene del curso completo de GEDparaHispanos (cuatro niveles ya terminados), adaptado a LearnGED.",
-        "<strong>Reading and writing in English</strong> is a new course, written from the start for English, with public-domain texts. Its four levels follow the College and Career Readiness Standards for adults (A–B, C, D, and E) and combine phonics, reading, grammar for editing, and writing. GED teachers who teach in English will review it before the lessons are written. It is for adults who already understand spoken English; if you are still learning English, you can take the GED in Spanish with the Spanish path." if en else
-        "<strong>Lectura y escritura en inglés</strong> es un curso nuevo, escrito desde el principio para el inglés, con textos de dominio público. Sus cuatro niveles siguen los estándares CCR para adultos (A–B, C, D y E) y combinan fonética, lectura, gramática para corregir textos y escritura. Los profesores de GED que enseñan en inglés lo revisarán antes de escribir las lecciones. Es para adultos que ya entienden el inglés hablado; si usted todavía está aprendiendo inglés, puede presentar el GED en español con el camino en español.",
+        "<strong>Reading and writing in English</strong> is a new course, written from the start for English, with public-domain texts. Its four levels follow the College and Career Readiness Standards for adults (A–B, C, D, and E) and combine phonics, reading, grammar for editing, and writing. GED teachers who teach in English review the lessons as they are published, topic by topic. It is for adults who already understand spoken English; if you are still learning English, you can take the GED in Spanish with the Spanish path." if en else
+        "<strong>Lectura y escritura en inglés</strong> es un curso nuevo, escrito desde el principio para el inglés, con textos de dominio público. Sus cuatro niveles siguen los estándares CCR para adultos (A–B, C, D y E) y combinan fonética, lectura, gramática para corregir textos y escritura. Los profesores de GED que enseñan en inglés revisan las lecciones a medida que se publican, tema por tema. Es para adultos que ya entienden el inglés hablado; si usted todavía está aprendiendo inglés, puede presentar el GED en español con el camino en español.",
         "<strong>Practice for the extended response</strong> will be connected to an essay checker in each language." if en else
         "<strong>La práctica de la respuesta extendida</strong> estará conectada con un evaluador de ensayos en cada idioma.",
         '<strong>Standards.</strong> Every lesson shows the GED® indicators it works on, with their DOK and their CCR anchor standard. See <a href="/rla/ged-standards.html">all the RLA standards</a>: the test, the indicators, the three traits of the extended response, and the editing traps of each language.' if en else
@@ -429,6 +429,12 @@ def rla(lang):
             sp = nv["sp_en"] if en else nv["sp_es"]
             ing = nv["en_en"] if en else nv["en_es"]
             t_ing = ("Reading and writing in English" if en else "Lectura y escritura en inglés") + ' <span class="borrador">%s</span>' % ("in preparation" if en else "en preparación")
+            dir_en = os.path.join(RAIZ, "rla", "level-%d" % nv["n"])
+            if os.path.exists(os.path.join(dir_en, "index.html")):
+                hechas_en = len(glob.glob(os.path.join(dir_en, "lesson-*.html")))
+                t_ing = '<a href="/rla/level-%d/">%s</a>' % (nv["n"], "Reading and writing in English" if en else "Lectura y escritura en inglés") + \
+                        ' <span class="ruta">24 %s</span> <span class="ruta prep">%s</span>' % (TXT[lang]["lecciones"], (("complete · open" if en else "completo · abrir") if hechas_en >= 24
+                                                                                                    else ("in progress · open" if en else "en curso · abrir")))
             t_esp = ("Reading and writing in Spanish" if en else "Lectura y escritura en español") + ' <span class="ruta">%d %s</span>' % (nv["lec"], TXT[lang]["lecciones"])
             if os.path.exists(os.path.join(RAIZ, "es", "artes-del-lenguaje", "nivel-%d" % nv["n"], "index.html")):
                 t_esp = '<a href="/es/artes-del-lenguaje/nivel-%d/">%s</a>' % (nv["n"], t_esp.split(" <span")[0]) + " <span" + t_esp.split(" <span", 1)[1] + \

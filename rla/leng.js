@@ -10,7 +10,8 @@
   function cada(sel, f, raiz) { Array.prototype.forEach.call((raiz || document).querySelectorAll(sel), f); }
   function baraja(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var ELO = ["Buen trabajo.", "Así se hace.", "Muy bien leído.", "Excelente."];
+  function T(en, es) { return ES ? es : en; }
+  var ELO = ES ? ["Buen trabajo.", "Así se hace.", "Muy bien leído.", "Excelente."] : ["Good work.", "That's it.", "Well read.", "Excellent."];
   function elogio() { return ELO[Math.floor(Math.random() * ELO.length)]; }
 
   /* ================= Voz ================= */
@@ -48,7 +49,7 @@
   /* Botones [data-hablar="texto"] (velocidad opcional en data-vel), [data-hablar-palabras] y [data-callar].
      Delegación: sirve también para los botones que se crean después (ejercicios nuevos). */
   function botonesVoz(raiz) {
-    cada("[data-hablar]", function (b) { if (!b.getAttribute("aria-label") && !b.textContent.replace(/🔊/g, "").trim()) b.setAttribute("aria-label", "Escuchar: " + b.getAttribute("data-hablar")); }, raiz);
+    cada("[data-hablar]", function (b) { if (!b.getAttribute("aria-label") && !b.textContent.replace(/🔊/g, "").trim()) b.setAttribute("aria-label", T("Listen: ", "Escuchar: ") + b.getAttribute("data-hablar")); }, raiz);
   }
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("[data-hablar],[data-hablar-palabras],[data-callar]");
@@ -60,7 +61,7 @@
 
   /* Sonidos grabados: <button data-sonido="sal" hidden> y su nota <p class="nota-audio" data-nota="sal">.
      Si existe /es/artes-del-lenguaje/audio/sal.(mp3|m4a|wav), el botón aparece y la nota se oculta. */
-  var AUDIO = "/es/artes-del-lenguaje/audio/", EXT = ["mp3", "m4a", "wav"], grab = {};
+  var AUDIO = ES ? "/es/artes-del-lenguaje/audio/" : "/rla/audio/", EXT = ["mp3", "m4a", "wav"], grab = {};
   function cargar(clave, cb) {
     if (clave in grab) return cb(grab[clave]);
     var i = 0;
@@ -94,9 +95,9 @@
   function abecedario(caja) {
     var L = JSON.parse(caja.getAttribute("data-abc"));
     caja.innerHTML = L.map(function (x, i) {
-      return '<button type="button" class="abc-letra" data-i="' + i + '" aria-label="' + esc(x.M + ", " + x.n + ". " + x.p) + '">' +
+      return '<button type="button" class="abc-letra" data-i="' + i + '" aria-label="' + esc(x.M + ", " + (x.n || x.v || x.M) + ". " + x.p) + '">' +
         '<span class="abc-par"><span class="abc-M">' + x.M + '</span><span class="abc-m">' + x.m + '</span></span>' +
-        '<span class="abc-e" aria-hidden="true">' + x.e + '</span><span class="abc-p">' + x.p + '</span><span class="abc-n">«' + x.n + '»</span></button>';
+        '<span class="abc-e" aria-hidden="true">' + x.e + '</span><span class="abc-p">' + x.p + '</span>' + (x.n ? '<span class="abc-n">' + T("“", "«") + x.n + T("”", "»") + '</span>' : '') + '</button>';
     }).join("");
     function di(i, fin) {
       cada(".abc-letra", function (b) { b.classList.toggle("sonando", +b.getAttribute("data-i") === i); }, caja);
@@ -121,24 +122,24 @@
       tanda = baraja(todas).slice(0, n); hechas = 0; sel = null; errores = {};
       var izq = tanda.map(function (l) { return '<button type="button" class="emp-b emp-M" data-l="' + l + '">' + l + '</button>'; }).join("");
       var der = baraja(tanda).map(function (l) { return '<button type="button" class="emp-b emp-m" data-l="' + l + '">' + l.toLowerCase() + '</button>'; }).join("");
-      caja.querySelector(".emp-cols").innerHTML = '<div class="emp-col" role="group" aria-label="Mayúsculas"><p class="emp-tit">Mayúsculas</p>' + izq +
-        '</div><div class="emp-col" role="group" aria-label="Minúsculas"><p class="emp-tit">Minúsculas</p>' + der + '</div>';
-      est.className = "fb emp-estado"; est.textContent = "Toque una mayúscula y después su minúscula. Parejas: 0 de " + n + ".";
+      caja.querySelector(".emp-cols").innerHTML = '<div class="emp-col" role="group" aria-label="' + T("Capital letters", "Mayúsculas") + '"><p class="emp-tit">' + T("Capital letters", "Mayúsculas") + '</p>' + izq +
+        '</div><div class="emp-col" role="group" aria-label="' + T("Small letters", "Minúsculas") + '"><p class="emp-tit">' + T("Small letters", "Minúsculas") + '</p>' + der + '</div>';
+      est.className = "fb emp-estado"; est.textContent = T("Tap a capital letter, then its small letter. Pairs: 0 of " + n + ".", "Toque una mayúscula y después su minúscula. Parejas: 0 de " + n + ".");
     }
     caja.addEventListener("click", function (ev) {
       var b = ev.target.closest(".emp-b"); if (!b || b.disabled) return;
       if (b.classList.contains("emp-M")) { cada(".emp-M", function (x) { x.classList.remove("elegida"); x.setAttribute("aria-pressed", "false"); }, caja); b.classList.add("elegida"); b.setAttribute("aria-pressed", "true"); sel = b; return; }
-      if (!sel) { est.className = "fb emp-estado pista"; est.textContent = "Primero toque una mayúscula, en la columna de la izquierda."; return; }
+      if (!sel) { est.className = "fb emp-estado pista"; est.textContent = T("First tap a capital letter in the left column.", "Primero toque una mayúscula, en la columna de la izquierda."); return; }
       var L = sel.getAttribute("data-l");
       if (b.getAttribute("data-l") === L) {
         sel.disabled = b.disabled = true; sel.classList.remove("elegida"); sel.classList.add("correcta"); b.classList.add("correcta"); hechas++; sel = null;
         est.className = "fb emp-estado bien";
-        est.textContent = hechas === n ? "✓ Las " + n + " parejas están completas. " + elogio() + " Pulse «Otra tanda de letras» para seguir." : "✓ " + L + " y " + L.toLowerCase() + " van juntas. Parejas: " + hechas + " de " + n + ".";
+        est.textContent = hechas === n ? T("✓ All " + n + " pairs are done. " + elogio() + " Press “More letters” to keep going.", "✓ Las " + n + " parejas están completas. " + elogio() + " Pulse «Otra tanda de letras» para seguir.") : T("✓ " + L + " and " + L.toLowerCase() + " go together. Pairs: " + hechas + " of " + n + ".", "✓ " + L + " y " + L.toLowerCase() + " van juntas. Parejas: " + hechas + " de " + n + ".");
       } else {
         errores[L] = (errores[L] || 0) + 1;
         est.className = "fb emp-estado pista";
-        est.textContent = errores[L] === 1 ? "Todavía no: «" + b.textContent + "» no es la minúscula de " + L + ". Fíjese en la forma de la letra e intente otra vez."
-          : "La minúscula de " + L + " es «" + L.toLowerCase() + "». Búsquela en la columna de la derecha.";
+        est.textContent = errores[L] === 1 ? T("Not yet: “" + b.textContent + "” is not the small letter for " + L + ". Look at the shape of the letter and try again.", "Todavía no: «" + b.textContent + "» no es la minúscula de " + L + ". Fíjese en la forma de la letra e intente otra vez.")
+          : T("The small letter for " + L + " is “" + L.toLowerCase() + "”. Find it in the right column.", "La minúscula de " + L + " es «" + L.toLowerCase() + "». Búsquela en la columna de la derecha.");
       }
     });
     caja.querySelector(".emp-otra").addEventListener("click", pinta);
@@ -386,8 +387,8 @@
      Un botón fijo («🔊 Leer en voz alta») pone un altavoz junto a cada párrafo, título, pregunta y
      lista, y un botón «Escuchar las opciones» debajo de cada grupo de opciones. Pensado para quien
      todavía no lee con soltura. Encendido de entrada en el Nivel 1; la elección se recuerda. */
-  var L11 = /\/nivel-1\/(leccion|practica)-1-1\.html/.test(location.pathname);
-  var CLAVE_VOZ = L11 ? "learnged-voz-1-1" : "learnged-voz", vozOn = false, obs = null;
+  var L11 = /\/nivel-1\/(leccion|practica)-1-1\.html/.test(location.pathname), EN1 = /\/rla\/level-1\//.test(location.pathname);
+  var CLAVE_VOZ = L11 ? "learnged-voz-1-1" : EN1 ? "learnged-voice-en1" : ES ? "learnged-voz" : "learnged-voice", vozOn = false, obs = null;
   var SEL_TXT = ".envoltura h2, .envoltura h3, .envoltura p, .envoltura li, .envoltura dt, .envoltura dd," +
     " .contenedor h1, .contenedor h2, .contenedor h3, .contenedor p, .contenedor li, main h1, main h2, main h3, main p, main li, .enun, .pregunta, .pregunta-int, .etiqueta";
   var EXCLUYE = "nav, footer, .indice, .opciones, button, .abc, .emparejar, .cons-fichas, .cons-frase, .armar-suj, .armar-pred, .armar-frase, .lim-texto, .guia, .destello, .crono, .teatro, .leer-ops, .fb, .marcador, .respuesta-int, .estandares, .chips, .migas, .aviso-voz, .nota-audio, .tabla-rubrica, label, select";
@@ -411,7 +412,7 @@
       if (el.parentElement && el.parentElement.closest("[data-leer]") && !el.matches(".pregunta, .pregunta-int")) return;
       var txt = limpio(el); if (txt.length < 2) return;
       el.dataset.leer = "1";
-      var b = document.createElement("button"); b.type = "button"; b.className = "leer-btn"; b.setAttribute("aria-label", "Leer en voz alta: " + txt.slice(0, 60));
+      var b = document.createElement("button"); b.type = "button"; b.className = "leer-btn"; b.setAttribute("aria-label", T("Read aloud: ", "Leer en voz alta: ") + txt.slice(0, 60));
       b.innerHTML = '<span aria-hidden="true">🔊</span>';
       b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); marcaLeyendo(el); });
       el.insertBefore(b, el.firstChild);
@@ -420,7 +421,7 @@
       if (tr.dataset.leer || tr.closest(EXCLUYE) || !tr.firstElementChild) return;
       var txt = limpio(tr); if (txt.length < 2) return;
       tr.dataset.leer = "1";
-      var b = document.createElement("button"); b.type = "button"; b.className = "leer-btn"; b.setAttribute("aria-label", "Leer la fila: " + txt.slice(0, 60));
+      var b = document.createElement("button"); b.type = "button"; b.className = "leer-btn"; b.setAttribute("aria-label", T("Read the row: ", "Leer la fila: ") + txt.slice(0, 60));
       b.innerHTML = '<span aria-hidden="true">🔊</span>';
       b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); marcaLeyendo(tr); });
       tr.firstElementChild.insertBefore(b, tr.firstElementChild.firstChild);
@@ -429,11 +430,11 @@
       var sig = g.nextElementSibling;
       if (sig && sig.classList.contains("leer-ops")) return;
       var b = document.createElement("button"); b.type = "button"; b.className = "leer-ops";
-      b.innerHTML = '<span aria-hidden="true">🔊</span> Escuchar las opciones';
+      b.innerHTML = '<span aria-hidden="true">🔊</span> ' + T("Listen to the choices", "Escuchar las opciones");
       b.addEventListener("click", function () {
         var ops = Array.prototype.map.call(g.querySelectorAll(".opcion"), function (o) { return limpio(o) || (o.querySelector("[aria-label]") ? o.querySelector("[aria-label]").getAttribute("aria-label") : ""); });
-        var ord = ["Primera", "Segunda", "Tercera", "Cuarta", "Quinta"];
-        hablar(ops.map(function (t, i) { return (ord[i] || "Otra") + " opción: " + t + "."; }).join(" "), 0.85);
+        var ord = ES ? ["Primera", "Segunda", "Tercera", "Cuarta", "Quinta"] : ["First", "Second", "Third", "Fourth", "Fifth"];
+        hablar(ops.map(function (t, i) { return (ord[i] || T("Another", "Otra")) + T(" choice: ", " opción: ") + t + "."; }).join(" "), 0.85);
       });
       g.parentNode.insertBefore(b, g.nextSibling);
     }, raiz);
@@ -445,15 +446,15 @@
       var sig = f.nextElementSibling;
       if (sig && sig.classList.contains("leer-ops")) return;
       var b = document.createElement("button"); b.type = "button"; b.className = "leer-ops";
-      b.innerHTML = '<span aria-hidden="true">🔊</span> Escuchar la oración y las opciones';
+      b.innerHTML = '<span aria-hidden="true">🔊</span> ' + T("Listen to the sentence and the choices", "Escuchar la oración y las opciones");
       b.addEventListener("click", function () {
         var c = f.cloneNode(true), ops = [];
         Array.prototype.forEach.call(c.querySelectorAll("select"), function (sel, i) {
           ops.push(Array.prototype.slice.call(sel.options, 1).map(function (o) { return o.textContent; }).join(", o "));
-          sel.replaceWith(document.createTextNode(" espacio en blanco "));
+          sel.replaceWith(document.createTextNode(T(" blank ", " espacio en blanco ")));
         });
         Array.prototype.forEach.call(c.querySelectorAll("label"), function (l) { l.remove(); });
-        hablar(c.textContent.replace(/\s+/g, " ").trim() + ". Opciones: " + ops.join(". En el siguiente espacio: ") + ".", 0.85);
+        hablar(c.textContent.replace(/\s+/g, " ").trim() + T(". Choices: ", ". Opciones: ") + ops.join(T(". In the next blank: ", ". En el siguiente espacio: ")) + ".", 0.85);
       });
       f.parentNode.insertBefore(b, f.nextSibling);
     }, raiz);
@@ -464,11 +465,11 @@
     cada(".leyendo", function (x) { x.classList.remove("leyendo"); });
   }
   function botonVozPagina() {
-    if (!ES) return;
+    if (!ES && !/\/rla\/level-/.test(location.pathname)) return;
     var guardado = leer(CLAVE_VOZ);
-    vozOn = guardado === null ? L11 : guardado === "1";
+    vozOn = guardado === null ? (L11 || EN1) : guardado === "1";
     var b = document.createElement("button"); b.type = "button"; b.className = "voz-pagina";
-    function pinta() { b.setAttribute("aria-pressed", vozOn ? "true" : "false"); b.innerHTML = '<span aria-hidden="true">🔊</span> Voz: ' + (vozOn ? "sí" : "no"); b.setAttribute("aria-label", vozOn ? "Lectura en voz alta activada. Pulse para desactivarla." : "Activar la lectura en voz alta de la página"); b.title = vozOn ? "Quitar los botones de lectura en voz alta" : "Poner un botón 🔊 junto a cada texto para oírlo"; }
+    function pinta() { b.setAttribute("aria-pressed", vozOn ? "true" : "false"); b.innerHTML = '<span aria-hidden="true">🔊</span> ' + T("Voice: ", "Voz: ") + (vozOn ? T("on", "sí") : T("off", "no")); b.setAttribute("aria-label", vozOn ? T("Read-aloud is on. Press to turn it off.", "Lectura en voz alta activada. Pulse para desactivarla.") : T("Turn on read-aloud for this page", "Activar la lectura en voz alta de la página")); b.title = vozOn ? T("Remove the read-aloud buttons", "Quitar los botones de lectura en voz alta") : T("Put a 🔊 button next to each text so you can hear it", "Poner un botón 🔊 junto a cada texto para oírlo"); }
     b.addEventListener("click", function () { vozOn = !vozOn; guardar(CLAVE_VOZ, vozOn ? "1" : "0"); pinta(); if (vozOn) decora(); else { quita(); callar(); } });
     pinta();
     var barra = document.querySelector(".lg-bar") || document.querySelector("header.top .tools");
