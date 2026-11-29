@@ -111,13 +111,25 @@ def pagina(lang):
                   boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
-    juegos = [boton(f"{pre}math/level-1/multiplication-bingo.html?lang={lang}", T("Multiplication Bingo", "Bingo de multiplicación"), rel_root="math/level-1/multiplication-bingo.html"),
-              boton(f"{pre}math/level-2/order-challenges.html?lang={lang}", T("Symbol Challenges · order of operations", "Retos con símbolos · orden de las operaciones"), rel_root="math/level-2/order-challenges.html"),
-              boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
-              boton(f"{pre}math/level-2/have-owe-game.html?lang={lang}", T("Have and Owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/have-owe-game.html"),
-              boton(f"{pre}math/level-4/coordinate-battleship.html?lang={lang}", T("Coordinate Battleship · the plane", "Batalla naval · plano cartesiano"), rel_root="math/level-4/coordinate-battleship.html"),
-              boton(f"{pre}games/rosco.html?materia=ciencias&lang={lang}", T("Letter Wheel · science", "Rosco · ciencias"), rel_root="games/rosco.html"),
-              boton(f"{pre}games/word-search.html?materia=ciencias&lang={lang}", T("Word Search · science", "Sopa de letras · ciencias"), rel_root="games/word-search.html")]
+    def jg(materia):   # rosco y sopa de letras de una materia (games/bancos.js)
+        return [boton(f"{pre}games/rosco.html?materia={materia}&lang={lang}", T("Letter Wheel", "Rosco de palabras"), rel_root="games/rosco.html"),
+                boton(f"{pre}games/word-search.html?materia={materia}&lang={lang}", T("Word Search", "Sopa de letras"), rel_root="games/word-search.html")]
+    juegos = [
+        (T("Math", "Matemáticas"), [
+            boton(f"{pre}math/level-1/multiplication-bingo.html?lang={lang}", T("Multiplication Bingo", "Bingo de multiplicación"), rel_root="math/level-1/multiplication-bingo.html"),
+            boton(f"{pre}math/level-2/have-owe-game.html?lang={lang}", T("Have and Owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/have-owe-game.html"),
+            boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
+            boton(f"{pre}math/level-2/order-challenges.html?lang={lang}", T("Symbol Challenges · order of operations", "Retos con símbolos · orden de las operaciones"), rel_root="math/level-2/order-challenges.html"),
+            boton(f"{pre}math/level-4/coordinate-battleship.html?lang={lang}", T("Coordinate Battleship · the plane", "Batalla naval · plano cartesiano"), rel_root="math/level-4/coordinate-battleship.html"),
+            *jg("matematicas")]),
+        (T("Reasoning Through Language Arts", "Artes del Lenguaje"), jg("lenguaje")),
+        (T("Science", "Ciencias"), jg("ciencias")),
+        (T("Social Studies", "Estudios Sociales"), jg("sociales"))]
+
+    def fila_juegos(titulo, grupos, nota):
+        partes = "".join(f'<h4 class="sub-fila">{t}</h4><div class="niveles">{"".join(b for b in bs if b)}</div>' for t, bs in grupos if any(bs))
+        return f'<div class="fila"><h3>{titulo}</h3><p class="fila-nota">{nota}</p>{partes}</div>'
+
     rapidez = [boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Irrational numbers", "Números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html"))]
     explora = [boton(m + niv(3) + T(a, b), T(c, d), rel_root=mr(3) + T(a, b)) for a, b, c, d in [
         ("explore-angles.html", "explorar-angulos.html", "Angles and parallel lines", "Ángulos y rectas paralelas"),
@@ -128,7 +140,7 @@ def pagina(lang):
     practica = [
         *([fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("The complete test, with the same screen, tools, and time as the official one, and a report that tells you what to review.", "El examen completo, con la misma pantalla, herramientas y tiempo que el oficial, y un informe que indica qué repasar."))] if pruebas else []),
         fila(T("Checks", "Evaluaciones"), finales, T("Shorter tests: the check that closes each level and other quick tests.", "Pruebas más cortas: la evaluación que cierra cada nivel y otros exámenes breves.")),
-        fila(T("Games", "Juegos"), juegos),
+        fila_juegos(T("Games", "Juegos"), juegos, T("Learn while you play, by subject. Every game works in English and in Spanish.", "Aprenda jugando, por materia. Todos los juegos funcionan en español y en inglés.")),
         fila(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock to answer quickly and surely.", "Rondas cortas contra el reloj para responder rápido y seguro.")),
         fila(T("Explore with interactive models", "Explore con modelos interactivos"), explora, T("Math models from Level 3: move the pieces and watch what changes.", "Modelos de matemáticas del Nivel 3: mueva las piezas y observe qué cambia.")),
     ]
