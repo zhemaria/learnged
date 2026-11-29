@@ -83,12 +83,12 @@ CSS_B = r"""
 """
 
 
-def _examen(t, materia, calculadora, formulas):
+def _examen(t, materia, calculadora, formulas, seccion=""):
     return f"""      <!-- ══════════ INTERFAZ DEL EXAMEN (modo GED de LearnGED, motor B) ══════════ -->
       <div id="examInterface" style="display:none">
        <div class="ged" id="pantallaExamen">
         <header class="ged-top">
-          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· {t['examen']} · {materia} · <span id="gedAlumno"></span></div>
+          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· {t['examen']} · {materia}{' · <span id="sectionIndicator">' + seccion + '</span>' if seccion else '<span id="sectionIndicator" hidden></span>'} · <span id="gedAlumno"></span></div>
           <div class="ged-estado">
             <div>⏱ {t['tiempo']} <span class="reloj" id="reloj" role="timer" aria-live="off"></span></div>
             <div id="gedNum">{t['pregunta']} 1</div>
@@ -106,7 +106,7 @@ def _examen(t, materia, calculadora, formulas):
         <main class="ged-cuerpo" id="questionCard" tabindex="-1"></main>
         <nav class="ged-pie" aria-label="{t['nav_aria']}">
           <p class="contadores" id="contadores"></p>
-          <span class="solo-lectores" id="timer"></span><span class="solo-lectores" id="progressText"></span><span class="solo-lectores" id="contadorRespondidas"></span>
+          <span class="solo-lectores" id="timer"></span><span class="solo-lectores" id="sectionInfo"></span><span class="solo-lectores" id="progressText"></span><span class="solo-lectores" id="contadorRespondidas"></span>
           <button type="button" class="gbtn" id="prevBtn" onclick="previousQuestion()">◀ {t['anterior']} <kbd>(P)</kbd></button>
           <button type="button" class="gbtn" id="btnNavegador">☰ {t['navegador']} <kbd>(G)</kbd></button>
           <button type="button" class="gbtn" id="btnRevision" onclick="abrirRevision()">{t['revision']}</button>
@@ -258,6 +258,7 @@ JS = r"""
       if (r.en && en) en.innerHTML = r.en;
     }
     t.scrollTop = 0;
+    updateTimerDisplay();
     var rg = rango(), pos = i - rg[0] + 1, tot = rg[1] - rg[0] + 1;
     $("gedNum").textContent = T.pregunta + " " + pos + " " + T.de + " " + tot;
     $("gedProgreso").setAttribute("aria-valuenow", Math.round(pos / tot * 100));
@@ -384,29 +385,31 @@ def _sin_dialogos(s):
     return s
 
 
+def _cambiar_bloque(s, marca, nuevo):
+    """Sustituye el <div> que lleva `marca` (con todo su contenido, contando los <div> anidados) por `nuevo`."""
+    i = s.index(marca)
+    i = s.rindex("<div", 0, i)
+    ini = s.rindex("\n", 0, i) + 1
+    prof = 0
+    for m in re.finditer(r"<div\b|</div>", s[i:]):
+        prof += 1 if m.group(0).startswith("<div") else -1
+        if prof == 0:
+            fin = i + m.end()
+            break
+    if s[fin:fin + 1] == "\n":
+        fin += 1
+    return s[:ini] + nuevo + s[fin:]
+
+
 def aplicar(s, materia, calculadora=True, formulas=True, lang="es", fin="entregarExamen", izq=("question-context", "stimulus-panel", "passage-panel"),
-            dividir=("multiple-choice", "dropdown", "fill-in-blank"), total=None, rango=None, fin_texto=None):
+            dividir=("multiple-choice", "dropdown", "fill-in-blank"), total=None, rango=None, fin_texto=None, seccion=""):
     """Devuelve el HTML con el modo GED aplicado al motor B.
     fin: función del motor que entrega (entregarExamen, entregarParte). total: variable global con el número de preguntas si no es questions.length.
     rango / fin_texto: funciones globales opcionales (exámenes por partes) que dan [primera, última] de la parte y el texto del botón de entrega."""
     import json
     t = T[lang]
-    a = s.index('<div id="examInterface"')
-    a = s.rindex("\n", 0, a) + 1
-    b = s.index("<!-- ══════════ PANEL DE REVISIÓN ══════════ -->", a)
-    b = s.rindex("\n", 0, b) + 1
-    s = s[:a] + _examen(t, materia, calculadora, formulas) + s[b:]
-    a = s.index("<!-- ══════════ PANEL DE REVISIÓN ══════════ -->")
-    a = s.rindex("\n", 0, a) + 1
-    i = s.index('<div id="reviewScreen"', a)
-    # fin del panel de revisión: el <div> que cierra el que abre reviewScreen
-    prof, k = 0, i
-    for m in re.finditer(r"<div\b|</div>", s[i:]):
-        prof += 1 if m.group(0).startswith("<div") else -1
-        if prof == 0:
-            k = i + m.end()
-            break
-    s = s[:a] + _revision(t, materia, fin) + s[k:].lstrip("\n")
+    s = _cambiar_bloque(s, 'id="examInterface"', _examen(t, materia, calculadora, formulas, seccion))
+    s = _cambiar_bloque(s, 'id="reviewScreen"', _revision(t, materia, fin))
     s = _sin_dialogos(s)
     s = s.replace("</head>", CSS + CSS_B + "</head>", 1)
     cfg = dict(izq=list(izq), dividir=list(dividir), calculadora=calculadora, total=total, rango=rango, finTexto=fin_texto)

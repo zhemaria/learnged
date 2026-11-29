@@ -364,7 +364,7 @@
       <div id="examInterface" style="display:none">
        <div class="ged" id="pantallaExamen">
         <header class="ged-top">
-          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· Examen de práctica · Estudios Sociales · <span id="gedAlumno"></span></div>
+          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· Examen de práctica · Estudios Sociales<span id="sectionIndicator" hidden></span> · <span id="gedAlumno"></span></div>
           <div class="ged-estado">
             <div>⏱ Tiempo restante <span class="reloj" id="reloj" role="timer" aria-live="off"></span></div>
             <div id="gedNum">Pregunta 1</div>
@@ -382,7 +382,7 @@
         <main class="ged-cuerpo" id="questionCard" tabindex="-1"></main>
         <nav class="ged-pie" aria-label="Navegación del examen">
           <p class="contadores" id="contadores"></p>
-          <span class="solo-lectores" id="timer"></span><span class="solo-lectores" id="progressText"></span><span class="solo-lectores" id="contadorRespondidas"></span>
+          <span class="solo-lectores" id="timer"></span><span class="solo-lectores" id="sectionInfo"></span><span class="solo-lectores" id="progressText"></span><span class="solo-lectores" id="contadorRespondidas"></span>
           <button type="button" class="gbtn" id="prevBtn" onclick="previousQuestion()">◀ Anterior <kbd>(P)</kbd></button>
           <button type="button" class="gbtn" id="btnNavegador">☰ Navegador <kbd>(G)</kbd></button>
           <button type="button" class="gbtn" id="btnRevision" onclick="abrirRevision()">Ir a la pantalla de revisión</button>
@@ -404,6 +404,8 @@
         </div>
       </div>
 
+
+      <!-- ══════════ PANEL DE REVISIÓN ══════════ -->
       <!-- ══════════ PANTALLA DE REVISIÓN (modo GED de LearnGED, motor B) ══════════ -->
       <div id="reviewScreen" style="display:none" tabindex="-1">
        <div class="ged ged-rev" id="pantallaRevision">
@@ -435,6 +437,7 @@
         <div class="ged-dlg-caja"><h2 id="gedDlgTit"></h2><p id="gedDlgTxt"></p>
           <div class="ged-dlg-bot"><button type="button" class="gbtn" id="gedDlgNo"></button><button type="button" class="gbtn prim" id="gedDlgSi"></button></div></div>
       </div>
+
 
       <!-- PANTALLA DE RESULTADOS + INFORME -->
       <div id="resultsScreen" style="display:none">
@@ -2525,6 +2528,7 @@ cuandoEmailjsEsteListo(procesarCola);
       if (r.en && en) en.innerHTML = r.en;
     }
     t.scrollTop = 0;
+    updateTimerDisplay();
     var rg = rango(), pos = i - rg[0] + 1, tot = rg[1] - rg[0] + 1;
     $("gedNum").textContent = T.pregunta + " " + pos + " " + T.de + " " + tot;
     $("gedProgreso").setAttribute("aria-valuenow", Math.round(pos / tot * 100));
