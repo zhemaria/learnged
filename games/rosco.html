@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- LearnGED · Rosco de palabras / Letter Wheel (English and Spanish: ?lang=en or ?lang=es; subject: ?materia=ciencias)
+     Based on «Pasapalabra Ciencias» of GEDparaHispanos (its sounds are kept). The words come from games/bancos.js.
+     José M. Fernández · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosco · LearnGED</title>
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--teal:#2A7F86;--teal-claro:#dff1f2;--mostaza:#D9A23B;--mostaza-claro:#fbefd6;--verde:#2e7d32;--verde-claro:#e3f4e6;
+        --rojo:#c0392b;--rojo-claro:#fde3df;--tinta:#1f2a37;--fondo:#f4f1ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:17px;line-height:1.45}
+  body.grande{font-size:20px}
+  :focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .pantalla{max-width:1100px;margin:0 auto;padding:10px 14px 30px}
+  .barra-lg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+  .barra-lg a{color:var(--navy)}
+  header.cab{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.cab img{width:64px;height:64px;flex:none}
+  header.cab h1{font-size:1.55em;line-height:1.15}
+  header.cab p{opacity:.9;font-size:.95em}
+  .cab-botones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--navy)}
+  .btn:hover:not(:disabled){background:var(--teal-claro)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.prim{background:var(--mostaza);border-color:var(--mostaza);color:#1b1b1b}
+  .btn.prim:hover:not(:disabled){background:#c58f2c}
+  .btn.verde{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.verde:hover:not(:disabled){background:#1F5F66}
+  .cab .btn{border-color:#fff}
+  .juego{display:grid;grid-template-columns:minmax(280px,480px) 1fr;gap:18px;align-items:start;margin-top:14px}
+  @media (max-width:860px){.juego{grid-template-columns:1fr}}
+  .rueda-caja{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .rueda{position:relative;width:100%;aspect-ratio:1/1}
+  .letra{position:absolute;width:10.5%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;
+         font-weight:700;font-size:clamp(13px,2.4vw,20px);background:var(--navy);color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .2s}
+  .letra.actual{background:var(--mostaza);color:#1b1b1b;transform:translate(-50%,-50%) scale(1.25);z-index:2}
+  .letra.bien{background:var(--verde)}
+  .letra.mal{background:var(--rojo)}
+  .centro{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  .centro img{width:46%;max-width:150px}
+  .reloj{font-size:1.6em;font-weight:700;color:var(--navy)}
+  .reloj.poco{color:var(--rojo)}
+  .marcador{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .marcador span{font-weight:700;padding:2px 10px;border-radius:8px;background:var(--fondo)}
+  .panel{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px}
+  .panel h2{font-size:1.05em;color:var(--navy);margin-bottom:8px}
+  .opciones{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .opciones select{font:inherit;padding:4px 8px;border:2px solid var(--teal);border-radius:8px;background:#fff}
+  .pista-letra{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;margin-bottom:6px}
+  #definicion{font-size:1.2em;font-weight:700;color:var(--navy);min-height:3em}
+  .responder{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .responder input{flex:1 1 220px;font:inherit;font-size:1.1em;padding:8px 12px;border:2px solid var(--teal);border-radius:10px}
+  #aviso{margin-top:12px;border-radius:10px;padding:10px 12px;min-height:2.6em;background:var(--teal-claro);border-left:5px solid var(--teal)}
+  #aviso.bien{background:var(--verde-claro);border-color:var(--verde)}
+  #aviso.mal{background:var(--rojo-claro);border-color:var(--rojo)}
+  #aviso.pasa{background:var(--mostaza-claro);border-color:var(--mostaza)}
+  .dlg-fondo{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .dlg-fondo.abierto{display:flex}
+  .dlg{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--navy)}
+  .dlg header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+  .dlg header h2{color:var(--navy);font-size:1.25em}
+  .dlg header .btn{margin-left:auto}
+  .dlg header img{width:80px;height:80px}
+  .dlg .cuerpo{padding:4px 18px 18px}
+  .dlg .cuerpo h3{color:var(--teal);margin:12px 0 4px;font-size:1em}
+  .dlg .cuerpo ul{margin-left:20px}
+  .repaso li{margin-bottom:6px}
+  .repaso b{color:var(--navy)}
+  .pie{margin-top:18px;font-size:.78em;color:#5b6b78;text-align:center}
+  @media (prefers-reduced-motion:reduce){.letra{transition:none}}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><a id="lnkCurso" href="/es/"></a></nav>
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 id="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnSonido" aria-pressed="true"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+
+  <div class="juego">
+    <div class="rueda-caja">
+      <div class="rueda" id="rueda" aria-hidden="true">
+        <div class="centro">
+          <img src="/img/leo-piensa.svg" alt="" id="leo">
+          <div class="reloj" id="reloj">5:00</div>
+          <div class="marcador"><span id="mBien">✅ 0</span><span id="mMal">❌ 0</span><span id="mPend">⏳ 0</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <section class="panel" id="panelInicio">
+        <h2 data-tx="antes"></h2>
+        <div class="opciones">
+          <label><span data-tx="tiempo_l"></span> <select id="tiempo"><option value="300" data-tx="t5"></option><option value="600" data-tx="t10"></option><option value="0" data-tx="t0"></option></select></label>
+          <button type="button" class="btn prim" id="btnEmpezar" data-tx="empezar"></button>
+        </div>
+      </section>
+      <section class="panel" id="panelJuego" hidden>
+        <span class="pista-letra" id="pistaLetra"></span>
+        <p id="definicion" aria-live="polite"></p>
+        <form class="responder" id="form" autocomplete="off">
+          <label class="sr-only" for="respuesta" data-tx="tu_resp"></label>
+          <input id="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn verde" id="btnResponder" data-tx="responder"></button>
+          <button type="button" class="btn prim" id="btnPasa" data-tx="pasa"></button>
+          <button type="button" class="btn verde" id="btnSigue" data-tx="sigue" hidden></button>
+        </form>
+        <div id="aviso" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+  <p class="pie" data-tx="marca"></p>
+</div>
+
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg"><header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+  <div class="cuerpo" id="ayudaCuerpo"></div></div>
+</div>
+<div class="dlg-fondo" id="dlgFin" role="dialog" aria-modal="true" aria-labelledby="finTit">
+  <div class="dlg"><header><img src="/img/leo-felicidades.svg" alt="" id="finLeo"><h2 id="finTit"></h2></header>
+  <div class="cuerpo"><p id="finCifras" style="font-weight:700;font-size:1.1em"></p><div id="finRepaso"></div>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn prim" id="btnOtra" data-tx="otra"></button><button type="button" class="btn" data-cerrar data-tx="ver"></button></p></div></div>
+</div>
+
+<script src="/games/bancos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
+  var LANG = q.lang === "en" || q.lang === "es" ? q.lang : ((navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+  var BANCOS = window.LEARNGED_BANCOS || {};
+  var MAT = BANCOS[q.materia] ? q.materia : "ciencias", B = BANCOS[MAT];
+  var T = LANG === "en" ? {
+    juego: "Letter Wheel", subtitulo: "One clue for each letter of the alphabet. Answer, or pass and come back later.",
+    ayuda: "❓ How to play", grande: "A+ Larger text", son_si: "🔊 Sound on", son_no: "🔇 Sound off", curso: "← Course",
+    antes: "Before you start", tiempo_l: "Time:", t5: "5 minutes", t10: "10 minutes", t0: "No time limit", empezar: "▶ Start",
+    tu_resp: "Your answer", responder: "✓ Answer", pasa: "➡ Pass", sigue: "▶ Continue",
+    empieza: function (l) { return "Starts with " + l; }, contiene: function (l) { return "Contains " + l; },
+    bien: "✅ Correct!", mal: function (r) { return "❌ Not quite. The answer is: " + r + "."; }, pasada: "➡ Pass. This letter will come back on the next turn.",
+    vacia: "Type an answer, or press Pass.", ya: "That letter is already done.",
+    fin_todo: "Wheel complete!", fin_tiempo: "Time is up!", fin_ronda: "End of the wheel",
+    cifras: function (b, m, p) { return "Correct: " + b + " · Wrong: " + m + " · Not answered: " + p; },
+    repaso: "Words to review", sin_repaso: "You got every word. Excellent!", otra: "↺ Play again", ver: "See the wheel", cerrar: "Close", ayuda_tit: "How to play",
+    ayuda_html: "<h3>The game</h3><p>Each letter has a clue. The answer <b>starts with</b> that letter, or, when it says so, <b>contains</b> it.</p>" +
+      "<h3>Your turn</h3><ul><li><b>Answer</b> (or press Enter): green if it is right, red if it is not; then you see the correct word.</li><li><b>Pass</b>: the letter stays waiting and comes back when you go around the wheel again.</li><li>Capital letters do not matter.</li></ul>" +
+      "<h3>The end</h3><p>The game ends when every letter is done or the time runs out. Then you see the words you missed, with their meaning, to review them.</p>",
+    marca: "GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with ACE or GED Testing Service."
+  } : {
+    juego: "Rosco de palabras", subtitulo: "Una pista por cada letra del abecedario. Responda o pase palabra y vuelva después.",
+    ayuda: "❓ Cómo se juega", grande: "A+ Texto más grande", son_si: "🔊 Sonido", son_no: "🔇 Sin sonido", curso: "← Curso",
+    antes: "Antes de empezar", tiempo_l: "Tiempo:", t5: "5 minutos", t10: "10 minutos", t0: "Sin límite de tiempo", empezar: "▶ Empezar",
+    tu_resp: "Su respuesta", responder: "✓ Responder", pasa: "➡ Pasapalabra", sigue: "▶ Continuar",
+    empieza: function (l) { return "Empieza por " + l; }, contiene: function (l) { return "Contiene la " + l; },
+    bien: "✅ ¡Correcto!", mal: function (r) { return "❌ No es esa. La respuesta es: " + r + "."; }, pasada: "➡ Pasapalabra. Esta letra volverá en la siguiente vuelta.",
+    vacia: "Escriba una respuesta o pulse Pasapalabra.", ya: "Esa letra ya está resuelta.",
+    fin_todo: "¡Rosco completo!", fin_tiempo: "¡Se acabó el tiempo!", fin_ronda: "Fin del rosco",
+    cifras: function (b, m, p) { return "Aciertos: " + b + " · Fallos: " + m + " · Sin responder: " + p; },
+    repaso: "Palabras para repasar", sin_repaso: "Acertó todas las palabras. ¡Excelente!", otra: "↺ Jugar otra vez", ver: "Ver el rosco", cerrar: "Cerrar", ayuda_tit: "Cómo se juega",
+    ayuda_html: "<h3>El juego</h3><p>Cada letra tiene una pista. La respuesta <b>empieza</b> por esa letra o, cuando así lo dice, la <b>contiene</b>.</p>" +
+      "<h3>Su turno</h3><ul><li><b>Responder</b> (o la tecla Enter): verde si acierta y rojo si no; entonces ve la palabra correcta.</li><li><b>Pasapalabra</b>: la letra queda pendiente y vuelve cuando se da otra vuelta al rosco.</li><li>No importan las tildes ni las mayúsculas.</li></ul>" +
+      "<h3>El final</h3><p>El juego termina cuando todas las letras están resueltas o se acaba el tiempo. Entonces ve las palabras que falló, con su significado, para repasarlas.</p>",
+    marca: "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service."
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-tx]").forEach(function (e) { e.textContent = T[e.dataset.tx]; });
+  var titulo = T.juego + " · " + B.nombre[LANG];
+  $("titulo").textContent = titulo; document.title = titulo + " · LearnGED";
+  $("ayudaCuerpo").innerHTML = T.ayuda_html;
+  $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
+  $("lnkCurso").href = B.curso[LANG]; $("lnkCurso").textContent = T.curso + ": " + B.nombre[LANG];
+
+  // ── Sonidos del Pasapalabra de GEDparaHispanos ──
+  var audioContext, sonido = true;
+  try { sonido = localStorage.getItem("learnged_sonido") !== "no"; } catch (e) {}
+  function playSound(frequency, duration, type, volume) {
+    if (!sonido) return;
+    try {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === "suspended") audioContext.resume();
+      var o = audioContext.createOscillator(), g = audioContext.createGain();
+      o.connect(g); g.connect(audioContext.destination);
+      o.frequency.setValueAtTime(frequency, audioContext.currentTime); o.type = type || "sine";
+      g.gain.setValueAtTime(0, audioContext.currentTime); g.gain.linearRampToValueAtTime(volume || 0.3, audioContext.currentTime + 0.01);
+      g.gain.linearRampToValueAtTime(0, audioContext.currentTime + duration);
+      o.start(audioContext.currentTime); o.stop(audioContext.currentTime + duration);
+    } catch (e) {}
+  }
+  function serie(notas, paso, dur) { notas.forEach(function (n, i) { setTimeout(function () { playSound(n, dur || 0.2); }, i * paso); }); }
+  var SND = {
+    inicio: function () { serie([523.25, 659.25, 783.99], 150); },
+    acierto: function () { serie([523.25, 659.25, 783.99, 1046.5], 100, 0.15); },
+    fallo: function () { playSound(220, 0.5, "sawtooth", 0.2); },
+    pasa: function () { serie([440, 554.37], 150); },
+    tiempo: function () { for (var i = 0; i < 3; i++) setTimeout(function () { playSound(1000, 0.2, "square"); }, i * 300); },
+    exito: function () { serie([523.25, 659.25, 783.99, 1046.5, 1318.51], 150, 0.3); },
+    fin: function () { serie([440, 523.25, 659.25], 200, 0.3); }
+  };
+  function rotuloSonido() { $("btnSonido").textContent = sonido ? T.son_si : T.son_no; $("btnSonido").setAttribute("aria-pressed", sonido ? "true" : "false"); }
+  $("btnSonido").onclick = function () { sonido = !sonido; try { localStorage.setItem("learnged_sonido", sonido ? "si" : "no"); } catch (e) {} rotuloSonido(); };
+  rotuloSonido();
+  $("btnGrande").onclick = function () { var g = document.body.classList.toggle("grande"); this.setAttribute("aria-pressed", g ? "true" : "false"); };
+
+  // ── El rosco ──
+  var PREG = B.rosco[LANG], estado = [], actual = 0, restante = 0, total = 0, reloj = null, esperando = false;
+  function quitarTildes(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function quitarTildesMenosÑ(s) { return quitarTildes(s.replace(/ñ/gi, "\u0001")).replace(/\u0001/g, "ñ"); }
+  function dibujar() {
+    var r = $("rueda"); r.querySelectorAll(".letra").forEach(function (e) { e.remove(); });
+    PREG.forEach(function (p, i) {
+      var ang = (i / PREG.length) * 2 * Math.PI - Math.PI / 2, e = document.createElement("div");
+      e.className = "letra"; e.textContent = p[0];
+      e.style.left = (50 + 44 * Math.cos(ang)) + "%"; e.style.top = (50 + 44 * Math.sin(ang)) + "%";
+      r.appendChild(e);
+    });
+  }
+  function pintar() {
+    var ls = document.querySelectorAll(".letra");
+    PREG.forEach(function (p, i) { ls[i].className = "letra" + (estado[i] === "bien" ? " bien" : estado[i] === "mal" ? " mal" : "") + (i === actual && estado[i] === "" ? " actual" : ""); });
+    var b = estado.filter(function (s) { return s === "bien"; }).length, m = estado.filter(function (s) { return s === "mal"; }).length;
+    $("mBien").textContent = "✅ " + b; $("mMal").textContent = "❌ " + m; $("mPend").textContent = "⏳ " + (PREG.length - b - m);
+  }
+  function mostrar() {
+    var p = PREG[actual];
+    $("pistaLetra").textContent = (p[1] === "empieza" || p[1] === "starts" ? T.empieza : T.contiene)(p[0]);
+    $("definicion").textContent = p[2];
+    $("respuesta").value = ""; $("respuesta").focus();
+    pintar();
+  }
+  function siguiente() {
+    for (var k = 1; k <= PREG.length; k++) { var i = (actual + k) % PREG.length; if (estado[i] === "") { actual = i; mostrar(); return; } }
+    terminar("todo");
+  }
+  function formatoReloj(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function tic() {
+    if (!total || esperando) return;
+    restante--; $("reloj").textContent = formatoReloj(Math.max(restante, 0)); $("reloj").classList.toggle("poco", restante <= 20);
+    if (restante <= 0) { SND.tiempo(); terminar("tiempo"); }
+  }
+  function empezar() {
+    estado = PREG.map(function () { return ""; }); actual = 0; esperando = false;
+    total = +$("tiempo").value; restante = total;
+    $("reloj").textContent = total ? formatoReloj(total) : "∞"; $("reloj").classList.remove("poco");
+    $("panelInicio").hidden = true; $("panelJuego").hidden = false; $("btnSigue").hidden = true;
+    $("btnResponder").disabled = $("btnPasa").disabled = false; $("respuesta").disabled = false;
+    aviso("", "");
+    clearInterval(reloj); reloj = setInterval(tic, 1000);
+    SND.inicio(); mostrar();
+  }
+  function aviso(txt, cls) { var a = $("aviso"); a.textContent = txt; a.className = cls || ""; }
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (esperando) { continuar(); return; }
+    var v = $("respuesta").value;
+    if (!v.trim()) { aviso(T.vacia, "pasa"); return; }
+    var p = PREG[actual], dada = quitarTildesMenosÑ(v);
+    var ok = p[3].some(function (r) { return quitarTildesMenosÑ(r) === dada; });
+    if (ok) {
+      estado[actual] = "bien"; SND.acierto(); aviso(T.bien + " " + p[3][0], "bien"); pintar();
+      setTimeout(function () { if (!$("dlgFin").classList.contains("abierto")) siguiente(); }, 700);
+    } else {
+      estado[actual] = "mal"; SND.fallo(); aviso(T.mal(p[3][0]), "mal"); pintar();
+      esperando = true; $("btnResponder").hidden = true; $("btnPasa").hidden = true; $("btnSigue").hidden = false; $("respuesta").disabled = true; $("btnSigue").focus();
+    }
+  });
+  function continuar() {
+    esperando = false; $("btnResponder").hidden = false; $("btnPasa").hidden = false; $("btnSigue").hidden = true; $("respuesta").disabled = false;
+    aviso("", ""); siguiente();
+  }
+  $("btnSigue").onclick = continuar;
+  $("btnPasa").onclick = function () { SND.pasa(); aviso(T.pasada, "pasa"); siguiente(); };
+  function terminar(por) {
+    clearInterval(reloj); reloj = null;
+    $("btnResponder").disabled = $("btnPasa").disabled = true; $("respuesta").disabled = true;
+    var b = 0, m = 0, lista = [];
+    estado.forEach(function (s, i) { if (s === "bien") b++; else { if (s === "mal") m++; lista.push(PREG[i]); } });
+    var pend = PREG.length - b - m;
+    if (b === PREG.length) SND.exito(); else SND.fin();
+    $("finTit").textContent = por === "tiempo" ? T.fin_tiempo : b === PREG.length ? T.fin_todo : T.fin_ronda;
+    $("finLeo").src = b >= PREG.length * 0.6 ? "/img/leo-felicidades.svg" : "/img/leo-pista.svg";
+    $("finCifras").textContent = T.cifras(b, m, pend);
+    $("finRepaso").innerHTML = lista.length ? "<h3>" + T.repaso + "</h3><ul class='repaso'>" + lista.map(function (p) {
+      return "<li><b>" + p[3][0] + "</b> (" + p[0] + "): " + p[2].replace(/</g, "&lt;") + "</li>"; }).join("") + "</ul>" : "<p>" + T.sin_repaso + "</p>";
+    $("panelInicio").hidden = false; $("panelJuego").hidden = true;
+    pintar(); abrir("dlgFin");
+  }
+
+  // ── Diálogos dentro de la página ──
+  var volverFoco = null;
+  function abrir(id) { volverFoco = document.activeElement; var d = $(id); d.classList.add("abierto"); var b = d.querySelector("button"); if (b) setTimeout(function () { b.focus(); }, 30); }
+  function cerrar(d) { d.classList.remove("abierto"); if (volverFoco && volverFoco.focus) volverFoco.focus(); }
+  document.querySelectorAll(".dlg-fondo").forEach(function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.hasAttribute("data-cerrar")) cerrar(d); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(d); });
+  });
+  $("btnAyuda").onclick = function () { abrir("dlgAyuda"); };
+  $("btnEmpezar").onclick = empezar;
+  $("btnOtra").onclick = function () { $("dlgFin").classList.remove("abierto"); empezar(); };
+  dibujar(); estado = PREG.map(function () { return ""; }); actual = -1; pintar();
+  window.__rosco = { preguntas: PREG, actual: function () { return actual; } };   // para las pruebas
+})();
+</script>
+</body>
+</html>
