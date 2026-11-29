@@ -73,14 +73,16 @@ def pagina(lang):
     for k, (cen, ces, len_, les) in enumerate(CIEN, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         ciencias.append(boton(sci + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Science, topic {k}: {len_}", f"Ciencias, tema {k}: {les}"), rel_root=scir + f))
-    if not en:
-        ciencias.append(boton("ciencias/examen.html", "Examen de práctica", "Ciencias, examen de práctica de 34 preguntas, como el oficial", rel_root="es/ciencias/examen.html"))
+    if existe(T("science/practice-exam.html", "es/ciencias/examen.html")):
+        ciencias.append(boton(T("science/practice-exam.html", "ciencias/examen.html"), T("Practice test", "Examen de práctica"), T("Science, practice test of 34 questions, like the official one", "Ciencias, examen de práctica de 34 preguntas, como el oficial"), rel_root=T("science/practice-exam.html", "es/ciencias/examen.html")))
     ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Timed practice test", "Test previo"), T("Science, timed practice test of 40 questions", "Ciencias, test previo de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
     soc, socr = T("social-studies/", "estudios-sociales/"), T("social-studies/", "es/estudios-sociales/")
     sociales = [boton(soc, T("Course plan", "Plan del curso"), T("Social studies, plan of the course", "Estudios sociales, plan del curso"), sec=True, rel_root=socr)]
     for k, (cen, ces, len_, les) in enumerate(SOC, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         sociales.append(boton(soc + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Social studies, topic {k}: {len_}", f"Estudios sociales, tema {k}: {les}"), rel_root=socr + f))
+    if existe(T("social-studies/practice-exam.html", "es/estudios-sociales/examen.html")):
+        sociales.append(boton(T("social-studies/practice-exam.html", "estudios-sociales/examen.html"), T("Practice test", "Examen de práctica"), T("Social studies, practice test of 35 questions, like the official one", "Estudios sociales, examen de práctica de 35 preguntas, como el oficial"), rel_root=T("social-studies/practice-exam.html", "es/estudios-sociales/examen.html")))
     sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Timed practice test", "Test previo"), T("Social studies, timed practice test of 35 questions", "Estudios sociales, test previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
@@ -94,7 +96,11 @@ def pagina(lang):
     ]
     # ---------- Practique
     # Exámenes de práctica (interfaz como la del examen oficial). Los test previos viven en «Prepárese para el GED».
-    pruebas = [] if en else [boton("ciencias/examen.html", "Ciencias", "Ciencias, examen de práctica", rel_root="es/ciencias/examen.html")]
+    EXAMENES = [("ciencias/examen.html", "Ciencias"), ("estudios-sociales/examen.html", "Estudios sociales"), ("matematicas/examen.html", "Matemáticas"),
+                ("artes-del-lenguaje/examen.html", "Artes del lenguaje"), ("artes-del-lenguaje/respuesta-extendida.html", "Respuesta extendida")] if not en else \
+               [("science/practice-exam.html", "Science"), ("social-studies/practice-exam.html", "Social studies"), ("math/practice-exam.html", "Math"),
+                ("rla/practice-exam.html", "Language arts"), ("rla/extended-response.html", "Extended response")]
+    pruebas = [boton(f, nom, T(f"{nom}, practice test", f"{nom}, examen de práctica"), rel_root=T(f, "es/" + f)) for f, nom in EXAMENES if existe(T(f, "es/" + f))]
     finales = [*([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1", rel_root="rla/level-1/practice-8-3.html"),
                   boton("rla/level-2/practice-8-3.html", "Language arts · Level 2", rel_root="rla/level-2/practice-8-3.html")]
                  + [boton(f"rla/level-{k}/practice-8-3.html", f"Language arts · Level {k}", rel_root=f"rla/level-{k}/practice-8-3.html") for k in (3, 4) if existe(f"rla/level-{k}/practice-8-3.html")] if en else

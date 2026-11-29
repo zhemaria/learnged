@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<!--
+  Práctica de la respuesta extendida del GED (RLA)
+  Autor: José M. Fernández, ABE/ASE Math Master Teacher,
+         Harry S. Truman College — City Colleges of Chicago.
+  Compañera del Evaluador de la respuesta extendida: al terminar, envía la
+  consigna, los dos textos fuente y la respuesta al evaluador, que la
+  califica en vivo con la rúbrica oficial.
+  Licencia: Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional
+            (CC BY-NC-SA 4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de la respuesta extendida del GED</title>
+<meta name="description" content="Práctica guiada de la respuesta extendida del GED: lectura de dos textos, planificación, redacción por párrafos y evaluación con la rúbrica oficial.">
+<meta name="author" content="José M. Fernández, Harry S. Truman College — City Colleges of Chicago">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230f5c63'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'%3ERE%3C/text%3E%3C/svg%3E">
+<style>
+  /* Paleta y tipografía idénticas a las del Evaluador de la respuesta extendida */
+  :root{
+    --acento:#0f5c63;
+    --acento-oscuro:#0a4249;
+    --acento-tenue:#e2f0f1;
+    --tinta:#16283a;
+    --papel:#ffffff;
+    --fondo:#eceff3;
+    --borde:#c9d3dc;
+    --borde-suave:#e2e8ee;
+    --texto:#1b2a36;
+    --texto-sec:#4a5b68;
+    --n0:#a4262c;
+    --n1:#5C3900;
+    --n2:#1c6b3f;
+    --n0-fondo:#fbeceb;
+    --n1-fondo:#fbf3e2;
+    --n2-fondo:#e8f4ec;
+    --sombra:0 1px 2px rgba(22,40,58,.08), 0 4px 14px rgba(22,40,58,.06);
+    --radio:10px;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --escala:1;
+  }
+  body.oscuro{
+    --papel:#16202b;--fondo:#0e161e;--borde:#31414f;--borde-suave:#26333f;
+    --texto:#e6edf3;--texto-sec:#adbcc8;--tinta:#0b1219;--acento-tenue:#25303a;
+    --n0:#ff9a94;--n1:#f0c46a;--n2:#79d4a0;
+    --n0-fondo:#2c1a1c;--n1-fondo:#2c2416;--n2-fondo:#162b21;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+  body.contraste{
+    --papel:#ffffff;--fondo:#ffffff;--borde:#000000;--borde-suave:#000000;
+    --texto:#000000;--texto-sec:#000000;--acento:#000000;--acento-oscuro:#000000;
+    --acento-tenue:#ffffff;--sombra:none;
+  }
+  body.contraste .tarjeta,body.contraste textarea,body.contraste select{border-width:2px!important}
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);
+    font-size:calc(16px * var(--escala));line-height:1.6}
+  .lienzo{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+
+  /* ── Encabezado ── */
+  .cabecera{background:var(--tinta);color:#ffffff;border-bottom:4px solid var(--acento)}
+  .cabecera-int{max-width:1180px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+  .marca{display:flex;gap:14px;align-items:flex-start;min-width:0}
+  .escudo{flex:none;width:46px;height:46px;border-radius:8px;background:var(--acento);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+    font-size:1.15rem;color:#ffffff;letter-spacing:.5px}
+  .cabecera h1{font-family:var(--serif);font-size:1.5rem;line-height:1.25;margin:0 0 4px;font-weight:600;color:#ffffff}
+  .cabecera p{margin:0;color:#c6d3de;font-size:.86rem;max-width:58ch}
+  .herramientas{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-icono{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.28);
+    border-radius:8px;padding:7px 12px;font-size:.82rem;font-family:inherit;cursor:pointer;line-height:1.3}
+  .btn-icono:hover{background:rgba(255,255,255,.22)}
+  .btn-icono[aria-pressed="true"]{background:#ffffff;color:var(--tinta);border-color:#ffffff;font-weight:600}
+
+  .btn-guia{background:rgba(126,206,213,.16);border-color:#7eced5;font-weight:600}
+  .btn-guia:hover{background:rgba(126,206,213,.30)}
+
+  /* ── Barra de pasos (enlaces internos) ── */
+  .barra-pasos{background:var(--papel);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:20}
+  .barra-int{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+  .barra-pasos ol{margin:0;padding:8px 0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;counter-reset:paso}
+  .estado-barra{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.85rem;color:var(--texto-sec);padding:4px 0}
+  .estado-barra b{font-family:var(--mono);font-size:.98rem;color:var(--texto)}
+  .estado-barra .alerta b{color:var(--n0)}
+  .estado-barra .fuera b{color:var(--n1)}
+  .barra-pasos li{counter-increment:paso}
+  .barra-pasos a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--texto-sec);
+    font-size:.84rem;font-weight:600;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--borde)}
+  .barra-pasos a::before{content:counter(paso);display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--acento-tenue);color:var(--acento-oscuro);
+    border:1px solid var(--acento);font-family:var(--serif);font-size:.8rem}
+  body.oscuro .barra-pasos a::before{color:#ffffff}
+  .barra-pasos a:hover{background:var(--fondo);color:var(--texto)}
+  .barra-pasos a[aria-disabled="true"]{opacity:.5;pointer-events:none}
+  @media (max-width:640px){
+    .barra-int{padding:0 12px}
+    .barra-pasos ol{flex-wrap:nowrap;overflow-x:auto;padding:6px 0;scrollbar-width:thin;max-width:100%}
+    .estado-barra{padding:0 0 6px}
+    .barra-pasos a{white-space:nowrap;font-size:.8rem}
+  }
+  .barra-pasos a.hecho::before{content:"✓";background:var(--n2);border-color:var(--n2);color:#ffffff}
+
+  /* ── Estructura ── */
+  .rejilla{display:block}
+  .franja-rubrica{margin-top:20px}
+  .franja-rubrica > h2{font-family:var(--serif);font-size:1.08rem;margin:0 0 10px;font-weight:600}
+  .pie-inline{font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--texto-sec)}
+  .franja-rubrica .rubrica-breve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .franja-rubrica .rubrica-breve li{border-bottom:none;padding:0}
+  @media (max-width:760px){.franja-rubrica .rubrica-breve{grid-template-columns:1fr;gap:8px}}
+  .tarjeta{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:18px;margin-bottom:18px}
+  .tarjeta > h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 4px;font-weight:600;display:flex;gap:10px;align-items:center}
+  .tarjeta > .pie-titulo{margin:0 0 14px;color:var(--texto-sec);font-size:.87rem}
+  .num-paso{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acento);color:#ffffff;
+    font-family:var(--serif);font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+
+  /* ── Pasos en acordeón ── */
+  details.paso{padding:0}
+  details.paso > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+    padding:15px 18px;border-radius:var(--radio)}
+  details.paso > summary::-webkit-details-marker{display:none}
+  details.paso > summary::after{content:"Abrir \25BE";margin-left:auto;flex:none;font-family:var(--sans);font-size:.82rem;font-weight:600;
+    color:var(--acento-oscuro);border:1px solid var(--acento);background:var(--acento-tenue);border-radius:999px;padding:3px 12px}
+  details.paso[open] > summary::after{content:"Cerrar \25B4"}
+  body.oscuro details.paso > summary::after{color:#ffffff}
+  details.paso[open] > summary{border-bottom:1px solid var(--borde-suave);border-radius:var(--radio) var(--radio) 0 0}
+  details.paso > summary:hover{background:var(--fondo)}
+  .paso-tit{font-family:var(--serif);font-size:1.12rem;font-weight:600}
+  .paso-estado{font-size:.8rem;color:var(--texto-sec);background:var(--fondo);border:1px solid var(--borde-suave);
+    border-radius:999px;padding:2px 10px}
+  .paso-estado:empty{display:none}
+  .paso-estado.hecho{background:var(--n2-fondo);border-color:var(--n2);color:var(--n2);font-weight:600}
+  .paso-cuerpo{padding:14px 18px 18px}
+  .paso-cuerpo > .pie-titulo{margin:0 0 14px;color:var(--texto-sec);font-size:.87rem}
+  .paso-sig{display:flex;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--borde-suave);padding-top:14px}
+  .momento{border:1px solid var(--borde-suave);border-left:5px solid var(--acento);border-radius:8px;background:var(--fondo);padding:12px 15px;margin-top:16px}
+  .momento.despues{border-left-color:var(--n2);background:var(--n2-fondo)}
+  .momento h3{margin:0 0 5px;font-family:var(--serif);font-size:1rem;font-weight:600}
+  .momento p{margin:0 0 10px;font-size:.9rem}
+  .otras{margin-top:18px;padding-top:12px;border-top:1px solid var(--borde-suave)}
+  .control-pasos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  details.consulta{border:1px dashed var(--acento);border-radius:8px;margin-bottom:14px;background:var(--papel)}
+  details.consulta > summary{cursor:pointer;padding:10px 13px;font-weight:600;font-size:.9rem;color:var(--acento-oscuro)}
+  body.oscuro details.consulta > summary{color:#9fdbe0}
+  .consulta-cuerpo{padding:0 13px 13px;display:grid;gap:10px}
+  [hidden]{display:none!important}
+
+  .etiqueta{display:block;font-weight:600;font-size:.87rem;margin:0 0 5px;color:var(--texto)}
+  .ayuda{display:block;font-size:.8rem;color:var(--texto-sec);margin:-2px 0 7px}
+  textarea,select{width:100%;font-family:inherit;font-size:.95rem;color:var(--texto);background:var(--papel);
+    border:1px solid var(--borde);border-radius:8px;padding:10px 12px;line-height:1.6}
+  textarea{resize:vertical;min-height:190px;font-size:1rem;line-height:1.75}
+  select{cursor:pointer}
+  :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  body.oscuro :focus-visible{outline-color:#ffffff}
+  .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .fila > *{flex:1 1 200px;min-width:0}
+
+  /* ── Botones ── */
+  .btn{font-family:inherit;font-size:1rem;font-weight:600;border-radius:8px;padding:12px 20px;
+    border:1px solid transparent;cursor:pointer;line-height:1.3}
+  .btn-principal{background:var(--acento);color:#ffffff}
+  .btn-principal:hover:not(:disabled){background:var(--acento-oscuro)}
+  .btn-principal:disabled{background:var(--texto-sec);cursor:not-allowed}
+  .btn-ancho{width:100%}
+  body.contraste .btn-principal{background:#000000;color:#ffffff;border-color:#000000}
+  .btn-sec{background:var(--papel);color:var(--texto);border-color:var(--borde);font-size:.88rem;padding:9px 14px;font-weight:500}
+  .btn-sec:hover:not(:disabled){background:var(--fondo)}
+  .btn-sec:disabled{opacity:.5;cursor:not-allowed}
+  .grupo-botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+  /* ── Avisos ── */
+  .aviso{border-left:5px solid var(--n1);background:var(--n1-fondo);color:var(--texto);
+    padding:12px 14px;border-radius:6px;font-size:.9rem;margin:14px 0}
+  .aviso.error{border-left-color:var(--n0);background:var(--n0-fondo)}
+  .aviso.exito{border-left-color:var(--n2);background:var(--n2-fondo)}
+  .aviso.info{border-left-color:var(--acento);background:var(--acento-tenue)}
+  .aviso strong{display:block;margin-bottom:3px}
+  .aviso ul,.aviso ol{margin:6px 0 0;padding-left:20px}
+
+  /* ── Consigna ── */
+  .consigna{border:1px solid var(--acento);border-left:5px solid var(--acento);background:var(--acento-tenue);
+    border-radius:8px;padding:13px 15px;font-family:var(--serif);font-size:1rem}
+  .consigna .rotulo{display:block;font-family:var(--sans);font-size:.75rem;text-transform:uppercase;
+    letter-spacing:.07em;font-weight:700;color:var(--acento-oscuro);margin-bottom:4px}
+  body.oscuro .consigna .rotulo{color:#9fdbe0}
+
+  /* ── Textos fuente ── */
+  .fuentes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.fuentes{grid-template-columns:1fr}}
+  details.fuente{border:1px solid var(--borde);border-radius:8px;background:var(--papel);overflow:hidden}
+  details.fuente > summary{cursor:pointer;padding:12px 14px;background:var(--fondo);list-style:none;display:flex;gap:10px;align-items:flex-start}
+  details.fuente > summary::-webkit-details-marker{display:none}
+  details.fuente > summary::before{content:"▸";flex:none;color:var(--acento);font-size:1rem;line-height:1.5;transition:transform .2s}
+  details.fuente[open] > summary::before{transform:rotate(90deg)}
+  details.fuente > summary:hover{background:var(--borde-suave)}
+  .fuente-letra{flex:none;font-family:var(--mono);font-weight:700;font-size:.78rem;background:var(--acento);color:#ffffff;border-radius:4px;padding:2px 7px;margin-top:2px}
+  .fuente-titulo{font-family:var(--serif);font-weight:600;font-size:.98rem;line-height:1.4}
+  .fuente-meta{font-size:.8rem;color:var(--texto-sec);padding:10px 14px 0;margin:0}
+  .fuente-meta b{color:var(--texto)}
+  .fuente-cuerpo{padding:8px 14px 14px;font-family:var(--serif);font-size:.98rem;line-height:1.8;max-height:460px;overflow-y:auto}
+  .fuente-cuerpo p{margin:0 0 .9em}
+
+  /* ── Plan previo ── */
+  .lista-plan{list-style:none;margin:0;padding:0}
+  .lista-plan li{border-bottom:1px solid var(--borde-suave)}
+  .lista-plan li:last-child{border-bottom:none}
+  .lista-plan label{display:flex;gap:11px;align-items:flex-start;padding:9px 4px;cursor:pointer;font-size:.93rem}
+  .lista-plan input{flex:none;width:19px;height:19px;margin-top:3px;accent-color:var(--acento)}
+  .lista-plan input:checked + span{color:var(--texto-sec);text-decoration:line-through}
+
+  /* ── Escritura por párrafos ── */
+  .pestanas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .pestana{font-family:inherit;font-size:.84rem;font-weight:600;border:1px solid var(--borde);background:var(--papel);
+    color:var(--texto-sec);border-radius:8px;padding:7px 11px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+  .pestana:hover{background:var(--fondo)}
+  .pestana[aria-selected="true"]{background:var(--acento);border-color:var(--acento);color:#ffffff}
+  .pestana .estado{width:9px;height:9px;border-radius:50%;background:var(--borde);flex:none}
+  .pestana .estado.lleno{background:var(--n2)}
+  .pestana[aria-selected="true"] .estado{outline:2px solid #ffffff}
+  .pista-parrafo{border:1px solid var(--borde-suave);border-left:5px solid var(--acento);border-radius:8px;
+    padding:11px 14px;margin-bottom:12px;background:var(--fondo);font-size:.9rem}
+  .pista-parrafo h3{margin:0 0 5px;font-family:var(--serif);font-size:1.02rem;font-weight:600}
+  .pista-parrafo ul{margin:0;padding-left:20px}
+  .pista-parrafo li{margin-bottom:2px}
+  .conteo-parrafo{font-size:.8rem;color:var(--texto-sec);margin:6px 0 0;text-align:right}
+  .navegacion{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+  /* ── Caracteres especiales ── */
+  .herr-escritura{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+  .paleta{border:1px solid var(--borde);border-radius:8px;background:var(--papel);box-shadow:var(--sombra);padding:12px;margin:0 0 10px}
+  .paleta p{margin:0 0 8px;font-size:.82rem;color:var(--texto-sec)}
+  .paleta-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+  .paleta-rejilla button{font-family:var(--serif);font-size:1.1rem;padding:7px 0;border:1px solid var(--borde);
+    border-radius:6px;background:var(--fondo);color:var(--texto);cursor:pointer}
+  .paleta-rejilla button:hover{background:var(--acento);color:#ffffff;border-color:var(--acento)}
+
+  /* ── Presentación e instrucciones (mismo estilo que la guía del evaluador) ── */
+  .velo{position:fixed;inset:0;background:rgba(11,18,25,.62);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
+  .velo.abierto{display:flex}
+  .panel-guia{background:var(--papel);color:var(--texto);border:1px solid var(--borde);border-radius:12px;
+    box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:760px;width:100%;padding:0 0 22px;position:relative}
+  .guia-cab{background:var(--tinta);color:#ffffff;border-radius:11px 11px 0 0;padding:16px 20px;display:flex;gap:14px;
+    align-items:flex-start;justify-content:space-between;border-bottom:3px solid var(--acento)}
+  .guia-cab h2{font-family:var(--serif);font-size:1.2rem;margin:0;font-weight:600;color:#ffffff}
+  .guia-cab p{margin:3px 0 0;font-size:.82rem;color:#c6d3de}
+  .cerrar{flex:none;background:rgba(255,255,255,.12);color:#ffffff;border:1px solid rgba(255,255,255,.3);
+    border-radius:8px;font-size:.82rem;font-family:inherit;padding:7px 12px;cursor:pointer}
+  .cerrar:hover{background:rgba(255,255,255,.26)}
+  .guia-cuerpo{padding:20px}
+  .guia-cuerpo > p{margin:0 0 14px}
+  .paso-guia{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--borde-suave)}
+  .paso-guia .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acento);color:#ffffff;
+    font-family:var(--serif);font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .paso-guia h3{margin:2px 0 5px;font-size:1rem;font-family:var(--serif);font-weight:600}
+  .paso-guia ul{margin:0;padding-left:20px;font-size:.92rem}
+  .paso-guia li{margin-bottom:3px}
+  .cuenta-guia{text-align:center;margin:16px 0 0;font-size:.9rem;color:var(--texto-sec)}
+  .cuenta-guia b{font-family:var(--mono);font-size:1.15rem;color:var(--texto)}
+
+  /* ── Medidor (igual que el evaluador) ── */
+  .medidor{margin-top:12px;border:1px solid var(--borde-suave);border-radius:8px;padding:11px 13px;background:var(--fondo)}
+  .medidor-cifras{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:var(--texto-sec)}
+  .medidor-cifras b{font-family:var(--mono);font-size:1.02rem;color:var(--texto);font-weight:600}
+  .pista{position:relative;height:9px;background:var(--borde-suave);border-radius:5px;margin-top:10px;overflow:hidden}
+  .pista span{position:absolute;inset:0 auto 0 0;width:0;background:var(--n1);transition:width .3s ease}
+  .pista span.bien{background:var(--n2)}
+  .zona{position:absolute;top:0;bottom:0;border-left:2px dashed var(--texto-sec);opacity:.45}
+  .nota-medidor{font-size:.8rem;margin:8px 0 0;color:var(--texto-sec)}
+
+  /* ── Revisión ── */
+  .borrador{border:1px solid var(--borde);border-radius:8px;padding:18px 20px;background:var(--papel);
+    font-family:var(--serif);font-size:1.02rem;line-height:1.85;max-height:560px;overflow-y:auto}
+  .borrador p{margin:0 0 1em;text-indent:1.5em}
+  .borrador .vacio{color:var(--texto-sec);font-style:italic;text-indent:0}
+
+  /* ── Cronómetro ── */
+  .reloj{font-family:var(--mono);font-size:2.3rem;font-weight:600;text-align:center;margin:4px 0 2px;letter-spacing:.02em}
+  .reloj.alerta{color:var(--n0)}
+  .reloj-pie{text-align:center;font-size:.8rem;color:var(--texto-sec);margin:0 0 12px}
+  .reloj-tarjeta{padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .reloj-tarjeta h2{font-family:var(--serif);font-size:1rem;margin:0;font-weight:600}
+  .reloj-tarjeta .reloj{font-size:1.45rem;margin:0}
+  .reloj-tarjeta .reloj-pie{margin:0;font-size:.82rem}
+  .reloj-controles{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+  .reloj-controles select{width:auto;padding:6px 9px;font-size:.85rem}
+  .reloj-controles .btn{padding:6px 11px;font-size:.84rem}
+
+  .rubrica-breve{margin:0;padding:0;list-style:none;font-size:.88rem}
+  .rubrica-breve li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--borde-suave)}
+  .rubrica-breve li:last-child{border-bottom:none}
+  .rubrica-breve .r{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acento-tenue);border:1px solid var(--acento);
+    color:var(--acento-oscuro);font-family:var(--serif);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  body.oscuro .rubrica-breve .r{color:#ffffff}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--borde);font-size:.8rem;color:var(--texto-sec);text-align:center}
+  footer a{color:var(--acento-oscuro);white-space:nowrap}
+  body.oscuro footer a{color:#9fc9e8}
+
+  @media print{
+    body{background:#ffffff}
+    .cabecera,.barra-pasos,.franja-rubrica,.reloj-tarjeta,.no-imprimir{display:none!important}
+    .rejilla{display:block}
+    .tarjeta{box-shadow:none;border:1px solid #999}
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="cabecera-int">
+    <div class="marca">
+      <div class="escudo" aria-hidden="true">RE</div>
+      <div>
+        <h1>Práctica de la respuesta extendida del GED</h1>
+        <p>Razonamiento a través de las artes del lenguaje · lee dos textos, planifica, escribe tu respuesta y evalúala con la rúbrica oficial</p>
+      </div>
+    </div>
+    <div class="herramientas">
+      <button type="button" class="btn-icono btn-guia" id="btn-instrucciones" aria-expanded="false" aria-controls="velo-instr">Instrucciones</button>
+      <button type="button" class="btn-icono" id="btn-tema" aria-pressed="false">Modo oscuro</button>
+      <button type="button" class="btn-icono" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" class="btn-icono" id="btn-texto">Texto: normal</button>
+    </div>
+  </div>
+</header>
+
+<nav class="barra-pasos" aria-label="Pasos de la práctica">
+  <div class="barra-int">
+  <ol>
+    <li><a href="#paso-tema" id="nav-tema">Tema</a></li>
+    <li><a href="#paso-textos" id="nav-textos" aria-disabled="true">Textos</a></li>
+    <li><a href="#paso-plan" id="nav-plan" aria-disabled="true">Plan</a></li>
+    <li><a href="#paso-escritura" id="nav-escritura" aria-disabled="true">Escritura</a></li>
+    <li><a href="#paso-revision" id="nav-revision" aria-disabled="true">Revisión y evaluación</a></li>
+  </ol>
+  <div class="estado-barra">
+    <span id="estado-tiempo">Tiempo restante <b id="barra-reloj">45:00</b></span>
+    <span>Palabras <b id="barra-palabras">0</b> / 300–500</span>
+  </div>
+  </div>
+</nav>
+
+<main class="lienzo">
+  <!-- ══ Franja superior: rúbrica a todo el ancho y cronómetro compacto ══ -->
+  <section class="tarjeta franja-rubrica" aria-labelledby="t-rubrica">
+    <h2 id="t-rubrica">Lo que mide la rúbrica <span class="pie-inline">· tres rasgos, cada uno de 0 a 2 puntos</span></h2>
+    <ul class="rubrica-breve">
+      <li><span class="r">1</span><span><b>Argumentación y evidencia.</b> Una tesis clara sobre qué postura está mejor fundamentada, con evidencia de <b>ambos</b> textos.</span></li>
+      <li><span class="r">2</span><span><b>Desarrollo y estructura.</b> Ideas explicadas a fondo, párrafos ordenados y transiciones claras.</span></li>
+      <li><span class="r">3</span><span><b>Claridad y dominio del español.</b> Oraciones variadas, vocabulario preciso y pocas faltas.</span></li>
+    </ul>
+  </section>
+
+  <section class="tarjeta reloj-tarjeta" aria-labelledby="t-reloj">
+    <h2 id="t-reloj">Cronómetro</h2>
+    <p class="reloj" id="reloj" role="timer" aria-live="off">45:00</p>
+    <p class="reloj-pie" id="reloj-pie">Detenido</p>
+    <div class="reloj-controles">
+      <select id="duracion" aria-label="Duración del cronómetro">
+        <option value="45">45 min (estándar)</option>
+        <option value="67">67 min (tiempo y medio)</option>
+        <option value="90">90 min (tiempo doble)</option>
+      </select>
+      <button type="button" class="btn btn-sec" id="btn-reloj">Iniciar</button>
+      <button type="button" class="btn btn-sec" id="btn-reloj-reset">Reiniciar</button>
+    </div>
+  </section>
+
+  <div class="rejilla">
+
+    <div>
+      <div class="control-pasos" id="control-pasos" hidden>
+        <button type="button" class="btn btn-sec" id="btn-abrir-todo">Abrir todos los pasos</button>
+        <button type="button" class="btn btn-sec" id="btn-cerrar-todo">Cerrar todos los pasos</button>
+      </div>
+
+      <!-- ══ 1. Tema ══ -->
+      <details class="tarjeta paso" id="paso-tema" open>
+        <summary><span class="num-paso" aria-hidden="true">1</span><span class="paso-tit" id="t-tema">Elige el tema</span><span class="paso-estado" id="est-tema"></span></summary>
+        <div class="paso-cuerpo">
+        <p class="pie-titulo">Cada tema trae dos textos con posturas opuestas. Puedes escoger uno o dejar que el azar decida.</p>
+        <label class="etiqueta" for="sel-tema">Tema de la práctica</label>
+        <div class="fila">
+          <select id="sel-tema">
+            <option value="">— Selecciona un tema —</option>
+          </select>
+          <button type="button" class="btn btn-sec" id="btn-azar" style="flex:0 0 auto">Tema al azar</button>
+        </div>
+        <div id="bloque-consigna" hidden>
+          <div class="consigna" style="margin-top:14px" id="consigna" aria-live="polite"></div>
+        </div>
+        <div id="aviso-tema"></div>
+        <div class="paso-sig"><button type="button" class="btn btn-principal" data-siguiente="paso-textos">Continuar: leer los textos →</button></div>
+        </div>
+      </details>
+
+      <!-- ══ 2. Textos ══ -->
+      <details class="tarjeta paso" id="paso-textos" hidden>
+        <summary><span class="num-paso" aria-hidden="true">2</span><span class="paso-tit" id="t-textos">Lee los dos textos fuente</span><span class="paso-estado" id="est-textos"></span></summary>
+        <div class="paso-cuerpo">
+        <p class="pie-titulo">Léelos completos. Fíjate en qué afirma cada autor y con qué lo respalda: datos, expertos o experiencias personales.</p>
+        <div class="fuentes">
+          <details class="fuente" id="det-a">
+            <summary><span class="fuente-letra">A</span><span class="fuente-titulo" id="a-titulo"></span></summary>
+            <p class="fuente-meta" id="a-meta"></p>
+            <div class="fuente-cuerpo" id="a-cuerpo"></div>
+          </details>
+          <details class="fuente" id="det-b">
+            <summary><span class="fuente-letra">B</span><span class="fuente-titulo" id="b-titulo"></span></summary>
+            <p class="fuente-meta" id="b-meta"></p>
+            <div class="fuente-cuerpo" id="b-cuerpo"></div>
+          </details>
+        </div>
+        <div class="grupo-botones">
+          <button type="button" class="btn btn-sec" id="btn-abrir-textos">Abrir ambos textos</button>
+          <button type="button" class="btn btn-sec" id="btn-cerrar-textos">Cerrar ambos textos</button>
+        </div>
+        <div class="paso-sig"><button type="button" class="btn btn-principal" data-siguiente="paso-plan">Continuar: planificar →</button></div>
+        </div>
+      </details>
+
+      <!-- ══ 3. Plan previo ══ -->
+      <details class="tarjeta paso" id="paso-plan" hidden>
+        <summary><span class="num-paso" aria-hidden="true">3</span><span class="paso-tit" id="t-plan">Planifica antes de escribir</span><span class="paso-estado" id="est-plan"></span></summary>
+        <div class="paso-cuerpo">
+        <p class="pie-titulo">Anota en tu libreta cada punto y márcalo al terminarlo. Unos diez minutos de plan ahorran mucho tiempo al escribir.</p>
+        <ul class="lista-plan" id="lista-plan"></ul>
+        <div class="paso-sig"><button type="button" class="btn btn-principal" data-siguiente="paso-escritura">Continuar: escribir →</button></div>
+        </div>
+      </details>
+
+      <!-- ══ 4. Escritura ══ -->
+      <details class="tarjeta paso" id="paso-escritura" hidden>
+        <summary><span class="num-paso" aria-hidden="true">4</span><span class="paso-tit" id="t-escritura">Escribe tu respuesta, párrafo por párrafo</span><span class="paso-estado" id="est-escritura"></span></summary>
+        <div class="paso-cuerpo">
+        <p class="pie-titulo">Tu trabajo se guarda solo en este navegador mientras escribes. Puedes moverte entre los párrafos cuando quieras.</p>
+        <details class="consulta">
+          <summary>Consultar la consigna y los textos A y B mientras escribes</summary>
+          <div class="consulta-cuerpo">
+            <div class="consigna" id="consigna-copia"></div>
+            <details class="fuente"><summary><span class="fuente-letra">A</span><span class="fuente-titulo" id="a-titulo-copia"></span></summary><div class="fuente-cuerpo" id="a-cuerpo-copia"></div></details>
+            <details class="fuente"><summary><span class="fuente-letra">B</span><span class="fuente-titulo" id="b-titulo-copia"></span></summary><div class="fuente-cuerpo" id="b-cuerpo-copia"></div></details>
+          </div>
+        </details>
+        <div class="pestanas" role="tablist" aria-label="Párrafos de la respuesta" id="pestanas"></div>
+        <div class="herr-escritura">
+          <button type="button" class="btn btn-sec" id="btn-caracteres" aria-expanded="false" aria-controls="paleta">Caracteres especiales (F7)</button>
+          <span class="ayuda" style="margin:0">Total: <b id="total-escritura">0</b> palabras · recomendado de 300 a 500</span>
+        </div>
+        <div class="paleta" id="paleta" hidden>
+          <p>Pulsa un carácter para insertarlo donde está el cursor. F7 o Esc para cerrar.</p>
+          <div class="paleta-rejilla" id="paleta-rejilla"></div>
+        </div>
+        <div id="paneles"></div>
+        <div class="navegacion">
+          <button type="button" class="btn btn-sec" id="btn-anterior">← Párrafo anterior</button>
+          <button type="button" class="btn btn-principal" id="btn-siguiente">Siguiente párrafo →</button>
+        </div>
+        </div>
+      </details>
+
+      <!-- ══ 5. Revisión y evaluación ══ -->
+      <details class="tarjeta paso" id="paso-revision" hidden>
+        <summary><span class="num-paso" aria-hidden="true">5</span><span class="paso-tit" id="t-revision">Revisa y evalúa tu respuesta</span><span class="paso-estado" id="est-revision"></span></summary>
+        <div class="paso-cuerpo">
+        <p class="pie-titulo">Así queda tu respuesta completa, tal como la recibirá el evaluador.</p>
+        <div class="borrador" id="borrador" tabindex="0" aria-label="Tu respuesta extendida completa"></div>
+        <div class="medidor">
+          <div class="medidor-cifras">
+            <span>Palabras <b id="c-palabras">0</b></span>
+            <span>Párrafos <b id="c-parrafos">0</b></span>
+            <span>Oraciones <b id="c-oraciones">0</b></span>
+          </div>
+          <div class="pista" aria-hidden="true">
+            <span id="barra-ext"></span>
+            <i class="zona" style="left:50%"></i>
+            <i class="zona" style="left:83.3%"></i>
+          </div>
+          <p class="nota-medidor" id="medidor-desc" role="status">Extensión recomendada: de 300 a 500 palabras, en 4 a 7 párrafos.</p>
+        </div>
+        <div class="momento no-imprimir">
+          <h3>Antes de evaluar</h3>
+          <p>Lee tu respuesta completa una vez más. ¿Está clara tu tesis? ¿Usaste evidencia de <b>los dos</b> textos? ¿Hay transiciones entre los párrafos? Si quieres cambiar algo, hazlo ahora.</p>
+          <button type="button" class="btn btn-sec" id="btn-editar">Editar la respuesta</button>
+        </div>
+
+        <div style="margin-top:16px">
+          <button type="button" class="btn btn-principal btn-ancho" id="btn-evaluar">Evaluar con la rúbrica oficial</button>
+        </div>
+        <p class="ayuda" style="margin-top:8px">Se abrirá el evaluador en otra pestaña con tu respuesta, la consigna y los dos textos ya cargados, y la evaluación comenzará sola.</p>
+        <div id="aviso-revision"></div>
+
+        <div class="momento despues no-imprimir" id="tras-evaluar" hidden>
+          <h3>Después de evaluar: aprovecha el informe</h3>
+          <p>Lee con calma el informe en la otra pestaña. Reescribir siguiendo sus sugerencias es la mejor manera de mejorar: corrige aquí los párrafos que te señale y vuelve a pulsar <b>«Evaluar con la rúbrica oficial»</b> para comparar tu nueva puntuación con la anterior.</p>
+          <button type="button" class="btn btn-sec" id="btn-corregir">Corregir mi respuesta según el informe</button>
+        </div>
+
+        <div class="otras no-imprimir">
+          <span class="etiqueta">Otras opciones</span>
+          <div class="grupo-botones" style="margin-top:4px">
+            <button type="button" class="btn btn-sec" id="btn-copiar">Copiar la respuesta</button>
+            <button type="button" class="btn btn-sec" id="btn-imprimir">Imprimir o guardar en PDF</button>
+            <button type="button" class="btn btn-sec" id="btn-nueva">Nueva práctica</button>
+          </div>
+        </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ══ Columna lateral ══ -->
+
+  </div>
+
+  <footer>
+    Práctica de la respuesta extendida del GED · José M. Fernández, Harry S. Truman College — City Colleges of Chicago ·
+    Compañera del <a href="https://zhemaria.github.io/evaluador-texto/" target="_blank" rel="noopener noreferrer">Evaluador de la respuesta extendida</a> ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </footer>
+</main>
+
+<!-- ══ Presentación e instrucciones ══ -->
+<div class="velo" id="velo-instr" role="dialog" aria-modal="true" aria-labelledby="instr-titulo">
+  <div class="panel-guia">
+    <div class="guia-cab">
+      <div>
+        <h2 id="instr-titulo">Instrucciones para la respuesta extendida</h2>
+        <p>Léelas con calma. Igual que en el examen, tienes 3 minutos antes de que empiece el tiempo.</p>
+      </div>
+      <button type="button" class="cerrar" data-cierra-instr>Cerrar</button>
+    </div>
+    <div class="guia-cuerpo">
+      <p>En el examen de Razonamiento a través de las artes del lenguaje leerás dos textos con posturas opuestas sobre un mismo tema y escribirás una respuesta en la que analizas cuál está mejor fundamentada. Esta práctica te lleva paso a paso y, al final, envía tu respuesta al evaluador, que la califica con la rúbrica oficial.</p>
+      <div class="paso-guia"><div class="num" aria-hidden="true">1</div><div>
+        <h3>Tiempo y formato</h3>
+        <ul>
+          <li><b>Tiempo:</b> 45 minutos para planificar, escribir y revisar (puedes elegir tiempo y medio o tiempo doble en el cronómetro).</li>
+          <li><b>Extensión:</b> de 300 a 500 palabras, en 4 a 7 párrafos.</li>
+          <li><b>Registro:</b> formal y académico.</li>
+        </ul></div></div>
+      <div class="paso-guia"><div class="num" aria-hidden="true">2</div><div>
+        <h3>Proceso de análisis</h3>
+        <ul>
+          <li><b>Lectura:</b> lee con cuidado los dos textos antes de escribir.</li>
+          <li><b>Análisis:</b> identifica la postura y los argumentos principales de cada autor.</li>
+          <li><b>Evaluación:</b> decide qué postura está mejor respaldada.</li>
+          <li><b>Evidencia:</b> usa citas o datos específicos de <b>ambos</b> textos.</li>
+        </ul></div></div>
+      <div class="paso-guia"><div class="num" aria-hidden="true">3</div><div>
+        <h3>Estructura recomendada</h3>
+        <ul>
+          <li><b>Introducción:</b> presenta ambas posturas y tu tesis.</li>
+          <li><b>Desarrollo:</b> tres párrafos, uno por aspecto, comparando la evidencia de cada texto.</li>
+          <li><b>Conclusión:</b> resume tu análisis y confirma tu tesis.</li>
+        </ul></div></div>
+      <div class="paso-guia"><div class="num" aria-hidden="true">4</div><div>
+        <h3>Herramientas de esta pantalla</h3>
+        <ul>
+          <li>Arriba verás siempre el <b>tiempo restante</b> y tus <b>palabras</b>.</li>
+          <li>El botón <b>Caracteres especiales</b> (o la tecla F7) inserta á, é, ñ, ¿, ¡ y otros signos, como en el examen.</li>
+          <li>Tu trabajo se guarda solo en este navegador.</li>
+          <li>Al terminar, <b>Evaluar con la rúbrica oficial</b> envía tu respuesta, la consigna y los dos textos al evaluador.</li>
+        </ul></div></div>
+      <p class="cuenta-guia" id="cuenta-instr" role="timer" aria-live="off">El tiempo empezará en <b id="instr-reloj">3:00</b></p>
+      <div style="text-align:center;margin-top:14px">
+        <button type="button" class="btn btn-principal" id="btn-comenzar">Comenzar la práctica</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ════════════════════════════════════════════════════════════════════
+   1. DATOS: temas, textos fuente y consignas
+   ════════════════════════════════════════════════════════════════════ */
+const TEMAS = [
+ {
+  "id": "tecnologia",
+  "name": "Tecnología e inteligencia artificial en la educación",
+  "text1": {
+   "title": "La revolución educativa digital",
+   "source": "Revista Educación del Futuro - Investigación Académica",
+   "enfoque": "A favor de la integración de IA en educación",
+   "content": "La inteligencia artificial (IA) está transformando radicalmente el panorama educativo mundial, ofreciendo oportunidades sin precedentes para personalizar el aprendizaje y democratizar el acceso a una educación de calidad. Según el estudio \"Educational AI Impact 2024\" realizado por el Instituto Global de Tecnología Educativa, las instituciones que han implementado sistemas de IA han reportado un incremento del 34% en el rendimiento académico de sus estudiantes y una reducción del 28% en las tasas de deserción escolar.\n\nLos sistemas de tutoría inteligente, como los desarrollados por la Universidad de Stanford, pueden adaptar automáticamente el ritmo y el estilo de enseñanza a las necesidades individuales de cada estudiante. El Dr. Michael Chen, director del Centro de Innovación Educativa de MIT, explica: \"La IA no reemplaza al maestro, sino que lo potencia, proporcionándole herramientas para identificar exactamente dónde cada estudiante necesita apoyo adicional.\"\n\nLa personalización del aprendizaje mediante algoritmos adaptativos ha demostrado ser particularmente efectiva en matemáticas y ciencias. Un estudio longitudinal de cinco años realizado en 847 escuelas públicas de Estados Unidos mostró que los estudiantes que utilizaron plataformas de aprendizaje adaptativo mejoraron sus puntuaciones en exámenes estandarizados en un promedio de 23 puntos, comparado con aquellos que siguieron métodos tradicionales.\n\nAdemás, la IA está eliminando barreras geográficas y económicas. Las plataformas de aprendizaje automático pueden ofrecer educación de alta calidad a estudiantes en áreas rurales o de bajos recursos, donde tradicionalmente el acceso a maestros especializados ha sido limitado. El programa \"AI for All\" implementado en 12 países en desarrollo ha logrado que más de 2.3 millones de estudiantes accedan a contenido educativo personalizado en sus idiomas nativos.\n\nLa retroalimentación instantánea es otro beneficio crucial. Los sistemas de IA pueden evaluar respuestas de estudiantes en tiempo real, proporcionando correcciones inmediatas y explicaciones detalladas. Esto acelera significativamente el proceso de aprendizaje, permitiendo que los estudiantes corrijan errores antes de que se conviertan en malentendidos persistentes.\n\nFinalmente, la IA está preparando a los estudiantes para el futuro laboral. Según el Foro Económico Mundial, el 65% de los trabajos que realizarán los estudiantes actuales aún no existen. La familiarización temprana con tecnologías de IA les proporcionará las habilidades necesarias para prosperar en una economía cada vez más digital y automatizada."
+  },
+  "text2": {
+   "title": "Carta al editor: los peligros de la educación robotizada",
+   "source": "Periódico La Voz Comunitaria - Sección Opinión de Lectores",
+   "enfoque": "En contra de la dependencia excesiva de IA en educación",
+   "content": "Estimado editor,\n\nComo madre de tres hijos y ex-maestra con 25 años de experiencia, me siento obligada a expresar mi profunda preocupación sobre la creciente dependencia de la inteligencia artificial en nuestras escuelas. Lo que vemos hoy no es progreso educativo, sino una peligrosa deshumanización del proceso de aprendizaje.\n\nMi hija mayor, que ahora cursa el noveno grado, me comenta constantemente cómo sus compañeros han perdido la capacidad de pensar de forma independiente. Cuando enfrentan un problema matemático complejo, inmediatamente recurren a aplicaciones de IA para obtener la respuesta, sin siquiera intentar resolver el problema por sí mismos. ¿Dónde está el desarrollo del pensamiento crítico en todo esto?\n\nDurante mis años como educadora, fui testigo de cómo los momentos más significativos de aprendizaje ocurrían en las interacciones humanas genuinas: cuando un estudiante tímido finalmente se animaba a hacer una pregunta, cuando veía ese destello de comprensión en los ojos de un alumno que había estado luchando con un concepto, o cuando los estudiantes colaboraban para resolver un problema complejo. Estas experiencias formativas simplemente no pueden ser replicadas por una máquina, sin importar cuán sofisticada sea.\n\nLos costos económicos también son alarmantes. Nuestra escuela local gastó $2.3 millones en tabletas y software de IA el año pasado, dinero que podría haberse usado para contratar más maestros, mejorar las instalaciones o comprar libros actualizados. En su lugar, tenemos aulas llenas de estudiantes mirando pantallas, con un solo maestro tratando de supervisar 30 dispositivos diferentes.\n\nTambién me preocupa la privacidad de nuestros hijos. Estas plataformas de IA recopilan datos masivos sobre los patrones de aprendizaje, errores y comportamientos de nuestros estudiantes. ¿Quién tiene acceso a esta información? ¿Cómo se utilizará en el futuro? Como padres, estamos entregando los datos más íntimos sobre el desarrollo intelectual de nuestros hijos a corporaciones cuyas motivaciones principales son las ganancias, no el bienestar educativo.\n\nInsto a otros padres y educadores a reconsiderar esta prisa por digitalizar todo aspecto de la educación. Nuestros hijos necesitan más interacción humana, no menos.\n\nAtentamente,\nMaría González\nMadre y ex-educadora preocupada"
+  }
+ },
+ {
+  "id": "salud",
+  "name": "Medicina moderna frente a medicina tradicional",
+  "text1": {
+   "title": "Avances revolucionarios en medicina de precisión",
+   "source": "Diario Médico Internacional - Investigación Científica",
+   "enfoque": "A favor de la medicina moderna y tecnológica",
+   "content": "La medicina de precisión, también conocida como medicina personalizada, está redefiniendo fundamentalmente cómo diagnosticamos y tratamos las enfermedades, marcando el inicio de una nueva era en la atención sanitaria. Según el Instituto Nacional de Salud de Estados Unidos, esta aproximación médica que considera las diferencias individuales en genes, ambiente y estilo de vida, ha logrado incrementar las tasas de curación en ciertos tipos de cáncer hasta en un 67% en los últimos cinco años.\n\nEl Dr. Robert Martinez, oncólogo líder del Hospital Johns Hopkins, reporta casos extraordinarios: \"Hemos tratado a pacientes con melanoma metastásico que, bajo protocolos tradicionales, tenían una expectativa de vida de 6 meses. Con terapias génicas personalizadas, algunos de estos pacientes están completamente libres de cáncer tres años después del diagnóstico.\"\n\nLa secuenciación genética completa, que en el año 2003 costaba 3 mil millones de dólares, ahora puede realizarse por menos de $1,000 y en tan solo 24 horas. Esta democratización de la información genética permite a los médicos identificar predisposiciones a enfermedades antes de que se manifiesten síntomas, facilitando intervenciones preventivas que pueden salvar vidas y reducir costos sanitarios significativamente.\n\nUn estudio multicéntrico publicado en la revista Nature Medicine en 2024, que siguió a 45,000 pacientes durante siete años, demostró que aquellos que recibieron tratamientos basados en análisis farmacogenómicos tuvieron 34% menos efectos adversos y 42% mejor respuesta terapéutica.\n\nLa telemedicina, acelerada por la pandemia de COVID-19, ha demostrado ser igual de efectiva que las consultas presenciales para el 73% de las condiciones médicas comunes, según un análisis de 2.1 millones de consultas virtuales realizado por Kaiser Permanente. Esto ha permitido acceso a atención especializada para pacientes en áreas rurales que anteriormente quedaban desatendidas."
+  },
+  "text2": {
+   "title": "Testimonio: cuando la medicina ancestral sí funciona",
+   "source": "Revista Vida Natural - Columna de Experiencias Personales",
+   "enfoque": "A favor de la medicina tradicional y natural",
+   "content": "Estimado editor,\n\nComo alguien que ha vivido en carne propia tanto los fracasos de la medicina moderna como los éxitos de la medicina tradicional, siento la necesidad de compartir mi testimonio y el de mi familia sobre por qué las prácticas ancestrales siguen siendo relevantes y efectivas en nuestros días.\n\nMi historia comenzó hace cinco años cuando mi esposo fue diagnosticado con artritis reumatoide severa. Los medicamentos recetados por el reumatólogo le causaron efectos secundarios devastadores: úlceras estomacales, depresión severa, pérdida de cabello y una infección pulmonar grave que casi le cuesta la vida. Después de 18 meses de tratamiento, su dolor articular había empeorado y su calidad de vida era deplorable.\n\nDesesperados, decidimos consultar a mi abuela, una curandera tradicional de origen zapoteco que ha tratado problemas articulares durante más de 50 años. Su enfoque fue completamente diferente: cambios dietéticos específicos eliminando alimentos inflamatorios, uso de plantas medicinales como la cola de caballo y el temazcal, y técnicas de relajación transmitidas por generaciones.\n\nEn seis meses, mi esposo experimentó una mejoría que sus médicos calificaron como \"extraordinaria e inexplicable\". Sus marcadores inflamatorios disminuyeron significativamente, recuperó movilidad en sus articulaciones y se sintió como él mismo nuevamente.\n\nLo que más me ha impactado es la diferencia en el enfoque. La medicina moderna trata síntomas aislados con píldoras, mientras que la medicina tradicional ve a la persona completa: cuerpo, mente y espíritu. Los curanderos dedican tiempo a entender el contexto de vida, las emociones y el entorno social del paciente.\n\nCon respeto y gratitud hacia nuestros ancestros,\nCarmen Flores\nMadre, hija y defensora de la medicina tradicional"
+  }
+ },
+ {
+  "id": "ambiente",
+  "name": "Energías renovables frente a combustibles fósiles",
+  "text1": {
+   "title": "La transición energética: datos y realidades económicas",
+   "source": "Análisis Económico Global - Instituto de Investigación Energética",
+   "enfoque": "A favor de la transición a energías renovables",
+   "content": "La transición hacia energías renovables ha alcanzado un punto de inflexión histórico, transformando no solo el panorama energético mundial sino también las estructuras económicas fundamentales de las naciones. Según el Reporte Global de Energías Renovables 2024, las inversiones en tecnologías limpias superaron por primera vez los $2.8 billones de dólares, representando el 73% del total de inversiones energéticas mundiales.\n\nLa Dra. Elena Rodríguez, economista energética del Instituto Tecnológico de Massachusetts, presenta datos reveladores: \"El costo de la energía solar ha disminuido un 89% en la última década, mientras que la eólica ha bajado 70%. Esto ha convertido a las renovables en la opción más económica para nuevos proyectos energéticos en 140 países.\"\n\nLos beneficios ambientales son indiscutibles. Las energías renovables han evitado la emisión de 2.1 mil millones de toneladas de CO2 en 2023, equivalente a retirar 450 millones de automóviles de las carreteras durante un año completo. Países como Dinamarca han demostrado que es posible mantener una economía robusta mientras se reduce las emisiones en más del 35%.\n\nLa seguridad energética nacional se ve fortalecida significativamente. Estados Unidos ha reducido sus importaciones de petróleo del 60% en 2005 al 19% en 2024, principalmente debido al crecimiento de la producción doméstica de energías renovables. Esta independencia energética proporciona mayor estabilidad de precios y reduce la vulnerabilidad a crisis geopolíticas.\n\nLas comunidades rurales han experimentado revitalización económica significativa a través de parques eólicos y solares. En Texas, los pagos anuales a propietarios de tierras por arrendamiento de espacios para turbinas eólicas superan los $760 millones, proporcionando ingresos estables a agricultores y ganaderos en regiones económicamente deprimidas."
+  },
+  "text2": {
+   "title": "Carta al editor: la realidad de un trabajador petrolero",
+   "source": "Diario Regional del Golfo - Sección Opinión Ciudadana",
+   "enfoque": "Perspectiva de trabajadores afectados por la transición energética",
+   "content": "Estimado editor,\n\nMi nombre es Roberto Sánchez y durante los últimos 22 años he trabajado como supervisor de plataforma petrolera en el Golfo de México. Escribo esta carta porque siento que las voces de trabajadores como yo están siendo ignoradas en el debate sobre la transición energética.\n\nEl año pasado, mi compañía anunció el cierre de tres plataformas donde he trabajado durante la mayor parte de mi carrera. Más de 840 trabajadores perdimos nuestros empleos. Nos dijeron que era parte de la \"transición verde\" y que deberíamos capacitarnos para trabajos en energía renovable. Suena bonito en papel, pero la realidad es muy diferente.\n\nTengo 48 años y toda mi experiencia está en petróleo y gas. He intentado aplicar a trabajos en parques eólicos, pero me dicen que necesito certificaciones completamente nuevas que toman años obtener. Mientras tanto, tengo una hipoteca, dos hijos en universidad y gastos médicos de mi esposa que tiene diabetes.\n\nLo que más me frustra es cómo los políticos y activistas hablan de \"empleos verdes\" como si fuera tan fácil como cambiar de camisa. Los trabajos en energía renovable pagan significativamente menos: el salario promedio en la industria eólica es $52,000 al año, mientras que en petróleo ganaba $87,000. Esa no es una diferencia pequeña cuando tienes una familia que mantener.\n\nMi comunidad en Louisiana ha dependido de la industria petrolera durante más de 100 años. Cuando cierran las operaciones petroleras, toda la economía local colapsa: el mecánico, el restaurante, la tienda, las escuelas financiadas por impuestos petroleros. Nuestro distrito escolar anunció el cierre de dos escuelas el próximo año por reducción en ingresos tributarios.\n\nNo estoy en contra de la energía limpia, pero necesitamos planes reales para trabajadores como yo, no solo promesas vagas sobre capacitación.\n\nAtentamente,\nRoberto Sánchez\nTrabajador petrolero, padre de familia\nHouma, Louisiana"
+  }
+ },
+ {
+  "id": "economia",
+  "name": "Trabajo remoto frente a trabajo presencial",
+  "text1": {
+   "title": "El futuro del trabajo: evidencia científica del trabajo remoto",
+   "source": "Harvard Business Review - Investigación Organizacional",
+   "enfoque": "A favor del trabajo remoto basado en datos",
+   "content": "El trabajo remoto ha demostrado ser significativamente más efectivo que el modelo presencial tradicional en múltiples métricas de desempeño organizacional, según el estudio longitudinal más amplio realizado hasta la fecha por la Universidad de Harvard en colaboración con MIT. La investigación, que analizó 847 empresas durante cuatro años, revela que las organizaciones con modelos de trabajo remoto reportan un incremento promedio del 22% en productividad y una reducción del 31% en costos operativos.\n\nLa Dra. Patricia Williams, directora del Instituto de Investigación Laboral de Stanford, presenta datos contundentes: \"Empleados que trabajan remotamente completan un 13% más de llamadas por hora, procesan 19% más solicitudes diarias y muestran niveles de satisfacción laboral 27% superiores comparado con sus contrapartes en oficina.\"\n\nLa retención de talento se ha mejorado dramáticamente. Empresas como GitLab, Buffer y Zapier, que operan completamente remotas, reportan tasas de rotación de personal 40% inferiores al promedio de la industria. El ahorro en costos de reclutamiento y entrenamiento alcanza los $47,000 por empleado anualmente.\n\nEl equilibrio vida-trabajo ha mostrado mejorías cuantificables. Un estudio de 12,000 empleados remotos de la Universidad de Chicago demostró que trabajadores remotos duermen en promedio 47 minutos adicionales por noche, ejercitan 23% más frecuentemente y reportan 34% menos episodios de estrés severo.\n\nLos beneficios ambientales son substanciales: la Agencia de Protección Ambiental calculó que el trabajo remoto ha reducido las emisiones de carbono relacionadas con transporte en 54 millones de toneladas anuales solo en Estados Unidos."
+  },
+  "text2": {
+   "title": "Testimonio: lo que perdemos trabajando desde casa",
+   "source": "Revista Gestión Empresarial - Columna Ejecutiva",
+   "enfoque": "En contra del trabajo remoto por aspectos humanos",
+   "content": "Estimado editor,\n\nComo CEO de una empresa de consultoría con 150 empleados, he experimentado directamente tanto los beneficios como los costos ocultos del trabajo remoto durante los últimos cuatro años.\n\nMi experiencia personal ilustra las limitaciones del trabajo remoto. Durante 2022, dirigí completamente desde casa una negociación crítica con nuestro cliente más importante. A pesar de tener todas las herramientas tecnológicas disponibles, perdimos el contrato. Semanas después, el CEO del cliente me confesó que habían elegido a nuestro competidor porque \"sentían una conexión más genuina durante las reuniones presenciales.\"\n\nEl desarrollo profesional de empleados jóvenes se ha visto significativamente afectado. Una recién graduada brillante que contratamos en 2021 trabajó remotamente durante sus primeros dos años. Aunque era técnicamente competente, le faltaban habilidades de comunicación interpersonal y el conocimiento tácito que se adquiere por observación directa.\n\nLa innovación espontánea se ha reducido dramáticamente. Nuestros mejores productos han surgido históricamente de conversaciones casuales en pasillos y sesiones improvisadas de lluvia de ideas que ocurrían naturalmente en espacios físicos compartidos. Las reuniones virtuales programadas no replican esa serendipia creativa.\n\nEl aislamiento social ha afectado particularmente a empleados que viven solos. Una de nuestras analistas más talentosas me confesó que algunos días la única interacción humana real que tenía eran nuestras reuniones de trabajo. \"La oficina era mi lugar de socialización principal\", me dijo.\n\nNo abogo por eliminar la flexibilidad, pero hemos perdido elementos esenciales de la experiencia humana laboral: conexión, crecimiento, mentoría y camaradería que se cultivan mejor en espacios físicos compartidos.\n\nAtentamente,\nEduardo Martínez\nCEO, Consulting Solutions Group"
+  }
+ },
+ {
+  "id": "arte",
+  "name": "Programas de arte frente a materias STEM en la escuela",
+  "text1": {
+   "title": "Carta al editor: la importancia del arte en la educación",
+   "source": "Periódico local - Sección Cartas al Editor",
+   "enfoque": "A favor de mantener los programas de arte",
+   "content": "Estimado Editor:\n\nComo educadora con más de veinte años de experiencia, me siento obligada a responder al reciente artículo publicado en su periódico sobre los recortes propuestos a los programas de arte en nuestras escuelas públicas. La propuesta de reducir las clases de arte, música y teatro para aumentar el tiempo dedicado a matemáticas y ciencias es un grave error que afectará negativamente el desarrollo integral de nuestros estudiantes.\n\nLas investigaciones demuestran consistentemente que la educación artística mejora el rendimiento académico general. Un estudio de 2019 realizado por la Universidad de Yale encontró que los estudiantes que participan regularmente en actividades artísticas tienen un promedio de calificaciones 15% más alto que aquellos que no lo hacen. Además, estos estudiantes muestran mejores habilidades de pensamiento crítico y resolución de problemas, competencias esenciales para el éxito en todas las áreas académicas.\n\nEl arte no es simplemente un \"extra\" o un lujo en la educación; es una herramienta fundamental para el desarrollo cognitivo y emocional. A través del arte, los estudiantes aprenden a expresarse, a interpretar el mundo que los rodea y a desarrollar la creatividad necesaria para la innovación en cualquier campo. Las empresas tecnológicas más exitosas del mundo, como Apple y Google, valoran enormemente a los empleados con formación artística porque entienden que la creatividad es clave para la innovación.\n\nAdemás, para muchos estudiantes, especialmente aquellos con dificultades en materias tradicionales, las clases de arte pueden ser el único lugar donde experimentan el éxito académico. Eliminar estos programas sería privar a estos estudiantes de oportunidades cruciales para desarrollar confianza y encontrar su pasión.\n\nInsto a la junta escolar a reconsiderar esta propuesta miope. En lugar de ver el arte y las ciencias como competidores por recursos limitados, deberíamos reconocer su naturaleza complementaria. Los grandes científicos de la historia, desde Leonardo da Vinci hasta Albert Einstein, fueron también artistas que entendían que la creatividad y el pensamiento analítico van de la mano.\n\nAtentamente,\nMaría González\nProfesora de Arte, Escuela Secundaria Central"
+  },
+  "text2": {
+   "title": "Editorial: prioridades en la educación del siglo XXI",
+   "source": "Instituto de Política Educativa - Editorial",
+   "enfoque": "A favor de priorizar las materias STEM",
+   "content": "La reciente controversia sobre los recortes propuestos a los programas de arte en nuestras escuelas públicas ha generado un debate apasionado pero, en mi opinión, mal enfocado. Como sociedad, debemos enfrentar la realidad de que nuestros estudiantes están quedando rezagados en matemáticas y ciencias comparados con sus pares internacionales, y es hora de tomar decisiones difíciles pero necesarias.\n\nLos datos son claros: según el último informe PISA (Programa Internacional para la Evaluación de Estudiantes), los estudiantes estadounidenses ocupan el puesto 38 de 71 países en matemáticas y el 24 en ciencias. En un mundo cada vez más dominado por la tecnología y la innovación científica, estas estadísticas son alarmantes. No podemos permitirnos el lujo de mantener el status quo cuando nuestros estudiantes no están preparados para competir en la economía global del conocimiento.\n\nAunque aprecio el valor del arte y la cultura, debemos ser pragmáticos sobre las limitaciones de recursos y tiempo. Cada hora dedicada a clases de arte es una hora menos para fortalecer las habilidades matemáticas y científicas fundamentales. Los trabajos del futuro requerirán competencias en codificación, análisis de datos, ingeniería y ciencias aplicadas. ¿Estamos realmente preparando a nuestros estudiantes para estos desafíos si priorizamos la pintura sobre la programación?\n\nAlgunos argumentan que el arte fomenta la creatividad, pero la creatividad también se puede desarrollar a través de las ciencias. Resolver problemas matemáticos complejos o diseñar experimentos científicos requiere tanto pensamiento creativo como pintar un cuadro. La diferencia es que las habilidades STEM (Ciencia, Tecnología, Ingeniería y Matemáticas) tienen una aplicación directa y medible en el mercado laboral actual.\n\nNo estoy sugiriendo la eliminación completa de los programas de arte, sino una redistribución más estratégica de recursos. Las actividades artísticas pueden continuar como programas extracurriculares opcionales, permitiendo que los estudiantes interesados las persigan sin comprometer el tiempo de instrucción esencial en materias fundamentales.\n\nEn conclusión, aunque el arte tiene su lugar en una educación completa, en un mundo de recursos limitados, debemos priorizar las habilidades que mejor prepararán a nuestros estudiantes para el éxito en el siglo XXI. La elección es clara: podemos aferrarnos a tradiciones románticas o podemos adaptarnos a las realidades del mundo moderno.\n\nDr. Roberto Chen\nDirector, Instituto de Política Educativa"
+  }
+ }
+];
+
+const SOBRE = {
+  tecnologia: "la integración de la inteligencia artificial en la educación",
+  salud: "la medicina moderna de precisión frente a la medicina tradicional",
+  ambiente: "la transición de los combustibles fósiles a las energías renovables",
+  economia: "el trabajo remoto frente al trabajo presencial",
+  arte: "la importancia de los programas de arte frente a las materias STEM en la escuela"
+};
+
+const CARACTERES = ["á", "é", "í", "ó", "ú", "ñ", "ü", "Á", "É", "Í", "Ó", "Ú", "Ñ", "Ü",
+  "¿", "¡", "«", "»", "“", "”", "—", "–", "…", "°", "²", "³", "½", "¼", "¾"];
+function consignaDe(t) {
+  return "Los dos textos presentan posturas opuestas sobre " + (SOBRE[t.id] || t.name.toLowerCase()) +
+    ". En tu respuesta, analiza ambas posturas para determinar cuál está mejor fundamentada. " +
+    "Usa evidencia pertinente y específica de ambos textos para respaldar tu respuesta. " +
+    "Dispones de aproximadamente 45 minutos para planificar, escribir y revisar.";
+}
+
+const PLAN = [
+  "Identifica la postura de cada texto: ¿qué defiende el texto A y qué defiende el texto B?",
+  "Busca puntos en los que ambos textos coinciden.",
+  "Señala las fortalezas y debilidades de cada argumento.",
+  "Distingue hechos (datos, estudios, expertos) de opiniones y experiencias personales.",
+  "Escoge los TRES aspectos que vas a desarrollar.",
+  "Prepara un gancho efectivo para empezar tu introducción.",
+  "Escribe tu TESIS: qué postura está mejor fundamentada y por qué."
+];
+
+const PARRAFOS = [
+  { titulo: "Párrafo 1: Introducción", corto: "Introducción", pistas: [
+    "Empieza con el gancho que preparaste.",
+    "Indica de dónde provienen los dos textos.",
+    "Menciona los tres aspectos que vas a desarrollar.",
+    "Termina con tu TESIS, clara y específica."] },
+  { titulo: "Párrafo 2: Primer aspecto", corto: "Aspecto 1", pistas: [
+    "Expresa la postura de cada autor sobre este aspecto.",
+    "Parafrasea: no copies textualmente párrafos enteros.",
+    "Argumenta cuál de los dos presenta mejor evidencia.",
+    "Haz referencia específica a esa evidencia."] },
+  { titulo: "Párrafo 3: Segundo aspecto", corto: "Aspecto 2", pistas: [
+    "Empieza con una transición que conecte con el párrafo anterior.",
+    "Expresa la postura de cada autor sobre este aspecto.",
+    "Argumenta cuál presenta mejor evidencia y cítala con precisión."] },
+  { titulo: "Párrafo 4: Tercer aspecto", corto: "Aspecto 3", pistas: [
+    "Empieza con una transición.",
+    "Expresa la postura de cada autor sobre este aspecto.",
+    "Argumenta cuál presenta mejor evidencia y cítala con precisión."] },
+  { titulo: "Párrafo 5: Conclusión", corto: "Conclusión", pistas: [
+    "Retoma el gancho inicial desde una nueva perspectiva.",
+    "Resume tu argumentación sin repetir la introducción palabra por palabra.",
+    "Deja claro que demostraste tu tesis y cierra con firmeza."] }
+];
+
+const URL_EVALUADOR = "https://zhemaria.github.io/evaluador-texto/";
+const ORIGEN_EVALUADOR = "https://zhemaria.github.io";
+const PAQUETE_ALM = "ged_re_paquete";       // lo lee el evaluador (mismo sitio)
+const PRACTICA_ALM = "ged_re_practica";     // borrador de esta práctica
+const PREF_ALM = "ged_re_preferencias";     // compartido con el evaluador
+
+/* ════════════════════════════════════════════════════════════════════
+   2. UTILIDADES
+   ════════════════════════════════════════════════════════════════════ */
+const $ = (s) => document.querySelector(s);
+
+function alm(clave, valor) {
+  try {
+    if (valor === undefined) return localStorage.getItem(clave);
+    if (valor === null) { localStorage.removeItem(clave); return null; }
+    localStorage.setItem(clave, valor);
+    return valor;
+  } catch (e) { return null; }
+}
+
+function crear(etiqueta, clases, texto) {
+  const el = document.createElement(etiqueta);
+  if (clases) el.className = clases;
+  if (texto !== undefined && texto !== null) el.textContent = String(texto);
+  return el;
+}
+
+function mostrarAviso(contenedor, tipo, titulo, cuerpo) {
+  const cont = $(contenedor);
+  cont.innerHTML = "";
+  const caja = crear("div", "aviso " + (tipo || ""));
+  caja.setAttribute("role", tipo === "error" ? "alert" : "status");
+  if (titulo) caja.appendChild(crear("strong", null, titulo));
+  if (cuerpo) caja.appendChild(document.createTextNode(cuerpo));
+  cont.appendChild(caja);
+  return caja;
+}
+
+// Confirmación dentro de la página (sin cuadros del navegador)
+function confirmarEnPagina(contenedor, titulo, cuerpo, textoSi, alAceptar) {
+  const caja = mostrarAviso(contenedor, "error", titulo, cuerpo);
+  caja.setAttribute("role", "alertdialog");
+  const fila = crear("div", "grupo-botones");
+  const si = crear("button", "btn btn-principal", textoSi);
+  const no = crear("button", "btn btn-sec", "Cancelar");
+  si.type = no.type = "button";
+  si.addEventListener("click", () => { $(contenedor).innerHTML = ""; alAceptar(); });
+  no.addEventListener("click", () => { $(contenedor).innerHTML = ""; });
+  fila.appendChild(si); fila.appendChild(no);
+  caja.appendChild(fila);
+  no.focus();
+}
+
+function contar(texto) {
+  const limpio = (texto || "").trim();
+  if (!limpio) return { palabras: 0, parrafos: 0, oraciones: 0 };
+  return {
+    palabras: limpio.split(/\s+/).filter(Boolean).length,
+    parrafos: limpio.split(/\n+/).map((p) => p.trim()).filter(Boolean).length,
+    oraciones: (limpio.match(/[^.!?…]+[.!?…]+(\s|$)/g) || []).length || 1
+  };
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   3. PREFERENCIAS DE PRESENTACIÓN (DUA) — compartidas con el evaluador
+   ════════════════════════════════════════════════════════════════════ */
+const ESCALAS = [{ v: 1, t: "normal" }, { v: 1.15, t: "grande" }, { v: 1.32, t: "muy grande" }];
+let iEscala = 0;
+
+function guardarPreferencias() {
+  alm(PREF_ALM, JSON.stringify({
+    oscuro: document.body.classList.contains("oscuro"),
+    contraste: document.body.classList.contains("contraste"),
+    escala: iEscala
+  }));
+}
+function aplicarPreferencias() {
+  let p = {};
+  try { p = JSON.parse(alm(PREF_ALM) || "{}"); } catch (e) { p = {}; }
+  if (p.oscuro) { document.body.classList.add("oscuro"); $("#btn-tema").setAttribute("aria-pressed", "true"); $("#btn-tema").textContent = "Modo claro"; }
+  if (p.contraste) { document.body.classList.add("contraste"); $("#btn-contraste").setAttribute("aria-pressed", "true"); }
+  iEscala = Number(p.escala) || 0;
+  if (!ESCALAS[iEscala]) iEscala = 0;
+  document.documentElement.style.setProperty("--escala", ESCALAS[iEscala].v);
+  $("#btn-texto").textContent = "Texto: " + ESCALAS[iEscala].t;
+}
+$("#btn-tema").addEventListener("click", function () {
+  const oscuro = document.body.classList.toggle("oscuro");
+  this.setAttribute("aria-pressed", String(oscuro));
+  this.textContent = oscuro ? "Modo claro" : "Modo oscuro";
+  guardarPreferencias();
+});
+$("#btn-contraste").addEventListener("click", function () {
+  const alto = document.body.classList.toggle("contraste");
+  this.setAttribute("aria-pressed", String(alto));
+  guardarPreferencias();
+});
+$("#btn-texto").addEventListener("click", function () {
+  iEscala = (iEscala + 1) % ESCALAS.length;
+  document.documentElement.style.setProperty("--escala", ESCALAS[iEscala].v);
+  this.textContent = "Texto: " + ESCALAS[iEscala].t;
+  guardarPreferencias();
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   4. ESTADO Y BORRADOR
+   ════════════════════════════════════════════════════════════════════ */
+let estado = { tema: "", parrafos: ["", "", "", "", ""], plan: [] };
+let actual = 0;
+
+function guardarPractica() { alm(PRACTICA_ALM, JSON.stringify(estado)); }
+
+function temaActual() { return TEMAS.find((t) => t.id === estado.tema) || null; }
+
+function hayEscritura() { return estado.parrafos.some((p) => p.trim()); }
+
+/* ════════════════════════════════════════════════════════════════════
+   4 b. PASOS EN ACORDEÓN
+   ════════════════════════════════════════════════════════════════════ */
+function irAPaso(id, cerrarOtros) {
+  const d = $("#" + id);
+  if (!d || d.hidden) return;
+  if (cerrarOtros) document.querySelectorAll("details.paso").forEach((x) => { if (x !== d) x.open = false; });
+  d.open = true;
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  d.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll("[data-siguiente]").forEach((b) =>
+  b.addEventListener("click", () => {
+    irAPaso(b.dataset.siguiente, true);
+    const sig = $("#" + b.dataset.siguiente + " summary");
+    if (sig) sig.focus({ preventScroll: true });
+  }));
+
+document.querySelectorAll(".barra-pasos a").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    irAPaso(a.getAttribute("href").slice(1), false);
+  }));
+window.addEventListener("hashchange", () => irAPaso(location.hash.slice(1), false));
+
+$("#btn-abrir-todo").addEventListener("click", () =>
+  document.querySelectorAll("details.paso").forEach((d) => { if (!d.hidden) d.open = true; }));
+$("#btn-cerrar-todo").addEventListener("click", () =>
+  document.querySelectorAll("details.paso").forEach((d) => { d.open = false; }));
+
+function estadoPaso(clave, texto, hecho) {
+  const e = $("#est-" + clave);
+  e.textContent = texto || "";
+  e.classList.toggle("hecho", !!hecho);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   5. TEMA Y TEXTOS
+   ════════════════════════════════════════════════════════════════════ */
+TEMAS.forEach((t) => {
+  const o = crear("option", null, t.name);
+  o.value = t.id;
+  $("#sel-tema").appendChild(o);
+});
+
+function pintarFuente(letra, f) {
+  $("#" + letra + "-titulo").textContent = f.title;
+  const meta = $("#" + letra + "-meta");
+  meta.innerHTML = "";
+  meta.appendChild(crear("b", null, "Fuente: "));
+  meta.appendChild(document.createTextNode(f.source));
+  meta.appendChild(crear("br"));
+  meta.appendChild(crear("b", null, "Enfoque: "));
+  meta.appendChild(document.createTextNode(f.enfoque));
+  const cuerpo = $("#" + letra + "-cuerpo");
+  cuerpo.innerHTML = "";
+  f.content.split(/\n\s*\n/).forEach((p) => {
+    // Las líneas sueltas (firmas de cartas) conservan su salto
+    const parr = crear("p");
+    p.trim().split("\n").forEach((linea, i) => {
+      if (i) parr.appendChild(crear("br"));
+      parr.appendChild(document.createTextNode(linea));
+    });
+    cuerpo.appendChild(parr);
+  });
+}
+
+function mostrarTema(abrirTextos) {
+  const t = temaActual();
+  const visible = !!t;
+  ["#paso-textos", "#paso-plan", "#paso-escritura", "#paso-revision"].forEach((s) => { $(s).hidden = !visible; });
+  ["#nav-textos", "#nav-plan", "#nav-escritura", "#nav-revision"].forEach((s) =>
+    visible ? $(s).removeAttribute("aria-disabled") : $(s).setAttribute("aria-disabled", "true"));
+  $("#bloque-consigna").hidden = !visible;
+  $("#control-pasos").hidden = !visible;
+  if (!t) return;
+  $("#sel-tema").value = t.id;
+  const c = $("#consigna");
+  c.innerHTML = "";
+  c.appendChild(crear("span", "rotulo", "Consigna"));
+  c.appendChild(document.createTextNode(consignaDe(t)));
+  pintarFuente("a", t.text1);
+  pintarFuente("b", t.text2);
+  $("#consigna-copia").innerHTML = c.innerHTML;
+  ["a", "b"].forEach((l) => {
+    $("#" + l + "-titulo-copia").textContent = $("#" + l + "-titulo").textContent;
+    $("#" + l + "-cuerpo-copia").innerHTML = $("#" + l + "-cuerpo").innerHTML;
+  });
+  if (abrirTextos) { $("#det-a").open = true; $("#det-b").open = true; $("#paso-textos").open = true; }
+  actualizarRevision();
+}
+
+function elegirTema(id) {
+  if (id === estado.tema) return;
+  if (hayEscritura()) {
+    $("#sel-tema").value = estado.tema;
+    const t = TEMAS.find((x) => x.id === id);
+    confirmarEnPagina("#aviso-tema", "¿Cambiar de tema?",
+      "Si cambias a «" + (t ? t.name : "otro tema") + "», se borrará lo que llevas escrito.",
+      "Sí, cambiar de tema", () => aplicarTema(id));
+    return;
+  }
+  aplicarTema(id);
+}
+
+function aplicarTema(id) {
+  estado = { tema: id, parrafos: ["", "", "", "", ""], plan: [] };
+  document.querySelectorAll(".panel textarea").forEach((ta) => { ta.value = ""; });
+  pintarPlan();
+  irAParrafo(0, false);
+  guardarPractica();
+  mostrarTema(true);
+  marcarNav();
+  if (id) {
+    mostrarAviso("#aviso-tema", "exito", "Tema listo: " + temaActual().name + ".",
+      " Lee la consigna y después los dos textos del paso 2.");
+  } else {
+    $("#aviso-tema").innerHTML = "";
+  }
+}
+
+$("#sel-tema").addEventListener("change", function () { elegirTema(this.value); });
+$("#btn-azar").addEventListener("click", () => {
+  const otros = TEMAS.filter((t) => t.id !== estado.tema);
+  elegirTema(otros[Math.floor(Math.random() * otros.length)].id);
+});
+$("#btn-abrir-textos").addEventListener("click", () => { $("#det-a").open = true; $("#det-b").open = true; });
+$("#btn-cerrar-textos").addEventListener("click", () => { $("#det-a").open = false; $("#det-b").open = false; });
+
+/* ════════════════════════════════════════════════════════════════════
+   6. PLAN PREVIO
+   ════════════════════════════════════════════════════════════════════ */
+function pintarPlan() {
+  const ul = $("#lista-plan");
+  ul.innerHTML = "";
+  PLAN.forEach((txt, i) => {
+    const li = crear("li");
+    const lab = crear("label");
+    const cb = crear("input");
+    cb.type = "checkbox";
+    cb.checked = estado.plan.indexOf(i) !== -1;
+    cb.addEventListener("change", () => {
+      estado.plan = estado.plan.filter((n) => n !== i);
+      if (cb.checked) estado.plan.push(i);
+      guardarPractica();
+      marcarNav();
+    });
+    lab.appendChild(cb);
+    lab.appendChild(crear("span", null, txt));
+    li.appendChild(lab);
+    ul.appendChild(li);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   7. ESCRITURA POR PÁRRAFOS (pestañas accesibles)
+   ════════════════════════════════════════════════════════════════════ */
+PARRAFOS.forEach((p, i) => {
+  const tab = crear("button", "pestana");
+  tab.type = "button";
+  tab.id = "tab-" + i;
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", "panel-" + i);
+  tab.appendChild(crear("span", "estado"));
+  tab.appendChild(document.createTextNode((i + 1) + ". " + p.corto));
+  tab.addEventListener("click", () => irAParrafo(i, true));
+  tab.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); irAParrafo((i + 1) % PARRAFOS.length, false); $("#tab-" + actual).focus(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); irAParrafo((i + PARRAFOS.length - 1) % PARRAFOS.length, false); $("#tab-" + actual).focus(); }
+  });
+  $("#pestanas").appendChild(tab);
+
+  const panel = crear("div", "panel");
+  panel.id = "panel-" + i;
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", "tab-" + i);
+  const pista = crear("div", "pista-parrafo");
+  pista.appendChild(crear("h3", null, p.titulo));
+  const ul = crear("ul");
+  p.pistas.forEach((x) => ul.appendChild(crear("li", null, x)));
+  pista.appendChild(ul);
+  panel.appendChild(pista);
+  const lab = crear("label", "etiqueta", "Escribe aquí tu " + p.titulo.split(": ")[1].toLowerCase());
+  lab.setAttribute("for", "ta-" + i);
+  panel.appendChild(lab);
+  const ta = crear("textarea");
+  ta.id = "ta-" + i;
+  ta.spellcheck = true;
+  ta.addEventListener("input", () => {
+    estado.parrafos[i] = ta.value;
+    guardarPractica();
+    pintarConteoParrafo(i);
+    marcarEstados();
+    marcarNav();
+  });
+  panel.appendChild(ta);
+  const conteo = crear("p", "conteo-parrafo");
+  conteo.id = "conteo-" + i;
+  conteo.setAttribute("aria-live", "polite");
+  panel.appendChild(conteo);
+  $("#paneles").appendChild(panel);
+});
+
+function pintarConteoParrafo(i) {
+  const n = contar(estado.parrafos[i]).palabras;
+  $("#conteo-" + i).textContent = n + (n === 1 ? " palabra" : " palabras");
+}
+
+function marcarEstados() {
+  PARRAFOS.forEach((_, i) => {
+    $("#tab-" + i + " .estado").classList.toggle("lleno", !!estado.parrafos[i].trim());
+  });
+}
+
+function irAParrafo(i, enfocar) {
+  actual = i;
+  PARRAFOS.forEach((_, j) => {
+    const sel = j === i;
+    $("#tab-" + j).setAttribute("aria-selected", String(sel));
+    $("#tab-" + j).tabIndex = sel ? 0 : -1;
+    $("#panel-" + j).hidden = !sel;
+  });
+  $("#btn-anterior").disabled = i === 0;
+  $("#btn-siguiente").textContent = i === PARRAFOS.length - 1 ? "Revisar mi respuesta →" : "Siguiente párrafo →";
+  if (enfocar) $("#ta-" + i).focus();
+}
+
+$("#btn-anterior").addEventListener("click", () => { if (actual > 0) irAParrafo(actual - 1, true); });
+$("#btn-siguiente").addEventListener("click", () => {
+  if (actual < PARRAFOS.length - 1) { irAParrafo(actual + 1, true); return; }
+  actualizarRevision();
+  irAPaso("paso-revision", true);
+  $("#borrador").focus({ preventScroll: true });
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   8. REVISIÓN
+   ════════════════════════════════════════════════════════════════════ */
+function ensayoCompleto() {
+  return estado.parrafos.map((p) => p.trim()).filter(Boolean).join("\n\n");
+}
+
+function actualizarRevision() {
+  const b = $("#borrador");
+  b.innerHTML = "";
+  const partes = estado.parrafos.map((p) => p.trim()).filter(Boolean);
+  if (!partes.length) b.appendChild(crear("p", "vacio", "Todavía no has escrito ningún párrafo. Empieza en el paso 4."));
+  partes.forEach((p) => b.appendChild(crear("p", null, p.replace(/\s*\n\s*/g, " "))));
+
+  const c = contar(ensayoCompleto());
+  $("#c-palabras").textContent = c.palabras;
+  $("#c-parrafos").textContent = c.parrafos;
+  $("#c-oraciones").textContent = c.palabras ? c.oraciones : 0;
+  const barra = $("#barra-ext");
+  barra.style.width = Math.min((c.palabras / 600) * 100, 100) + "%";
+  barra.className = c.palabras >= 300 && c.palabras <= 500 ? "bien" : "";
+  let msg = "Extensión recomendada: de 300 a 500 palabras, en 4 a 7 párrafos.";
+  if (c.palabras === 0) { /* mensaje base */ }
+  else if (c.palabras < 120) msg = "Faltan " + (300 - c.palabras) + " palabras para el mínimo recomendado. El evaluador necesita al menos 120 para calificar.";
+  else if (c.palabras < 300) msg = "Faltan " + (300 - c.palabras) + " palabras para el mínimo recomendado de 300.";
+  else if (c.palabras <= 500) msg = "Extensión adecuada. " + (c.parrafos >= 4 && c.parrafos <= 7 ? "El número de párrafos también es apropiado." : "Conviene organizar el texto en 4 a 7 párrafos.");
+  else msg = "El texto excede las 500 palabras recomendadas. Más extensión no mejora la puntuación si la evidencia no es específica.";
+  $("#medidor-desc").textContent = msg;
+}
+
+function pintarTotales() {
+  const n = contar(ensayoCompleto()).palabras;
+  $("#barra-palabras").textContent = n;
+  $("#total-escritura").textContent = n;
+}
+
+function marcarNav() {
+  pintarTotales();
+  const t = !!temaActual();
+  $("#nav-tema").classList.toggle("hecho", t);
+  $("#nav-plan").classList.toggle("hecho", t && estado.plan.length === PLAN.length);
+  $("#nav-escritura").classList.toggle("hecho", t && estado.parrafos.every((p) => p.trim()));
+  actualizarRevision();
+  const tm = temaActual();
+  estadoPaso("tema", tm ? "Elegido" : "", !!tm);
+  estadoPaso("plan", tm ? estado.plan.length + " de " + PLAN.length : "", estado.plan.length === PLAN.length);
+  const llenos = estado.parrafos.filter((p) => p.trim()).length;
+  const pal = contar(ensayoCompleto()).palabras;
+  estadoPaso("escritura", tm ? llenos + " de 5 párrafos · " + pal + " palabras" : "", llenos === 5);
+  estadoPaso("revision", !tm ? "" : pal >= 120 ? "Lista para evaluar" : "Aún muy breve para evaluar", pal >= 300);
+}
+
+$("#btn-corregir").addEventListener("click", () => $("#btn-editar").click());
+$("#btn-editar").addEventListener("click", () => {
+  const vacio = estado.parrafos.findIndex((p) => !p.trim());
+  irAParrafo(vacio === -1 ? 0 : vacio, false);
+  irAPaso("paso-escritura", true);
+  $("#ta-" + actual).focus({ preventScroll: true });
+});
+
+$("#btn-copiar").addEventListener("click", async () => {
+  const texto = ensayoCompleto();
+  if (!texto) { mostrarAviso("#aviso-revision", "error", "No hay nada que copiar.", "Escribe tu respuesta en el paso 4."); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+    const ta = crear("textarea");
+    ta.value = texto;
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    ta.remove();
+  }
+  if (ok) mostrarAviso("#aviso-revision", "exito", "Respuesta copiada.", "Ya puedes pegarla donde la necesites con Ctrl+V (en Mac, Cmd+V).");
+  else mostrarAviso("#aviso-revision", "error", "No se pudo copiar automáticamente.", "Selecciona el texto del recuadro de revisión y cópialo con Ctrl+C.");
+});
+
+$("#btn-imprimir").addEventListener("click", () => {
+  const t = temaActual();
+  const w = window.open("", "_blank");
+  if (!w) { mostrarAviso("#aviso-revision", "error", "El navegador bloqueó la ventana.", "Permite las ventanas emergentes de esta página e inténtalo de nuevo."); return; }
+  const d = w.document;
+  d.open();
+  d.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Respuesta extendida</title>" +
+    "<style>body{font-family:Georgia,serif;margin:40px;line-height:1.8;color:#000}h1{font-size:1.3rem;margin:0 0 6px}" +
+    ".c{font-size:.9rem;border-left:4px solid #0f5c63;padding:6px 12px;margin:0 0 24px;color:#333}p{text-indent:2em;margin:0 0 1em}</style></head><body></body></html>");
+  d.close();
+  d.body.appendChild(Object.assign(d.createElement("h1"), { textContent: "Respuesta extendida: " + (t ? t.name : "Práctica GED") }));
+  if (t) d.body.appendChild(Object.assign(d.createElement("div"), { className: "c", textContent: consignaDe(t) }));
+  estado.parrafos.map((p) => p.trim()).filter(Boolean).forEach((p) =>
+    d.body.appendChild(Object.assign(d.createElement("p"), { textContent: p })));
+  w.focus();
+  w.print();
+});
+
+$("#btn-nueva").addEventListener("click", () => {
+  if (hayEscritura()) {
+    confirmarEnPagina("#aviso-revision", "¿Empezar una práctica nueva?",
+      "Se borrará tu respuesta actual. Si quieres conservarla, primero cópiala o imprímela.",
+      "Sí, empezar de nuevo", nuevaPractica);
+    return;
+  }
+  nuevaPractica();
+});
+
+function nuevaPractica() {
+  estado = { tema: "", parrafos: ["", "", "", "", ""], plan: [] };
+  document.querySelectorAll(".panel textarea").forEach((ta) => { ta.value = ""; });
+  alm(PRACTICA_ALM, null);
+  $("#sel-tema").value = "";
+  $("#aviso-tema").innerHTML = "";
+  $("#aviso-revision").innerHTML = "";
+  $("#tras-evaluar").hidden = true;
+  pintarPlan();
+  PARRAFOS.forEach((_, i) => pintarConteoParrafo(i));
+  marcarEstados();
+  irAParrafo(0, false);
+  mostrarTema(false);
+  marcarNav();
+  document.querySelectorAll("details.paso").forEach((d) => { d.open = false; });
+  irAPaso("paso-tema", false);
+  $("#sel-tema").focus({ preventScroll: true });
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   9. EVALUACIÓN: envío del paquete al evaluador
+   Canal 1: almacenamiento local (si esta página está en zhemaria.github.io).
+   Canal 2: mensaje entre ventanas (si se abrió desde otro sitio, p. ej.
+   un aula virtual): el evaluador avisa que está listo y se le responde.
+   ════════════════════════════════════════════════════════════════════ */
+let paqueteActual = null;
+let ventanaEvaluador = null;
+
+function textoFuente(f) {
+  return f.title + "\nFuente: " + f.source + "\n\n" + f.content;
+}
+
+$("#btn-evaluar").addEventListener("click", () => {
+  const t = temaActual();
+  const ensayo = ensayoCompleto();
+  const c = contar(ensayo);
+  if (!t) { mostrarAviso("#aviso-revision", "error", "Falta elegir el tema.", "Vuelve al paso 1."); return; }
+  if (c.palabras < 120) {
+    mostrarAviso("#aviso-revision", "error", "Tu respuesta es todavía muy breve para evaluarla.",
+      "Tiene " + c.palabras + " palabras y el evaluador necesita al menos 120. Lo recomendable son de 300 a 500. Vuelve al paso 4 y desarrolla tus párrafos.");
+    return;
+  }
+  paqueteActual = {
+    tema: t.name,
+    consigna: consignaDe(t),
+    a: textoFuente(t.text1),
+    b: textoFuente(t.text2),
+    ensayo: ensayo,
+    fecha: Date.now()
+  };
+  alm(PAQUETE_ALM, JSON.stringify(paqueteActual));
+  ventanaEvaluador = window.open(URL_EVALUADOR, "_blank");
+  if (!ventanaEvaluador) {
+    mostrarAviso("#aviso-revision", "error", "El navegador bloqueó la nueva pestaña.",
+      "Permite las ventanas emergentes de esta página y vuelve a pulsar «Evaluar con la rúbrica oficial».");
+    return;
+  }
+  $("#tras-evaluar").hidden = false;
+  mostrarAviso("#aviso-revision", "exito", "Evaluador abierto en otra pestaña.",
+    "Tu respuesta, la consigna y los dos textos ya van cargados. Si es la primera vez en este equipo, el evaluador te pedirá una clave de Groq.");
+});
+
+window.addEventListener("message", (e) => {
+  if (e.origin !== ORIGEN_EVALUADOR || !paqueteActual) return;
+  if (!ventanaEvaluador || e.source !== ventanaEvaluador) return;
+  if (e.data && e.data.tipo === "ged-re-listo") {
+    e.source.postMessage({ tipo: "ged-re-paquete", paquete: paqueteActual }, ORIGEN_EVALUADOR);
+    alm(PAQUETE_ALM, null);
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   10. CRONÓMETRO
+   ════════════════════════════════════════════════════════════════════ */
+let relojInt = null, relojSeg = 45 * 60, relojActivo = false;
+function pintarReloj() {
+  const m = Math.floor(relojSeg / 60), s = relojSeg % 60;
+  const txt = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  $("#reloj").textContent = txt;
+  $("#reloj").classList.toggle("alerta", relojSeg <= 300);
+  $("#barra-reloj").textContent = txt;
+  $("#estado-tiempo").classList.toggle("alerta", relojSeg <= 300);
+}
+$("#duracion").addEventListener("change", function () {
+  if (relojActivo) return;
+  relojSeg = Number(this.value) * 60;
+  pintarReloj();
+});
+$("#btn-reloj").addEventListener("click", function () {
+  if (relojActivo) {
+    clearInterval(relojInt); relojActivo = false;
+    this.textContent = "Reanudar"; $("#reloj-pie").textContent = "En pausa";
+    return;
+  }
+  relojActivo = true;
+  this.textContent = "Pausar"; $("#reloj-pie").textContent = "En marcha";
+  relojInt = setInterval(() => {
+    relojSeg = Math.max(0, relojSeg - 1);
+    pintarReloj();
+    if (relojSeg === 300) $("#reloj-pie").textContent = "Quedan 5 minutos: dedica este tiempo a revisar.";
+    if (relojSeg === 0) {
+      clearInterval(relojInt); relojActivo = false;
+      $("#btn-reloj").textContent = "Iniciar";
+      $("#reloj-pie").textContent = "Tiempo terminado";
+      $("#estado-tiempo").firstChild.textContent = "Tiempo terminado ";
+      if (temaActual()) {
+        actualizarRevision();
+        irAPaso("paso-revision", false);
+        mostrarAviso("#aviso-revision", "", "Se acabaron los 45 minutos.",
+          " En el examen real tu respuesta se entregaría así. Revísala y pulsa «Evaluar con la rúbrica oficial». Si quieres, puedes seguir escribiendo para practicar.");
+      }
+    }
+  }, 1000);
+});
+$("#btn-reloj-reset").addEventListener("click", () => {
+  clearInterval(relojInt); relojActivo = false;
+  relojSeg = Number($("#duracion").value) * 60;
+  $("#btn-reloj").textContent = "Iniciar"; $("#reloj-pie").textContent = "Detenido";
+  $("#estado-tiempo").firstChild.textContent = "Tiempo restante ";
+  pintarReloj();
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   10 b. CARACTERES ESPECIALES (botón o F7, como en el examen)
+   ════════════════════════════════════════════════════════════════════ */
+CARACTERES.forEach((ch) => {
+  const b = crear("button", null, ch);
+  b.type = "button";
+  b.setAttribute("aria-label", "Insertar " + ch);
+  b.addEventListener("mousedown", (e) => e.preventDefault()); // conserva el cursor en el recuadro
+  b.addEventListener("click", () => insertarCaracter(ch));
+  $("#paleta-rejilla").appendChild(b);
+});
+
+function insertarCaracter(ch) {
+  const ta = $("#ta-" + actual);
+  const ini = ta.selectionStart, fin = ta.selectionEnd;
+  ta.value = ta.value.slice(0, ini) + ch + ta.value.slice(fin);
+  ta.selectionStart = ta.selectionEnd = ini + ch.length;
+  ta.focus();
+  ta.dispatchEvent(new Event("input"));
+}
+
+function alternarPaleta(abrir) {
+  const pal = $("#paleta");
+  const visible = abrir === undefined ? pal.hidden : abrir;
+  pal.hidden = !visible;
+  $("#btn-caracteres").setAttribute("aria-expanded", String(visible));
+  if (!visible && !$("#paso-escritura").hidden) $("#ta-" + actual).focus({ preventScroll: true });
+}
+$("#btn-caracteres").addEventListener("click", () => alternarPaleta());
+document.addEventListener("keydown", (e) => {
+  if (e.key === "F7") {
+    e.preventDefault();
+    if ($("#paso-escritura").hidden) return;
+    alternarPaleta();
+    if (!$("#paleta").hidden) $("#ta-" + actual).scrollIntoView({ block: "center" });
+  } else if (e.key === "Escape" && !$("#paleta").hidden && !$("#velo-instr").classList.contains("abierto")) {
+    alternarPaleta(false);
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   10 c. PRESENTACIÓN E INSTRUCCIONES
+   Como en el examen: 3 minutos para leer; al terminar o al pulsar
+   «Comenzar», arranca el cronómetro de la tarea.
+   ════════════════════════════════════════════════════════════════════ */
+let instrSeg = 180, instrInt = null, practicaIniciada = false, focoPrevio = null;
+
+function pintarInstr() {
+  $("#instr-reloj").textContent = Math.floor(instrSeg / 60) + ":" + String(instrSeg % 60).padStart(2, "0");
+}
+function abrirInstrucciones(e) {
+  focoPrevio = (e && e.currentTarget) || document.activeElement;
+  $("#velo-instr").classList.add("abierto");
+  document.body.style.overflow = "hidden";
+  $("#btn-instrucciones").setAttribute("aria-expanded", "true");
+  $("#cuenta-instr").hidden = practicaIniciada;
+  $("#btn-comenzar").textContent = practicaIniciada ? "Volver a la práctica" : "Comenzar la práctica";
+  $("#btn-comenzar").focus({ preventScroll: true });
+  $("#velo-instr").scrollTop = 0;
+}
+function cerrarInstrucciones() {
+  $("#velo-instr").classList.remove("abierto");
+  document.body.style.overflow = "";
+  $("#btn-instrucciones").setAttribute("aria-expanded", "false");
+  if (!practicaIniciada) comenzarPractica();
+  if (focoPrevio && focoPrevio.focus && focoPrevio !== document.body) focoPrevio.focus();
+  else $("#sel-tema").focus();
+}
+function comenzarPractica() {
+  if (practicaIniciada) return;
+  practicaIniciada = true;
+  clearInterval(instrInt);
+  if (!relojActivo) $("#btn-reloj").click();
+}
+$("#btn-comenzar").addEventListener("click", cerrarInstrucciones);
+$("#btn-instrucciones").addEventListener("click", abrirInstrucciones);
+document.querySelectorAll("[data-cierra-instr]").forEach((b) => b.addEventListener("click", cerrarInstrucciones));
+$("#velo-instr").addEventListener("click", (e) => { if (e.target === $("#velo-instr")) cerrarInstrucciones(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("#velo-instr").classList.contains("abierto")) return;
+  if (e.key === "Escape") { cerrarInstrucciones(); return; }
+  if (e.key !== "Tab") return;
+  const f = $("#velo-instr").querySelectorAll("button");
+  const primero = f[0], ultimo = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   11. ARRANQUE
+   ════════════════════════════════════════════════════════════════════ */
+(function iniciar() {
+  aplicarPreferencias();
+  try {
+    const g = JSON.parse(alm(PRACTICA_ALM) || "null");
+    if (g && TEMAS.some((t) => t.id === g.tema)) {
+      estado = {
+        tema: g.tema,
+        parrafos: PARRAFOS.map((_, i) => String((g.parrafos || [])[i] || "")),
+        plan: Array.isArray(g.plan) ? g.plan : []
+      };
+    }
+  } catch (e) { /* sin borrador */ }
+  PARRAFOS.forEach((_, i) => { $("#ta-" + i).value = estado.parrafos[i]; pintarConteoParrafo(i); });
+  pintarPlan();
+  marcarEstados();
+  irAParrafo(0, false);
+  mostrarTema(false);
+  marcarNav();
+  pintarReloj();
+  if (hayEscritura()) {
+    mostrarAviso("#aviso-tema", "info", "Recuperamos tu práctica anterior.",
+      " Sigue donde la dejaste o pulsa «Nueva práctica» en el paso 5 para empezar otra.");
+  }
+  if (temaActual()) {
+    const llenos = estado.parrafos.filter((p) => p.trim()).length;
+    $("#paso-tema").open = false;
+    $(llenos ? "#paso-escritura" : "#paso-textos").open = true;
+  }
+  pintarInstr();
+  abrirInstrucciones();
+  instrInt = setInterval(() => {
+    instrSeg = Math.max(0, instrSeg - 1);
+    pintarInstr();
+    if (instrSeg === 0) cerrarInstrucciones();
+  }, 1000);
+})();
+</script>
+</body>
+</html>
