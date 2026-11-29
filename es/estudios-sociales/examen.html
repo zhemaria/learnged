@@ -2506,7 +2506,9 @@ cuandoEmailjsEsteListo(procesarCola);
     var q = questions[i], t = $("questionCard"), izqs = [];
     Array.prototype.forEach.call(t.children, function (c) { CFG.izq.forEach(function (k) { if (c.classList.contains(k)) izqs.push(c); }); });
     var tipo = q.type || "multiple-choice";
-    var dividir = izqs.length && CFG.dividir.indexOf(tipo) >= 0;
+    // Se divide solo si hay material de verdad (texto largo, tabla, gráfica o imagen); una instrucción corta se queda arriba.
+    var material = izqs.some(function (e) { return e.querySelector("table,svg,img,canvas,blockquote") || !/question-context|grammar-context/.test(e.className) || e.textContent.length > 280; });
+    var dividir = izqs.length && material && CFG.dividir.indexOf(tipo) >= 0;
     t.classList.toggle("dividida", !!dividir);
     if (dividir) {
       var izq = document.createElement("section"), der = document.createElement("section");
