@@ -3,6 +3,7 @@
 The experiment, its logbook, and its photos are by Prof. José M. Fernández (September 14 to October 12, 2026); the same data are used in the
 Spanish path (tools/build_leng3_6_3.py), whose photos are reused here (/es/artes-del-lenguaje/nivel-3/img/exp-luz-*.jpg).
 English video: https://youtu.be/jH9--ci85OI. English infographic: rla/level-3/img/plant-experiment-infographic.jpg (shown only if the file exists).
+The part-by-part guide to the video comes from the summary the professor made of it (Wondershare UniConverter, November 29, 2026).
 Use: python3 tools/build_rla3_5_3.py
 """
 import os, sys
@@ -109,6 +110,16 @@ def lesson():
 <p>Now watch the procedure in a short video with slides and a voice that explains each step. Watch it all, and notice three things: what matches the text, what it adds, and what does <strong>not</strong> match.</p>
 <div class="video-caja"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO}" title="Video: The effect of light on plant growth, step-by-step procedure" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 <p>If the video doesn't play here, <a href="https://youtu.be/{VIDEO}" target="_blank" rel="noopener noreferrer">open it on YouTube</a> (it opens in a new tab). You can turn on captions with the <strong>CC</strong> button.</p>
+<details class="caja caja-tip"><summary><strong>What the video shows, part by part</strong></summary>
+<p><strong>1 · Materials and rules.</strong> The rules can't be broken: always 3 pots, always 9 seeds, pots of the same color, and nothing missing from the list: 9 seeds, three identical pots, a glass of water, soil, labels A, B, and C, a ruler, a camera, and a closed box or a dark closet. Changing anything (the color of a pot, the number of seeds) adds a new variable and ruins the comparison.</p>
+<p><strong>2 · Preparation and planting.</strong> Soak the nine seeds overnight (8 to 12 hours). Fill the three pots with the same amount of soil, stopping 2 cm (almost 1 inch) from the rim. Make three holes 2 to 3 cm deep in each pot, one seed per hole, cover them, and water. Write down the first amount of water (for example, 60 ml, or ¼ cup) and use exactly that amount for all 21 days.</p>
+<p><strong>3 · Day 0.</strong> After 5 to 8 days in indirect light, with damp (not flooded) soil, the sprouts come up: that is Day 0. Measure each plant, write it down, and take a photo of the three pots with the ruler. Then the only change begins: A in a sunny window, B in a far corner of the same room, C in a closed box or closet. Keeping all three in the same room keeps the temperature the same.</p>
+<p><strong>4 · Days 1 to 21.</strong> Every two days, at the same time, water the three pots with the same amount; for pot C, open, water quickly, and close. On even days (2, 4, 6 … 20), before watering, measure the height, note the color, count the leaves, and photograph each pot with the ruler. No exceptions, no missed days.</p>
+<p><strong>5 · The last day.</strong> Put the three pots side by side with the ruler, take a final photo, and find the average height of each pot. The video ends with a question: will pot C be tiny and withered, or will it have stretched out looking for light?</p></details>
+{P("Formats 2", "The video ends with a question about pot C. Which source in this lesson <strong>answers</strong> it?", ["the procedure's caution and the logbook in section 6", "the list of materials", "the flowchart"], 0,
+   {1: "The materials don't show results.", 2: "The flowchart shows steps, not results."}, "The caution (“A result that may surprise you”) and the real data in section 6: pot C stretched to 18.8 cm, but weak and pale.")}
+{P("Formats 3", "The video says “No exceptions and no missed days.” What does the real logbook show?", ["Day 12 was not measured: real experiments are not always perfect.", "Every even day was measured.", "The logbook has no dates."], 0,
+   {1: "Look at the days in the graph: 10, then 14.", 2: "It has dates."}, "The logbook jumps from Day 10 to Day 14. A good report says so honestly.")}
 {C.tabla("What each format does best", ["Format", "Best at…", "Missing or to check"], [["Text", "All the measurements and the caution.", "It doesn't show what each step looks like."],
         ["Infographic", "The whole process at a glance, on one page.", "Fewer details; no caution."], ["Video", "A voice explains each step while you see it.", "You can't scan it quickly; pictures may not match the text."]])}
 {C.caja("ojo", "Look with a critical eye", "<p>The pictures in the infographic and the video were made with artificial intelligence, and pictures made that way can have mistakes: a wrong number of pots, a word with strange letters, or a bar on a graph that doesn't match the data. A good reader doesn't believe an image just because it looks nice: compare it with the text and with the data in section 6.</p>")}"""

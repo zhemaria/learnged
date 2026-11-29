@@ -73,7 +73,9 @@ def pagina(lang):
     for k, (cen, ces, len_, les) in enumerate(CIEN, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         ciencias.append(boton(sci + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Science, topic {k}: {len_}", f"Ciencias, tema {k}: {les}"), rel_root=scir + f))
-    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Timed practice test", "Simulacro cronometrado"), T("Science, timed practice test of 40 questions", "Ciencias, simulacro cronometrado de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
+    if not en:
+        ciencias.append(boton("ciencias/examen.html", "Examen de práctica", "Ciencias, examen de práctica de 34 preguntas, como el oficial", rel_root="es/ciencias/examen.html"))
+    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Timed practice test", "Ensayo previo"), T("Science, timed practice test of 40 questions", "Ciencias, ensayo previo de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
     soc, socr = T("social-studies/", "estudios-sociales/"), T("social-studies/", "es/estudios-sociales/")
     sociales = [boton(soc, T("Course plan", "Plan del curso"), T("Social studies, plan of the course", "Estudios sociales, plan del curso"), sec=True, rel_root=socr)]
     for k, (cen, ces, len_, les) in enumerate(SOC, 1):
@@ -91,7 +93,8 @@ def pagina(lang):
         fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.")),
     ]
     # ---------- Practique
-    pruebas = [boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Science · timed practice test", "Ciencias · simulacro cronometrado"), rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")),
+    pruebas = [(boton("ciencias/examen.html", "Ciencias · examen de práctica", rel_root="es/ciencias/examen.html") if not en else ""),
+               boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Science · timed practice test", "Ciencias · ensayo previo"), rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")),
                boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · simulacro cronometrado"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
                *([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1 final check", rel_root="rla/level-1/practice-8-3.html"),
                   boton("rla/level-2/practice-8-3.html", "Language arts · Level 2 final check", rel_root="rla/level-2/practice-8-3.html")] if en else

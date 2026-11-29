@@ -5,6 +5,8 @@ Fuente: tools/examen_src/ciencias.html, copia de zhemaria/examen/ciencias/index.
 cinco tipos de pregunta, marcar y pantalla de revisión, reloj de 90 minutos, informe con plan de estudio, código de grupo y envío por correo
 con el bloque de datos que lee el procesador de grupo). Este builder solo cambia:
   · la marca (LearnGED en lugar de GEDparaHispanos);
+  · los números del banco de preguntas, al estilo del examen GED: punto decimal y coma de miles (numeros_eeuu);
+  · se mantiene el tuteo de GPH a propósito: el examen recrea la situación del examen oficial, que trata de tú (decisión del prof. Fernández, 29-11-2026);
   · las rutas del plan de estudio: cada tema remite a la lección de LearnGED que lo explica (es/ciencias/leccion-T-N.html);
   · EmailJS se carga desde /js/email.min.js (copia local de @emailjs/browser 4.4.1), para no depender de un CDN;
   · añade la calculadora TI-30XS en pantalla y la hoja de fórmulas de LearnGED (/js/calculadora.js), como en el examen oficial;
@@ -36,9 +38,25 @@ def titulos():
     return {m.group(1): re.sub(r"<[^>]+>", "", m.group(2)).strip() for m in re.finditer(r'<a href="leccion-(\d-\d)\.html">([^<]+)', h)}
 
 
+def numeros_eeuu(s):
+    """En el banco de preguntas, escribe los números como en el examen GED: punto decimal (5.0) y coma de miles (10,000).
+    Solo toca el texto, nunca las etiquetas ni sus atributos (coordenadas de los SVG)."""
+    a = s.index("const BANCO = [")
+    b = s.index("\n];", a)
+    partes = re.split(r"(<[^>]*>)", s[a:b])
+    for k, p in enumerate(partes):
+        if p.startswith("<"):
+            continue
+        p = re.sub(r"(?<![\d.,])(\d+),(\d{1,2})(?![\d,])", r"\1.\2", p)
+        p = re.sub(r"(?<![\d.,])(\d{1,3})((?: \d{3})+)(?![\d])", lambda m: m.group(1) + m.group(2).replace(" ", ","), p)
+        partes[k] = p
+    return s[:a] + "".join(partes) + s[b:]
+
+
 def main():
     s = open(SRC, encoding="utf-8").read()
     tit = titulos()
+    s = numeros_eeuu(s)
     # 1. Rutas del plan de estudio
     for clave, lec in RUTAS.items():
         pat = re.compile(r'("' + re.escape(clave) + r'":\s*\{\s*t:\s*)"[^"]*"(,\s*u:\s*)SITIO \+ "[^"]*"')
