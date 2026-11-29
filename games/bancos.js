@@ -146,6 +146,7 @@ window.LEARNGED_BANCOS = {
         ["T", "empieza", "Polígono de tres lados.", ["Triángulo"]],
         ["U", "empieza", "Cantidad que se toma como medida, como el pie, la libra o el metro.", ["Unidad"]],
         ["V", "empieza", "Espacio que ocupa un cuerpo; se mide en unidades cúbicas.", ["Volumen"]],
+        ["W", "contiene", "Apellido del matemático y físico inglés que, junto con Leibniz, creó el cálculo; también es la unidad de fuerza.", ["Newton"]],
         ["X", "contiene", "Número pequeño, arriba a la derecha de la base, que dice cuántas veces se multiplica.", ["Exponente"]],
         ["Y", "contiene", "El signo > se lee «es ___ que».", ["Mayor"]],
         ["Z", "contiene", "La ___ cuadrada de 49 es 7.", ["Raíz"]]
