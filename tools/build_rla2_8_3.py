@@ -80,7 +80,7 @@ def lesson():
 
     s4 = f"""<p>After the final check:</p>
 <ul>
-<li>If you scored <strong>80% or more</strong>, you are ready for <strong>Level 3</strong> (in preparation).</li>
+<li>If you scored <strong>80% or more</strong>, you are ready for <a href="../level-3/"><strong>Level 3</strong></a>.</li>
 <li>If you scored less, review the lessons on your list and take the check again. There is no limit.</li>
 <li>Keep reading every day: news, emails, stories. Keep writing one paragraph a week.</li>
 </ul>
@@ -111,7 +111,7 @@ def lesson():
                             ["<strong>Review</strong> the eight topics of Level 2.", "<strong>Take</strong> the Level 2 final check.",
                              "<strong>Know</strong> what the GED RLA test looks like.", "<strong>Plan</strong> your next step."],
                             estd, connection, sections, homework, quiz, rows_r, closing,
-                            (None, 'Next: <a href="practice-8-3.html">Level 2 final check</a> · Then: Level 2 (in preparation). <a href="./">All Level 2 lessons</a>'), glossary, P)
+                            (None, 'Next: <a href="practice-8-3.html">Level 2 final check</a> · Then: <a href="../level-3/">Level 3</a>. <a href="./">All Level 2 lessons</a>'), glossary, P)
 
 
 def practice():
