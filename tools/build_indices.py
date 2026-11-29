@@ -285,7 +285,7 @@ TEMAS4 = {
   ("5", "Expresiones racionales complejas", [("5-1", "Simplificar expresiones racionales: factorizar y cancelar"), ("5-2", "Sumar, restar, multiplicar y dividir expresiones racionales"), ("5-3", "Resolver ecuaciones con expresiones racionales y modelado")]),
   ("6", "Sistemas de ecuaciones lineales", [("6-1", "Resolver sistemas de ecuaciones por sustitución"), ("6-2", "Resolver sistemas por eliminación y clasificar sistemas"), ("6-3", "Método gráfico, aplicaciones y modelado con sistemas")]),
   ("7", "Sistemas de desigualdades y funciones", [("7-1", "Sistemas de desigualdades lineales: graficar la región solución"), ("7-2", "Relaciones vs. funciones, notación f(x) y dominio/rango"), ("7-3", "Tasa de cambio promedio e identificar tipos de funciones")]),
-  ("8", "Modelado de funciones y simulacro GED", [("8-1", "Funciones cuadráticas: la parábola, el vértice y los interceptos"), ("8-2", "Funciones exponenciales, crecimiento/decaimiento e introducción a logaritmos"), ("8-3", "Proyecto final integrador y simulacro GED Mathematical Reasoning")])]}
+  ("8", "Modelado de funciones y examen de prueba del GED", [("8-1", "Funciones cuadráticas: la parábola, el vértice y los interceptos"), ("8-2", "Funciones exponenciales, crecimiento/decaimiento e introducción a logaritmos"), ("8-3", "Proyecto final integrador y examen de prueba del GED Mathematical Reasoning")])]}
 
 def _tx4():
     import copy

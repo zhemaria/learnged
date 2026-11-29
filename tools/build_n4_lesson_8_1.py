@@ -9,7 +9,7 @@ import n4
 
 B.NIVEL = 4
 N = "8-1"
-TEMA = ("Modeling with functions and a practice GED test", "Modelado de funciones y simulacro GED")
+TEMA = ("Modeling with functions and a practice GED test", "Modelado de funciones y examen de prueba del GED")
 TIT = ("Quadratic functions: the parabola, the vertex, and the intercepts", "Funciones cuadráticas: la parábola, el vértice y los interceptos")
 SCRIPTS = n4.SCRIPTS + ("/math/poly4.js", "/math/func4.js")
 ESTILO = n4.ESTILO + """

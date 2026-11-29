@@ -3,7 +3,7 @@
 Fuente: clases_leng4/clase_8-2.html (GEDparaHispanos) y gramatica/n4-l8-2.html, adaptadas al marco de LearnGED.
 Datos del examen: GED Testing Service, ged.com (150 minutos, 3 secciones, descanso de 10 minutos entre las partes 2 y 3, 45 minutos para la
 respuesta extendida; 145 para aprobar, 165-174 College Ready, 175-200 College Ready + Credit). Consultado en noviembre de 2026.
-El aviso de los huertos y los textos del simulacro (tools/datos_sim_n4.py) son inventados para la lección.
+El aviso de los huertos y los textos del examen de prueba (tools/datos_sim_n4.py) son inventados para la lección.
 Uso: python3 tools/build_leng4_8_2.py
 """
 import os, sys, re, json
@@ -93,7 +93,7 @@ def leccion():
 <li>C. La parcela pasa a otra persona de la lista de espera. → <strong>Correcta:</strong> párrafo 4.</li>
 <li>D. Los vecinos la cuidan entre todos. → <strong>No está en el texto.</strong></li></ul></div>
 {C.caja("tip", "Si duda entre dos opciones", "<p>Vuelva a la pregunta, fíjese en su palabra clave («qué ocurre», «por qué», «qué propósito») y busque en el texto la oración que la responde. La opción que se puede señalar con el dedo en el texto es la buena.</p>")}
-{C.caja("tip", "Si tiene con quién practicar: «Explique su descarte»", "<p>Respondan juntos una pregunta del simulacro, pero en voz alta: por qué descartaron cada opción. Decir el porqué en voz alta fija la estrategia.</p>")}
+{C.caja("tip", "Si tiene con quién practicar: «Explique su descarte»", "<p>Respondan juntos una pregunta del examen de prueba, pero en voz alta: por qué descartaron cada opción. Decir el porqué en voz alta fija la estrategia.</p>")}
 {P("Trampa 1", "Pregunta: ¿cuánto paga una familia que recibe ayuda alimentaria? Opción: «Nada: la parcela es gratis para todas las familias». ¿Qué trampa es?", ["Cierto, pero no responde", "Extremo y no está en el texto", "Es la respuesta correcta"], 1,
    {0: "No es cierto: pagan $10.", 2: "El aviso dice $10."}, "Exagera («todas») y contradice el aviso.")}"""
 
@@ -129,7 +129,7 @@ def leccion():
 <h3>Pruébelos con el aviso de los huertos</h3>
 {desp}{clas}{area}{JS_FORMATOS}"""
 
-    s6 = f"""<p>Use esta lista cada vez que practique con el simulacro. Marque lo que hizo. Las marcas se borran al recargar la página.</p>
+    s6 = f"""<p>Use esta lista cada vez que practique con el examen de prueba. Marque lo que hizo. Las marcas se borran al recargar la página.</p>
 <div id="lista-estr"><ul class="lista-estr">
 <li><label><input type="checkbox"> Aplico la lectura activa: resumo cada párrafo y vuelvo al texto antes de responder.</label></li>
 <li><label><input type="checkbox"> Manejo el tiempo: unos 2 minutos por pregunta; no me atasco ni dejo preguntas en blanco.</label></li>
@@ -137,13 +137,13 @@ def leccion():
 <li><label><input type="checkbox"> Reconozco el formato de cada pregunta y sé cómo responderlo.</label></li></ul>
 <p class="estr-n" role="status" aria-live="polite">Estrategias marcadas: 0 de 4.</p></div>"""
 
-    s7 = f"""<p>Cuando haya practicado los formatos, haga el <strong>simulacro de 15 preguntas</strong> de la práctica de esta lección, con un texto informativo y uno literario, en 30 minutos.</p>
+    s7 = f"""<p>Cuando haya practicado los formatos, haga el <strong>examen de prueba de 15 preguntas</strong> de la práctica de esta lección, con un texto informativo y uno literario, en 30 minutos.</p>
 <p>Después, si quiere un examen completo, use el <a href="{SIMULADOR}" target="_blank" rel="noopener">simulador de Artes del lenguaje de GEDparaHispanos</a>: tiene 45 preguntas en dos partes cronometradas, con el descanso entre ellas, y al final da un informe por temas. Le pedirá su nombre y un código de grupo de 4 caracteres: si está en una clase, use el que le dé su profesor; si estudia por su cuenta, escriba 9999. GED Testing Service ofrece además un examen de práctica oficial, <em>GED Ready</em>, en <a href="https://ged.com" target="_blank" rel="noopener">ged.com</a>.</p>
 {C.caja("tip", "Prepárese como el día del examen", "<p>Busque un lugar sin ruido, apague el teléfono, tenga a mano una hoja para anotar y respete el descanso. Después, revise los resultados: ¿en qué áreas falló más? Vuelva a esas lecciones antes de repetir.</p>")}"""
 
     secciones = [("s1", "Cómo es el examen", s1), ("s2", "Estrategia 1: la lectura activa", s2), ("s3", "Estrategia 2: descartar opciones", s3),
-                 ("s4", "Estrategia 3: manejar el tiempo", s4), ("s5", "Los formatos de preguntas", s5), ("s6", "Su lista de estrategias", s6), ("s7", "Practique con el simulacro", s7)]
-    tarea = [("El simulacro.", "Haga el simulacro de 15 preguntas de la práctica en 30 minutos."),
+                 ("s4", "Estrategia 3: manejar el tiempo", s4), ("s5", "Los formatos de preguntas", s5), ("s6", "Su lista de estrategias", s6), ("s7", "Practique con el examen de prueba", s7)]
+    tarea = [("El examen de prueba.", "Haga el examen de prueba de 15 preguntas de la práctica en 30 minutos."),
              ("Sus trampas.", "Escriba en su cuaderno tres preguntas que falló y, para cada una, qué tipo de trampa era la opción que eligió."),
              ("El examen completo.", "Cuando se sienta listo, haga un examen de práctica completo y guarde el resultado para compararlo con el próximo intento.")]
     quiz = [
@@ -170,7 +170,7 @@ def leccion():
                 ("Menú desplegable", "Formato en el que se elige una palabra o frase para completar un espacio."), ("Arrastrar y soltar", "Formato en el que se llevan tarjetas a cajas o a un orden."),
                 ("Seleccionar un área", "Formato en el que se hace clic en una parte del texto o de una imagen."), ("Respuesta extendida", "Ensayo de 45 minutos a partir de dos textos.")]
     conexion = ("<p>Esta lección no añade contenido: reúne las destrezas de los cuatro niveles y las pone en las condiciones del examen.</p>"
-                "<p><strong>Lo que necesita:</strong> una hoja para anotar y, para el simulacro, 30 minutos sin interrupciones.</p>")
+                "<p><strong>Lo que necesita:</strong> una hoja para anotar y, para el examen de prueba, 30 minutos sin interrupciones.</p>")
     estd = LE.estandares(["R.2.1", "R.8.2"], base=["L.1.1"])
     return C.pagina_leccion(N, LE.titulo(N), "Saber cómo es el examen quita nervios y ahorra minutos.", ["Examen GED", "Estrategias"],
                             ["<strong>Conocer</strong> la estructura, el tiempo y la nota del examen.", "<strong>Aplicar</strong> la lectura activa y el descarte de trampas.",
@@ -271,17 +271,17 @@ def practica():
             m3.append({"enun": f'<div class="texto-breve"><p><strong>{tit}</strong></p><p>Tarjeta: «{t[:-1] if t.endswith(".") else t}».</p></div><p><strong>¿A qué caja va la tarjeta?</strong></p>',
                        "ops": cajas, "ok": k, "enOrden": True, "pista": "Empiece por lo que tiene claro y compruebe con la definición de cada caja.", "exp": cajas[k] + "."})
     sim_html = ('<p>15 preguntas sobre dos textos, uno informativo y uno literario, inventados para esta lección. En el examen tendría unos 30 minutos para algo así. '
-                'Responda todas y pulse «Ver mi resultado»; para aprobar el simulacro hacen falta 12.</p>'
+                'Responda todas y pulse «Ver mi resultado»; para aprobar el examen de prueba hacen falta 12.</p>'
                 '<p><strong>Cronómetro:</strong> <span id="sim-crono" role="timer" aria-live="off">30:00</span> <button type="button" class="btn-sec" id="sim-crono-btn">Empezar</button></p>'
                 '<div id="sim"></div><p><button type="button" class="btn" id="sim-calificar">Ver mi resultado</button> <button type="button" class="btn" id="sim-reintentar" style="display:none">Volver a intentarlo</button></p>'
                 '<p id="sim-res" class="sim-res" role="status" aria-live="polite"></p>')
     mods = [("om", "Opción múltiple", C.om("m1", "Responda como en el examen: busque la prueba y descarte las trampas.") + '<p class="fuente">Textos breves creados para practicar.</p>'),
             ("desplegable", "Menú desplegable", C.om("m2", "Elija la palabra o la frase que va en el espacio. Las demás ya están completas, en cursiva.")),
             ("arrastrar", "Arrastrar y soltar", C.om("m3", "En el examen llevaría la tarjeta a su caja con el ratón; aquí, elija la caja.")),
-            ("simulacro", "Simulacro de 15 preguntas", sim_html)]
+            ("simulacro", "Examen de prueba de 15 preguntas", sim_html)]
     js = (C.js_datos("M1", m1) + C.js_datos("M2", m2) + C.js_datos("M3", m3) + 'creaBanco("m1", M1);\ncreaBanco("m2", M2);\ncreaBanco("m3", M3);\n'
           + JS_SIM.replace("__T__", json.dumps(TEXTOS, ensure_ascii=False)).replace("__S__", json.dumps(SIM, ensure_ascii=False)))
-    return C.pagina_practica(N, LE.titulo(N), "Cuatro actividades · los ejercicios cambian cada vez · un simulacro de 15 preguntas", mods, js)
+    return C.pagina_practica(N, LE.titulo(N), "Cuatro actividades · los ejercicios cambian cada vez · un examen de prueba de 15 preguntas", mods, js)
 
 
 if __name__ == "__main__":

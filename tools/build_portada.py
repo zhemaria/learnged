@@ -81,7 +81,7 @@ def pagina(lang):
     for k, (cen, ces, len_, les) in enumerate(SOC, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         sociales.append(boton(soc + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Social studies, topic {k}: {len_}", f"Estudios sociales, tema {k}: {les}"), rel_root=socr + f))
-    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Timed practice test", "Simulacro cronometrado"), T("Social studies, timed practice test of 35 questions", "Estudios sociales, simulacro cronometrado de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
+    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Timed practice test", "Ensayo previo"), T("Social studies, timed practice test of 35 questions", "Estudios sociales, ensayo previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
              T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED.")),
@@ -95,19 +95,20 @@ def pagina(lang):
     # ---------- Practique
     pruebas = [(boton("ciencias/examen.html", "Ciencias · examen de práctica", rel_root="es/ciencias/examen.html") if not en else ""),
                boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Science · timed practice test", "Ciencias · ensayo previo"), rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")),
-               boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · simulacro cronometrado"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
-               *([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1 final check", rel_root="rla/level-1/practice-8-3.html"),
-                  boton("rla/level-2/practice-8-3.html", "Language arts · Level 2 final check", rel_root="rla/level-2/practice-8-3.html")] if en else
-                 [boton("artes-del-lenguaje/nivel-1/practica-8-6.html", "Artes del lenguaje · evaluación final del Nivel 1", rel_root="es/artes-del-lenguaje/nivel-1/practica-8-6.html"),
-                  boton("artes-del-lenguaje/nivel-2/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 2", rel_root="es/artes-del-lenguaje/nivel-2/practica-8-3.html"),
-                  boton("artes-del-lenguaje/nivel-3/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 3", rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
-                  boton("artes-del-lenguaje/nivel-4/practica-8-3.html", "Artes del lenguaje · evaluación final del Nivel 4", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html"),
-                  boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · simulacro de 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
-               boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3 final check", "Matemáticas · evaluación final del Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
-               boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4 final check", "Matemáticas · evaluación final del Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
+               boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · ensayo previo"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
+               *([] if en else [boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · examen de prueba de 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")])]
+    finales = [*([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1", rel_root="rla/level-1/practice-8-3.html"),
+                  boton("rla/level-2/practice-8-3.html", "Language arts · Level 2", rel_root="rla/level-2/practice-8-3.html")]
+                 + [boton(f"rla/level-{k}/practice-8-3.html", f"Language arts · Level {k}", rel_root=f"rla/level-{k}/practice-8-3.html") for k in (3, 4) if existe(f"rla/level-{k}/practice-8-3.html")] if en else
+                 [boton("artes-del-lenguaje/nivel-1/practica-8-6.html", "Artes del lenguaje · Nivel 1", rel_root="es/artes-del-lenguaje/nivel-1/practica-8-6.html"),
+                  boton("artes-del-lenguaje/nivel-2/practica-8-3.html", "Artes del lenguaje · Nivel 2", rel_root="es/artes-del-lenguaje/nivel-2/practica-8-3.html"),
+                  boton("artes-del-lenguaje/nivel-3/practica-8-3.html", "Artes del lenguaje · Nivel 3", rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
+                  boton("artes-del-lenguaje/nivel-4/practica-8-3.html", "Artes del lenguaje · Nivel 4", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html")]),
+               boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
+               boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
     juegos = [boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
-              boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html"),
-              boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Speed practice · irrational numbers", "Rapidez · números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html"))]
+              boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html")]
+    rapidez = [boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Irrational numbers", "Números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html"))]
     explora = [boton(m + niv(3) + T(a, b), T(c, d), rel_root=mr(3) + T(a, b)) for a, b, c, d in [
         ("explore-angles.html", "explorar-angulos.html", "Angles and parallel lines", "Ángulos y rectas paralelas"),
         ("explore-pythagoras.html", "explorar-pitagoras.html", "The Pythagorean theorem", "El teorema de Pitágoras"),
@@ -115,8 +116,10 @@ def pagina(lang):
         ("explore-chance.html", "explorar-azar.html", "Dice, cards, and a spinner", "Dados, cartas y ruleta"),
         ("explore-tree.html", "explorar-arbol.html", "Tree diagrams", "Diagramas de árbol")]]
     practica = [
-        fila(T("Practice tests and final checks", "Simulacros y evaluaciones finales"), pruebas, T("Timed or full-length tests with a report that tells you what to review.", "Pruebas completas o cronometradas, con un informe que indica qué repasar.")),
-        fila(T("Games and speed practice", "Juegos y ejercicios de rapidez"), juegos),
+        fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("Tests with a time limit, like the official one, with a report that tells you what to review.", "Exámenes con tiempo, como el oficial, con un informe que indica qué repasar.")),
+        fila(T("Final checks", "Evaluaciones finales"), finales, T("The check that closes each level: see whether you are ready for the next one.", "La evaluación que cierra cada nivel: compruebe si está listo para el siguiente.")),
+        fila(T("Games", "Juegos"), juegos),
+        fila(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock to answer quickly and surely.", "Rondas cortas contra el reloj para responder rápido y seguro.")),
         fila(T("Explore with interactive models", "Explore con modelos interactivos"), explora, T("Math models from Level 3: move the pieces and watch what changes.", "Modelos de matemáticas del Nivel 3: mueva las piezas y observe qué cambia.")),
     ]
 
@@ -128,7 +131,7 @@ def pagina(lang):
     acs = "\n".join([
         acordeon(T("foundation", "bases"), T("bases", "foundation"), T("Build your foundation", "Construya sus bases"), T("Reading, writing, and math, step by step, starting from what you already know.", "Lectura, escritura y matemáticas, paso a paso, a partir de lo que ya sabe."), bases, "--teal"),
         acordeon("ged", "ged", T("Prepare for the GED", "Prepárese para el GED"), T("The four subjects of the test: math, reasoning through language arts, science, and social studies.", "Las cuatro materias: matemáticas, razonamiento a través de las artes del lenguaje, ciencias y estudios sociales."), ged, "--rust"),
-        acordeon(T("practice", "practica"), T("practica", "practice"), T("Practice", "Practique"), T("Practice tests, games, and interactive models, with explanations for every answer.", "Simulacros, juegos y modelos interactivos, con explicaciones de cada respuesta."), practica, "--mustard"),
+        acordeon(T("practice", "practica"), T("practica", "practice"), T("Practice", "Practique"), T("Practice tests, final checks, games, speed practice, and interactive models.", "Exámenes de práctica, evaluaciones finales, juegos, ejercicios de rapidez y modelos interactivos."), practica, "--mustard"),
     ])
 
     redirige = """<script>

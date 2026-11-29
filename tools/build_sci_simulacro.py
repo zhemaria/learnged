@@ -1,4 +1,4 @@
-"""LearnGED · Ciencias · Simulacro cronometrado (Lección 8.3) — página en inglés y en español.
+"""LearnGED · Ciencias · Ensayo previo con tiempo (Lección 8.3) — página en inglés y en español.
   science/practice-test.html · es/ciencias/simulacro.html
 Reúne las preguntas tipo GED de las lecciones de contenido (Temas 3 a 7, más las de la 8.1 que no dependen de una tabla de la lección):
 se ejecuta cada builder, se capturan sus llamadas a ciencia.ged_item y se descartan las que remiten a una sección o a otra pregunta de su lección.
@@ -199,7 +199,7 @@ def pagina(items):
                      "dominado": t("Mastered", "Dominado"), "desarrollo": t("Getting there", "En desarrollo"), "repaso": t("Needs review", "Requiere repaso"), "repase": t("Review: ", "Repase: ")}}
     titulo = t("Science practice test", "Ensayo previo de Ciencias")
     return f'''<!DOCTYPE html>
-<!-- LearnGED · {t("Science · Timed practice test — built by tools/build_sci_simulacro.py", "Ciencias · Simulacro cronometrado — construido con tools/build_sci_simulacro.py")}
+<!-- LearnGED · {t("Science · Timed practice test — built by tools/build_sci_simulacro.py", "Ciencias · Ensayo previo con tiempo — construido con tools/build_sci_simulacro.py")}
      José M. Fernández · CC BY-NC-SA 4.0 -->
 <html lang="{L}">
 <head>

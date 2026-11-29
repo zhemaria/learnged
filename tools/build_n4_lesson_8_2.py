@@ -9,7 +9,7 @@ import n4
 
 B.NIVEL = 4
 N = "8-2"
-TEMA = ("Modeling with functions and a practice GED test", "Modelado de funciones y simulacro GED")
+TEMA = ("Modeling with functions and a practice GED test", "Modelado de funciones y examen de prueba del GED")
 TIT = ("Exponential functions, growth and decay, and a first look at logarithms", "Funciones exponenciales, crecimiento/decaimiento e introducción a logaritmos")
 SCRIPTS = n4.SCRIPTS + ("/math/poly4.js", "/math/func4.js")
 ESTILO = n4.ESTILO + """
@@ -133,8 +133,8 @@ def leccion():
          (t("Compound interest", "Interés compuesto"), t("I use A = P(1 + r/n)^(nt) with the rate as a decimal and the calculator.", "Aplico A = P(1 + r/n)^(nt) con la tasa en decimal y la calculadora."), t("I substitute, but with mistakes in the variables.", "Sustituyo, pero con errores en las variables."), t("I do not use the formula.", "No uso la fórmula.")),
          (t("Logarithm and exponential", "Logaritmo y exponencial"), t("I find logarithms base 10 and check them as powers.", "Calculo logaritmos base 10 y los compruebo como potencias."), t("I know the idea, but I make mistakes.", "Reconozco la idea, pero cometo errores."), t("I do not see the logarithm as the inverse.", "No reconozco el logaritmo como inversa."))],
         t("<p>In this lesson you studied exponential functions (growth and decay), compound interest, and a first look at the logarithm as the inverse of the exponential.</p>\n<p><strong>Lesson 8.3 · Final project and practice GED math test</strong> closes Level 4: you will present your project “My mathematical model” and take the Level 4 final check. It is the last step before the GED Mathematical Reasoning test.</p>",
-          "<p>En esta lección se estudiaron las funciones exponenciales (crecimiento y decaimiento), el interés compuesto y una primera mirada al logaritmo como inversa de la exponencial.</p>\n<p>La <strong>Lección 8.3 · Proyecto final integrador y simulacro GED</strong> cierra el Nivel 4: presentará su proyecto «Mi modelo matemático» y hará la evaluación final del nivel. Es el último paso antes del GED Mathematical Reasoning.</p>"),
-        ("8-3", ("", t("Lesson 8.3 · Final project and practice GED math test", "Lección 8.3 · Proyecto final integrador y simulacro GED"))),
+          "<p>En esta lección se estudiaron las funciones exponenciales (crecimiento y decaimiento), el interés compuesto y una primera mirada al logaritmo como inversa de la exponencial.</p>\n<p>La <strong>Lección 8.3 · Proyecto final integrador y examen de prueba del GED</strong> cierra el Nivel 4: presentará su proyecto «Mi modelo matemático» y hará la evaluación final del nivel. Es el último paso antes del GED Mathematical Reasoning.</p>"),
+        ("8-3", ("", t("Lesson 8.3 · Final project and practice GED math test", "Lección 8.3 · Proyecto final integrador y examen de prueba del GED"))),
         [(t("starting value", "valor inicial"), t("The a in f(x) = a · bˣ: the value when x = 0.", "La a de f(x) = a · bˣ: el valor cuando x = 0.")),
          (t("half-life", "vida media"), t("The time it takes for an amount to be cut in half.", "El tiempo en que una cantidad se reduce a la mitad.")),
          (t("compound interest", "interés compuesto"), t("Interest earned on the interest too: A = P(1 + r/n)^(nt).", "Interés que también se gana sobre el interés: A = P(1 + r/n)^(nt).")),

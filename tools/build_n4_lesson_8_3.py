@@ -12,7 +12,7 @@ from build_n4_lesson_8_1 import TEMA, SCRIPTS
 
 B.NIVEL = 4
 N = "8-3"
-TIT = ("Final project and practice GED math test", "Proyecto final integrador y simulacro GED")
+TIT = ("Final project and practice GED math test", "Proyecto final integrador y examen de prueba del GED")
 TEMAS = [("1", ("Analytic geometry", "Geometría analítica")), ("2", ("3D volume and polynomials", "Volumen 3D y polinomios")), ("3", ("Multiplying and factoring", "Multiplicación y factorización")),
          ("4", ("Quadratic equations", "Ecuaciones cuadráticas")), ("5", ("Rational expressions", "Expresiones racionales")), ("6", ("Systems of linear equations", "Sistemas de ecuaciones lineales")),
          ("7", ("Systems of inequalities and functions", "Sistemas de desigualdades y funciones")), ("8", ("Modeling with functions", "Modelado de funciones"))]
@@ -263,4 +263,4 @@ def practica_pagina():
         mods, js, estilo=ESTILO, scripts=SCRIPTS)
 
 if __name__ == "__main__":
-    B.construye(N, leccion, practica_pagina, "Proyecto final integrador y simulacro GED")
+    B.construye(N, leccion, practica_pagina, "Proyecto final integrador y examen de prueba del GED")
