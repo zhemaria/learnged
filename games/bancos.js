@@ -319,6 +319,7 @@ window.LEARNGED_BANCOS = {
         ["H", "empieza", "Exageración intencional, como «te lo he dicho un millón de veces».", ["Hipérbole"]],
         ["I", "empieza", "Conclusión que el lector saca a partir de las pistas del texto.", ["Inferencia"]],
         ["J", "contiene", "Cada ser que actúa en una historia.", ["Personaje"]],
+        ["K", "contiene", "Poema breve de origen japonés, de tres versos de 5, 7 y 5 sílabas.", ["Haiku", "Haikú"]],
         ["L", "empieza", "Relato tradicional que mezcla hechos reales y fantásticos.", ["Leyenda"]],
         ["M", "empieza", "Comparación sin la palabra «como»: «el tiempo es oro».", ["Metáfora"]],
         ["N", "empieza", "Voz que cuenta la historia.", ["Narrador"]],
@@ -331,6 +332,7 @@ window.LEARNGED_BANCOS = {
         ["T", "empieza", "Mensaje central de una obra.", ["Tema"]],
         ["U", "contiene", "Personas a las que va dirigido un texto.", ["Público"]],
         ["V", "empieza", "Cada línea de un poema.", ["Verso"]],
+        ["W", "empieza", "Apellido del poeta estadounidense autor de «Hojas de hierba».", ["Whitman", "Walt Whitman"]],
         ["X", "contiene", "Situación o información que rodea a un texto y ayuda a entenderlo.", ["Contexto"]],
         ["Y", "contiene", "Texto en prosa en el que el autor expone y defiende su opinión.", ["Ensayo"]],
         ["Z", "contiene", "Proceso de pensar con lógica para llegar a una conclusión.", ["Razonamiento"]]
