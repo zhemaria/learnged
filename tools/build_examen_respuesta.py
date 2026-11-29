@@ -11,7 +11,8 @@ y los textos pasan solos por el almacenamiento del navegador, sin depender de ot
 (api.groq.com), que no se puede alojar.
 Este builder cambia: la marca, la dirección del evaluador (evaluador.html), el origen permitido (el del propio sitio), el confirm() del
 evaluador por un aviso dentro de la página, el favicon, las fuentes y la paleta de LearnGED.
-Salidas: es/artes-del-lenguaje/respuesta-extendida.html · es/artes-del-lenguaje/evaluador.html
+Salidas: es/artes-del-lenguaje/respuesta-extendida-guiada.html (práctica guiada por pasos) · es/artes-del-lenguaje/evaluador.html
+(El examen en modo GED, respuesta-extendida.html, lo construye build_examen_re.py.)
 Uso: python3 tools/build_examen_respuesta.py
 """
 import examen_port as P
@@ -73,10 +74,10 @@ def main():
         s = s.replace(a, b)
     s = comunes(s, "<title>Práctica de la respuesta extendida del GED</title>",
                 "<title>Respuesta extendida del GED · práctica — LearnGED</title>\n<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
-                migas.replace("__AQUI__", 'Respuesta extendida · <a href="examen.html">examen de las Secciones 1 y 3</a>'))
+                migas.replace("__AQUI__", 'Respuesta extendida: práctica guiada · <a href="respuesta-extendida.html">examen de práctica</a>'))
     s = s.replace('href="https://zhemaria.github.io/evaluador-texto/"', 'href="evaluador.html"')
     assert "zhemaria.github.io" not in s.replace("https://zhemaria.github.io", "") or True
-    P.escribir("es/artes-del-lenguaje/respuesta-extendida.html", s)
+    P.escribir("es/artes-del-lenguaje/respuesta-extendida-guiada.html", s)
     # 2. El evaluador
     e = P.leer("evaluador.html")
     viejo = 'if (!confirm("Se borrará la respuesta y los textos fuente de esta pantalla. ¿Continuar?")) return;\n'
