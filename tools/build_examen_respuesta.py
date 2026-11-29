@@ -16,6 +16,7 @@ Salidas: es/artes-del-lenguaje/respuesta-extendida-guiada.html (práctica guiada
 Uso: python3 tools/build_examen_respuesta.py
 """
 import examen_port as P
+import traduce
 
 PALETA = """
 <style>
@@ -94,5 +95,39 @@ def main():
     P.escribir("es/artes-del-lenguaje/evaluador.html", e)
 
 
+AVISO_EN = AVISO.replace(">¿Borrar?<", ">Erase?<").replace(">No, conservar<", ">No, keep it<").replace(">Sí, borrar<", ">Yes, erase<")
+
+
+def main_en():
+    """Versión en inglés: rla/extended-response-guided.html y rla/evaluator.html (diccionarios en tools/examen_src/en/)."""
+    migas = '<p class="lg-migas"><a href="/">LearnGED</a> · <a href="/rla/">Language Arts</a> · __AQUI__</p>'
+    s = traduce.traducir(P.leer("lenguaje_escritura.html"), traduce.cargar("lenguaje_escritura.html"))
+    for a, b in [('const URL_EVALUADOR = "https://zhemaria.github.io/evaluador-texto/";', 'const URL_EVALUADOR = "evaluator.html";'),
+                 ('const ORIGEN_EVALUADOR = "https://zhemaria.github.io";', "const ORIGEN_EVALUADOR = location.origin;")]:
+        assert a in s, a
+        s = s.replace(a, b)
+    s = s.replace('<html lang="es"', '<html lang="en"')
+    s = comunes(s, "<title>GED Extended Response Practice</title>",
+                "<title>GED Extended Response · guided practice — LearnGED</title>\n<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+                migas.replace("__AQUI__", 'Extended response: guided practice · <a href="extended-response.html">practice test</a>'))
+    s = s.replace('href="https://zhemaria.github.io/evaluador-texto/"', 'href="evaluator.html"')
+    P.escribir("rla/extended-response-guided.html", s)
+    e = traduce.traducir(P.leer("evaluador.html"), traduce.cargar("evaluador.html"))
+    viejo = 'if (!confirm("The response and the source texts on this screen will be erased. Continue?")) return;\n'
+    assert viejo in e
+    i = e.index(viejo)
+    fin = e.index("});", i)
+    cuerpo = e[i + len(viejo):fin]
+    e = e[:i] + 'lgConfirmar("The response and the source texts on this screen will be erased.", function () {\n' + cuerpo + "  });\n" + e[fin:]
+    e = e.replace('<html lang="es"', '<html lang="en"')
+    e = comunes(e, "<title>GED Extended Response Scorer · Groq</title>", "<title>GED Extended Response Scorer — LearnGED</title>",
+                migas.replace("__AQUI__", '<a href="extended-response.html">Extended response</a> · Scorer'))
+    i = e.rindex("</body>")
+    e = e[:i] + AVISO_EN + e[i:]
+    assert "confirm(" not in e.replace("lgConfirmar(", "")
+    P.escribir("rla/evaluator.html", e)
+
+
 if __name__ == "__main__":
     main()
+    main_en()

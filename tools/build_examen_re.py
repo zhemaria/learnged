@@ -59,6 +59,49 @@ TX = {
                borrador="Hay una respuesta guardada en este equipo para este tema. ¿Quieres seguir con ella?", seguir="Seguir con ella", nueva="Empezar de nuevo",
                consigna_t="Los dos textos presentan posturas opuestas sobre {sobre}. En tu respuesta, analiza ambas posturas para determinar cuál está mejor fundamentada. Usa evidencia pertinente y específica de ambos textos para respaldar tu respuesta. Dispones de aproximadamente 45 minutos para planificar, escribir y revisar.",
                out="es/artes-del-lenguaje/respuesta-extendida.html", evaluador="evaluador.html", fuente_json="lenguaje_escritura.html"),
+    "en": dict(lang="en", titulo="GED Extended Response · practice test — LearnGED", examen="Practice test", materia="Extended response",
+               migas='<a href="/">LearnGED</a> · <a href="/rla/">Language Arts</a>',
+               portada="Extended response: practice test",
+               intro="This is Section 2 of the Reasoning Through Language Arts test, with the same screen you will see on test day. "
+                     "You have <strong>45 minutes</strong> to read two texts, plan, write, and revise your response.",
+               como=["<strong>On the left</strong>, “page 1” has the instructions and “page 2” has the two texts with numbered paragraphs.",
+                     "<strong>On the right</strong> you write your response. You can cut, copy, paste, undo, and redo, as on the test. There is no word counter: the official test does not have one.",
+                     "<strong>Symbol (Alt+B)</strong> opens accented letters and other symbols. <strong>Highlight (Alt+J)</strong> marks the text you select in the passages; choose the color first.",
+                     "When you finish, your response goes straight to the <strong>scorer with the official rubric</strong>, which gives you the score for each trait and how to improve it."],
+               practica='First time? You can do the <a href="extended-response-guided.html">step-by-step guided practice</a> first.',
+               tema="Topic of the texts", azar="Random", comenzar="Start the test", tiempo="Time remaining", pregunta="Question 1 of 1",
+               simbolo="Symbol", resaltar="Highlight", grande="A+ Larger text", marcar="Flag for review", marcada="Flagged for review",
+               pag="page", cortar="Cut", copiar="Copy", pegar="Paste", deshacer="Undo", rehacer="Redo",
+               anterior="Previous", navegador="Navigator", siguiente="Next", introducir="Insert", cerrar="Close",
+               amarillo="yellow", rosa="pink", azul="blue", color="Highlight color",
+               area="Your response", instr="Instructions",
+               lea="Read", planee="Plan", escriba="Write",
+               lea1="Click on <strong>page 2</strong> above to <strong>read two texts</strong> that present <strong>different points of view</strong> on the same topic.",
+               lea2="<strong>Both writers claim</strong> that <strong>their position</strong> on the topic is <strong>the correct one</strong>.",
+               pl1="<strong>Analyze</strong> both texts <strong>to determine</strong> which writer presents the <strong>better-supported</strong> position.",
+               pl2="<strong>Develop your own argument explaining</strong> why one position is <strong>better supported</strong> than the other.",
+               pl3="<strong>Include relevant and specific evidence</strong> from <strong>both texts</strong> to support your argument.",
+               es1="<strong>Type</strong> your response in the <strong>box on the right</strong>.",
+               es2="Your response should be about <strong>4 to 7 paragraphs with 3 to 7 sentences each</strong>.",
+               es3="<strong>Remember</strong> to save a few minutes <strong>to review and edit your response</strong>.",
+               es4="You have <strong>45 minutes</strong> to read, plan, write, and edit your response.",
+               fuente="Source", rev_tit="Question Review Screen",
+               rev_txt="Select a question to go back to it. When you are done, press <strong>End test</strong>.",
+               volver="◀ Back to the question", terminar="End test", nav_sub="select a question to go to it",
+               col_p="Question", col_e="Status", col_m="Flagged for review", completa="Complete", incompleta="Incomplete", si="Yes",
+               respondida="Answered", sinresp="Unanswered",
+               conf_tit="End the test?", conf_txt="You are about to submit your response. After that you cannot change it here, but you can in the scorer.",
+               conf_vacia="Your response is empty. End the test anyway?", conf_si="Yes, end", conf_no="No, keep writing",
+               fin_tit="Test finished", fin_txt="This is your response:", palabras="words", parrafos="paragraphs",
+               fin_corto="The scorer needs at least 120 words. On the official test, 300 to 500 are expected.",
+               evaluar="Score with the official rubric", copiar_r="Copy the response", otra="Take another test", ver="See my response",
+               evaluar_txt="The scorer opens with your response, the prompt, and both texts already loaded. If it is your first time on this computer, it will ask you for a free Groq key.",
+               se_acabo="Time is up. Your response was submitted as it was.", copiado="Response copied.",
+               sel_primero="First select with the mouse the text you want to highlight.", solo_textos="You can only highlight the text on page 2.",
+               marc_si="Question flagged for review.", marc_no="Flag removed.", tiempo_aria="Time remaining:", min="minutes", seg="seconds",
+               borrador="There is a saved response on this computer for this topic. Do you want to continue with it?", seguir="Continue with it", nueva="Start over",
+               consigna_t="The two texts present opposing positions on {sobre}. In your response, analyze both positions to determine which one is better supported. Use relevant and specific evidence from both texts to support your response. You have about 45 minutes to plan, write, and revise.",
+               out="rla/extended-response.html", evaluador="evaluator.html", fuente_json="lenguaje_escritura.html"),
 }
 
 PAGINA = r"""<!DOCTYPE html>
@@ -454,23 +497,15 @@ __CSS__
 def construir(lang="es"):
     t = TX[lang]
     src = P.leer(t["fuente_json"])
+    if lang != "es":   # los temas y sus textos salen de la práctica guiada traducida (diccionarios en tools/examen_src/en/)
+        import traduce
+        src = traduce.traducir(src, traduce.cargar(t["fuente_json"]))
     a = src.index("const TEMAS = ") + len("const TEMAS = ")
     b = src.index("\n];", a) + 2
     temas = json.loads(src[a:b])
     a = src.index("const SOBRE = {")
     b = src.index("};", a)
     sobre = dict(re.findall(r'(\w+): "([^"]+)"', src[a:b]))
-    if lang != "es":
-        import traduce
-        dic = traduce.cargar("re_temas.html")
-        def tr(x):
-            return dic.get(x, x)
-        for tm in temas:
-            tm["name"] = tr(tm["name"])
-            for k in ("text1", "text2"):
-                for c in ("title", "source", "content"):
-                    tm[k][c] = tr(tm[k][c])
-        sobre = {k: tr(v) for k, v in sobre.items()}
     opciones = f'<option value="azar">{t["azar"]}</option>' + "".join(f'<option value="{x["id"]}">{x["name"]}</option>' for x in temas)
     js_t = {k: v for k, v in t.items() if isinstance(v, str)}
     s = PAGINA
@@ -486,3 +521,4 @@ def construir(lang="es"):
 
 if __name__ == "__main__":
     construir("es")
+    construir("en")

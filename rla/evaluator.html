@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<!--
+  Evaluador de la respuesta extendida del GED (RLA) — versión con la interfaz de programación gratuita de Groq
+  Autor: José M. Fernández, ABE/ASE Math Master Teacher,
+         Harry S. Truman College — City Colleges of Chicago.
+  Licencia: Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional
+            (CC BY-NC-SA 4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Extended Response Scorer — LearnGED</title>
+<meta name="description" content="Scoring tool for the GED extended response (Reasoning Through Language Arts) based on the official three-trait rubric.">
+<meta name="author" content="José M. Fernández, Harry S. Truman College — City Colleges of Chicago">
+<meta name="license" content="CC BY-NC-SA 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230f5c63'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'%3ERE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --acento:#0f5c63;
+    --acento-oscuro:#0a4249;
+    --acento-tenue:#e2f0f1;
+    --tinta:#16283a;
+    --papel:#ffffff;
+    --fondo:#eceff3;
+    --borde:#c9d3dc;
+    --borde-suave:#e2e8ee;
+    --texto:#1b2a36;
+    --texto-sec:#4a5b68;
+    --n0:#a4262c;
+    --n1:#5C3900;
+    --n2:#1c6b3f;
+    --n0-fondo:#fbeceb;
+    --n1-fondo:#fbf3e2;
+    --n2-fondo:#e8f4ec;
+    --sombra:0 1px 2px rgba(22,40,58,.08), 0 4px 14px rgba(22,40,58,.06);
+    --radio:10px;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --escala:1;
+  }
+  body.oscuro{
+    --papel:#16202b;
+    --fondo:#0e161e;
+    --borde:#31414f;
+    --borde-suave:#26333f;
+    --texto:#e6edf3;
+    --texto-sec:#adbcc8;
+    --tinta:#0b1219;
+    --acento-tenue:#25303a;
+    --n0:#ff9a94;
+    --n1:#f0c46a;
+    --n2:#79d4a0;
+    --n0-fondo:#2c1a1c;
+    --n1-fondo:#2c2416;
+    --n2-fondo:#162b21;
+    --sombra:0 1px 2px rgba(0,0,0,.4);
+  }
+  body.contraste{
+    --papel:#ffffff;--fondo:#ffffff;--borde:#000000;--borde-suave:#000000;
+    --texto:#000000;--texto-sec:#000000;--acento:#000000;--acento-oscuro:#000000;
+    --acento-tenue:#ffffff;--sombra:none;
+  }
+  body.contraste .tarjeta,body.contraste .campo,body.contraste textarea,
+  body.contraste input,body.contraste select{border-width:2px!important}
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--fondo);color:var(--texto);
+    font-family:var(--sans);
+    font-size:calc(16px * var(--escala));
+    line-height:1.6;
+  }
+  .lienzo{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+
+  /* ── Encabezado ── */
+  .cabecera{background:var(--tinta);color:#ffffff;border-bottom:4px solid var(--acento)}
+  .cabecera-int{max-width:1180px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+  .marca{display:flex;gap:14px;align-items:flex-start;min-width:0}
+  .escudo{flex:none;width:46px;height:46px;border-radius:8px;background:var(--acento);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+    font-size:1.15rem;color:#ffffff;letter-spacing:.5px}
+  .cabecera h1{font-family:var(--serif);font-size:1.5rem;line-height:1.25;margin:0 0 4px;font-weight:600;color:#ffffff}
+  .cabecera p{margin:0;color:#c6d3de;font-size:.86rem;max-width:56ch}
+  .herramientas{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-icono{background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.28);
+    border-radius:8px;padding:7px 12px;font-size:.82rem;font-family:inherit;cursor:pointer;line-height:1.3}
+  .btn-icono:hover{background:rgba(255,255,255,.22)}
+  .btn-icono[aria-pressed="true"]{background:#ffffff;color:var(--tinta);border-color:#ffffff;font-weight:600}
+  /* El acceso a la guía se distingue del resto de la barra sin
+     competir con ella: fondo teñido del color de acento y una marca
+     de interrogación. El halo del primer uso se retira solo. */
+  .btn-guia{background:rgba(126,206,213,.16);border-color:#7eced5;font-weight:600}
+  .btn-guia:hover{background:rgba(126,206,213,.30)}
+  .btn-guia .interrogante{display:inline-flex;align-items:center;justify-content:center;
+    width:17px;height:17px;border-radius:50%;background:#7eced5;color:#0a3237;
+    font-size:.72rem;font-weight:700;margin-right:7px;vertical-align:-2px}
+  .btn-guia.destacado{box-shadow:0 0 0 3px rgba(126,206,213,.26);
+    animation:latido-guia 2.6s ease-out 3}
+  @keyframes latido-guia{
+    0%{box-shadow:0 0 0 0 rgba(126,206,213,.55)}
+    70%{box-shadow:0 0 0 11px rgba(126,206,213,0)}
+    100%{box-shadow:0 0 0 3px rgba(126,206,213,.26)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn-guia.destacado{animation:none;box-shadow:0 0 0 3px rgba(126,206,213,.40)}
+  }
+
+
+  /* ── Barra de estado del motor ── */
+  .barra-motor{background:var(--papel);border-bottom:1px solid var(--borde)}
+  .barra-motor-int{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;
+    gap:10px 18px;align-items:center;font-size:.85rem}
+  .distintivo{display:inline-flex;align-items:center;gap:7px;background:var(--acento-tenue);
+    color:var(--acento-oscuro);border:1px solid var(--acento);border-radius:999px;
+    padding:3px 12px;font-weight:600;font-size:.8rem}
+  body.oscuro .distintivo{color:#ffffff}
+  .punto{width:8px;height:8px;border-radius:50%;background:var(--n1);flex:none}
+  .punto.activo{background:var(--n2)}
+  .punto.fallo{background:var(--n0)}
+  .motor-txt{color:var(--texto-sec)}
+  .motor-txt strong{color:var(--texto);font-family:var(--mono);font-size:.82rem}
+
+  /* ── Estructura ── */
+  .rejilla{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+  @media (max-width:900px){.rejilla{grid-template-columns:1fr}}
+  .tarjeta{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:18px;margin-bottom:18px}
+  .tarjeta > h2{font-family:var(--serif);font-size:1.12rem;margin:0 0 4px;font-weight:600;color:var(--texto)}
+  .tarjeta > .pie-titulo{margin:0 0 14px;color:var(--texto-sec);font-size:.85rem}
+
+  .etiqueta{display:block;font-weight:600;font-size:.87rem;margin:0 0 5px;color:var(--texto);cursor:pointer}
+  .ayuda{display:block;font-size:.8rem;color:var(--texto-sec);margin:-2px 0 7px}
+  textarea,input[type="text"],input[type="password"],select{
+    width:100%;font-family:inherit;font-size:.95rem;color:var(--texto);background:var(--papel);
+    border:1px solid var(--borde);border-radius:8px;padding:10px 12px;line-height:1.55}
+  textarea{resize:vertical;min-height:96px}
+  #ensayo{min-height:340px;font-size:1rem;line-height:1.75}
+  select{cursor:pointer}
+  :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  body.oscuro :focus-visible{outline-color:#ffffff}
+
+  .campo{margin-bottom:14px}
+  .fila{display:flex;flex-wrap:wrap;gap:10px}
+  .fila > *{flex:1 1 180px;min-width:0}
+
+  /* ── Medidor de extensión ── */
+  .medidor{margin-top:12px;border:1px solid var(--borde-suave);border-radius:8px;padding:11px 13px;background:var(--fondo)}
+  .medidor-cifras{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:var(--texto-sec)}
+  .medidor-cifras b{font-family:var(--mono);font-size:1.02rem;color:var(--texto);font-weight:600}
+  .pista{position:relative;height:9px;background:var(--borde-suave);border-radius:5px;margin-top:10px;overflow:hidden}
+  .pista span{position:absolute;inset:0 auto 0 0;width:0;background:var(--n1);transition:width .3s ease}
+  .pista span.bien{background:var(--n2)}
+  .pista span.exceso{background:var(--n1)}
+  .zona{position:absolute;top:0;bottom:0;border-left:2px dashed var(--texto-sec);opacity:.45}
+  .nota-medidor{font-size:.8rem;margin:8px 0 0;color:var(--texto-sec)}
+
+  /* ── Botones ── */
+  .btn{font-family:inherit;font-size:1rem;font-weight:600;border-radius:8px;padding:13px 22px;
+    border:1px solid transparent;cursor:pointer;line-height:1.3}
+  .btn-principal{background:var(--acento);color:#ffffff;width:100%}
+  .btn-principal:hover:not(:disabled){background:var(--acento-oscuro)}
+  .btn-principal:disabled{opacity:1;background:var(--texto-sec);cursor:not-allowed}
+  body.contraste .btn-principal{background:#000000;color:#ffffff;border-color:#000000}
+  .btn-sec{background:var(--papel);color:var(--texto);border-color:var(--borde);font-size:.86rem;padding:9px 14px;font-weight:500}
+  .btn-sec:hover{background:var(--fondo)}
+  .grupo-botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+  /* ── Avisos ── */
+  .aviso{border-left:5px solid var(--n1);background:var(--n1-fondo);color:var(--texto);
+    padding:12px 14px;border-radius:6px;font-size:.88rem;margin:14px 0}
+  .aviso.error{border-left-color:var(--n0);background:var(--n0-fondo)}
+  .aviso.exito{border-left-color:var(--n2);background:var(--n2-fondo)}
+  .aviso strong{display:block;margin-bottom:3px}
+  .aviso ul{margin:6px 0 0;padding-left:20px}
+
+  /* ── Cargando ── */
+  .cargando{display:none;text-align:center;padding:34px 18px}
+  .cargando.visible{display:block}
+  .rueda{width:38px;height:38px;margin:0 auto 14px;border:4px solid var(--borde);
+    border-top-color:var(--acento);border-radius:50%;animation:giro 1s linear infinite}
+  @keyframes giro{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .rueda{animation:none;border-top-color:var(--acento);border-style:dashed}
+    *{transition:none!important}
+  }
+
+  /* ── Informe ── */
+  #informe{display:none;margin-top:22px}
+  #informe.visible{display:block}
+  .informe-cabecera{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:22px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .sello{flex:none;text-align:center}
+  .sello svg{display:block;margin:0 auto}
+  .sello-cifra{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1;fill:var(--texto)}
+  .sello-de{font-family:var(--sans);font-size:.72rem;fill:var(--texto-sec)}
+  .sello-pie{font-size:.78rem;color:var(--texto-sec);margin-top:8px}
+  .sello-pie b{font-family:var(--mono);color:var(--texto)}
+  .veredicto{flex:1 1 320px;min-width:0}
+  .veredicto h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 8px;font-weight:600}
+  .veredicto p{margin:0;color:var(--texto-sec);font-size:.94rem}
+
+  /* ── Rasgo ── */
+  .rasgo{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:18px;margin-top:16px}
+  .rasgo > h3{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin:0 0 6px}
+  .rasgo-cabecera{display:flex;gap:14px;align-items:flex-start}
+  .rasgo-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acento-tenue);
+    border:1px solid var(--acento);color:var(--acento-oscuro);font-family:var(--serif);
+    font-size:1.15rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+  body.oscuro .rasgo-num{color:#ffffff}
+  .rasgo-cabecera h3{margin:0;font-size:1.02rem;font-family:var(--serif);font-weight:600}
+  .rasgo-cabecera .sub{margin:2px 0 0;font-size:.8rem;color:var(--texto-sec)}
+
+  /* Elemento distintivo: la regleta de la rúbrica */
+  .regleta{margin:16px 0 0}
+  .regleta-pista{position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+  .regleta-nivel{padding:9px 6px;text-align:center;font-family:var(--mono);font-size:.95rem;
+    font-weight:600;color:var(--texto-sec);background:var(--fondo);border-right:1px solid var(--borde)}
+  .regleta-nivel:last-child{border-right:none}
+  .regleta-nivel.marcado{color:#ffffff}
+  .regleta-nivel.marcado.n0{background:var(--n0)}
+  .regleta-nivel.marcado.n1{background:var(--n1)}
+  .regleta-nivel.marcado.n2{background:var(--n2)}
+  body.oscuro .regleta-nivel.marcado{color:#16202b}
+  .regleta-desc{margin:9px 0 0;font-size:.88rem;padding:10px 12px;border-radius:6px;border-left:4px solid}
+  .regleta-desc.n0{background:var(--n0-fondo);border-left-color:var(--n0)}
+  .regleta-desc.n1{background:var(--n1-fondo);border-left-color:var(--n1)}
+  .regleta-desc.n2{background:var(--n2-fondo);border-left-color:var(--n2)}
+  .regleta-desc b{display:block;margin-bottom:2px}
+
+  .bloque{margin-top:16px}
+  .bloque h4{margin:0 0 7px;font-size:.83rem;text-transform:uppercase;letter-spacing:.06em;color:var(--texto-sec);font-weight:700}
+  .indicadores{list-style:none;margin:0;padding:0}
+  .indicadores li{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:6px;
+    margin-bottom:6px;font-size:.89rem;border-left:4px solid}
+  .indicadores li.logrado{background:var(--n2-fondo);border-left-color:var(--n2)}
+  .indicadores li.parcial{background:var(--n1-fondo);border-left-color:var(--n1)}
+  .indicadores li.ausente{background:var(--n0-fondo);border-left-color:var(--n0)}
+  .marca-est{flex:none;font-family:var(--mono);font-weight:700;font-size:.78rem;padding:1px 7px;
+    border-radius:4px;color:#ffffff;margin-top:2px}
+  .marca-est.logrado{background:var(--n2)}
+  .marca-est.parcial{background:var(--n1)}
+  .marca-est.ausente{background:var(--n0)}
+  body.oscuro .marca-est{color:#16202b}
+  .indicadores .crit{font-weight:600;display:block}
+  .indicadores .com{color:var(--texto-sec)}
+
+  .lista-simple{margin:0;padding-left:20px;font-size:.9rem}
+  .lista-simple li{margin-bottom:5px}
+  .cita{font-family:var(--serif);font-style:italic;border-left:3px solid var(--borde);padding-left:12px;margin:0 0 8px;font-size:.9rem}
+
+  .prioridad{border:1px solid var(--borde);border-left:5px solid var(--acento);border-radius:8px;padding:13px 15px;margin-bottom:11px}
+  .prioridad h4{margin:0 0 5px;font-size:.98rem;font-family:var(--serif);text-transform:none;letter-spacing:0;color:var(--texto)}
+  .prioridad p{margin:0 0 6px;font-size:.89rem}
+  .prioridad .modelo-txt{background:var(--fondo);border-radius:6px;padding:9px 11px;font-size:.88rem;font-family:var(--serif)}
+
+  /* ── Tablas ── */
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+  caption{text-align:left;font-size:.83rem;color:var(--texto-sec);margin-bottom:6px}
+  th,td{border:1px solid var(--borde);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--fondo);font-weight:600}
+
+  details{border:1px solid var(--borde-suave);border-radius:8px;padding:0;margin-bottom:10px;background:var(--papel)}
+  summary{cursor:pointer;padding:11px 13px;font-weight:600;font-size:.9rem;border-radius:8px;list-style-position:inside}
+  summary:hover{background:var(--fondo)}
+  .det-cuerpo{padding:0 13px 13px}
+
+  /* ── Cronómetro ── */
+  .reloj{font-family:var(--mono);font-size:2.3rem;font-weight:600;text-align:center;margin:4px 0 2px;letter-spacing:.02em}
+  .reloj.alerta{color:var(--n0)}
+  .reloj-pie{text-align:center;font-size:.8rem;color:var(--texto-sec);margin:0 0 12px}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--borde);
+    font-size:.8rem;color:var(--texto-sec);text-align:center}
+  footer a{color:var(--acento-oscuro)}
+  body.oscuro footer a{color:#9fc9e8}
+
+  /* ── Guía de puesta en marcha ── */
+  .velo{position:fixed;inset:0;background:rgba(11,18,25,.62);z-index:60;
+    display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
+  .velo.abierto{display:flex}
+  .panel-guia{background:var(--papel);color:var(--texto);border:1px solid var(--borde);
+    border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:760px;width:100%;
+    padding:0 0 22px;position:relative}
+  .guia-cab{position:sticky;top:0;background:var(--tinta);color:#ffffff;
+    border-radius:11px 11px 0 0;padding:16px 20px;display:flex;gap:14px;
+    align-items:flex-start;justify-content:space-between;border-bottom:3px solid var(--acento)}
+  .guia-cab h2{font-family:var(--serif);font-size:1.16rem;margin:0;font-weight:600;color:#ffffff}
+  .guia-cab p{margin:3px 0 0;font-size:.8rem;color:#c6d3de}
+  .cerrar{flex:none;background:rgba(255,255,255,.12);color:#ffffff;border:1px solid rgba(255,255,255,.3);
+    border-radius:8px;font-size:.82rem;font-family:inherit;padding:7px 12px;cursor:pointer}
+  .cerrar:hover{background:rgba(255,255,255,.26)}
+  .guia-cuerpo{padding:20px}
+  .guia-cuerpo > p{margin:0 0 14px}
+  .paso-guia{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--borde-suave)}
+  .paso-guia .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acento);
+    color:#ffffff;font-family:var(--serif);font-size:1.02rem;font-weight:600;
+    display:flex;align-items:center;justify-content:center}
+  .paso-guia h3{margin:2px 0 5px;font-size:1rem;font-family:var(--serif);font-weight:600}
+  .paso-guia p,.paso-guia ol,.paso-guia ul{margin:0 0 8px;font-size:.91rem}
+  .paso-guia > div:last-child > *:last-child{margin-bottom:0}
+  .paso-guia ol,.paso-guia ul{padding-left:20px}
+  .paso-guia li{margin-bottom:4px}
+  .guia-cuerpo h3.apartado{font-family:var(--serif);font-size:1.05rem;margin:22px 0 8px;font-weight:600}
+  .clave-ej{font-family:var(--mono);font-size:.9em;background:var(--acento-tenue);
+    color:var(--acento-oscuro);padding:2px 6px;border-radius:4px}
+  body.oscuro .clave-ej{color:#ffffff}
+
+  @media print{
+    body{background:#ffffff;font-size:11pt}
+    .velo{display:none!important}
+    .cabecera,.barra-motor,#columna-entrada,#columna-lateral,.no-imprimir,.cargando{display:none!important}
+    .rejilla{display:block}
+    #informe{display:block!important;margin:0}
+    .tarjeta,.rasgo,.informe-cabecera{box-shadow:none;border:1px solid #999;break-inside:avoid}
+    .lienzo{padding:0}
+  }
+</style>
+<link rel="stylesheet" href="/fonts/fonts.css">
+
+<style>
+  /* ===== Paleta de LearnGED ===== */
+  :root{--lg-navy:#1E3A5F;--lg-teal:#2A7F86;--lg-mostaza:#D9A23B}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif}
+  .lg-migas{max-width:1100px;margin:10px auto 0;padding:0 16px;font-weight:700;font-size:.95rem}
+  .lg-migas a{color:var(--lg-navy)}
+</style>
+</head>
+<body>
+<p class="lg-migas"><a href="/">LearnGED</a> · <a href="/rla/">Language Arts</a> · <a href="extended-response.html">Extended response</a> · Scorer</p>
+
+<header class="cabecera">
+  <div class="cabecera-int">
+    <div class="marca">
+      <div class="escudo" aria-hidden="true">RE</div>
+      <div>
+        <h1>GED Extended Response Scorer</h1>
+        <p>Reasoning Through Language Arts · official three-trait rubric, 0 to 6 points</p>
+      </div>
+    </div>
+    <div class="herramientas no-imprimir">
+      <button type="button" class="btn-icono" id="btn-tema" aria-pressed="false">Dark mode</button>
+      <button type="button" class="btn-icono" id="btn-contraste" aria-pressed="false">High contrast</button>
+      <button type="button" class="btn-icono" id="btn-texto">Text: normal</button>
+      <button type="button" class="btn-icono btn-guia destacado" id="btn-abre-guia" data-abre-guia aria-expanded="false" aria-controls="velo-guia"><span class="interrogante" aria-hidden="true">?</span>User guide</button>
+      <button type="button" class="btn-icono" id="btn-config" aria-expanded="false" aria-controls="panel-config">Settings</button>
+    </div>
+  </div>
+</header>
+
+<div class="barra-motor no-imprimir">
+  <div class="barra-motor-int">
+    <span class="distintivo"><span class="punto" id="punto-estado"></span>Groq · open models</span>
+    <span class="motor-txt" id="motor-txt">Not set up. Open <strong>Settings</strong> to enter your key.</span>
+  </div>
+</div>
+
+<main class="lienzo">
+
+  <!-- ══ Configuración ══ -->
+  <section class="tarjeta no-imprimir" id="panel-config" hidden>
+    <h2>Engine settings</h2>
+    <p class="pie-titulo">The key is saved only in this browser (local storage). It is not sent to any server of ours and is not written into the file.</p>
+
+    <div class="campo">
+      <span class="etiqueta" id="lbl-clave">API key</span>
+      <span class="ayuda">Create a free account at console.groq.com and generate your own key; it starts with “gsk_”. Each person should use their own key: do not share keys, because the free usage limit is per account.</span>
+      <div class="fila">
+        <input type="password" id="clave" aria-labelledby="lbl-clave" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+        <button type="button" class="btn btn-sec" id="btn-ver-clave" style="flex:0 0 auto">Show</button>
+        <button type="button" class="btn btn-sec" id="btn-guardar-clave" style="flex:0 0 auto">Save and detect models</button>
+      </div>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta" id="lbl-modelo">Model</span>
+      <span class="ayuda">The list is checked live with the provider. If you leave <strong>Automatic selection</strong>, the tool always picks the best available model and adapts on its own when the provider retires or releases models.</span>
+      <div class="fila">
+        <select id="modelo" aria-labelledby="lbl-modelo">
+          <option value="auto">Automatic selection (recommended)</option>
+        </select>
+        <button type="button" class="btn btn-sec" id="btn-refrescar" style="flex:0 0 auto">Refresh list</button>
+      </div>
+    </div>
+
+    <div class="grupo-botones">
+      <button type="button" class="btn btn-sec" id="btn-borrar-clave">Delete the key from this browser</button>
+    </div>
+    <p class="ayuda" style="margin-top:4px">Using it for the first time?
+      <button type="button" class="btn btn-sec" data-abre-guia aria-expanded="false" aria-controls="velo-guia" style="margin-left:6px">Open the setup guide</button>
+    </p>
+    <div id="aviso-config"></div>
+  </section>
+
+  <div class="rejilla">
+
+    <!-- ══ Columna de entrada ══ -->
+    <div id="columna-entrada">
+      <section class="tarjeta">
+        <h2>Student response</h2>
+        <p class="pie-titulo">Paste the full essay and press the scoring button.</p>
+
+        <span class="etiqueta" id="lbl-ensayo">Extended response text</span>
+        <textarea id="ensayo" aria-labelledby="lbl-ensayo" aria-describedby="medidor-desc" spellcheck="true" placeholder="Type or paste the complete extended response here…"></textarea>
+
+        <div class="medidor">
+          <div class="medidor-cifras">
+            <span>Words <b id="c-palabras">0</b></span>
+            <span>Paragraphs <b id="c-parrafos">0</b></span>
+            <span>Sentences <b id="c-oraciones">0</b></span>
+            <span>Words per sentence <b id="c-media">0</b></span>
+          </div>
+          <div class="pista" aria-hidden="true">
+            <span id="barra-ext"></span>
+            <i class="zona" style="left:50%"></i>
+            <i class="zona" style="left:83.3%"></i>
+          </div>
+          <p class="nota-medidor" id="medidor-desc" role="status">Recommended length: 300 to 500 words, in 4 to 7 paragraphs.</p>
+        </div>
+
+        <div style="margin-top:16px">
+          <button type="button" class="btn btn-principal" id="btn-evaluar">Score the response</button>
+        </div>
+        <div class="grupo-botones no-imprimir">
+          <button type="button" class="btn btn-sec" id="btn-ejemplo">Load demo example</button>
+          <button type="button" class="btn btn-sec" id="btn-limpiar">Clear all</button>
+          <button type="button" class="btn btn-sec" id="btn-cancelar" hidden>Cancel scoring</button>
+        </div>
+        <div id="aviso-principal"></div>
+      </section>
+    </div>
+
+    <!-- ══ Columna lateral ══ -->
+    <div id="columna-lateral">
+      <section class="tarjeta">
+        <h2>Task materials</h2>
+        <p class="pie-titulo">Optional, but strongly recommended: without the source texts it is not possible to check whether the student's quotations are real or whether they come from both texts, which is the central requirement of trait&nbsp;1.</p>
+
+        <details>
+          <summary>Task prompt</summary>
+          <div class="det-cuerpo">
+            <span class="etiqueta" id="lbl-consigna">Prompt text</span>
+            <textarea id="consigna" aria-labelledby="lbl-consigna" placeholder="Analyze the arguments presented in the two texts and explain which one is better supported…"></textarea>
+          </div>
+        </details>
+        <details>
+          <summary>Source text A</summary>
+          <div class="det-cuerpo">
+            <span class="etiqueta" id="lbl-a">Text A content</span>
+            <textarea id="fuente-a" aria-labelledby="lbl-a" placeholder="Paste the first source text here…"></textarea>
+          </div>
+        </details>
+        <details>
+          <summary>Source text B</summary>
+          <div class="det-cuerpo">
+            <span class="etiqueta" id="lbl-b">Text B content</span>
+            <textarea id="fuente-b" aria-labelledby="lbl-b" placeholder="Paste the second source text here…"></textarea>
+          </div>
+        </details>
+
+        <div class="campo" style="margin-top:14px">
+          <span class="etiqueta" id="lbl-rigor">Feedback level</span>
+          <select id="rigor" aria-labelledby="lbl-rigor">
+            <option value="oficial" selected>Official: as the test would score it</option>
+            <option value="formativo">Formative: official, with more teaching support</option>
+          </select>
+          <span class="ayuda" style="margin-top:6px">Both modes apply the same rubric and give the same score. Formative mode expands the explanations and the rewriting models.</span>
+        </div>
+      </section>
+
+      <section class="tarjeta no-imprimir">
+        <h2>Practice timer</h2>
+        <p class="pie-titulo">The real task allows 45 minutes.</p>
+        <p class="reloj" id="reloj" role="timer" aria-live="off">45:00</p>
+        <p class="reloj-pie" id="reloj-pie">Stopped</p>
+        <div class="fila">
+          <select id="duracion" aria-label="Timer length">
+            <option value="45">45 minutes (standard time)</option>
+            <option value="67">67 minutes (time and a half)</option>
+            <option value="90">90 minutes (double time)</option>
+          </select>
+        </div>
+        <div class="grupo-botones">
+          <button type="button" class="btn btn-sec" id="btn-reloj">Start</button>
+          <button type="button" class="btn btn-sec" id="btn-reloj-reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Official rubric for reference</h2>
+        <p class="pie-titulo">Each trait is scored from 0 to 2. The total of 0 to 6 is doubled and adds up to 12 raw points to the Language Arts test.</p>
+        <div id="tabla-rubrica"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══ Cargando ══ -->
+  <div class="cargando" id="cargando" role="status" aria-live="polite">
+    <div class="rueda" aria-hidden="true"></div>
+    <p id="cargando-txt">Applying the official rubric…</p>
+  </div>
+
+  <!-- ══ Informe ══ -->
+  <section id="informe" tabindex="-1" aria-labelledby="informe-titulo">
+    <h2 class="sr-only" id="informe-titulo">Scoring report</h2>
+    <div id="informe-cuerpo"></div>
+    <div class="grupo-botones no-imprimir" style="margin-top:16px">
+      <button type="button" class="btn btn-sec" id="btn-imprimir">Print or save as PDF</button>
+      <button type="button" class="btn btn-sec" id="btn-descargar">Download the report</button>
+      <button type="button" class="btn btn-sec" id="btn-copiar">Copy the report as text</button>
+    </div>
+  </section>
+
+
+  <!-- ══ Guía de puesta en marcha ══ -->
+  <div class="velo no-imprimir" id="velo-guia" role="dialog" aria-modal="true" aria-labelledby="guia-titulo">
+    <div class="panel-guia">
+      <div class="guia-cab">
+        <div>
+          <h2 id="guia-titulo">Setup guide</h2>
+          <p>First-time setup: about ten minutes, only once.</p>
+        </div>
+        <button type="button" class="cerrar" data-cierra-guia>Close</button>
+      </div>
+
+      <div class="guia-cuerpo">
+        <p>This tool scores an extended response for the Reasoning Through Language Arts test using the official three-trait rubric, each trait worth 0 to 2 points. It runs in the browser with nothing to install. All you need is a free key from the provider Groq, which you get only once.</p>
+
+        <div class="paso-guia">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h3>Create your free Groq account</h3>
+            <ol>
+              <li>Go to <span class="clave-ej">console.groq.com</span>.</li>
+              <li>Sign up with your email or with a Google or GitHub account.</li>
+              <li>Confirm your email if the system asks you to.</li>
+            </ol>
+            <p>The free tier does not require a card or any payment method, and its daily limit is more than enough to score dozens of responses.</p>
+          </div>
+        </div>
+
+        <div class="paso-guia">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h3>Generate your personal key</h3>
+            <ol>
+              <li>In the console's side menu, open the keys section, labeled <span class="clave-ej">API Keys</span>.</li>
+              <li>Create a new key and give it a name you will recognize, for example <span class="clave-ej">GED scorer</span>.</li>
+              <li>Copy the key right away. It starts with <span class="clave-ej">gsk_</span> and it is shown only once: if you close the window without copying it, you will have to generate another.</li>
+              <li>Save it in your browser's password manager or in a private document.</li>
+            </ol>
+            <div class="aviso error" style="margin:8px 0 0">
+              <strong>Each teacher should generate their own key</strong>
+              The free usage limit is counted per account. If several people share one key, it runs out quickly and the tool stops responding for everyone. The key should not be emailed, posted in an online classroom, or written into this file.
+            </div>
+          </div>
+        </div>
+
+        <div class="paso-guia">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h3>Save the key on this screen</h3>
+            <ol>
+              <li>Open <strong>Settings</strong>, in the top bar.</li>
+              <li>Paste your key into the key field.</li>
+              <li>Press <strong>Save and detect models</strong>.</li>
+            </ol>
+            <p>If everything is correct, the indicator in the bar turns green and shows the model in use. The key stays saved in this browser and you will not need to enter it again. It is not sent to any server other than the provider's.</p>
+            <div class="aviso exito" style="margin:8px 0 0">
+              <strong>Leave automatic selection on</strong>
+              The tool checks live which models the provider offers and picks the best one available. When a model is retired or a new one is released, it adapts on its own: you will not need to download another version of the file.
+            </div>
+          </div>
+        </div>
+
+        <div class="paso-guia">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h3>Run your first test</h3>
+            <p>Press <strong>Load demo example</strong> and then <strong>Score the response</strong>. The prompt, both source texts, and a mid-level response are filled in.</p>
+            <p>That response is deliberately unbalanced: it analyzes the first text well, deals with the second in a few lines, and adds a personal opinion. It is useful to project for the class and discuss why trait 1 does not reach two points.</p>
+          </div>
+        </div>
+
+        <div class="paso-guia">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h3>Work with your students' responses</h3>
+            <p>Always paste, along with the essay, <strong>the prompt and both source texts</strong>. Without them it is not possible to check whether the quotations really exist or whether they come from both texts, which is the central requirement of the first trait.</p>
+            <ul>
+              <li><strong>Feedback level.</strong> Official mode writes a short report; formative mode gives the same score but expands the explanations and rewriting models. For individual feedback, formative mode works best.</li>
+              <li><strong>Timer.</strong> It reproduces the 45 minutes of the real task and offers time and a half and double time for students with accommodations.</li>
+              <li><strong>Report.</strong> It can be printed, saved as PDF, downloaded as a file, or copied as text.</li>
+              <li><strong>Display.</strong> The top buttons offer dark mode, high contrast, and three text sizes, useful when projecting or for people with low vision.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="apartado">Troubleshooting</h3>
+        <table>
+          <caption>The most common messages and what to do about each one.</caption>
+          <thead>
+            <tr>
+              <th scope="col">What appears on screen</th>
+              <th scope="col">What it means and how to fix it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">The key is not valid or has expired</th>
+              <td>It was copied incompletely or deleted from the console. Generate a new one and save it again.</td>
+            </tr>
+            <tr>
+              <th scope="row">The provider's usage limit was reached</th>
+              <td>This is the free-tier cap. Wait a few minutes and try again. If it happens every day, check that no one else is using your key.</td>
+            </tr>
+            <tr>
+              <th scope="row">Could not connect to the provider</th>
+              <td>Check your internet connection. On some school or work networks, ask the technology staff whether access is blocked.</td>
+            </tr>
+            <tr>
+              <th scope="row">The selected model is no longer available</th>
+              <td>Nothing to do: the tool drops it, checks the list again, and retries with the next one.</td>
+            </tr>
+            <tr>
+              <th scope="row">The text is too short to score</th>
+              <td>Below 120 words the provider is not contacted: the rubric requires a sufficient writing sample.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="apartado">Before using it with students</h3>
+        <p>Tell the class from the first day that this score is a teaching simulation. It reproduces the rubric published by GED Testing Service, but it does not come from their scoring system and does not predict the test result.</p>
+
+        <div style="margin-top:18px;text-align:right">
+          <button type="button" class="btn btn-sec" data-cierra-guia>Close the guide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>GED Extended Response Scorer · version using Groq's free API<br>
+    José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+    <p>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>.</p>
+    <p>Independent practice tool. It is not affiliated with GED Testing Service or the American Council on Education, and its result does not predict or replace the official test score.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+/* ════════════════════════════════════════════════════════════════════
+   BLOQUE DE PROVEEDOR
+   Es la única sección que cambia entre la versión de Anthropic y la
+   de Groq. Todo lo demás es idéntico en ambos archivos.
+   ════════════════════════════════════════════════════════════════════ */
+
+const PROVEEDOR = {
+  id: "groq",
+  nombre: "Groq · open models",
+
+  /* Lista interna de emergencia: solo se usa si no se puede consultar
+     la lista en vivo. La consulta en vivo siempre tiene prioridad. */
+  modelosRespaldo: ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "groq/compound"],
+
+  /* Modelos que no sirven para esta tarea: voz, transcripción,
+     clasificadores de seguridad e incrustaciones. */
+  descartar: /whisper|tts|orpheus|speech|audio|guard|embed|rerank|moderat|playai|distil/i,
+
+  /* Puntuación heurística. No contiene ninguna lista fija de modelos:
+     interpreta el tamaño y la familia a partir del identificador, de
+     modo que un modelo publicado mañana se ordena solo. */
+  puntuar(m) {
+    const id = String(m.id || "").toLowerCase();
+    let p = 100;
+
+    // Tamaño declarado en el identificador: 120b, 70b, 27b…
+    const tam = (id.match(/(\d+(?:\.\d+)?)\s*b(?![a-z0-9])/) || [])[1];
+    if (tam) p += Math.min(parseFloat(tam), 250);
+
+    const familias = [
+      [/minimax/, 80], [/gpt-oss/, 70], [/kimi/, 70], [/deepseek/, 65],
+      [/qwen/, 55], [/llama-?4/, 50], [/mistral|mixtral/, 30],
+      [/llama/, 25], [/compound/, 20], [/gemma/, 20]
+    ];
+    for (let i = 0; i < familias.length; i++) {
+      if (familias[i][0].test(id)) { p += familias[i][1]; break; }
+    }
+
+    if (/mini|instant|lite|nano|tiny|small|\b[1-9]b\b/.test(id)) p -= 45;
+    if (/safeguard|prompt-guard/.test(id)) p -= 500;
+    if (/preview/.test(id)) p -= 10;
+    p += Math.min((Number(m.context_window) || 0) / 20000, 10);
+    return p;
+  },
+
+  /* El plan gratuito de Groq no cobra por token: solo limita el uso.
+     Sus mensajes mencionan «service tier» y «Upgrade» aunque el problema
+     no tenga nada que ver con el plan, así que el orden de lectura importa. */
+  traducir(m) {
+    if (/request too large|reduce your message size/i.test(m)) {
+      return "The request went over the per-minute quota of Groq's free plan. The tool has adjusted its token reserve to your account's real limit: press “Score the response” again.";
+    }
+    if (/tokens per day|\bTPD\b/i.test(m)) {
+      return "The daily quota for that model on your Groq account is used up. The quota is per model: choose another one in Settings or wait for the daily reset.";
+    }
+    if (/tokens per minute|\bTPM\b|requests per minute|\bRPM\b|requests per day|\bRPD\b/i.test(m)) {
+      return "The per-minute quota of Groq's free plan was reached. Wait a minute and try again; quotas are per model, so you can also choose another one in Settings.";
+    }
+    if (/model_not_found|not available|no access|requires.{0,24}(paid|dev|enterprise)/i.test(m)) {
+      return "That model is not available for your Groq account. Open Settings and choose another one from the list.";
+    }
+    return null;
+  },
+
+  async listarModelos(clave) {
+    const r = await fetch("https://api.groq.com/openai/v1/models", {
+      method: "GET",
+      headers: { Authorization: "Bearer " + clave }
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || ("Error " + r.status));
+    return (j.data || [])
+      .filter((m) => m && m.id && m.active !== false && !PROVEEDOR.descartar.test(m.id))
+      .map((m) => ({
+        id: m.id,
+        nombre: m.id,
+        puntaje: PROVEEDOR.puntuar(m)
+      }))
+      .filter((m) => m.puntaje > 0);
+  },
+
+  /* Cupo de tokens por minuto. Se parte de 8000, que es el del plan
+     gratuito, y se corrige solo: la respuesta del proveedor trae el
+     límite real en sus cabeceras, y sus errores también lo declaran. */
+  limiteTPM() {
+    const guardado = parseInt(alm("ged_re_groq_tpm") || "", 10);
+    return guardado > 0 ? guardado : 8000;
+  },
+
+  fijarTPM(n) {
+    if (n > 0 && n !== PROVEEDOR.limiteTPM()) alm("ged_re_groq_tpm", String(n));
+  },
+
+  /* El proveedor suma lo enviado y lo reservado para la respuesta, así
+     que la reserva debe caber en lo que queda del cupo. */
+  presupuestoSalida(texto) {
+    const entrada = Math.ceil(String(texto).length / 3.2);
+    const disponible = PROVEEDOR.limiteTPM() - entrada - 300;
+    return { entrada, salida: Math.max(0, Math.min(6000, disponible)) };
+  },
+
+  async completar(op) {
+    let presupuesto = PROVEEDOR.presupuestoSalida(op.sistema + op.consulta);
+    if (presupuesto.salida < 1200) {
+      throw new Error("The texts are too long for your Groq account's per-minute quota ("
+        + PROVEEDOR.limiteTPM() + " tokens per minute). Shorten the source texts, or remove the parts the student does not cite, and try again.");
+    }
+
+    async function enviar(extras) {
+      const cuerpo = Object.assign({
+        model: op.modelo,
+        messages: [
+          { role: "system", content: op.sistema },
+          { role: "user", content: op.consulta }
+        ],
+        temperature: 0.2,
+        max_completion_tokens: presupuesto.salida
+      }, extras || {});
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        signal: op.senal,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + op.clave
+        },
+        body: JSON.stringify(cuerpo)
+      });
+      const declarado = parseInt(r.headers.get("x-ratelimit-limit-tokens") || "", 10);
+      if (declarado > 0) PROVEEDOR.fijarTPM(declarado);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        const e = new Error((j.error && j.error.message) || ("Error " + r.status));
+        e.estado = r.status;
+        throw e;
+      }
+      const eleccion = (j.choices && j.choices[0]) || {};
+      if (eleccion.finish_reason === "length") {
+        throw new Error("The model's answer was cut off for length. Try a larger model or shorten the source texts.");
+      }
+      return String((eleccion.message && eleccion.message.content) || "");
+    }
+
+    // Parámetros opcionales que mejoran el resultado pero que no todos
+    // los modelos admiten. Si el proveedor los rechaza, se reintenta sin ellos.
+    const extras = { response_format: { type: "json_object" } };
+    if (/gpt-oss/i.test(op.modelo)) {
+      // El razonamiento también consume cupo: se mantiene en lo justo.
+      extras.reasoning_effort = "low";
+      extras.reasoning_format = "hidden";
+    }
+
+    try {
+      return await enviar(extras);
+    } catch (e) {
+      const m = String(e.message || "");
+
+      // El proveedor declara el límite real dentro del propio error.
+      const declarado = (m.match(/Limit\s+(\d+)/i) || [])[1];
+      if (/request too large/i.test(m) && declarado) {
+        PROVEEDOR.fijarTPM(parseInt(declarado, 10));
+        presupuesto = PROVEEDOR.presupuestoSalida(op.sistema + op.consulta);
+        if (presupuesto.salida < 1200) {
+          throw new Error("The texts are too long for your Groq account's per-minute quota ("
+            + declarado + " tokens per minute). Shorten the source texts and try again.");
+        }
+        return await enviar(extras);   // mismo modelo, reserva ajustada
+      }
+
+      if (e.estado === 400 && /response_format|reasoning|json|max_completion_tokens|unsupported|unrecognized/i.test(m)) {
+        return await enviar(null);
+      }
+      throw e;
+    }
+  }
+};
+
+/* ═══════════════════ FIN DEL BLOQUE DE PROVEEDOR ═══════════════════ */
+
+
+/* ════════════════════════════════════════════════════════════════════
+   1. RÚBRICA OFICIAL
+   Descriptores de los tres rasgos en sus tres niveles e indicadores
+   de diagnóstico derivados de las viñetas de la rúbrica oficial.
+   ════════════════════════════════════════════════════════════════════ */
+const RUBRICA = [
+  {
+    n: 1,
+    nombre: "Creation of arguments and use of evidence",
+    foco: "What is argued and how it is supported with the texts",
+    niveles: [
+      "Makes little or no attempt to create an argument, or the argument lacks purpose or connection to the prompt; cites minimal or no evidence from the source texts, or only copies passages; minimal or no analysis of the validity of the arguments.",
+      "Creates an argument that shows some connection to the prompt; cites some evidence from the texts, mixing relevant and irrelevant material; analysis and evaluation of the arguments are partial, simplistic, or limited.",
+      "Creates a text-based argument connected to the purpose of the prompt; cites relevant and specific evidence from both source texts; analyzes the issue and evaluates the validity of the arguments, telling supported claims apart from unsupported ones."
+    ],
+    indicadores: [
+      "States a clear thesis about which argument is better supported, not about the issue itself.",
+      "Cites relevant and specific evidence from text A.",
+      "Cites relevant and specific evidence from text B.",
+      "Explains how each piece of evidence supports the thesis instead of just presenting it.",
+      "Evaluates the validity of the arguments: tells supported from unsupported claims and spots faulty reasoning or bias.",
+      "Stays with the analysis and avoids personal opinion about the issue."
+    ]
+  },
+  {
+    n: 2,
+    nombre: "Development of ideas and organizational structure",
+    foco: "How the argument is built and presented",
+    niveles: [
+      "Ideas are poorly developed or illogical, with minimal or no elaboration; progression is unclear or missing, and details are missing or irrelevant; the organizational structure is ineffective or not evident; the style is informal or the tone is inappropriate.",
+      "Ideas are developed inconsistently or show vague reasoning, with only some ideas elaborated; there is some progression, but details may be disjointed; the structure groups ideas only partly effectively; transitions and formal style are used inconsistently.",
+      "Ideas are well developed and logical, with most of them elaborated; progression is sensible, and the connections between details and main points are clear; the organizational structure conveys the message and purpose effectively; transitions are used skillfully, and a formal style and appropriate tone are maintained."
+    ],
+    indicadores: [
+      "Introduction with brief context and an explicit thesis.",
+      "Each body paragraph develops one idea with its own topic sentence.",
+      "Ideas are elaborated, not stated and dropped.",
+      "The progression between paragraphs is logical, with suitable transitions.",
+      "A conclusion that sums up without adding new evidence.",
+      "Formal style, academic tone, and precise vocabulary; no first person or slang."
+    ]
+  },
+  {
+    n: 3,
+    nombre: "Clarity and command of standard English conventions",
+    foco: "How clearly the text is written",
+    niveles: [
+      "Sentence structure is consistently flawed and can hide the meaning; there is minimal control of basic conventions; errors are severe and frequent and interfere with understanding, or the response is too short to show command.",
+      "Sentence structure is inconsistent, with repetitive, choppy, or rambling sentences; control of basic conventions is uneven; frequent errors sometimes interfere with understanding; usage is at a minimally acceptable level for a draft written under time pressure.",
+      "Sentence structure is mostly correct and varied, with a flow that helps clarity; grammar, spelling, and punctuation conventions are applied competently; there may be some errors, but they do not interfere with understanding, as expected in an on-demand draft."
+    ],
+    indicadores: [
+      "Varied, complete sentences: no fragments or run-ons.",
+      "Subject-verb agreement and correct verb tenses.",
+      "Correct use of pronouns, prepositions, and commonly confused words.",
+      "Spelling, apostrophes, and capitalization.",
+      "Punctuation that organizes meaning, especially commas and periods.",
+      "Any errors do not get in the way of understanding the text."
+    ]
+  }
+];
+
+const NIVEL_CLASE = ["n0", "n1", "n2"];
+const NIVEL_ETIQUETA = ["0 · insufficient", "1 · developing", "2 · proficient"];
+
+
+/* ════════════════════════════════════════════════════════════════════
+   2. UTILIDADES
+   ════════════════════════════════════════════════════════════════════ */
+const $ = (s) => document.querySelector(s);
+const CLAVE_ALM = "ged_re_" + PROVEEDOR.id + "_clave";
+const MODELO_ALM = "ged_re_" + PROVEEDOR.id + "_modelo";
+const LISTA_ALM = "ged_re_" + PROVEEDOR.id + "_modelos";
+const PREF_ALM = "ged_re_preferencias";
+const BORRADOR_ALM = "ged_re_borrador";
+
+function alm(clave, valor) {
+  try {
+    if (valor === undefined) return localStorage.getItem(clave);
+    if (valor === null) { localStorage.removeItem(clave); return null; }
+    localStorage.setItem(clave, valor);
+    return valor;
+  } catch (e) { return null; }
+}
+
+function crear(etiqueta, clases, texto) {
+  const el = document.createElement(etiqueta);
+  if (clases) el.className = clases;
+  if (texto !== undefined && texto !== null) el.textContent = String(texto);
+  return el;
+}
+
+function mostrarAviso(contenedor, tipo, titulo, cuerpo, puntos) {
+  const cont = $(contenedor);
+  cont.innerHTML = "";
+  const caja = crear("div", "aviso " + (tipo || ""));
+  if (titulo) caja.appendChild(crear("strong", null, titulo));
+  if (cuerpo) caja.appendChild(document.createTextNode(cuerpo));
+  if (puntos && puntos.length) {
+    const ul = crear("ul");
+    puntos.forEach((p) => ul.appendChild(crear("li", null, p)));
+    caja.appendChild(ul);
+  }
+  cont.appendChild(caja);
+  return caja;
+}
+
+function limpiarAviso(contenedor) { $(contenedor).innerHTML = ""; }
+
+function contar(texto) {
+  const limpio = (texto || "").trim();
+  if (!limpio) return { palabras: 0, parrafos: 0, oraciones: 0, media: 0 };
+  const palabras = limpio.split(/\s+/).filter(Boolean).length;
+  const parrafos = limpio.split(/\n+/).map((p) => p.trim()).filter((p) => p.length > 0).length;
+  const oraciones = (limpio.match(/[^.!?…]+[.!?…]+(\s|$)/g) || []).length || 1;
+  return { palabras, parrafos, oraciones, media: Math.round(palabras / oraciones) };
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   3. PREFERENCIAS DE PRESENTACIÓN (DUA)
+   ════════════════════════════════════════════════════════════════════ */
+const ESCALAS = [
+  { v: 1, t: "normal" },
+  { v: 1.15, t: "grande" },
+  { v: 1.32, t: "very large" }
+];
+let iEscala = 0;
+
+function guardarPreferencias() {
+  alm(PREF_ALM, JSON.stringify({
+    oscuro: document.body.classList.contains("oscuro"),
+    contraste: document.body.classList.contains("contraste"),
+    escala: iEscala
+  }));
+}
+
+function aplicarPreferencias() {
+  let p = {};
+  try { p = JSON.parse(alm(PREF_ALM) || "{}"); } catch (e) { p = {}; }
+  if (p.oscuro) { document.body.classList.add("oscuro"); $("#btn-tema").setAttribute("aria-pressed", "true"); $("#btn-tema").textContent = "Light mode"; }
+  if (p.contraste) { document.body.classList.add("contraste"); $("#btn-contraste").setAttribute("aria-pressed", "true"); }
+  iEscala = Number(p.escala) || 0;
+  document.documentElement.style.setProperty("--escala", ESCALAS[iEscala].v);
+  $("#btn-texto").textContent = "Text: " + ESCALAS[iEscala].t;
+}
+
+$("#btn-tema").addEventListener("click", function () {
+  const oscuro = document.body.classList.toggle("oscuro");
+  this.setAttribute("aria-pressed", String(oscuro));
+  this.textContent = oscuro ? "Light mode" : "Dark mode";
+  guardarPreferencias();
+});
+
+$("#btn-contraste").addEventListener("click", function () {
+  const alto = document.body.classList.toggle("contraste");
+  this.setAttribute("aria-pressed", String(alto));
+  guardarPreferencias();
+});
+
+$("#btn-texto").addEventListener("click", function () {
+  iEscala = (iEscala + 1) % ESCALAS.length;
+  document.documentElement.style.setProperty("--escala", ESCALAS[iEscala].v);
+  this.textContent = "Text: " + ESCALAS[iEscala].t;
+  guardarPreferencias();
+});
+
+$("#btn-config").addEventListener("click", function () {
+  const panel = $("#panel-config");
+  const abierto = panel.hidden;
+  panel.hidden = !abierto;
+  this.setAttribute("aria-expanded", String(abierto));
+  if (abierto) { panel.scrollIntoView({ block: "nearest" }); $("#clave").focus(); }
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   4. GESTIÓN AUTOMÁTICA DE MODELOS
+   La lista se consulta en vivo al proveedor y se ordena con una
+   puntuación heurística. Si el proveedor retira un modelo o publica
+   uno nuevo, la selección automática se ajusta sin tocar el archivo.
+   ════════════════════════════════════════════════════════════════════ */
+let modelosDisponibles = [];
+let modelosDescartados = [];
+
+function estadoMotor(tipo, texto, htmlModelo) {
+  const punto = $("#punto-estado");
+  punto.className = "punto" + (tipo === "ok" ? " activo" : tipo === "fallo" ? " fallo" : "");
+  const cont = $("#motor-txt");
+  cont.innerHTML = "";
+  cont.appendChild(document.createTextNode(texto));
+  if (htmlModelo) {
+    cont.appendChild(document.createTextNode(" "));
+    cont.appendChild(crear("strong", null, htmlModelo));
+  }
+}
+
+function modeloElegido() {
+  const sel = $("#modelo").value;
+  if (sel && sel !== "auto") return sel;
+  const vivos = modelosDisponibles.filter((m) => modelosDescartados.indexOf(m.id) === -1);
+  if (vivos.length) return vivos[0].id;
+  const respaldo = PROVEEDOR.modelosRespaldo.filter((id) => modelosDescartados.indexOf(id) === -1);
+  return respaldo[0] || PROVEEDOR.modelosRespaldo[0];
+}
+
+function pintarModelos() {
+  const sel = $("#modelo");
+  const previo = alm(MODELO_ALM) || "auto";
+  sel.innerHTML = "";
+  const auto = crear("option", null, "Automatic selection (recommended)");
+  auto.value = "auto";
+  sel.appendChild(auto);
+  modelosDisponibles.forEach((m, i) => {
+    const o = crear("option", null, m.nombre + (i === 0 ? " — recommended" : ""));
+    o.value = m.id;
+    sel.appendChild(o);
+  });
+  sel.value = modelosDisponibles.some((m) => m.id === previo) ? previo : "auto";
+  const activo = modelosDisponibles.find((m) => m.id === modeloElegido());
+  estadoMotor("ok", "Engine ready. Model in use:", activo ? activo.nombre : modeloElegido());
+}
+
+async function refrescarModelos(forzar) {
+  const clave = alm(CLAVE_ALM);
+  if (!clave) { estadoMotor("", "Not set up. Open Settings to enter your key."); return; }
+
+  if (!forzar) {
+    try {
+      const guardado = JSON.parse(alm(LISTA_ALM) || "null");
+      if (guardado && Date.now() - guardado.fecha < 12 * 3600 * 1000 && guardado.lista.length) {
+        modelosDisponibles = guardado.lista;
+        pintarModelos();
+        return;
+      }
+    } catch (e) { /* se vuelve a consultar */ }
+  }
+
+  estadoMotor("", "Checking the available models…");
+  try {
+    const lista = await PROVEEDOR.listarModelos(clave);
+    if (!lista.length) throw new Error("The provider did not return any usable text models.");
+    lista.sort((a, b) => b.puntaje - a.puntaje);
+    modelosDisponibles = lista;
+    modelosDescartados = [];
+    alm(LISTA_ALM, JSON.stringify({ fecha: Date.now(), lista }));
+    pintarModelos();
+    mostrarAviso("#aviso-config", "exito", "Models detected.",
+      "Found " + lista.length + " text models. Automatic selection will use “" + lista[0].nombre + "”.");
+  } catch (e) {
+    modelosDisponibles = PROVEEDOR.modelosRespaldo.map((id) => ({ id, nombre: id, puntaje: 0 }));
+    pintarModelos();
+    estadoMotor("fallo", "Could not check the list. The backup list will be used:", modeloElegido());
+    const caja = mostrarAviso("#aviso-config", "", "Could not check the list of models.",
+      traducirError(e) + " The tool will keep working with its built-in backup list.");
+    detalleTecnico(caja, e, null);
+  }
+}
+
+$("#btn-ver-clave").addEventListener("click", function () {
+  const campo = $("#clave");
+  const oculto = campo.type === "password";
+  campo.type = oculto ? "text" : "password";
+  this.textContent = oculto ? "Ocultar" : "Mostrar";
+});
+
+$("#btn-guardar-clave").addEventListener("click", async function () {
+  const v = $("#clave").value.trim();
+  if (!v) { mostrarAviso("#aviso-config", "error", "The key is missing.", "Enter a valid key before saving."); return; }
+  alm(CLAVE_ALM, v);
+  alm(LISTA_ALM, null);
+  await refrescarModelos(true);
+});
+
+$("#btn-refrescar").addEventListener("click", () => refrescarModelos(true));
+
+$("#btn-borrar-clave").addEventListener("click", () => {
+  alm(CLAVE_ALM, null); alm(LISTA_ALM, null); alm(MODELO_ALM, null);
+  $("#clave").value = "";
+  modelosDisponibles = [];
+  $("#modelo").innerHTML = '<option value="auto">Automatic selection (recommended)</option>';
+  estadoMotor("", "Key deleted from this browser.");
+  mostrarAviso("#aviso-config", "exito", "Key deleted.", "No credentials are saved on this computer anymore.");
+});
+
+$("#modelo").addEventListener("change", function () {
+  alm(MODELO_ALM, this.value);
+  const activo = modelosDisponibles.find((m) => m.id === modeloElegido());
+  estadoMotor("ok", "Engine ready. Model in use:", activo ? activo.nombre : modeloElegido());
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   5. MEDIDOR DE EXTENSIÓN Y BORRADOR
+   ════════════════════════════════════════════════════════════════════ */
+function actualizarMedidor() {
+  const c = contar($("#ensayo").value);
+  $("#c-palabras").textContent = c.palabras;
+  $("#c-parrafos").textContent = c.parrafos;
+  $("#c-oraciones").textContent = c.oraciones;
+  $("#c-media").textContent = c.media;
+
+  const barra = $("#barra-ext");
+  const pct = Math.min((c.palabras / 600) * 100, 100);
+  barra.style.width = pct + "%";
+  barra.className = c.palabras >= 300 && c.palabras <= 500 ? "bien" : c.palabras > 500 ? "exceso" : "";
+
+  let msg = "Recommended length: 300 to 500 words, in 4 to 7 paragraphs.";
+  if (c.palabras === 0) { /* mensaje base */ }
+  else if (c.palabras < 120) msg = "You need " + (300 - c.palabras) + " more words to reach the recommended minimum. A text this short is not a sufficient sample to score.";
+  else if (c.palabras < 300) msg = "You need " + (300 - c.palabras) + " more words to reach the recommended minimum of 300.";
+  else if (c.palabras <= 500) msg = "Good length. " + (c.parrafos >= 4 && c.parrafos <= 7 ? "The number of paragraphs is also right." : "It is best to organize the text in 4 to 7 paragraphs.");
+  else msg = "The text is longer than the recommended 500 words. More length does not raise the score if the evidence is not specific.";
+  $("#medidor-desc").textContent = msg;
+}
+
+let temporizadorBorrador = null;
+function guardarBorrador() {
+  clearTimeout(temporizadorBorrador);
+  temporizadorBorrador = setTimeout(() => {
+    alm(BORRADOR_ALM, JSON.stringify({
+      ensayo: $("#ensayo").value,
+      consigna: $("#consigna").value,
+      a: $("#fuente-a").value,
+      b: $("#fuente-b").value
+    }));
+  }, 700);
+}
+
+function recuperarBorrador() {
+  try {
+    const b = JSON.parse(alm(BORRADOR_ALM) || "null");
+    if (!b) return;
+    $("#ensayo").value = b.ensayo || "";
+    $("#consigna").value = b.consigna || "";
+    $("#fuente-a").value = b.a || "";
+    $("#fuente-b").value = b.b || "";
+  } catch (e) { /* sin borrador */ }
+}
+
+["#ensayo", "#consigna", "#fuente-a", "#fuente-b"].forEach((s) =>
+  $(s).addEventListener("input", () => { if (s === "#ensayo") actualizarMedidor(); guardarBorrador(); })
+);
+
+$("#btn-limpiar").addEventListener("click", () => {
+  lgConfirmar("The response and the source texts on this screen will be erased.", function () {
+  ["#ensayo", "#consigna", "#fuente-a", "#fuente-b"].forEach((s) => { $(s).value = "";   });
+});
+  alm(BORRADOR_ALM, null);
+  actualizarMedidor();
+  limpiarAviso("#aviso-principal");
+  $("#informe").classList.remove("visible");
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   6. CRONÓMETRO
+   ════════════════════════════════════════════════════════════════════ */
+let relojInt = null, relojSeg = 45 * 60, relojActivo = false;
+
+function pintarReloj() {
+  const m = Math.floor(relojSeg / 60), s = relojSeg % 60;
+  $("#reloj").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  $("#reloj").classList.toggle("alerta", relojSeg <= 300);
+}
+
+$("#duracion").addEventListener("change", function () {
+  if (relojActivo) return;
+  relojSeg = Number(this.value) * 60;
+  pintarReloj();
+});
+
+$("#btn-reloj").addEventListener("click", function () {
+  if (relojActivo) {
+    clearInterval(relojInt); relojActivo = false;
+    this.textContent = "Reanudar"; $("#reloj-pie").textContent = "Paused";
+    $("#reloj").setAttribute("aria-live", "off");
+    return;
+  }
+  relojActivo = true;
+  this.textContent = "Pausar";
+  $("#reloj-pie").textContent = "Running";
+  relojInt = setInterval(() => {
+    relojSeg--;
+    pintarReloj();
+    if ([600, 300, 60].indexOf(relojSeg) !== -1) {
+      $("#reloj").setAttribute("aria-live", "polite");
+      $("#reloj-pie").textContent = "Left: " + Math.round(relojSeg / 60) + " minuto(s)";
+      setTimeout(() => $("#reloj").setAttribute("aria-live", "off"), 1500);
+    }
+    if (relojSeg <= 0) {
+      clearInterval(relojInt); relojActivo = false; relojSeg = 0;
+      $("#btn-reloj").textContent = "Iniciar";
+      $("#reloj-pie").textContent = "Time is up";
+    }
+  }, 1000);
+});
+
+$("#btn-reloj-reset").addEventListener("click", () => {
+  clearInterval(relojInt); relojActivo = false;
+  relojSeg = Number($("#duracion").value) * 60;
+  $("#btn-reloj").textContent = "Iniciar";
+  $("#reloj-pie").textContent = "Detenido";
+  pintarReloj();
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   7. TABLA DE RÚBRICA DE REFERENCIA
+   ════════════════════════════════════════════════════════════════════ */
+function pintarTablaRubrica() {
+  const cont = $("#tabla-rubrica");
+  RUBRICA.forEach((r) => {
+    const det = crear("details");
+    const sum = crear("summary", null, "Trait " + r.n + ": " + r.nombre);
+    det.appendChild(sum);
+    const cuerpo = crear("div", "det-cuerpo");
+    const tabla = crear("table");
+    const cap = crear("caption", null, "Trait descriptors " + r.n + " (" + r.foco.toLowerCase() + ").");
+    tabla.appendChild(cap);
+    const thead = crear("thead");
+    const trh = crear("tr");
+    ["Puntos", "Descriptor"].forEach((t) => {
+      const th = crear("th", null, t);
+      th.setAttribute("scope", "col");
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    tabla.appendChild(thead);
+    const tb = crear("tbody");
+    r.niveles.forEach((d, i) => {
+      const tr = crear("tr");
+      const th = crear("th", null, String(i));
+      th.setAttribute("scope", "row");
+      tr.appendChild(th);
+      tr.appendChild(crear("td", null, d));
+      tb.appendChild(tr);
+    });
+    tabla.appendChild(tb);
+    cuerpo.appendChild(tabla);
+    det.appendChild(cuerpo);
+    cont.appendChild(det);
+  });
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   8. CONSTRUCCIÓN DE LA CONSULTA
+   ════════════════════════════════════════════════════════════════════ */
+const SISTEMA = [
+  "You are an expert scorer of the extended response on the GED Reasoning Through Language Arts test, English version.",
+  "You apply the official three-trait rubric, each trait worth 0 to 2 points, with the rigor of real scoring: neither lenient nor harsh.",
+  "You do not invent content that is not in the student's text. You do not assume a quotation is accurate if you do not have the source text.",
+  "You always write in formal academic English, addressing the student directly as \"you\", with no slang and no emojis. You judge the student's command of standard American English.",
+  "You return only a valid JSON object, with no extra text, no explanations before it, and no code block fences."
+].join(" ");
+
+function construirConsulta(datos) {
+  const p = [];
+  p.push("Score the following extended response by applying the official rubric written out below.");
+  p.push("");
+  p.push("=== TASK DATA ===");
+  p.push("Prompt: " + (datos.consigna ? datos.consigna : "NOT PROVIDED. Assume the standard prompt: analyze the arguments in two texts and explain which one is better supported, with evidence from both."));
+  p.push("");
+  p.push("Source text A: " + (datos.a ? "\n" + datos.a : "NOT PROVIDED."));
+  p.push("");
+  p.push("Source text B: " + (datos.b ? "\n" + datos.b : "NOT PROVIDED."));
+  p.push("");
+  if (!datos.a || !datos.b) {
+    p.push("WARNING: you do not have both source texts. Therefore, do NOT state that a quotation is accurate or inaccurate. Score trait 1 by the presence, specificity, and analytical use of the evidence the student attributes to each text, and record this limitation in the \"limitacion\" field.");
+  } else {
+    p.push("You have both source texts: check whether the cited evidence really exists in them and whether it comes from both texts. Point out any quotation that is invented, distorted, or attributed to the wrong text.");
+  }
+  p.push("");
+  p.push("=== STUDENT RESPONSE ===");
+  p.push(datos.ensayo);
+  p.push("=== END OF RESPONSE ===");
+  p.push("");
+  p.push("Count verified by the application (do not recalculate it): " + datos.c.palabras + " words, " + datos.c.parrafos + " paragraphs, " + datos.c.oraciones + " sentences.");
+  p.push("");
+  p.push("=== OFFICIAL RUBRIC ===");
+  RUBRICA.forEach((r) => {
+    p.push("TRAIT " + r.n + ": " + r.nombre + " (" + r.foco + ")");
+    r.niveles.forEach((d, i) => p.push("  " + i + " punto(s): " + d));
+    p.push("  Diagnostic indicators you must rate one by one:");
+    r.indicadores.forEach((ind, i) => p.push("    " + (i + 1) + ". " + ind));
+    p.push("");
+  });
+  p.push("=== CALIBRATION RULES ===");
+  p.push("1. The task asks which argument is better supported by evidence from the texts. If the student gives a personal opinion on the issue instead of analyzing the textual support, trait 1 cannot be more than 1 point.");
+  p.push("2. If the student does not cite identifiable evidence from both source texts, trait 1 cannot reach 2 points.");
+  p.push("3. If the student only summarizes or paraphrases the texts without evaluating how strong the arguments are, trait 1 cannot reach 2 points.");
+  p.push("4. A response of fewer than 300 words rarely offers enough of a sample for 2 points on traits 2 and 3; one of fewer than 150 words is, as a rule, too short to show command.");
+  p.push("5. Trait 3 is judged as a draft written under time pressure: perfection is not required, only that errors do not interfere with understanding.");
+  p.push("6. Do not inflate or deflate the score. Justify every point with facts you can see in the text.");
+  p.push("");
+  if (datos.rigor === "formativo") {
+    p.push("FORMATIVE MODE: keep exactly the same score you would give in official scoring, but expand the explanations, write the rewriting examples in full, and add concrete, actionable practice instructions.");
+  } else {
+    p.push("OFFICIAL MODE: be concise and direct, like a scoring report.");
+  }
+  p.push("");
+  p.push("=== OUTPUT FORMAT ===");
+  p.push("Return ONLY this JSON object, with no text outside it and no code block fences:");
+  p.push(JSON.stringify({
+    valido: true,
+    limitacion: "Empty string if there are no limitations; if the source texts are missing, explain it in one sentence.",
+    tesis_detectada: "The student's thesis, quoted or summarized; empty string if there is no identifiable thesis.",
+    tesis_sugerida: "A model thesis of one or two sentences suited to this task.",
+    veredicto: "Two to four sentences that sum up the performance and explain the overall result.",
+    rasgos: [{
+      numero: 1,
+      puntuacion: 2,
+      sintesis: "One or two sentences that justify the score for this trait.",
+      indicadores: [{ criterio: "Exact text of the indicator as it appears in the rubric", estado: "logrado | parcial | ausente", comentario: "Observable evidence in the student's text." }],
+      para_subir_de_nivel: ["A concrete, checkable action.", "Another concrete action."]
+    }],
+    citas_del_texto_a: ["Passage of the essay that uses evidence attributed to text A."],
+    citas_del_texto_b: ["Passage of the essay that uses evidence attributed to text B."],
+    opinion_personal: ["Passages where the student gives an opinion on the issue instead of analyzing the evidence."],
+    fortalezas: ["A strength, stated precisely."],
+    prioridades: [{ titulo: "Short name of the priority", porque: "Why it matters for the score.", como: "How to do it, step by step.", ejemplo: "A model rewrite of a passage from the student's own response." }]
+  }, null, 1));
+  p.push("");
+  p.push("JSON rules: include the three traits with their numbers 1, 2, and 3; include the six indicators of each trait with the criterion text copied exactly from the rubric; \"puntuacion\" must be the integer 0, 1, or 2; two to four priorities; do not add keys other than those shown. Keep the JSON keys and the values logrado/parcial/ausente exactly as written, but write all other text in English.");
+  return p.join("\n");
+}
+
+function extraerJSON(texto) {
+  let t = String(texto || "").trim();
+  t = t.replace(/^```[a-zA-Z]*\s*/, "").replace(/\s*```$/, "").trim();
+  const i = t.indexOf("{"), f = t.lastIndexOf("}");
+  if (i >= 0 && f > i) t = t.slice(i, f + 1);
+  return JSON.parse(t);
+}
+
+function traducirError(e) {
+  const m = String((e && e.message) || e || "");
+  // Cada proveedor puede afinar la lectura de sus propios mensajes.
+  if (PROVEEDOR.traducir) { const propia = PROVEEDOR.traducir(m); if (propia) return propia; }
+  // El orden importa: «credentials» contiene «credit», de modo que la
+  // comprobación de la clave debe ir siempre antes que la de facturación.
+  if (/\b401\b|unauthorized|authentication|credential|invalid[^.]{0,24}(api)?[ _-]?key|api[ _-]?key[^.]{0,24}invalid/i.test(m))
+    return "The key is not valid, is incomplete, or has been revoked. Generate a new one and save it again in Settings.";
+  if (/\b403\b|permission|forbidden/i.test(m))
+    return "The key does not have permission for this model or this operation.";
+  if (/\b429\b|rate.?limit|tokens per (day|minute)|\bTPD\b|\bTPM\b|\bRPD\b|\bRPM\b|quota/i.test(m))
+    return "The provider's usage limit for this model was reached. Limits are per model and reset on their own: wait a few minutes or choose another model in Settings.";
+  if (/\bcredits?\b|\bbilling\b|payment required|\b402\b|insufficient[ _-]?(funds|balance|credits?)/i.test(m))
+    return "The provider reports a billing or plan problem. The chosen model may require a paid account: try another model in Settings.";
+  if (/failed to fetch|networkerror|load failed|\bECONNRESET\b/i.test(m))
+    return "Could not connect to the provider. Check your network; if you opened the file from a local folder, try it from a website.";
+  if (/decommission|deprecat|does not exist|\b404\b|model.{0,20}not.{0,10}found/i.test(m))
+    return "The selected model is no longer available from the provider.";
+  if (/se cortó por longitud/i.test(m)) return m;
+  return m || "Unknown error.";
+}
+
+/* Añade el mensaje literal del proveedor bajo un desplegable, para que
+   cualquier fallo pueda diagnosticarse sin tener que adivinar. */
+function detalleTecnico(caja, e, modelo) {
+  const m = String((e && e.message) || e || "");
+  if (!m) return;
+  const det = crear("details");
+  det.style.marginTop = "10px";
+  det.appendChild(crear("summary", null, "Technical detail"));
+  const cuerpo = crear("div", "det-cuerpo");
+  const pre = crear("p", null, m);
+  pre.style.cssText = "font-family:var(--mono);font-size:.82rem;word-break:break-word;margin:0 0 6px";
+  cuerpo.appendChild(pre);
+  cuerpo.appendChild(crear("p", null, "Provider: " + PROVEEDOR.nombre + " · model: " + (modelo || "not determined")));
+  cuerpo.lastChild.style.cssText = "font-size:.8rem;color:var(--texto-sec);margin:0";
+  det.appendChild(cuerpo);
+  caja.appendChild(det);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   9. LLAMADA CON AUTORREPARACIÓN DE MODELO
+   Si el modelo elegido ha sido retirado, se descarta, se vuelve a
+   consultar la lista y se reintenta con el siguiente mejor.
+   ════════════════════════════════════════════════════════════════════ */
+let control = null;
+
+let ultimoModeloFallido = null;
+
+async function pedirEvaluacion(consulta) {
+  const clave = alm(CLAVE_ALM);
+  if (!clave) throw new Error("No key is set up.");
+  let ultimoError = null;
+
+  for (let intento = 0; intento < 3; intento++) {
+    const modelo = modeloElegido();
+    $("#cargando-txt").textContent = intento === 0
+      ? "Applying the official rubric with " + modelo + "…"
+      : "The previous model did not respond. Retrying with " + modelo + "…";
+    try {
+      const texto = await PROVEEDOR.completar({ clave, modelo, sistema: SISTEMA, consulta, senal: control.signal });
+      return { texto, modelo };
+    } catch (e) {
+      if (e.name === "AbortError") throw e;
+      ultimoError = e;
+      const m = String(e.message || "");
+      // Motivos por los que conviene probar con otro modelo: retirada del
+      // catálogo, modelo reservado a cuentas de pago o límite de uso, que
+      // en estos proveedores se cuenta por modelo y no por cuenta.
+      const conviteneOtroModelo = /decommission|deprecat|does not exist|\b404\b|model.{0,20}not.{0,10}found|\btier\b|\bcredits?\b|\bbilling\b|\b402\b|\b429\b|rate.?limit|tokens per (day|minute)|\bTPD\b|\bTPM\b/i.test(m);
+      if (!conviteneOtroModelo) throw e;
+      ultimoModeloFallido = modelo;
+      modelosDescartados.push(modelo);
+      alm(LISTA_ALM, null);
+      try {
+        const lista = await PROVEEDOR.listarModelos(clave);
+        lista.sort((a, b) => b.puntaje - a.puntaje);
+        modelosDisponibles = lista;
+        alm(LISTA_ALM, JSON.stringify({ fecha: Date.now(), lista }));
+        pintarModelos();
+      } catch (e2) { /* se continúa con la lista de respaldo */ }
+      if ($("#modelo").value !== "auto") { $("#modelo").value = "auto"; alm(MODELO_ALM, "auto"); }
+    }
+  }
+  throw ultimoError || new Error("The scoring could not be completed.");
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   10. EVALUACIÓN
+   ════════════════════════════════════════════════════════════════════ */
+let ultimoInforme = null;
+
+async function evaluar() {
+  limpiarAviso("#aviso-principal");
+  const ensayo = $("#ensayo").value.trim();
+  const c = contar(ensayo);
+
+  if (!alm(CLAVE_ALM)) {
+    mostrarAviso("#aviso-principal", "error", "The key is not set up yet.",
+      "Open the settings panel and enter your provider key. It is saved only in this browser.");
+    $("#panel-config").hidden = false;
+    $("#btn-config").setAttribute("aria-expanded", "true");
+    $("#clave").focus();
+    return;
+  }
+  if (!ensayo) {
+    mostrarAviso("#aviso-principal", "error", "There is no text to score.", "Type or paste the extended response in the box.");
+    $("#ensayo").focus();
+    return;
+  }
+  if (c.palabras < 120) {
+    mostrarAviso("#aviso-principal", "", "The text is too short to be scored with the rubric.",
+      "It has " + c.palabras + " words. The official rubric requires a sufficient writing sample: below 150 words a response is, as a rule, too short to show command. Develop the text until it is close to 300 words and try again.", [
+        "An introduction with a thesis about which argument is better supported.",
+        "Two or three body paragraphs, each with evidence from the texts and its analysis.",
+        "A conclusion that sums up the reasoning."
+      ]);
+    return;
+  }
+
+  const datos = {
+    ensayo,
+    consigna: $("#consigna").value.trim(),
+    a: $("#fuente-a").value.trim(),
+    b: $("#fuente-b").value.trim(),
+    rigor: $("#rigor").value,
+    c
+  };
+
+  control = new AbortController();
+  $("#btn-evaluar").disabled = true;
+  $("#btn-evaluar").textContent = "Evaluando…";
+  $("#btn-cancelar").hidden = false;
+  $("#cargando").classList.add("visible");
+  $("#informe").classList.remove("visible");
+
+  try {
+    const consulta = construirConsulta(datos);
+    let resultado = await pedirEvaluacion(consulta);
+    let json;
+    try {
+      json = extraerJSON(resultado.texto);
+    } catch (e) {
+      $("#cargando-txt").textContent = "Fixing the format of the answer…";
+      resultado = await pedirEvaluacion(consulta + "\n\nATTENTION: the previous answer was not valid JSON. Return only the JSON object, with no other characters.");
+      json = extraerJSON(resultado.texto);
+    }
+    ultimoInforme = { json, datos, modelo: resultado.modelo, fecha: new Date() };
+    pintarInforme(ultimoInforme);
+  } catch (e) {
+    if (e.name === "AbortError") {
+      mostrarAviso("#aviso-principal", "", "Scoring canceled.", "No changes were made.");
+    } else {
+      const caja = mostrarAviso("#aviso-principal", "error", "The scoring could not be completed.", traducirError(e));
+      detalleTecnico(caja, e, ultimoModeloFallido || modeloElegido());
+      console.error(e);
+    }
+  } finally {
+    $("#cargando").classList.remove("visible");
+    $("#btn-evaluar").disabled = false;
+    $("#btn-evaluar").textContent = "Score the response";
+    $("#btn-cancelar").hidden = true;
+    control = null;
+  }
+}
+
+$("#btn-evaluar").addEventListener("click", evaluar);
+$("#btn-cancelar").addEventListener("click", () => { if (control) control.abort(); });
+
+
+/* ════════════════════════════════════════════════════════════════════
+   11. INFORME
+   Todo el contenido devuelto por el modelo se inserta como texto,
+   nunca como HTML, para impedir la inyección de marcado.
+   ════════════════════════════════════════════════════════════════════ */
+function anilloSVG(total) {
+  const r = 46, circ = 2 * Math.PI * r, prop = Math.max(0, Math.min(total / 6, 1));
+  const color = total >= 4 ? "var(--n2)" : total >= 2 ? "var(--n1)" : "var(--n0)";
+  return '<svg viewBox="0 0 120 120" width="118" height="118" role="img" aria-label="Puntuación total: ' + total + ' de 6 puntos.">' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--borde)" stroke-width="9"></circle>' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="9" stroke-linecap="round" ' +
+    'stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - prop)) + '" transform="rotate(-90 60 60)"></circle>' +
+    '<text class="sello-cifra" x="60" y="66" text-anchor="middle">' + total + '</text>' +
+    '<text class="sello-de" x="60" y="84" text-anchor="middle">of 6 points</text></svg>';
+}
+
+function pintarInforme(inf) {
+  const cont = $("#informe-cuerpo");
+  cont.innerHTML = "";
+  const j = inf.json;
+  const rasgos = Array.isArray(j.rasgos) ? j.rasgos : [];
+  const puntos = RUBRICA.map((r) => {
+    const encontrado = rasgos.find((x) => Number(x.numero) === r.n) || {};
+    let p = Number(encontrado.puntuacion);
+    if (!(p === 0 || p === 1 || p === 2)) p = 0;
+    return { def: r, dato: encontrado, p };
+  });
+  const total = puntos.reduce((s, x) => s + x.p, 0);
+
+  /* Cabecera del informe */
+  const cab = crear("div", "informe-cabecera");
+  const sello = crear("div", "sello");
+  sello.innerHTML = anilloSVG(total);
+  const pie = crear("p", "sello-pie");
+  pie.appendChild(document.createTextNode("Raw points: "));
+  pie.appendChild(crear("b", null, (total * 2) + "/12"));
+  sello.appendChild(pie);
+  cab.appendChild(sello);
+
+  const ver = crear("div", "veredicto");
+  ver.appendChild(crear("h2", null, "Result: " + total + " of 6 points"));
+  ver.appendChild(crear("p", null, j.veredicto || "No verdict."));
+  const meta = crear("p", "sello-pie");
+  meta.style.marginTop = "10px";
+  meta.textContent = "Trait 1: " + puntos[0].p + " · Trait 2: " + puntos[1].p + " · Trait 3: " + puntos[2].p +
+    " · " + inf.datos.c.palabras + " words · " + inf.fecha.toLocaleString("es") + " · model: " + inf.modelo;
+  ver.appendChild(meta);
+  cab.appendChild(ver);
+  cont.appendChild(cab);
+
+  if (j.limitacion && String(j.limitacion).trim()) {
+    const av = crear("div", "aviso");
+    av.appendChild(crear("strong", null, "Scope of this scoring"));
+    av.appendChild(document.createTextNode(String(j.limitacion)));
+    cont.appendChild(av);
+  }
+
+  /* Tesis */
+  if (j.tesis_detectada || j.tesis_sugerida) {
+    const t = crear("div", "rasgo");
+    t.appendChild(crear("h3", null, "Tesis"));
+    if (j.tesis_detectada) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Thesis found in the response"));
+      b.appendChild(crear("p", "cita", j.tesis_detectada));
+      t.appendChild(b);
+    }
+    if (j.tesis_sugerida) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Model wording"));
+      b.appendChild(crear("p", "cita", j.tesis_sugerida));
+      t.appendChild(b);
+    }
+    cont.appendChild(t);
+  }
+
+  /* Rasgos */
+  puntos.forEach((x) => {
+    const card = crear("div", "rasgo");
+    const cabR = crear("div", "rasgo-cabecera");
+    cabR.appendChild(crear("div", "rasgo-num", String(x.def.n)));
+    const tit = crear("div");
+    tit.appendChild(crear("h3", null, x.def.nombre));
+    tit.appendChild(crear("p", "sub", x.def.foco));
+    cabR.appendChild(tit);
+    card.appendChild(cabR);
+
+    /* Regleta: el elemento distintivo del informe */
+    const reg = crear("div", "regleta");
+    const pista = crear("div", "regleta-pista");
+    pista.setAttribute("role", "img");
+    pista.setAttribute("aria-label", "Trait " + x.def.n + ": " + x.p + " of 2 points.");
+    [0, 1, 2].forEach((n) => {
+      const nv = crear("div", "regleta-nivel " + (n === x.p ? "marcado " + NIVEL_CLASE[n] : ""), String(n));
+      pista.appendChild(nv);
+    });
+    reg.appendChild(pista);
+    const desc = crear("div", "regleta-desc " + NIVEL_CLASE[x.p]);
+    desc.appendChild(crear("b", null, NIVEL_ETIQUETA[x.p]));
+    desc.appendChild(document.createTextNode(x.def.niveles[x.p]));
+    reg.appendChild(desc);
+    card.appendChild(reg);
+
+    if (x.dato.sintesis) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Rationale"));
+      b.appendChild(crear("p", null, x.dato.sintesis));
+      card.appendChild(b);
+    }
+
+    const inds = Array.isArray(x.dato.indicadores) ? x.dato.indicadores : [];
+    if (inds.length) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Diagnostic indicators"));
+      const ul = crear("ul", "indicadores");
+      inds.forEach((ind) => {
+        const est = ["logrado", "parcial", "ausente"].indexOf(String(ind.estado || "").toLowerCase()) >= 0
+          ? String(ind.estado).toLowerCase() : "parcial";
+        const li = crear("li", est);
+        const marca = crear("span", "marca-est " + est, est === "logrado" ? "Yes" : est === "parcial" ? "Partly" : "No");
+        li.appendChild(marca);
+        const txt = crear("div");
+        txt.appendChild(crear("span", "crit", ind.criterio || ""));
+        if (ind.comentario) txt.appendChild(crear("span", "com", ind.comentario));
+        li.appendChild(txt);
+        ul.appendChild(li);
+      });
+      b.appendChild(ul);
+      card.appendChild(b);
+    }
+
+    const subir = Array.isArray(x.dato.para_subir_de_nivel) ? x.dato.para_subir_de_nivel : [];
+    if (subir.length && x.p < 2) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "To reach 2 points on this trait"));
+      const ul = crear("ul", "lista-simple");
+      subir.forEach((s) => ul.appendChild(crear("li", null, s)));
+      b.appendChild(ul);
+      card.appendChild(b);
+    }
+    cont.appendChild(card);
+  });
+
+  /* Uso de los textos fuente */
+  const citasA = Array.isArray(j.citas_del_texto_a) ? j.citas_del_texto_a : [];
+  const citasB = Array.isArray(j.citas_del_texto_b) ? j.citas_del_texto_b : [];
+  const opin = Array.isArray(j.opinion_personal) ? j.opinion_personal : [];
+  const ev = crear("div", "rasgo");
+  ev.appendChild(crear("h3", null, "Use of the source texts"));
+  const resumenEv = crear("p", null,
+    "Evidence attributed to text A: " + citasA.length + ". Evidence attributed to text B: " + citasB.length +
+    ((citasA.length && citasB.length) ? ". The requirement to use both texts is met."
+      : ". The requirement to use both texts is not met, and it is essential for 2 points on trait 1."));
+  ev.appendChild(resumenEv);
+  [["Text A", citasA], ["Text B", citasB]].forEach((par) => {
+    if (!par[1].length) return;
+    const b = crear("div", "bloque");
+    b.appendChild(crear("h4", null, "Evidence attributed to " + par[0].toLowerCase()));
+    par[1].forEach((q) => b.appendChild(crear("p", "cita", q)));
+    ev.appendChild(b);
+  });
+  if (opin.length) {
+    const b = crear("div", "bloque");
+    b.appendChild(crear("h4", null, "Personal-opinion passages to rewrite"));
+    opin.forEach((q) => b.appendChild(crear("p", "cita", q)));
+    b.appendChild(crear("p", null, "The task does not ask what the student thinks about the issue, but which author better supports their position with evidence from the texts."));
+    ev.appendChild(b);
+  }
+  cont.appendChild(ev);
+
+  /* Fortalezas y prioridades */
+  const forts = Array.isArray(j.fortalezas) ? j.fortalezas : [];
+  const prio = Array.isArray(j.prioridades) ? j.prioridades : [];
+  if (forts.length || prio.length) {
+    const plan = crear("div", "rasgo");
+    plan.appendChild(crear("h3", null, "Improvement plan"));
+    if (forts.length) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Strengths to keep"));
+      const ul = crear("ul", "lista-simple");
+      forts.forEach((f) => ul.appendChild(crear("li", null, f)));
+      b.appendChild(ul);
+      plan.appendChild(b);
+    }
+    if (prio.length) {
+      const b = crear("div", "bloque");
+      b.appendChild(crear("h4", null, "Priorities in order of impact"));
+      prio.forEach((p, i) => {
+        const d = crear("div", "prioridad");
+        d.appendChild(crear("h4", null, (i + 1) + ". " + (p.titulo || "Prioridad")));
+        if (p.porque) d.appendChild(crear("p", null, p.porque));
+        if (p.como) d.appendChild(crear("p", null, p.como));
+        if (p.ejemplo) {
+          const ej = crear("div", "modelo-txt");
+          ej.appendChild(crear("strong", null, "Model rewrite: "));
+          ej.appendChild(document.createTextNode(p.ejemplo));
+          d.appendChild(ej);
+        }
+        b.appendChild(d);
+      });
+      plan.appendChild(b);
+    }
+    cont.appendChild(plan);
+  }
+
+  const nota = crear("p", "sello-pie");
+  nota.style.marginTop = "14px";
+  nota.textContent = "This scoring is a teaching simulation based on the official rubric published by GED Testing Service. It does not come from the test's scoring system and does not predict the result.";
+  cont.appendChild(nota);
+
+  $("#informe").classList.add("visible");
+  $("#informe").focus();
+  $("#informe").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+
+/* ════════════════════════════════════════════════════════════════════
+   12. EXPORTACIÓN
+   ════════════════════════════════════════════════════════════════════ */
+function informeComoTexto() {
+  if (!ultimoInforme) return "";
+  const j = ultimoInforme.json;
+  const L = [];
+  L.push("GED EXTENDED RESPONSE SCORING");
+  L.push("Date: " + ultimoInforme.fecha.toLocaleString("es"));
+  L.push("Length: " + ultimoInforme.datos.c.palabras + " words, " + ultimoInforme.datos.c.parrafos + " paragraphs.");
+  const rs = Array.isArray(j.rasgos) ? j.rasgos : [];
+  let total = 0;
+  RUBRICA.forEach((r) => {
+    const d = rs.find((x) => Number(x.numero) === r.n) || {};
+    const p = [0, 1, 2].indexOf(Number(d.puntuacion)) >= 0 ? Number(d.puntuacion) : 0;
+    total += p;
+  });
+  L.push("Total score: " + total + "/6 (" + (total * 2) + "/12 puntos brutos).");
+  L.push("");
+  L.push("VEREDICTO");
+  L.push(j.veredicto || "");
+  L.push("");
+  RUBRICA.forEach((r) => {
+    const d = rs.find((x) => Number(x.numero) === r.n) || {};
+    const p = [0, 1, 2].indexOf(Number(d.puntuacion)) >= 0 ? Number(d.puntuacion) : 0;
+    L.push("TRAIT " + r.n + ": " + r.nombre + " — " + p + "/2");
+    if (d.sintesis) L.push(d.sintesis);
+    (d.indicadores || []).forEach((i) => L.push("  [" + (i.estado || "") + "] " + (i.criterio || "") + " " + (i.comentario || "")));
+    (d.para_subir_de_nivel || []).forEach((s) => L.push("  → " + s));
+    L.push("");
+  });
+  (j.prioridades || []).forEach((p, i) => {
+    L.push("PRIORITY " + (i + 1) + ": " + (p.titulo || ""));
+    if (p.porque) L.push("  " + p.porque);
+    if (p.como) L.push("  " + p.como);
+    if (p.ejemplo) L.push("  Model: " + p.ejemplo);
+  });
+  L.push("");
+  L.push("Teaching practice tool. It does not come from the official GED scoring system.");
+  L.push("José M. Fernández — Harry S. Truman College. CC BY-NC-SA 4.0.");
+  return L.join("\n");
+}
+
+$("#btn-imprimir").addEventListener("click", () => window.print());
+
+$("#btn-copiar").addEventListener("click", async function () {
+  const t = informeComoTexto();
+  if (!t) return;
+  try {
+    await navigator.clipboard.writeText(t);
+    this.textContent = "Report copied";
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); this.textContent = "Report copied"; } catch (e2) { this.textContent = "Could not copy"; }
+    document.body.removeChild(ta);
+  }
+  setTimeout(() => { this.textContent = "Copy the report as text"; }, 2500);
+});
+
+$("#btn-descargar").addEventListener("click", () => {
+  if (!ultimoInforme) return;
+  const cuerpo = $("#informe-cuerpo").innerHTML;
+  const estilos = document.querySelector("style").textContent;
+  const ensayo = ultimoInforme.datos.ensayo.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = "<!DOCTYPE html>\n<!-- Informe de evaluación. CC BY-NC-SA 4.0. José M. Fernández, Harry S. Truman College. -->\n" +
+    '<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    "<title>Scoring report — GED extended response</title>" +
+    '<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">' +
+    "<style>" + estilos + "</style></head><body><main class=\"lienzo\" style=\"padding-top:22px\">" +
+    "<h1 style=\"font-family:var(--serif)\">GED extended response scoring report</h1>" +
+    cuerpo +
+    "<div class=\"rasgo\"><h3>Response scored</h3><p style=\"white-space:pre-wrap\">" + ensayo + "</p></div>" +
+    "<footer><p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago.</p>" +
+    '<p>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>.</p></footer>' +
+    "</main></body></html>";
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "informe-respuesta-extendida-" + new Date().toISOString().slice(0, 10) + ".html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   13. EJEMPLO DE DEMOSTRACIÓN
+   Respuesta de nivel intermedio, útil para modelar la evaluación en
+   clase: tiene tesis, pero desequilibra el uso de los dos textos.
+   ════════════════════════════════════════════════════════════════════ */
+const EJEMPLO = {
+  consigna: "The two texts present opposing positions on whether schools should adopt a later start time. Analyze both positions and determine which one is better supported. Use relevant and specific evidence from both texts to support your response.",
+  a: "Dr. Ramón Estévez, a sleep researcher at Central University, argues that starting the school day later improves academic performance. A three-year study of fourteen high schools, with a sample of 9,400 students, found that the schools that started at 8:30 saw average grades rise by 4.5 points and absences drop by 21%. Estévez explains that a teenager's body clock shifts during puberty, so it is physically hard to fall asleep before eleven at night. He adds that the National Academy of Pediatrics has recommended since 2014 that no high school start before 8:30 in the morning.",
+  b: "Mrs. Marta Colón, a mother of three students and president of a parents' association, opposes the schedule change. She says that starting classes later would disrupt working families, who depend on the school schedule to plan their workday. She argues that her own experience proves it: when her daughter changed schools, the family went through months of difficulties. Colón believes the real problem is not the schedule, but that young people today spend too many hours in front of screens. She concludes that everyone knows a little discipline solves the problem without turning communities' lives upside down.",
+  ensayo: "School start times are a much-debated topic today. The two texts offer different opinions about whether classes should begin later. After reading both texts, I believe Dr. Estévez's argument is better supported, because he presents concrete data while Mrs. Colón relies mostly on her personal experience.\n\nFirst, Dr. Estévez supports his position with a three-year study of fourteen schools and a sample of 9,400 students. The results show a 4.5-point rise in grades and a 21% drop in absences. These are data that can be checked, not just impressions. He also mentions the recommendation of the National Academy of Pediatrics, a respected source in children's health.\n\nAnother reason is that Estévez explains how the change works. He does not just say that students do better; he explains that a teenager's body clock shifts during puberty. That explanation connects the evidence to the conclusion.\n\nMrs. Colón, on the other hand, supports her position mainly with her own family's experience. She says that when her daughter changed schools the family went through months of difficulties, but one case does not show that a schedule change hurts all working families. She then claims that everyone knows a little discipline solves the problem, a claim not supported by any data or expert. She also does not explain why screens would be the real cause of the problem. I think mothers have a lot of experience, but that is not the same as a study.\n\nIn conclusion, Dr. Estévez's text is better supported. He uses data, cites a professional organization, and explains his reasons. That is why his argument is more convincing."
+};
+
+$("#btn-ejemplo").addEventListener("click", () => {
+  $("#consigna").value = EJEMPLO.consigna;
+  $("#fuente-a").value = EJEMPLO.a;
+  $("#fuente-b").value = EJEMPLO.b;
+  $("#ensayo").value = EJEMPLO.ensayo;
+  actualizarMedidor();
+  guardarBorrador();
+  document.querySelectorAll("#columna-lateral details").forEach((d) => { d.open = true; });
+  mostrarAviso("#aviso-principal", "exito", "Example loaded.",
+    "The prompt, both source texts, and a mid-level response were loaded. It is useful for modeling the scoring with the class before students work with their own texts.");
+  $("#ensayo").scrollIntoView({ block: "center" });
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   14. GUÍA DE PUESTA EN MARCHA
+   Solo está presente en la versión pensada para compartir. El código
+   comprueba que exista antes de activarlo.
+   ════════════════════════════════════════════════════════════════════ */
+(function guia() {
+  const velo = $("#velo-guia");
+  if (!velo) return;
+  const abrir = document.querySelectorAll("[data-abre-guia]");
+  const cerrar = velo.querySelectorAll("[data-cierra-guia]");
+  let previo = null;
+
+  function focoInterno() {
+    return velo.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  }
+  function abrirGuia(e) {
+    // Se recuerda el botón que la abrió, no el foco del momento: así el
+    // foco vuelve a su sitio aunque se haya abierto con el ratón.
+    previo = (e && e.currentTarget) || document.activeElement;
+    velo.classList.add("abierto");
+    document.body.style.overflow = "hidden";
+    abrir.forEach((b) => b.setAttribute("aria-expanded", "true"));
+    const f = focoInterno();
+    if (f.length) f[0].focus();
+  }
+  function cerrarGuia() {
+    velo.classList.remove("abierto");
+    document.body.style.overflow = "";
+    abrir.forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (previo && previo.focus) previo.focus();
+  }
+  function quitarRealce() {
+    abrir.forEach((b) => b.classList.remove("destacado"));
+  }
+
+  abrir.forEach((b) => b.addEventListener("click", function (e) {
+    quitarRealce();
+    alm("ged_re_guia_vista", "1");
+    abrirGuia(e);
+  }));
+
+  // El realce solo acompaña al primer uso: desaparece en cuanto se
+  // consulta la guía o si ya hay una clave configurada en el equipo.
+  if (alm("ged_re_guia_vista") || alm(CLAVE_ALM)) quitarRealce();
+  cerrar.forEach((b) => b.addEventListener("click", cerrarGuia));
+  velo.addEventListener("click", (e) => { if (e.target === velo) cerrarGuia(); });
+  document.addEventListener("keydown", (e) => {
+    if (!velo.classList.contains("abierto")) return;
+    if (e.key === "Escape") { cerrarGuia(); return; }
+    if (e.key !== "Tab") return;
+    const f = focoInterno();
+    if (!f.length) return;
+    const primero = f[0], ultimo = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  });
+})();
+
+
+/* ════════════════════════════════════════════════════════════════════
+   14 b. PAQUETE ENVIADO DESDE LA PRÁCTICA DE RESPUESTA EXTENDIDA
+   La página de práctica (mismo sitio, zhemaria.github.io) deja en el
+   almacenamiento local la consigna, los dos textos y el ensayo. Aquí se
+   recogen, se rellenan los campos y el paquete se borra para que no se
+   vuelva a cargar. Un paquete de más de dos horas se descarta.
+   ════════════════════════════════════════════════════════════════════ */
+const PAQUETE_ALM = "ged_re_paquete";
+let motorListo = null;       // promesa de la carga de modelos al arrancar
+let paqueteAplicado = false; // un paquete por visita
+
+function aplicarPaquete(p) {
+  if (paqueteAplicado || !p || !p.ensayo) return false;
+  if (p.fecha && Date.now() - p.fecha > 2 * 60 * 60 * 1000) return false;
+  paqueteAplicado = true;
+  $("#ensayo").value = String(p.ensayo || "");
+  $("#consigna").value = String(p.consigna || "");
+  $("#fuente-a").value = String(p.a || "");
+  $("#fuente-b").value = String(p.b || "");
+  actualizarMedidor();
+  guardarBorrador();
+  document.querySelectorAll("#columna-lateral details").forEach((d) => { d.open = true; });
+  if (alm(CLAVE_ALM)) {
+    mostrarAviso("#aviso-principal", "exito", "Response received from the practice.",
+      (p.tema ? "Topic: " + p.tema + ". " : "") + "Your response, the prompt, and both source texts were loaded. Scoring starts on its own.");
+    Promise.resolve(motorListo).then(() => evaluar());
+  } else {
+    mostrarAviso("#aviso-principal", "", "Your response is loaded; one step is left.",
+      "To score it, you need to save a Groq key in this browser (only the first time). Enter it in Settings, above, and then press “Score the response.”");
+  }
+  return true;
+}
+
+// Canal 1: almacenamiento local compartido (práctica alojada en el mismo sitio).
+function recibirPaqueteGuardado() {
+  let p = null;
+  try { p = JSON.parse(alm(PAQUETE_ALM) || "null"); } catch (e) { p = null; }
+  alm(PAQUETE_ALM, null);
+  return aplicarPaquete(p);
+}
+
+// Canal 2: mensaje entre ventanas (práctica abierta desde otro sitio, p. ej. un aula virtual).
+// Solo se acepta la respuesta de la ventana que abrió esta, tras pedírsela.
+window.addEventListener("message", (e) => {
+  if (!window.opener || e.source !== window.opener) return;
+  const d = e.data;
+  if (d && d.tipo === "ged-re-paquete") aplicarPaquete(d.paquete);
+});
+
+
+/* ════════════════════════════════════════════════════════════════════
+   15. ARRANQUE
+   ════════════════════════════════════════════════════════════════════ */
+(function iniciar() {
+  aplicarPreferencias();
+  pintarTablaRubrica();
+  recuperarBorrador();
+  actualizarMedidor();
+  pintarReloj();
+  document.querySelectorAll(".etiqueta[id]").forEach((sp) => {
+    sp.addEventListener("click", () => {
+      const c = document.querySelector('[aria-labelledby="' + sp.id + '"]');
+      if (c) c.focus();
+    });
+  });
+  const clave = alm(CLAVE_ALM);
+  if (clave) { $("#clave").value = clave; motorListo = refrescarModelos(false); }
+  else {
+    $("#panel-config").hidden = false;
+    $("#btn-config").setAttribute("aria-expanded", "true");
+  }
+  // Respuesta enviada desde la práctica de respuesta extendida, si la hay
+  if (!recibirPaqueteGuardado() && window.opener) {
+    try { window.opener.postMessage({ tipo: "ged-re-listo" }, "*"); } catch (e) { /* sin ventana de origen */ }
+  }
+})();
+</script>
+
+<div id="lgDlg" role="alertdialog" aria-modal="true" aria-labelledby="lgDlgTit" aria-describedby="lgDlgTxt"
+     style="display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border:3px solid #2A7F86;border-radius:12px;max-width:480px;width:100%;padding-bottom:14px;font-family:inherit">
+    <h2 id="lgDlgTit" style="margin:0 0 10px;background:#2A7F86;color:#fff;font-size:1.1em;padding:10px 14px;border-radius:8px 8px 0 0">Erase?</h2>
+    <p id="lgDlgTxt" style="margin:0 16px 14px"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin:0 16px">
+      <button type="button" id="lgDlgNo" style="padding:8px 14px;border-radius:8px;border:2px solid #2A7F86;background:#fff;font-weight:700;cursor:pointer">No, keep it</button>
+      <button type="button" id="lgDlgSi" style="padding:8px 14px;border-radius:8px;border:2px solid #D9A23B;background:#D9A23B;font-weight:700;cursor:pointer">Yes, erase</button>
+    </div>
+  </div>
+</div>
+<script>
+function lgConfirmar(txt, alSi) {
+  var d = document.getElementById("lgDlg"), foco = document.activeElement;
+  document.getElementById("lgDlgTxt").textContent = txt;
+  function cerrar() { d.style.display = "none"; if (foco && foco.focus) foco.focus(); }
+  document.getElementById("lgDlgNo").onclick = cerrar;
+  document.getElementById("lgDlgSi").onclick = function () { cerrar(); alSi(); };
+  d.style.display = "flex"; setTimeout(function () { document.getElementById("lgDlgNo").focus(); }, 30);
+  d.onkeydown = function (e) { if (e.key === "Escape") cerrar(); };
+}
+</script>
+</body>
+</html>
