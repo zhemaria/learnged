@@ -196,10 +196,12 @@ TEMAS2 = {
   ("8", "Estadística y probabilidad", [("8-1", "Media, mediana, moda, rango y media ponderada"), ("8-2", "Gráficos circulares: leer, interpretar y construir"), ("8-3", "Probabilidad simple")])]}
 
 EXTRAS2 = {
- "en": {"1-2": ("complement", "tengo-debo.html?lang=en", None, "Complement: What I have and what I owe"),
+ "en": {"1-2": [("complement", "tengo-debo.html?lang=en", None, "Complement: What I have and what I owe"),
+                ("game", "have-owe-game.html?lang=en", None, "Game: Have and Owe")],
         "3-1": ("game", "order-challenges.html?lang=en", None, "Game: Symbol Challenges"),
         "2-1": ("game", "fracciomania.html?lang=en", None, "Game: Fracciomanía")},
- "es": {"1-2": ("complement", "/math/level-2/tengo-debo.html?lang=es", None, "Complemento: Tengo y debo"),
+ "es": {"1-2": [("complement", "/math/level-2/tengo-debo.html?lang=es", None, "Complemento: Tengo y debo"),
+                ("game", "/math/level-2/have-owe-game.html?lang=es", None, "Juego: Tengo y debo")],
         "3-1": ("game", "/math/level-2/order-challenges.html?lang=es", None, "Juego: Retos con símbolos"),
         "2-1": ("game", "/math/level-2/fracciomania.html?lang=es", None, "Juego: Fracciomanía")}}
 

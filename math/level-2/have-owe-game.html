@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!-- LearnGED · Tengo y debo: el juego / Have and Owe: the game (English and Spanish: ?lang=en or ?lang=es)
+     Game companion of the interactive «Tengo y debo» (math/level-2/tengo-debo.html), with the same model: gold coins (+1) and red debts (−1).
+     A month of money cards: each card changes the balance and the player chooses the new balance against the clock.
+     José M. Fernández · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo y debo · LearnGED</title>
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--teal:#2A7F86;--teal-claro:#dff1f2;--mostaza:#D9A23B;--mostaza-claro:#fbefd6;--verde:#2e7d32;--verde-claro:#e3f4e6;
+        --rojo:#c0392b;--rojo-claro:#fde3df;--tinta:#1f2a37;--fondo:#f4f1ea;--oro-borde:#b38400;--oro-txt:#3b2600;--deuda:#c62828}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:17px;line-height:1.45}
+  body.grande{font-size:20px}
+  :focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  .pantalla{max-width:1000px;margin:0 auto;padding:10px 14px 30px}
+  .barra-lg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+  .barra-lg a{color:var(--navy)}
+  header.cab{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.cab img{width:64px;height:64px;flex:none}
+  header.cab h1{font-size:1.55em;line-height:1.15}
+  header.cab p{opacity:.9;font-size:.95em}
+  .cab-botones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--navy)}
+  .btn:hover{background:var(--teal-claro)}
+  .btn.prim{background:var(--mostaza);border-color:var(--mostaza);color:#1b1b1b}
+  .btn.prim:hover{background:#c58f2c}
+  .cab .btn{border-color:#fff}
+  .panel{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-top:14px}
+  .panel h2{font-size:1.1em;color:var(--navy);margin-bottom:8px}
+  .niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 12px}
+  .nivel{text-align:left;border:2px solid #c9d6e0;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+  .nivel strong{display:block;color:var(--navy)}
+  .nivel span{font-size:.86em;color:#4a5b68}
+  .nivel[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-claro);box-shadow:inset 0 0 0 1px var(--teal)}
+  .fila{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .fila select{font:inherit;padding:4px 8px;border:2px solid var(--teal);border-radius:8px;background:#fff}
+  .marcador{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stat{background:#fff;border-radius:10px;padding:6px 14px;border-left:5px solid var(--teal);min-width:96px}
+  .stat b{display:block;font-size:1.3em;color:var(--navy)}
+  .stat small{color:#4a5b68;font-size:.76em;text-transform:uppercase;letter-spacing:.04em}
+  .vidas{font-size:1.3em;letter-spacing:2px}
+  .mesa{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media (max-width:780px){.mesa{grid-template-columns:1fr}}
+  .cartera{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .cartera h2{font-size:1em;color:var(--navy)}
+  .saldo{font-size:2.6em;font-weight:700;color:var(--navy);line-height:1.1}
+  .saldo.neg{color:var(--rojo)}
+  .fichas{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;margin-top:8px;align-content:flex-start}
+  .ficha{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;position:relative}
+  .moneda{width:36px;height:36px;border-radius:50%;color:var(--oro-txt);background:radial-gradient(circle at 34% 28%,#fff6d3 0,#ffe17a 30%,#fbc02d 75%,#e0a400 100%);
+          box-shadow:inset 0 0 0 3px var(--oro-borde),inset 0 0 0 5px #ffe9a3,0 2px 4px rgba(0,0,0,.25)}
+  .deuda{width:44px;height:30px;border-radius:5px;color:#fff;background:linear-gradient(160deg,#d84343,var(--deuda) 55%,#a51f1f);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+  .deuda::after{content:"";position:absolute;inset:3px;border:1px dashed rgba(255,255,255,.75);border-radius:3px}
+  .cero{font-style:italic;color:#5b6b78;align-self:center}
+  .carta{border-radius:14px;padding:16px;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:6px}
+  .carta .num{font-size:.85em;opacity:.85}
+  .carta .evento{font-size:1.45em;font-weight:700;line-height:1.2}
+  .carta .expr{font-size:1.6em;font-weight:700;background:rgba(255,255,255,.12);border-radius:10px;padding:4px 12px;align-self:flex-start}
+  .tiempo{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:6px}
+  .tiempo i{display:block;height:100%;background:var(--mostaza);width:100%}
+  .pregunta{font-weight:700;color:var(--navy);margin:14px 0 8px}
+  .opciones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:560px){.opciones{grid-template-columns:repeat(2,1fr)}}
+  .opcion{font:inherit;font-size:1.6em;font-weight:700;padding:10px 6px;border-radius:12px;border:2px solid #c9d6e0;background:#fff;color:var(--navy);cursor:pointer}
+  .opcion:hover:not(:disabled){background:var(--teal-claro);border-color:var(--teal)}
+  .opcion small{display:block;font-size:.45em;color:#5b6b78;font-weight:400}
+  .opcion.bien{background:var(--verde);border-color:var(--verde);color:#fff}
+  .opcion.bien small,.opcion.mal small{color:#fff}
+  .opcion.mal{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .opcion:disabled{cursor:default}
+  #explica{margin-top:12px;border-radius:10px;padding:10px 12px;min-height:2.6em;background:var(--teal-claro);border-left:5px solid var(--teal)}
+  #explica.bien{background:var(--verde-claro);border-color:var(--verde)}
+  #explica.mal{background:var(--rojo-claro);border-color:var(--rojo)}
+  .acciones{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+  .dlg-fondo{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .dlg-fondo.abierto{display:flex}
+  .dlg{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--navy)}
+  .dlg header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+  .dlg header h2{color:var(--navy);font-size:1.25em}
+  .dlg header .btn{margin-left:auto}
+  .dlg header img{width:80px;height:80px}
+  .dlg .cuerpo{padding:4px 18px 18px}
+  .dlg .cuerpo h3{color:var(--teal);margin:12px 0 4px;font-size:1em}
+  .dlg .cuerpo ul{margin-left:22px}
+  .leyenda{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0}
+  .pie{margin-top:18px;font-size:.78em;color:#5b6b78;text-align:center}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><a id="lnkVolver" href="/es/" data-tx="volver"></a></nav>
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 data-tx="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnSonido" aria-pressed="true"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+
+  <section class="panel" id="inicio">
+    <h2 data-tx="elija"></h2>
+    <div class="niveles" id="niveles">
+      <button type="button" class="nivel" data-n="1"><strong data-tx="n1"></strong><span data-tx="n1d"></span></button>
+      <button type="button" class="nivel" data-n="2"><strong data-tx="n2"></strong><span data-tx="n2d"></span></button>
+      <button type="button" class="nivel" data-n="3"><strong data-tx="n3"></strong><span data-tx="n3d"></span></button>
+      <button type="button" class="nivel" data-n="4"><strong data-tx="n4"></strong><span data-tx="n4d"></span></button>
+    </div>
+    <div class="fila">
+      <label><span data-tx="tiempo_l"></span> <select id="tiempo"><option value="20" data-tx="t20"></option><option value="10" data-tx="t10"></option><option value="0" data-tx="t0"></option></select></label>
+      <button type="button" class="btn prim" id="btnEmpezar" data-tx="empezar"></button>
+    </div>
+  </section>
+
+  <div id="juego" hidden>
+    <div class="marcador">
+      <div class="stat"><small data-tx="s_carta"></small><b id="sCarta">1 / 15</b></div>
+      <div class="stat"><small data-tx="s_puntos"></small><b id="sPuntos">0</b></div>
+      <div class="stat"><small data-tx="s_racha"></small><b id="sRacha">0</b></div>
+      <div class="stat"><small data-tx="s_vidas"></small><b class="vidas" id="sVidas">❤️❤️❤️</b></div>
+    </div>
+    <div class="mesa">
+      <div class="cartera">
+        <h2 data-tx="mi_saldo"></h2>
+        <div class="saldo" id="saldo" aria-live="off">0</div>
+        <div class="fichas" id="fichas" aria-hidden="true"></div>
+      </div>
+      <div class="carta" id="carta">
+        <div class="num" id="cartaNum"></div>
+        <div class="evento" id="evento"></div>
+        <div class="expr" id="expr"></div>
+        <div class="tiempo" id="barra" aria-hidden="true"><i id="barraT"></i></div>
+      </div>
+    </div>
+    <section class="panel">
+      <p class="pregunta" id="pregunta"></p>
+      <div class="opciones" id="opciones" role="group"></div>
+      <div id="explica" role="status" aria-live="polite"></div>
+      <div class="acciones"><button type="button" class="btn prim" id="btnSig" hidden data-tx="siguiente"></button></div>
+    </section>
+  </div>
+  <p class="pie" data-tx="marca"></p>
+</div>
+
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg"><header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+  <div class="cuerpo" id="ayudaCuerpo"></div></div>
+</div>
+<div class="dlg-fondo" id="dlgFin" role="dialog" aria-modal="true" aria-labelledby="finTit">
+  <div class="dlg"><header><img src="/img/leo-felicidades.svg" alt="" id="finLeo"><h2 id="finTit"></h2></header>
+  <div class="cuerpo"><p id="finCifras" style="font-weight:700;font-size:1.1em"></p><div id="finRepaso"></div>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn prim" id="btnOtra" data-tx="otra"></button><button type="button" class="btn" id="btnNivel" data-tx="otro_nivel"></button></p></div></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LANG = (function () { var l = null; try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (l !== "en" && l !== "es") l = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en"; return l; })();
+  var M = "−";
+  function n(x) { return x < 0 ? M + Math.abs(x) : String(x); }
+  function np(x) { return x < 0 ? "(" + M + Math.abs(x) + ")" : String(x); }
+  var T = LANG === "en" ? {
+    titulo: "Have and Owe: the game", subtitulo: "A month of money cards. Each card changes your balance: choose the new balance before time runs out.",
+    volver: "← Lesson 1.2: Adding and subtracting integers", ayuda: "❓ How to play", grande: "A+ Larger text", son_si: "🔊 Sound on", son_no: "🔇 Sound off",
+    elija: "Choose your level", n1: "1 · I receive", n1d: "Coins and debts arrive: adding positives and negatives.",
+    n2: "2 · I receive and I pay", n2d: "Also giving coins away: subtracting a positive.", n3: "3 · The whole month", n3d: "Also having debts taken away: subtracting a negative.",
+    n4: "4 · Only the operation", n4d: "No story: integer operations as on the GED.",
+    tiempo_l: "Time per card:", t20: "20 seconds", t10: "10 seconds (fast)", t0: "No time limit", empezar: "▶ Start the month",
+    s_carta: "Card", s_puntos: "Points", s_racha: "Streak", s_vidas: "Lives", mi_saldo: "💰 My balance",
+    carta: function (i, t) { return "Card " + i + " of " + t; }, siguiente: "Next card ▶",
+    ev: { recibe: function (k) { return "💵 You get paid: you receive " + k + (k === 1 ? " coin" : " coins") + "."; },
+          deuda: function (k) { return "🧾 A new bill: you take on " + k + (k === 1 ? " debt" : " debts") + "."; },
+          entrega: function (k) { return "🛒 You spend: you give away " + k + (k === 1 ? " coin" : " coins") + "."; },
+          perdona: function (k) { return "🤝 Good news: " + k + (k === 1 ? " debt is" : " debts are") + " taken away."; } },
+    pregunta: "What is your balance now?", pregunta4: "What is the result?",
+    era: function (r) { return "The answer is " + n(r) + "."; }, bien: "✅ Correct! ", fuera: "⏰ Time is up. ",
+    porque: { recibe: "Adding coins raises the balance.", deuda: "Adding debts lowers the balance: adding a negative is like subtracting.",
+              entrega: "Giving coins away lowers the balance.", entrega0: "You did not have enough coins: add coin-debt pairs (they are worth 0), give the coins away, and the debts stay.",
+              perdona: "Taking debts away raises the balance: subtracting a negative is like adding.", perdona0: "You did not have those debts: add coin-debt pairs (worth 0), take the debts away, and the coins stay." },
+    nombres: { recibe: "receiving coins (+ positive)", deuda: "taking on debts (+ negative)", entrega: "giving coins away (− positive)", perdona: "having debts taken away (− negative)" },
+    fin_bien: "Month complete!", fin_mal: "No more lives!", cifras: function (a, t, p) { return "Correct: " + a + " of " + t + " · Points: " + p; },
+    repaso: "What to review:", sin_repaso: "No mistakes this month. Excellent!", errores: function (k) { return k + (k === 1 ? " mistake" : " mistakes"); },
+    consejo: "Tip: think of the tokens. A coin and a debt together are worth zero.", otra: "↺ Play again", otro_nivel: "Change level", cerrar: "Close", ayuda_tit: "How to play",
+    ayuda_html: "<p>This game practices the model of the lesson: <b>coins</b> are +1 and <b>debts</b> are −1. A coin and a debt together are worth zero.</p>" +
+      "<div class='leyenda'><span class='ficha moneda'>+</span> = +1 &nbsp; <span class='ficha deuda'>−</span> = −1</div>" +
+      "<h3>How to play</h3><ul><li>Each card tells you what happens to your money and shows the operation.</li><li>Choose the new balance from four options. The card that follows starts from your new balance.</li><li>Fast answers get more points, and a streak multiplies them.</li><li>A mistake costs one life (you have 3) and you see why. The month has 15 cards.</li></ul>" +
+      "<h3>The four actions</h3><ul><li>Receive coins: <b>+ positive</b>, the balance goes up.</li><li>Take on debts: <b>+ negative</b>, it goes down.</li><li>Give coins away: <b>− positive</b>, it goes down.</li><li>Have debts taken away: <b>− negative</b>, it goes up.</li></ul><p>Keyboard: keys 1 to 4 choose an option; Enter goes to the next card.</p>",
+    marca: "GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with ACE or GED Testing Service."
+  } : {
+    titulo: "Tengo y debo: el juego", subtitulo: "Un mes de cartas de dinero. Cada carta cambia su saldo: elija el saldo nuevo antes de que se acabe el tiempo.",
+    volver: "← Lección 1.2: Suma y resta de enteros", ayuda: "❓ Cómo se juega", grande: "A+ Texto más grande", son_si: "🔊 Sonido", son_no: "🔇 Sin sonido",
+    elija: "Elija su nivel", n1: "1 · Recibo", n1d: "Llegan monedas y deudas: sumar positivos y negativos.",
+    n2: "2 · Recibo y pago", n2d: "También entregar monedas: restar un positivo.", n3: "3 · El mes completo", n3d: "También que le quiten deudas: restar un negativo.",
+    n4: "4 · Solo la operación", n4d: "Sin historia: operaciones con enteros como en el GED.",
+    tiempo_l: "Tiempo por carta:", t20: "20 segundos", t10: "10 segundos (rápido)", t0: "Sin límite de tiempo", empezar: "▶ Empezar el mes",
+    s_carta: "Carta", s_puntos: "Puntos", s_racha: "Racha", s_vidas: "Vidas", mi_saldo: "💰 Mi saldo",
+    carta: function (i, t) { return "Carta " + i + " de " + t; }, siguiente: "Siguiente carta ▶",
+    ev: { recibe: function (k) { return "💵 Le pagan: recibe " + k + (k === 1 ? " moneda" : " monedas") + "."; },
+          deuda: function (k) { return "🧾 Llega una factura: adquiere " + k + (k === 1 ? " deuda" : " deudas") + "."; },
+          entrega: function (k) { return "🛒 Hace una compra: entrega " + k + (k === 1 ? " moneda" : " monedas") + "."; },
+          perdona: function (k) { return "🤝 Buena noticia: le quitan " + k + (k === 1 ? " deuda" : " deudas") + "."; } },
+    pregunta: "¿Cuál es su saldo ahora?", pregunta4: "¿Cuál es el resultado?",
+    era: function (r) { return "La respuesta es " + n(r) + "."; }, bien: "✅ ¡Correcto! ", fuera: "⏰ Se acabó el tiempo. ",
+    porque: { recibe: "Añadir monedas sube el saldo.", deuda: "Añadir deudas baja el saldo: sumar un negativo es como restar.",
+              entrega: "Entregar monedas baja el saldo.", entrega0: "No tenía monedas suficientes: se añaden parejas moneda-deuda (valen 0), se entregan las monedas y quedan las deudas.",
+              perdona: "Quitar deudas sube el saldo: restar un negativo es como sumar.", perdona0: "No tenía esas deudas: se añaden parejas moneda-deuda (valen 0), se quitan las deudas y quedan las monedas." },
+    nombres: { recibe: "recibir monedas (+ positivo)", deuda: "adquirir deudas (+ negativo)", entrega: "entregar monedas (− positivo)", perdona: "que le quiten deudas (− negativo)" },
+    fin_bien: "¡Mes completo!", fin_mal: "¡Se acabaron las vidas!", cifras: function (a, t, p) { return "Aciertos: " + a + " de " + t + " · Puntos: " + p; },
+    repaso: "Para repasar:", sin_repaso: "Ningún error este mes. ¡Excelente!", errores: function (k) { return k + (k === 1 ? " error" : " errores"); },
+    consejo: "Consejo: piense en las fichas. Una moneda y una deuda juntas valen cero.", otra: "↺ Jugar otra vez", otro_nivel: "Cambiar de nivel", cerrar: "Cerrar", ayuda_tit: "Cómo se juega",
+    ayuda_html: "<p>Este juego practica el modelo de la lección: las <b>monedas</b> valen +1 y las <b>deudas</b>, −1. Una moneda y una deuda juntas valen cero.</p>" +
+      "<div class='leyenda'><span class='ficha moneda'>+</span> = +1 &nbsp; <span class='ficha deuda'>−</span> = −1</div>" +
+      "<h3>Cómo se juega</h3><ul><li>Cada carta dice qué le pasa a su dinero y muestra la operación.</li><li>Elija el saldo nuevo entre cuatro opciones. La carta siguiente parte de ese saldo.</li><li>Si responde rápido gana más puntos, y la racha los multiplica.</li><li>Un error le cuesta una vida (tiene 3) y le muestra por qué. El mes tiene 15 cartas.</li></ul>" +
+      "<h3>Las cuatro acciones</h3><ul><li>Recibir monedas: <b>+ positivo</b>, el saldo sube.</li><li>Adquirir deudas: <b>+ negativo</b>, baja.</li><li>Entregar monedas: <b>− positivo</b>, baja.</li><li>Que le quiten deudas: <b>− negativo</b>, sube.</li></ul><p>Teclado: las teclas 1 a 4 eligen una opción; Enter pasa a la carta siguiente.</p>",
+    marca: "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service."
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-tx]").forEach(function (e) { e.textContent = T[e.dataset.tx]; });
+  document.title = T.titulo + " · LearnGED";
+  $("ayudaCuerpo").innerHTML = T.ayuda_html;
+  $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
+  $("lnkVolver").href = LANG === "en" ? "/math/level-2/lesson-1-2.html" : "/es/matematicas/nivel-2/leccion-1-2.html";
+  $("btnGrande").onclick = function () { var g = document.body.classList.toggle("grande"); this.setAttribute("aria-pressed", g ? "true" : "false"); };
+
+  // ── Sonido (Web Audio, sin archivos) ──
+  var sonido = true, actx = null;
+  try { sonido = localStorage.getItem("learnged_sonido") !== "no"; } catch (e) {}
+  function tono(f, d, tipo, r) { if (!sonido) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); var t0 = actx.currentTime + (r || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = tipo || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + d + 0.02); } catch (e) {} }
+  var SND = { bien: function () { tono(660, 0.12); tono(880, 0.16, "sine", 0.1); }, mal: function () { tono(180, 0.25, "sawtooth"); },
+              moneda: function () { tono(1320, 0.08, "triangle"); tono(1760, 0.1, "triangle", 0.06); }, fin: function () { [523, 659, 784, 1047].forEach(function (f, i) { tono(f, 0.22, "triangle", i * 0.12); }); } };
+  function rotuloSonido() { $("btnSonido").textContent = sonido ? T.son_si : T.son_no; $("btnSonido").setAttribute("aria-pressed", sonido ? "true" : "false"); }
+  $("btnSonido").onclick = function () { sonido = !sonido; try { localStorage.setItem("learnged_sonido", sonido ? "si" : "no"); } catch (e) {} rotuloSonido(); };
+  rotuloSonido();
+
+  // ── Estado ──
+  var TOTAL = 15, nivel = 1, seg = 20, saldo = 0, carta = 0, puntos = 0, racha = 0, vidas = 3, aciertos = 0, act = null, reloj = null, t0 = 0, errores = {};
+  try { var g = JSON.parse(localStorage.getItem("learnged_tengo") || "{}"); if (g.n) nivel = g.n; if (g.t !== undefined) seg = g.t; } catch (e) {}
+  function al(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = al(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var TIPOS = { 1: ["recibe", "deuda"], 2: ["recibe", "deuda", "entrega"], 3: ["recibe", "deuda", "entrega", "perdona"], 4: ["recibe", "deuda", "entrega", "perdona"] };
+  function efecto(tipo, k) { return tipo === "recibe" || tipo === "perdona" ? k : -k; }
+  function expresion(s, tipo, k) {
+    return n(s) + (tipo === "recibe" ? " + " + k : tipo === "deuda" ? " + " + np(-k) : tipo === "entrega" ? " " + M + " " + k : " " + M + " " + np(-k));
+  }
+  function dibujarFichas(s) {
+    var f = $("fichas"), h = "";
+    if (s === 0) h = '<span class="cero">0</span>';
+    for (var i = 0; i < Math.min(Math.abs(s), 30); i++) h += s > 0 ? '<span class="ficha moneda">+</span>' : '<span class="ficha deuda">' + M + "</span>";
+    f.innerHTML = h;
+    $("saldo").textContent = n(s); $("saldo").classList.toggle("neg", s < 0);
+  }
+  function nuevaCarta() {
+    carta++;
+    var tipos = TIPOS[nivel], tipo, k, s = nivel === 4 ? al(-9, 9) : saldo;
+    // Se elige una carta que deje el saldo entre −15 y 15; en los niveles 3 y 4 se buscan a propósito los casos difíciles
+    var dificil = nivel >= 3 && Math.random() < 0.4;
+    for (var i = 0; i < 80; i++) {
+      tipo = dificil ? ["entrega", "perdona"][al(0, 1)] : tipos[al(0, tipos.length - 1)]; k = al(1, 9);
+      if (dificil && i < 60 && !(tipo === "entrega" ? k > s : k > -s)) continue;   // casos en que hay que añadir parejas moneda-deuda
+      var r = s + efecto(tipo, k);
+      if (Math.abs(r) <= 15) break;
+    }
+    act = { s: s, tipo: tipo, k: k, r: s + efecto(tipo, k) };
+    $("cartaNum").textContent = T.carta(carta, TOTAL);
+    $("evento").textContent = nivel === 4 ? "" : T.ev[tipo](k);
+    $("evento").hidden = nivel === 4;
+    $("expr").textContent = expresion(s, tipo, k) + " = ?";
+    $("pregunta").textContent = nivel === 4 ? T.pregunta4 : T.pregunta;
+    if (nivel === 4) { $("saldo").textContent = "–"; $("fichas").innerHTML = ""; } else dibujarFichas(s);
+    opciones();
+    $("explica").textContent = ""; $("explica").className = ""; $("btnSig").hidden = true;
+    $("sCarta").textContent = carta + " / " + TOTAL;
+    arrancarReloj();
+  }
+  // Distractores: los errores típicos con enteros
+  function opciones() {
+    var s = act.s, k = act.k, r = act.r, c = [];
+    var e = efecto(act.tipo, k);
+    c.push(s - e);              // operó al revés (el error de los dos signos)
+    c.push(-r);                 // signo del resultado cambiado
+    c.push(Math.abs(s) + k);    // ignoró los signos
+    c.push(r + (r >= 0 ? 1 : -1) * 2, r - 1, r + 1, k - Math.abs(s));
+    var ops = [r];
+    c.forEach(function (x) { if (ops.length < 4 && ops.indexOf(x) === -1) ops.push(x); });
+    mezclar(ops);
+    $("opciones").innerHTML = ops.map(function (x, i) { return '<button type="button" class="opcion" data-v="' + x + '" aria-label="' + n(x) + '">' + n(x) + "<small>" + (i + 1) + "</small></button>"; }).join("");
+    $("opciones").querySelectorAll(".opcion").forEach(function (b) { b.onclick = function () { responder(+b.dataset.v, b); }; });
+  }
+  function arrancarReloj() {
+    clearInterval(reloj); t0 = Date.now();
+    $("barra").hidden = !seg; $("barraT").style.width = "100%";
+    if (!seg) return;
+    reloj = setInterval(function () {
+      var p = 1 - (Date.now() - t0) / (seg * 1000);
+      $("barraT").style.width = Math.max(p, 0) * 100 + "%";
+      if (p <= 0) responder(null, null);
+    }, 100);
+  }
+  function explicacion() {
+    var s = act.s, tipo = act.tipo, k = act.k, clave = tipo;
+    if (tipo === "entrega" && s < k) clave = "entrega0";
+    if (tipo === "perdona" && s > -k) clave = "perdona0";
+    return expresion(s, tipo, k) + " = " + n(act.r) + ". " + T.porque[clave];
+  }
+  function responder(v, boton) {
+    if (!act || act.hecha) return;
+    act.hecha = true; clearInterval(reloj);
+    var ok = v === act.r;
+    $("opciones").querySelectorAll(".opcion").forEach(function (b) { b.disabled = true; if (+b.dataset.v === act.r) b.classList.add("bien"); });
+    if (ok) {
+      aciertos++; racha++;
+      var rapidez = seg ? Math.max(0, 1 - (Date.now() - t0) / (seg * 1000)) : 0.5;
+      var gana = Math.round((10 + 10 * rapidez) * (1 + Math.min(racha - 1, 4) * 0.25));
+      puntos += gana; SND.bien(); if (act.tipo === "recibe" || act.tipo === "perdona") SND.moneda();
+      $("explica").textContent = T.bien + "+" + gana + ". " + explicacion(); $("explica").className = "bien";
+    } else {
+      if (boton) boton.classList.add("mal");
+      racha = 0; vidas--; errores[act.tipo] = (errores[act.tipo] || 0) + 1; SND.mal();
+      $("explica").textContent = (v === null ? T.fuera : "") + T.era(act.r) + " " + explicacion(); $("explica").className = "mal";
+    }
+    saldo = act.r;
+    if (nivel !== 4) dibujarFichas(saldo);
+    $("sPuntos").textContent = puntos; $("sRacha").textContent = racha;
+    $("sVidas").textContent = "❤️".repeat(Math.max(vidas, 0)) + "🤍".repeat(3 - Math.max(vidas, 0));
+    $("btnSig").hidden = false; $("btnSig").focus();
+    if (vidas <= 0 || carta >= TOTAL) { $("btnSig").hidden = true; setTimeout(fin, 900); }
+  }
+  function fin() {
+    var ganó = vidas > 0;
+    $("finTit").textContent = ganó ? T.fin_bien : T.fin_mal;
+    $("finLeo").src = ganó ? "/img/leo-felicidades.svg" : "/img/leo-pista.svg";
+    $("finCifras").textContent = T.cifras(aciertos, carta, puntos);
+    var ks = Object.keys(errores).sort(function (a, b) { return errores[b] - errores[a]; });
+    $("finRepaso").innerHTML = ks.length ? "<p><b>" + T.repaso + "</b></p><ul>" + ks.map(function (k) { return "<li>" + T.nombres[k] + ": " + T.errores(errores[k]) + "</li>"; }).join("") + "</ul><p style='margin-top:8px'>" + T.consejo + "</p>" : "<p>" + T.sin_repaso + "</p>";
+    if (ganó) SND.fin();
+    abrir("dlgFin");
+  }
+  function empezar() {
+    saldo = nivel === 4 ? 0 : al(-3, 5); carta = 0; puntos = 0; racha = 0; vidas = 3; aciertos = 0; errores = {};
+    $("sPuntos").textContent = "0"; $("sRacha").textContent = "0"; $("sVidas").textContent = "❤️❤️❤️";
+    $("inicio").hidden = true; $("juego").hidden = false; $("dlgFin").classList.remove("abierto");
+    nuevaCarta();
+  }
+  function marcarNivel() { document.querySelectorAll(".nivel").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.n === nivel ? "true" : "false"); }); $("tiempo").value = String(seg); }
+  document.querySelectorAll(".nivel").forEach(function (b) { b.onclick = function () { nivel = +b.dataset.n; guardar(); marcarNivel(); }; });
+  $("tiempo").onchange = function () { seg = +this.value; guardar(); };
+  function guardar() { try { localStorage.setItem("learnged_tengo", JSON.stringify({ n: nivel, t: seg })); } catch (e) {} }
+  $("btnEmpezar").onclick = empezar; $("btnOtra").onclick = empezar;
+  $("btnNivel").onclick = function () { $("dlgFin").classList.remove("abierto"); clearInterval(reloj); $("juego").hidden = true; $("inicio").hidden = false; marcarNivel(); };
+  $("btnSig").onclick = nuevaCarta;
+  document.addEventListener("keydown", function (ev) {
+    if (document.querySelector(".dlg-fondo.abierto") || $("juego").hidden) return;
+    if (/^[1-4]$/.test(ev.key)) { var b = $("opciones").querySelectorAll(".opcion")[+ev.key - 1]; if (b && !b.disabled) b.click(); }
+  });
+
+  var volverFoco = null;
+  function abrir(id) { volverFoco = document.activeElement; var d = $(id); d.classList.add("abierto"); var b = d.querySelector("button"); if (b) setTimeout(function () { b.focus(); }, 30); }
+  function cerrar(d) { d.classList.remove("abierto"); if (volverFoco && volverFoco.focus) volverFoco.focus(); }
+  document.querySelectorAll(".dlg-fondo").forEach(function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.hasAttribute("data-cerrar")) cerrar(d); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(d); });
+  });
+  $("btnAyuda").onclick = function () { abrir("dlgAyuda"); };
+  marcarNivel();
+  window.__tengo = function () { return act; };   // para las pruebas
+})();
+</script>
+</body>
+</html>

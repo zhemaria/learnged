@@ -114,7 +114,7 @@ def pagina(lang):
     juegos = [boton(f"{pre}math/level-1/multiplication-bingo.html?lang={lang}", T("Multiplication Bingo", "Bingo de multiplicación"), rel_root="math/level-1/multiplication-bingo.html"),
               boton(f"{pre}math/level-2/order-challenges.html?lang={lang}", T("Symbol Challenges · order of operations", "Retos con símbolos · orden de las operaciones"), rel_root="math/level-2/order-challenges.html"),
               boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
-              boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html"),
+              boton(f"{pre}math/level-2/have-owe-game.html?lang={lang}", T("Have and Owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/have-owe-game.html"),
               boton(f"{pre}math/level-4/coordinate-battleship.html?lang={lang}", T("Coordinate Battleship · the plane", "Batalla naval · plano cartesiano"), rel_root="math/level-4/coordinate-battleship.html"),
               boton(f"{pre}games/rosco.html?materia=ciencias&lang={lang}", T("Letter Wheel · science", "Rosco · ciencias"), rel_root="games/rosco.html"),
               boton(f"{pre}games/word-search.html?materia=ciencias&lang={lang}", T("Word Search · science", "Sopa de letras · ciencias"), rel_root="games/word-search.html")]
