@@ -692,7 +692,12 @@
       function ok() { aviso.textContent = T("✓ Copied. Paste it where you need it (an email, a message, a document).", "✓ Copiado. Péguelo donde le pida su maestro (por ejemplo, en el foro del curso)."); }
       if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, function () { area.select(); document.execCommand("copy"); ok(); }); else { area.select(); document.execCommand("copy"); ok(); }
     });
-    t.querySelector(".tl-borrar").addEventListener("click", function () { if (confirm(T("Erase your text? This cannot be undone.", "¿Borrar su texto? No se puede deshacer."))) { area.value = ""; actualiza(); guarda(); } });
+    var bb = t.querySelector(".tl-borrar"), armado = false, tb = null;
+    bb.addEventListener("click", function () {
+      if (!armado) { armado = true; bb.textContent = T("Yes, erase it", "Sí, borrar"); aviso.textContent = T("Press “Yes, erase it” to erase your text. This cannot be undone.", "Pulse «Sí, borrar» para borrar su texto. No se puede deshacer.");
+        tb = setTimeout(function () { armado = false; bb.textContent = T("Erase", "Borrar"); aviso.textContent = ""; }, 5000); return; }
+      clearTimeout(tb); armado = false; bb.textContent = T("Erase", "Borrar"); area.value = ""; actualiza(); guarda(); aviso.textContent = T("Your text was erased.", "Se borró su texto.");
+    });
     actualiza();
   }
 

@@ -61,7 +61,7 @@ LEVELS = {
         5: "Literature: stories, novels, and drama; complex inference",
         6: "Two texts, two views: paired passages",
         7: "The extended response: analyzing two arguments",
-        8: "Test day: item types, timing, and a full practice test"}),
+        8: "Test day: item types, pacing, and the final check"}),
 }
 
 LESSONS = {
