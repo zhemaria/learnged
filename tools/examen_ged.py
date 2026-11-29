@@ -72,6 +72,24 @@ CSS = r"""
       .ged-rev-cuerpo>*{max-width:900px;margin-left:auto;margin-right:auto}
       .ged-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px auto}
       .ged-filtros .gbtn{border-color:#2A7F86}
+      /* Revisión en recuadros: todo el examen cabe en una pantalla, sin desplazarse */
+      .ged-rev-cuerpo>.ged-cuadros,.ged-rev-cuerpo>.ged-leyenda{max-width:1040px}
+      .ged-cuadros{list-style:none;padding:0;margin:8px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+      .ged-cuadros button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;position:relative;font-family:inherit;line-height:1.15}
+      .ged-cuadros .num{font-size:1.35em;font-weight:700}
+      .ged-cuadros .est{font-size:.8em;font-weight:700}
+      .ged-cuadros .resp{background:#e3f2f1;border:2px solid #2A7F86;color:#1E3A5F}
+      .ged-cuadros .pend{background:#fff;border:2px dashed #8a2d12;color:#8a2d12}
+      .ged-cuadros .bandera{position:absolute;top:3px;right:6px;font-size:.95em;color:#1E3A5F}
+      .ged-cuadros .marc{box-shadow:inset 0 0 0 3px #D9A23B}
+      .ged-cuadros button:hover{filter:brightness(.96)}
+      .ged-cuadros button:focus-visible{outline:3px solid #D9A23B;outline-offset:2px}
+      @media (max-width:600px){.ged-cuadros{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ged-cuadros button{min-height:58px;padding:4px 2px}.ged-cuadros .num{font-size:1.15em}.ged-cuadros .est{font-size:.68em}}
+      .ged-leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.9em;margin:4px auto 0;color:#334}
+      .ged-leyenda span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+      .ged-leyenda .l-resp::before{background:#e3f2f1;border:2px solid #2A7F86}
+      .ged-leyenda .l-pend::before{background:#fff;border:2px dashed #8a2d12}
+      .ged-leyenda .l-marc::before{background:#fff;box-shadow:inset 0 0 0 3px #D9A23B}
     </style>
 """
 
@@ -241,19 +259,22 @@ JS = r"""
   $("gedNavCerrar").addEventListener("click", cerrarNav);
   $("gedNavFilas").addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b) { $("gedNav").style.display = "none"; cargarPregunta(+b.getAttribute("data-ir")); } });
 
-  // Pantalla de revisión en forma de lista, con filtros
+  // Pantalla de revisión en recuadros (todo el examen a la vista), con filtros
   abrirRevision = function () {
     guardarResaltes();
-    var h = '<table class="ged-tabla"><caption class="solo-lectores">Preguntas del examen</caption><thead><tr><th scope="col">Pregunta</th><th scope="col">Estado</th><th scope="col">Marcada</th></tr></thead><tbody>', n = 0;
+    var h = '<ul class="ged-cuadros" aria-label="Preguntas del examen">', n = 0;
     preguntas.forEach(function (_, i) {
       var resp = respondida(i), mar = !!respuestas[i].marcada;
       if (filtroRev === "pendientes" && resp) return;
       if (filtroRev === "marcadas" && !mar) return;
       n++;
-      h += '<tr><td><button type="button" onclick="volverA(' + i + ')">Pregunta ' + (i + 1) + '</button></td><td><button type="button" onclick="volverA(' + i + ')"' + (resp ? "" : ' class="pend"') + '>' +
-        (resp ? "Respondida" : "Sin responder") + '</button></td><td><button type="button" onclick="volverA(' + i + ')">' + (mar ? "⚑ Sí" : "") + '</button></td></tr>';
+      var etiqueta = "Pregunta " + (i + 1) + ": " + (resp ? "respondida" : "sin responder") + (mar ? ", marcada para revisión" : "");
+      h += '<li><button type="button" class="' + (resp ? "resp" : "pend") + (mar ? " marc" : "") + '" onclick="volverA(' + i + ')" aria-label="' + etiqueta + '">' +
+        (mar ? '<span class="bandera" aria-hidden="true">⚑</span>' : "") +
+        '<span class="num" aria-hidden="true">' + (i + 1) + '</span><span class="est" aria-hidden="true">' + (resp ? "✓ Respondida" : "Sin responder") + '</span></button></li>';
     });
-    h += "</tbody></table>";
+    h += "</ul>";
+    h = '<p class="ged-leyenda" aria-hidden="true"><span class="l-resp">Respondida</span><span class="l-pend">Sin responder</span><span class="l-marc">⚑ Marcada para revisión</span></p>' + h;
     if (!n) h = "<p>No hay preguntas en esta lista.</p>";
     $("rejillaRevision").innerHTML = h;
     var sin = preguntas.filter(function (_, i) { return !respondida(i); }).length, mar = respuestas.filter(function (r) { return r.marcada; }).length;
