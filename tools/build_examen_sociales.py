@@ -9,12 +9,15 @@ de cada error, código de grupo y envío por correo con el bloque GED-DATOS que 
   · el trato: tú en todo el examen, porque recrea el examen oficial (decisión del prof. Fernández, 29-11-2026);
   · la calculadora TI-30XS de LearnGED (el examen oficial de Estudios Sociales la permite; no da hoja de fórmulas);
   · el «modo GED» (tools/examen_ged_b.py): la pantalla del examen oficial con los colores de LearnGED.
-Salida: es/estudios-sociales/examen.html
+Versión en inglés: el mismo examen traducido segmento a segmento (tools/traduce.py, diccionarios tools/examen_src/en/sociales.*.json),
+con el informe enlazado a las lecciones en inglés (social-studies/lesson-T-N.html).
+Salidas: es/estudios-sociales/examen.html · social-studies/practice-exam.html
 Uso: python3 tools/build_examen_sociales.py
 """
 import re
 import examen_port as P
 import examen_ged_b
+import traduce
 
 
 def main():
@@ -52,5 +55,28 @@ def main():
     P.escribir("es/estudios-sociales/examen.html", s)
 
 
+def main_en():
+    s = traduce.traducir(P.leer("sociales.html"), traduce.cargar("sociales.html"))
+    tit = P.titulos("social-studies/index.html", r'<a href="lesson-(\d-\d)\.html">([^<]+)')
+    def lec(m):
+        k = m.group(1)
+        return f'"{k}":{{t:"{tit[k.replace(".", "-")]}", f:"lesson-{k.replace(".", "-")}.html"}}'
+    s, n = re.subn(r'"(\d\.\d)":\{t:"[^"]*", f:"soc-\d-\d\.html"\}', lec, s)
+    assert n == 22, n
+    s = s.replace('const CURSO = "https://zhemaria.github.io/sociales/";', 'const CURSO = "/social-studies/";')
+    s = s.replace('<html lang="es">', '<html lang="en">', 1)
+    s = re.sub(r"<title>[^<]*</title>", "<title>GED Social Studies Practice Test — LearnGED</title>", s, count=1)
+    s = P.marca(s, "en", "#1e3a5f", calculadora=True)
+    s = P.tema_learnged(s)
+    s, pantalla = examen_ged_b.aplicar(s, "Social Studies", calculadora=True, formulas=False, lang="en", fin="entregarExamen")
+    a = "<p><strong>⏱️ Time:</strong> 70 minutes | <strong>📝 Questions:</strong> 35</p>"
+    assert a in s
+    s = s.replace(a, a + '\n            <ul style="text-align:left;margin:12px 0">\n' + pantalla + '            </ul>', 1)
+    s = s.replace('<h1 class="start-title">', '<p style="margin:0 0 6px;font-weight:700"><a href="/" style="color:#1E3A5F">LearnGED</a> · <a href="/social-studies/" style="color:#1E3A5F">Social Studies course</a></p>\n        <h1 class="start-title">', 1)
+    assert "zhemaria.github.io/sociales" not in s
+    P.escribir("social-studies/practice-exam.html", s)
+
+
 if __name__ == "__main__":
     main()
+    main_en()
