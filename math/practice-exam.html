@@ -1855,7 +1855,7 @@
     // El interactivo puede quedar vacío ("") si la lección no tiene uno, o ser
     // una URL completa cuando no está en el repositorio `algebra`.
     // Para cambiar un enlace basta con editar su línea.
-    const BASE_SITIO = "/math/";
+    const BASE_SITIO = (/^https?:/.test(location.origin) ? location.origin : "https://www.learnged.com") + "/math/";
     const REPO_NIVEL = { 1: "level-1/", 2: "level-2/", 3: "level-3/", 4: "level-4/" };
     const BASE_INTERACTIVO = BASE_SITIO;
     // Si algún día un tema quedara sin lección, se manda al índice de repaso.

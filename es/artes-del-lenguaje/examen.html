@@ -1666,7 +1666,7 @@
     //   "Tema": [nivel, "lección", "título corto", "archivo#ancla", "interactivo"]
     // El interactivo puede quedar vacío ("") si la lección no tiene uno.
     // Para cambiar un enlace basta con editar su línea.
-    const BASE_SITIO = "/es/artes-del-lenguaje/";
+    const BASE_SITIO = (/^https?:/.test(location.origin) ? location.origin : "https://www.learnged.com") + "/es/artes-del-lenguaje/";
     const REPO_NIVEL = { 1: "nivel-1/", 2: "nivel-2/", 3: "nivel-3/", 4: "nivel-4/" };
     const BASE_INTERACTIVO = BASE_SITIO;
     // Si algún día un tema quedara sin lección, se manda al índice de repaso.

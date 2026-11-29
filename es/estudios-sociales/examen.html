@@ -1326,7 +1326,7 @@ function abrirYImprimir() {
       };
       // Raíz del curso. Si el examen y el curso cambian de sitio, se toca aquí y
       // solo aquí.
-      const CURSO = "/es/estudios-sociales/";
+      const CURSO = (/^https?:/.test(location.origin) ? location.origin : "https://www.learnged.com") + "/es/estudios-sociales/";
       function enlaceLeccion(id){
         const L = LECCIONES[id];
         if(!L) return `<span class="pages-tag">Lección ${id}</span>`;

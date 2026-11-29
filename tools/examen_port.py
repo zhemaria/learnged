@@ -17,6 +17,10 @@ def leer(nombre):
 
 
 def escribir(rel, s):
+    # Las bases de los enlaces del informe (CURSO, BASE_SITIO) se vuelven absolutas al abrir la página: el informe también se
+    # manda por correo, y allí un enlace «/rla/...» no llevaría a ninguna parte.
+    s = re.sub(r'const (CURSO|BASE_SITIO) = "(/[^"]*)";',
+               r'const \1 = (/^https?:/.test(location.origin) ? location.origin : "https://www.learnged.com") + "\2";', s)
     ruta = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     open(ruta, "w", encoding="utf-8").write(s)
