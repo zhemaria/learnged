@@ -90,5 +90,34 @@ def main():
     print("ok", os.path.relpath(OUT, ROOT))
 
 
+def main_en():
+    """Versión en inglés: el mismo examen traducido (tools/traduce.py, diccionarios tools/examen_src/en/ciencias.*.json),
+    enlazado a las lecciones en inglés (science/lesson-T-N.html)."""
+    import traduce
+    s = traduce.traducir(open(SRC, encoding="utf-8").read(), traduce.cargar("ciencias.html"))
+    h = open(os.path.join(ROOT, "science", "index.html"), encoding="utf-8").read()
+    tit = {m.group(1): re.sub(r"<[^>]+>", "", m.group(2)).strip() for m in re.finditer(r'<a href="lesson-(\d-\d)\.html">([^<]+)', h)}
+    for clave, lec in RUTAS.items():
+        pat = re.compile(r'("' + re.escape(clave) + r'":\s*\{\s*t:\s*)"[^"]*"(,\s*u:\s*)SITIO \+ "[^"]*"')
+        s, n = pat.subn(lambda m: f'{m.group(1)}"Lesson {lec.replace("-", ".")} · {tit[lec]}"{m.group(2)}SITIO + "/lesson-{lec}.html"', s)
+        assert n == 1, clave
+    rep = [('const SITIO = "https://www.gedparahispanos.com";', 'const SITIO = "https://www.learnged.com/science";'),
+           ('return RUTAS[clave] || { t: "Science section", u: SITIO + "/ciencias" };', 'return RUTAS[clave] || { t: "Science course", u: SITIO + "/" };'),
+           ('<p class="antetitulo">LearnGED · Practice test</p>', '<p class="antetitulo"><a href="/" style="color:inherit">LearnGED</a> · Practice test</p>'),
+           ("GED Science practice test — LearnGED.<br />", 'GED Science practice test — <a href="/">LearnGED</a> · <a href="/science/">Science course</a>.<br />'),
+           ('<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>', '<script src="/js/email.min.js"></script>'),
+           ('<html lang="es">', '<html lang="en">')]
+    for a, b in rep:
+        assert a in s, a
+        s = s.replace(a, b)
+    s = s.replace("</head>", '    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n    <script src="/js/calculator.js" data-color="#1e3a8a" defer></script>\n  </head>', 1)
+    s = examen_ged.aplicar(s, "Science", lang="en")
+    s = s.replace("GEDparaHispanos", "LearnGED").replace('<html lang="es">', '<html lang="en">').replace("<html lang=\\\"es\\\">", "<html lang=\\\"en\\\">")
+    out = os.path.join(ROOT, "science", "practice-exam.html")
+    open(out, "w", encoding="utf-8").write(s)
+    print("ok", os.path.relpath(out, ROOT))
+
+
 if __name__ == "__main__":
     main()
+    main_en()

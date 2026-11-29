@@ -338,8 +338,22 @@ def _entre(s, ini, fin):
     return a, b
 
 
-def aplicar(s, materia):
-    """Devuelve el HTML del examen con el modo GED aplicado."""
+def aplicar(s, materia, lang="es"):
+    """Devuelve el HTML del examen con el modo GED aplicado. Con lang="en", los textos de la interfaz salen en inglés
+    (diccionario tools/examen_src/en/examen_ged.*.json)."""
+    global EXAMEN, REVISION, JS, PANTALLA
+    if lang == "en":
+        import traduce
+        dic = traduce.cargar("examen_ged.html")
+        E, R, J = (traduce.traducir(x, dic) for x in (EXAMEN, REVISION, JS))
+        P_ = traduce.traducir("<ul>" + PANTALLA + "</ul>", dic)[4:-5]
+        E = E.replace('"Pregunta " + (i + 1) + " de "', '"Question " + (i + 1) + " of "')
+        guard = (EXAMEN, REVISION, JS, PANTALLA)
+        EXAMEN, REVISION, JS, PANTALLA = E, R, J, P_
+        try:
+            return aplicar(s, materia, "es")
+        finally:
+            EXAMEN, REVISION, JS, PANTALLA = guard
     a, b = _entre(s, "      <!-- ══════════ INTERFAZ DEL EXAMEN ══════════ -->", "      <!-- ══════════ PANEL DE REVISIÓN ══════════ -->")
     s = s[:a] + EXAMEN.replace("__MATERIA__", materia) + s[b:]
     a, b = _entre(s, "      <!-- ══════════ PANEL DE REVISIÓN ══════════ -->", "      <!-- ══════════ INFORME ══════════ -->")
