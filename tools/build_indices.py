@@ -300,9 +300,11 @@ def _tx4():
     return X
 TX4 = _tx4()
 EXTRAS4 = {
- "en": {"8-3": [("project", "project-level-4.html", None, "Final project: My mathematical model (template)"),
+ "en": {"1-1": ("game", "coordinate-battleship.html?lang=en", None, "Game: Coordinate Battleship"),
+        "8-3": [("project", "project-level-4.html", None, "Final project: My mathematical model (template)"),
                 ("check", "final-check-level-4.html", None, "Level 4 final check: 30 questions")]},
- "es": {"8-3": [("project", "proyecto-nivel-4.html", None, "Proyecto final: Mi modelo matemático (plantilla)"),
+ "es": {"1-1": ("game", "/math/level-4/coordinate-battleship.html?lang=es", None, "Juego: Batalla naval cartesiana"),
+        "8-3": [("project", "proyecto-nivel-4.html", None, "Proyecto final: Mi modelo matemático (plantilla)"),
                 ("check", "evaluacion-final-nivel-4.html", None, "Evaluación final del Nivel 4: 30 preguntas")]}}
 
 RE_BARRA = re.compile(r'(<a class="lg-logo" href="(/|/es/)"><img [^>]*></a>)(?!<a class="lg-link lg-inicio")')

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<!-- LearnGED · Batalla naval en el plano cartesiano / Coordinate Battleship (English and Spanish; the language goes in the link: ?lang=en or ?lang=es)
+     Based on «Batalla Naval Cartesiana» of GEDparaHispanos (sounds kept from the original). Three ways to play: read coordinates, plot points, and the classic hidden battle.
+     José M. Fernández · CC BY-NC-SA 4.0 · Built by tools/build_batalla.py from tools/juegos_src/batalla.html -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batalla naval cartesiana · LearnGED</title>
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--navy2:#16304f;--teal:#2A7F86;--teal-claro:#dff1f2;--mostaza:#D9A23B;--mostaza-claro:#fbefd6;
+        --mar:#cfe6f3;--mar2:#b9dbee;--eje:#7fb3cf;--rojo:#c0392b;--rojo-claro:#fde3df;--tinta:#1f2a37;--papel:#ffffff;--fondo:#f4f1ea;
+        --celda:clamp(26px, calc((min(94vw, 600px) - 30px) / var(--n)), 46px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:17px;line-height:1.45}
+  body.grande{font-size:20px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  .pantalla{max-width:1100px;margin:0 auto;padding:10px 14px 30px}
+  .barra-lg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+  .barra-lg a{color:var(--navy)}
+  header.cab{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.cab img{width:64px;height:64px;flex:none}
+  header.cab h1{font-size:1.55em;line-height:1.15}
+  header.cab p{opacity:.9;font-size:.95em}
+  .cab-botones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--navy)}
+  .btn:hover{background:var(--teal-claro)}
+  .btn.prim{background:var(--mostaza);border-color:var(--mostaza);color:#1b1b1b}
+  .btn.prim:hover{background:#c58f2c}
+  .cab .btn{border-color:#fff}
+  .modos{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+  .modo{flex:1 1 220px;text-align:left;border:2px solid #c9d6e0;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+  .modo strong{display:block;color:var(--navy);font-size:1.02em}
+  .modo span{font-size:.88em;color:#4a5b68}
+  .modo[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-claro);box-shadow:inset 0 0 0 1px var(--teal)}
+  .opciones{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:4px 0 12px;font-size:.92em}
+  .opciones select{font:inherit;padding:4px 8px;border:2px solid var(--teal);border-radius:8px;background:#fff}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .stat{background:#fff;border-radius:10px;padding:6px 14px;border-left:5px solid var(--teal);min-width:110px}
+  .stat b{display:block;font-size:1.35em;color:var(--navy)}
+  .stat small{color:#4a5b68;font-size:.8em;text-transform:uppercase;letter-spacing:.04em}
+  .juego{display:grid;grid-template-columns:auto minmax(260px,1fr);gap:16px;align-items:start}
+  @media (max-width:900px){.juego{grid-template-columns:1fr}}
+  .tablero-caja{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);justify-self:center}
+  .tablero{display:grid;grid-template-columns:repeat(var(--n), var(--celda));grid-auto-rows:var(--celda);user-select:none}
+  .tablero .et{display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:700;color:#4a5b68}
+  .tablero .et.cero{color:var(--mostaza);font-size:.85em}
+  .tablero .c{border:1px solid #fff;background:var(--mar);display:flex;align-items:center;justify-content:center;font-size:calc(var(--celda) * .55);
+              padding:0;cursor:pointer;color:inherit;font-family:inherit;position:relative}
+  .tablero .c.eje{background:var(--mar2)}
+  .tablero .c.origen{background:var(--mostaza-claro)}
+  .tablero .c:hover{background:#a8d2e6}
+  .tablero .c.barco{background:#9cc6dc}
+  .tablero .c.tocado{background:var(--rojo-claro)}
+  .tablero .c.hundido{background:#f1b9b0}
+  .tablero .c.agua{background:#e7eef3;color:#5d7d92}
+  .tablero .c.marca{outline:3px dashed var(--rojo);outline-offset:-3px}
+  .tablero .c.objetivo{animation:brillo 1s ease-in-out 3}
+  @keyframes brillo{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 0 4px var(--mostaza)}}
+  .tablero.leer .c{cursor:default}
+  .tablero.leer .c:hover{background:inherit}
+  .tablero .num{position:absolute;bottom:1px;right:2px;font-size:9px;color:var(--rojo);font-weight:700}
+  .leyenda{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:.85em;color:#4a5b68}
+  .panel{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px}
+  .panel h2{font-size:1.05em;color:var(--navy);margin-bottom:8px}
+  .disparo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:1.25em;font-weight:700}
+  .disparo input{width:3.6em;font:inherit;text-align:center;padding:6px;border:2px solid var(--teal);border-radius:8px}
+  .objetivo-txt{font-size:1.6em;font-weight:700;color:var(--navy);text-align:center;padding:6px 0}
+  #radar{min-height:3.2em;border-radius:10px;padding:10px 12px;background:var(--teal-claro);border-left:5px solid var(--teal)}
+  #radar.bien{background:#e3f4e6;border-color:#2e7d32}
+  #radar.mal{background:var(--rojo-claro);border-color:var(--rojo)}
+  #radar.pista{background:var(--mostaza-claro);border-color:var(--mostaza)}
+  .flota{list-style:none;display:grid;gap:4px}
+  .flota li{display:flex;align-items:center;gap:8px;font-size:.92em}
+  .flota li.hundido{text-decoration:line-through;color:#8a97a3}
+  .vida{display:inline-flex;gap:3px;margin-left:auto}
+  .vida i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
+  .vida i.perdida{background:var(--rojo)}
+  .dlg-fondo{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .dlg-fondo.abierto{display:flex}
+  .dlg{background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--navy)}
+  .dlg header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+  .dlg header h2{color:var(--navy);font-size:1.25em}
+  .dlg header .btn{margin-left:auto}
+  .dlg .cuerpo{padding:4px 18px 18px}
+  .dlg .cuerpo h3{color:var(--teal);margin:12px 0 4px;font-size:1em}
+  .dlg .cuerpo ul{margin-left:20px}
+  .dlg img{width:84px;height:84px}
+  .fin-cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .pie{margin-top:18px;font-size:.78em;color:#5b6b78;text-align:center}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><a id="lnkVolver" href="/es/matematicas/nivel-4/practica-1-1.html" data-tx="volver"></a></nav>
+
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 data-tx="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnSonido" aria-pressed="true"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+
+  <div class="modos" role="group" id="modos">
+    <button type="button" class="modo" data-modo="leer"><strong data-tx="m_leer"></strong><span data-tx="m_leer_d"></span></button>
+    <button type="button" class="modo" data-modo="ubicar"><strong data-tx="m_ubicar"></strong><span data-tx="m_ubicar_d"></span></button>
+    <button type="button" class="modo" data-modo="clasica"><strong data-tx="m_clasica"></strong><span data-tx="m_clasica_d"></span></button>
+  </div>
+  <div class="opciones">
+    <label><span data-tx="tablero_l"></span> <select id="rango"><option value="5" data-tx="r5"></option><option value="10" data-tx="r10"></option></select></label>
+    <button type="button" class="btn prim" id="btnNueva" data-tx="nueva"></button>
+  </div>
+
+  <div class="stats" aria-live="off">
+    <div class="stat"><small data-tx="s_disparos"></small><b id="sDisparos">0</b></div>
+    <div class="stat"><small data-tx="s_impactos"></small><b id="sImpactos">0</b></div>
+    <div class="stat"><small data-tx="s_hundidos"></small><b><span id="sHundidos">0</span> / <span id="sTotal">7</span></b></div>
+    <div class="stat"><small data-tx="s_precision"></small><b id="sPrecision">–</b></div>
+  </div>
+
+  <div class="juego">
+    <div class="tablero-caja">
+      <div class="tablero" id="tablero" role="grid"></div>
+      <div class="leyenda"><span data-tx="l_tocado"></span><span data-tx="l_agua"></span><span data-tx="l_origen"></span></div>
+    </div>
+    <div>
+      <section class="panel" id="panelDisparo">
+        <h2 data-tx="p_disparo"></h2>
+        <form id="formDisparo" class="disparo" autocomplete="off">
+          <span>(</span><label class="sr-only" for="inX">x</label><input id="inX" inputmode="numeric" placeholder="x" aria-describedby="ayudaXY">
+          <span>,</span><label class="sr-only" for="inY">y</label><input id="inY" inputmode="numeric" placeholder="y" aria-describedby="ayudaXY"><span>)</span>
+          <button type="submit" class="btn prim" data-tx="disparar"></button>
+        </form>
+        <p id="ayudaXY" style="font-size:.85em;color:#4a5b68;margin-top:6px" data-tx="ayuda_xy"></p>
+      </section>
+      <section class="panel" id="panelObjetivo" hidden>
+        <h2 data-tx="p_objetivo"></h2>
+        <div class="objetivo-txt" id="objetivo"></div>
+        <p style="font-size:.85em;color:#4a5b68" data-tx="ayuda_ubicar"></p>
+      </section>
+      <section class="panel">
+        <h2 data-tx="p_radar"></h2>
+        <div id="radar" role="status" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <h2 data-tx="p_flota"></h2>
+        <ul class="flota" id="flota"></ul>
+      </section>
+    </div>
+  </div>
+  <p class="pie" data-tx="marca"></p>
+</div>
+
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg">
+    <header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+    <div class="cuerpo" id="ayudaCuerpo"></div>
+  </div>
+</div>
+<div class="dlg-fondo" id="dlgFin" role="dialog" aria-modal="true" aria-labelledby="finTit">
+  <div class="dlg">
+    <header><img src="/img/leo-felicidades.svg" alt=""><h2 id="finTit" data-tx="fin_tit"></h2></header>
+    <div class="cuerpo">
+      <div class="fin-cifras" id="finCifras"></div>
+      <div id="finErrores"></div>
+      <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn prim" id="btnOtra" data-tx="otra"></button>
+        <button type="button" class="btn" data-cerrar data-tx="ver_tablero"></button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__SONIDOS__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var LANG = (function () { var l = null; try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (l !== "en" && l !== "es") l = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en"; return l; })();
+  var T = LANG === "en" ? {
+    titulo: "Coordinate Battleship", subtitulo: "Ordered pairs on the four-quadrant plane, with negative and positive values.",
+    volver: "← Practice for Lesson 1.1", ayuda: "❓ How to play", grande: "A+ Larger text", son_si: "🔊 Sound on", son_no: "🔇 Sound off",
+    m_leer: "1 · Read the coordinates", m_leer_d: "You see the ships. Type the ordered pair of each square to hit it.",
+    m_ubicar: "2 · Plot the point", m_ubicar_d: "The radar gives an ordered pair. Click that square on the plane.",
+    m_clasica: "3 · Classic battle", m_clasica_d: "The ships are hidden. Fire at coordinates until you sink the fleet.",
+    tablero_l: "Board:", r5: "from −5 to 5", r10: "from −10 to 10 (as on the GED)", nueva: "↺ New game",
+    s_disparos: "Shots", s_impactos: "Hits", s_hundidos: "Sunk", s_precision: "Accuracy",
+    l_tocado: "💥 hit", l_agua: "• water", l_origen: "🟨 origin (0, 0)",
+    p_disparo: "🎯 Fire control", disparar: "🔥 Fire", ayuda_xy: "First x (left or right), then y (up or down). Use the minus sign for negatives: −3 or -3. Press Enter to fire.",
+    p_objetivo: "📡 Target from the radar", ayuda_ubicar: "Start at the origin (0, 0): move along x first, then along y. Click that square.",
+    p_radar: "📡 Radar", p_flota: "🚢 Enemy fleet", cerrar: "Close", ayuda_tit: "How to play",
+    marca: "GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with ACE or GED Testing Service.",
+    barcos: ["Tugboat", "Destroyer", "Cruiser", "Aircraft carrier", "Battleship"],
+    inicio_leer: "The ships are on the plane. Read the ordered pair of a ship square and type it to fire.",
+    inicio_ubicar: "Find the square of the ordered pair the radar gives you and click it.",
+    inicio_clasica: "The fleet is hidden. Choose coordinates and fire!",
+    invalido: function (r) { return "⚠ Type two whole numbers from −" + r + " to " + r + ": first x, then y."; },
+    repetido: function (p) { return "⚠ You already fired at " + p + ". Choose another square."; },
+    tocado: function (p) { return "💥 Hit at " + p + "!"; }, agua: function (p) { return "💧 Water at " + p + "."; },
+    hundido: function (n) { return " You sank the " + n.toLowerCase() + "!"; },
+    leer_clic: "In this mode you fire by typing the coordinates. Read them on the axes: x below, y on the left.",
+    bien_ubicar: function (p) { return "💥 Right on target: " + p + "."; },
+    mal_ubicar: function (c, p) { return "That square is " + c + ", not " + p + ". The target is now marked on the plane: count again from the origin."; },
+    objetivo_es: function (p) { return "Target: " + p; },
+    pistas: { cambio: "💡 Did you switch x and y? In an ordered pair, x (left or right) always comes first.",
+              signo_x: "💡 Check the sign of x: negative x is to the LEFT of the origin, positive x to the RIGHT.",
+              signo_y: "💡 Check the sign of y: negative y is BELOW the origin, positive y ABOVE.",
+              signos: "💡 Both signs are reversed: look at the quadrant. Left means negative x; down means negative y." },
+    fin_tit: "Fleet sunk!", otra: "↺ Play again", ver_tablero: "See the board",
+    fin_cifras: function (d, i, p) { return ["Shots: " + d, "Hits: " + i, "Accuracy: " + p + "%"]; },
+    fin_sin: "No mistakes with the ordered pairs. Excellent!", fin_err: "Mistakes to watch:",
+    err_nom: { cambio: "x and y switched", signo_x: "sign of x", signo_y: "sign of y", signos: "both signs", otro: "other squares" },
+    fin_consejo: "Tip: say it out loud as you read — “x across, y up or down”.",
+    ayuda_html: "<h3>What you practice</h3><p>Reading and plotting <b>ordered pairs (x, y)</b> on the plane with four quadrants, as on the GED math test.</p>" +
+      "<h3>The plane</h3><ul><li>The <b>x-axis</b> is horizontal: negative to the left, positive to the right.</li><li>The <b>y-axis</b> is vertical: negative down, positive up.</li><li>The <b>origin (0, 0)</b> is where they cross (yellow square).</li><li>The pair (−3, 2) means: 3 to the left, then 2 up.</li></ul>" +
+      "<h3>Three ways to play</h3><ul><li><b>Read the coordinates:</b> the ships are visible; type the pair of each ship square.</li><li><b>Plot the point:</b> the radar gives a pair; click its square.</li><li><b>Classic battle:</b> the ships are hidden; type pairs or click squares until the whole fleet sinks.</li></ul>" +
+      "<h3>The fleet</h3><p>Ships never touch each other, not even at the corners. When you sink one, the squares around it are water.</p>" +
+      "<h3>Keyboard</h3><p>In the board, move with the arrow keys and fire with Enter. In the boxes, Enter fires.</p>"
+  } : {
+    titulo: "Batalla naval cartesiana", subtitulo: "Pares ordenados en el plano de cuatro cuadrantes, con valores negativos y positivos.",
+    volver: "← Práctica de la Lección 1.1", ayuda: "❓ Cómo se juega", grande: "A+ Texto más grande", son_si: "🔊 Sonido", son_no: "🔇 Sin sonido",
+    m_leer: "1 · Leer las coordenadas", m_leer_d: "Ve los barcos. Escriba el par ordenado de cada casilla para darle.",
+    m_ubicar: "2 · Ubicar el punto", m_ubicar_d: "El radar da un par ordenado. Haga clic en esa casilla del plano.",
+    m_clasica: "3 · Batalla clásica", m_clasica_d: "Los barcos están ocultos. Dispare a coordenadas hasta hundir la flota.",
+    tablero_l: "Tablero:", r5: "de −5 a 5", r10: "de −10 a 10 (como en el GED)", nueva: "↺ Nueva partida",
+    s_disparos: "Disparos", s_impactos: "Impactos", s_hundidos: "Hundidos", s_precision: "Precisión",
+    l_tocado: "💥 impacto", l_agua: "• agua", l_origen: "🟨 origen (0, 0)",
+    p_disparo: "🎯 Control de fuego", disparar: "🔥 Disparar", ayuda_xy: "Primero x (izquierda o derecha), después y (arriba o abajo). Los negativos, con el signo menos: −3 o -3. Enter dispara.",
+    p_objetivo: "📡 Objetivo del radar", ayuda_ubicar: "Empiece en el origen (0, 0): avance primero por x y después por y. Haga clic en esa casilla.",
+    p_radar: "📡 Radar", p_flota: "🚢 Flota enemiga", cerrar: "Cerrar", ayuda_tit: "Cómo se juega",
+    marca: "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service.",
+    barcos: ["Remolcador", "Destructor", "Crucero", "Portaaviones", "Acorazado"],
+    inicio_leer: "Los barcos están en el plano. Lea el par ordenado de una casilla con barco y escríbalo para disparar.",
+    inicio_ubicar: "Busque la casilla del par ordenado que le da el radar y haga clic en ella.",
+    inicio_clasica: "La flota está oculta. Elija coordenadas y ¡fuego!",
+    invalido: function (r) { return "⚠ Escriba dos números enteros de −" + r + " a " + r + ": primero x, después y."; },
+    repetido: function (p) { return "⚠ Ya disparó en " + p + ". Elija otra casilla."; },
+    tocado: function (p) { return "💥 ¡Impacto en " + p + "!"; }, agua: function (p) { return "💧 Agua en " + p + "."; },
+    hundido: function (n) { return " ¡Hundió el " + n.toLowerCase() + "!"; },
+    leer_clic: "En este modo se dispara escribiendo las coordenadas. Léalas en los ejes: x abajo, y a la izquierda.",
+    bien_ubicar: function (p) { return "💥 ¡En el blanco: " + p + "!"; },
+    mal_ubicar: function (c, p) { return "Esa casilla es " + c + ", no " + p + ". El objetivo quedó marcado en el plano: cuente otra vez desde el origen."; },
+    objetivo_es: function (p) { return "Objetivo: " + p; },
+    pistas: { cambio: "💡 ¿Cambió x por y? En un par ordenado siempre va primero x (izquierda o derecha).",
+              signo_x: "💡 Revise el signo de x: x negativa está a la IZQUIERDA del origen; x positiva, a la DERECHA.",
+              signo_y: "💡 Revise el signo de y: y negativa está ABAJO del origen; y positiva, ARRIBA.",
+              signos: "💡 Los dos signos están al revés: fíjese en el cuadrante. Izquierda es x negativa; abajo es y negativa." },
+    fin_tit: "¡Flota hundida!", otra: "↺ Jugar otra vez", ver_tablero: "Ver el tablero",
+    fin_cifras: function (d, i, p) { return ["Disparos: " + d, "Impactos: " + i, "Precisión: " + p + " %"]; },
+    fin_sin: "Ningún error con los pares ordenados. ¡Excelente!", fin_err: "Errores que conviene vigilar:",
+    err_nom: { cambio: "x e y cambiadas", signo_x: "signo de x", signo_y: "signo de y", signos: "los dos signos", otro: "otras casillas" },
+    fin_consejo: "Consejo: dígalo en voz alta al leer: «x de lado, y de arriba abajo».",
+    ayuda_html: "<h3>Qué se practica</h3><p>Leer y ubicar <b>pares ordenados (x, y)</b> en el plano de cuatro cuadrantes, como en el examen de matemáticas del GED.</p>" +
+      "<h3>El plano</h3><ul><li>El <b>eje x</b> es horizontal: negativos a la izquierda, positivos a la derecha.</li><li>El <b>eje y</b> es vertical: negativos abajo, positivos arriba.</li><li>El <b>origen (0, 0)</b> es donde se cruzan (casilla amarilla).</li><li>El par (−3, 2) quiere decir: 3 a la izquierda y después 2 hacia arriba.</li></ul>" +
+      "<h3>Tres maneras de jugar</h3><ul><li><b>Leer las coordenadas:</b> los barcos se ven; escriba el par de cada casilla con barco.</li><li><b>Ubicar el punto:</b> el radar da un par; haga clic en su casilla.</li><li><b>Batalla clásica:</b> los barcos están ocultos; escriba pares o haga clic en casillas hasta hundir toda la flota.</li></ul>" +
+      "<h3>La flota</h3><p>Los barcos nunca se tocan, ni siquiera por las esquinas. Cuando hunde uno, las casillas que lo rodean son agua.</p>" +
+      "<h3>Teclado</h3><p>En el tablero, muévase con las flechas y dispare con Enter. En los recuadros, Enter dispara.</p>"
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = LANG;
+  document.title = T.titulo + " · LearnGED";
+  document.querySelectorAll("[data-tx]").forEach(function (e) { e.textContent = T[e.dataset.tx]; });
+  $("ayudaCuerpo").innerHTML = T.ayuda_html;
+  $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
+  $("lnkVolver").href = LANG === "en" ? "/math/level-4/practice-1-1.html" : "/es/matematicas/nivel-4/practica-1-1.html";
+  $("modos").setAttribute("aria-label", LANG === "en" ? "Game mode" : "Modo de juego");
+
+  // ── Estado ───────────────────────────────────────────────────────────────
+  var R = 5, MODO = "leer", sonido = true;
+  var mapa = {}, barcos = [], disparados = {}, disparos = 0, impactos = 0, hundidos = 0, objetivo = null, errores = {}, foco = [0, 0];
+  var FLOTAS = { 5: [[1, 2], [2, 3], [3, 1], [4, 1]], 10: [[1, 2], [2, 3], [3, 2], [4, 1], [5, 1]] };   // [tamaño, cuántos]
+  var EMOJI = { 1: "🚤", 2: "🚢", 3: "⛴️", 4: "🛳️", 5: "🛥️" };
+  try { var g = JSON.parse(localStorage.getItem("learnged_batalla") || "{}"); if (g.R) R = g.R; if (g.M) MODO = g.M; if (g.S === false) sonido = false; } catch (e) {}
+
+  function clave(x, y) { return x + "," + y; }
+  function par(x, y) { return "(" + String(x).replace("-", "−") + ", " + String(y).replace("-", "−") + ")"; }
+  function guardar() { try { localStorage.setItem("learnged_batalla", JSON.stringify({ R: R, M: MODO, S: sonido })); } catch (e) {} }
+
+  // ── Colocar la flota: sin tocarse; con barcos en los cuatro cuadrantes y al menos uno sobre un eje ──
+  function colocar() {
+    for (var intento = 0; intento < 800; intento++) {
+      mapa = {}; barcos = [];
+      var ok = true;
+      FLOTAS[R].forEach(function (f) {
+        for (var k = 0; k < f[1] && ok; k++) ok = ponerBarco(f[0]);
+      });
+      if (!ok) continue;
+      var cuad = {}, eje = false;
+      barcos.forEach(function (b) { b.celdas.forEach(function (c) {
+        if (c[0] === 0 || c[1] === 0) eje = true; else cuad[(c[0] > 0 ? "d" : "i") + (c[1] > 0 ? "a" : "b")] = 1; }); });
+      if (eje && Object.keys(cuad).length === 4) return;
+    }
+  }
+  function libre(x, y) {
+    if (x < -R || x > R || y < -R || y > R) return false;
+    for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) if (mapa[clave(x + dx, y + dy)]) return false;
+    return true;
+  }
+  function ponerBarco(t) {
+    for (var i = 0; i < 300; i++) {
+      var h = Math.random() < 0.55, x = -R + Math.floor(Math.random() * (2 * R + 1)), y = -R + Math.floor(Math.random() * (2 * R + 1)), celdas = [];
+      for (var j = 0; j < t; j++) celdas.push(h ? [x + j, y] : [x, y + j]);
+      if (!celdas.every(function (c) { return libre(c[0], c[1]); })) continue;
+      var b = { t: t, nombre: T.barcos[t - 1] + " " + (barcos.filter(function (o) { return o.t === t; }).length + 1), celdas: celdas, dados: 0 };
+      celdas.forEach(function (c) { mapa[clave(c[0], c[1])] = b; });
+      barcos.push(b);
+      return true;
+    }
+    return false;
+  }
+
+  // ── Dibujar ──────────────────────────────────────────────────────────────
+  function celda(x, y) { return document.querySelector('.c[data-x="' + x + '"][data-y="' + y + '"]'); }
+  function dibujar() {
+    var tb = $("tablero"), n = 2 * R + 2;
+    tb.style.setProperty("--n", n);
+    document.documentElement.style.setProperty("--n", n);
+    tb.className = "tablero" + (MODO === "leer" ? " leer" : "");
+    tb.innerHTML = "";
+    tb.setAttribute("aria-label", LANG === "en" ? "Coordinate plane" : "Plano cartesiano");
+    for (var y = R; y >= -R - 1; y--) {
+      var fila = document.createElement("div"); fila.setAttribute("role", "row"); fila.style.display = "contents";
+      for (var x = -R - 1; x <= R; x++) {
+        var e;
+        if (x === -R - 1 || y === -R - 1) {
+          e = document.createElement("div"); e.className = "et"; e.setAttribute("aria-hidden", "true");
+          var v = x === -R - 1 ? (y === -R - 1 ? "" : y) : x;
+          e.textContent = v === "" ? "" : String(v).replace("-", "−");
+          if (v === 0) e.classList.add("cero");
+        } else {
+          e = document.createElement("button"); e.type = "button"; e.className = "c"; e.setAttribute("role", "gridcell");
+          e.dataset.x = x; e.dataset.y = y; e.tabIndex = -1;
+          if (x === 0 && y === 0) e.classList.add("origen"); else if (x === 0 || y === 0) e.classList.add("eje");
+          etiqueta(e);
+        }
+        fila.appendChild(e);
+      }
+      tb.appendChild(fila);
+    }
+    pintarTodo();
+    var c0 = celda(0, 0); if (c0) c0.tabIndex = 0; foco = [0, 0];
+  }
+  function etiqueta(e) {
+    var x = +e.dataset.x, y = +e.dataset.y, k = clave(x, y), estado = disparados[k];
+    // En «Ubicar» y en la clásica la etiqueta no dice las coordenadas (sería regalar la respuesta); en «Leer» tampoco: ahí hay que leerlas en los ejes.
+    var txt = estado === "tocado" ? (LANG === "en" ? "hit" : "impacto") : estado === "agua" ? (LANG === "en" ? "water" : "agua")
+            : (MODO === "leer" && mapa[k]) ? (LANG === "en" ? "ship" : "barco") : (LANG === "en" ? "square" : "casilla");
+    e.setAttribute("aria-label", txt);
+  }
+  function pintar(x, y) {
+    var e = celda(x, y); if (!e) return;
+    var k = clave(x, y), b = mapa[k], st = disparados[k];
+    e.classList.remove("barco", "tocado", "hundido", "agua");
+    e.textContent = "";
+    if (st === "tocado") { e.classList.add(b.dados === b.t ? "hundido" : "tocado"); e.textContent = b.dados === b.t ? EMOJI[b.t] : "💥"; }
+    else if (st === "agua") { e.classList.add("agua"); e.textContent = "•"; }
+    else if (b && MODO === "leer") { e.classList.add("barco"); e.textContent = EMOJI[b.t]; }
+    etiqueta(e);
+  }
+  function pintarTodo() { for (var x = -R; x <= R; x++) for (var y = -R; y <= R; y++) pintar(x, y); }
+  function flota() {
+    $("flota").innerHTML = barcos.map(function (b) {
+      var v = ""; for (var i = 0; i < b.t; i++) v += '<i class="' + (i < b.dados ? "perdida" : "") + '"></i>';
+      return '<li class="' + (b.dados === b.t ? "hundido" : "") + '"><span aria-hidden="true">' + EMOJI[b.t] + "</span> " + b.nombre +
+             '<span class="vida" aria-label="' + (b.t - b.dados) + "/" + b.t + '">' + v + "</span></li>";
+    }).join("");
+  }
+  function cifras() {
+    $("sDisparos").textContent = disparos; $("sImpactos").textContent = impactos; $("sHundidos").textContent = hundidos; $("sTotal").textContent = barcos.length;
+    $("sPrecision").textContent = disparos ? Math.round(100 * impactos / disparos) + (LANG === "en" ? "%" : " %") : "–";
+  }
+  function radar(msg, cls) { var r = $("radar"); r.className = cls || ""; r.textContent = msg; }
+
+  // ── Disparar ─────────────────────────────────────────────────────────────
+  function disparar(x, y) {
+    var k = clave(x, y);
+    if (disparados[k]) { radar(T.repetido(par(x, y)), "mal"); return false; }
+    disparos++;
+    var b = mapa[k], msg;
+    if (b) {
+      disparados[k] = "tocado"; impactos++; b.dados++;
+      msg = T.tocado(par(x, y));
+      if (b.dados === b.t) {
+        hundidos++; msg += T.hundido(b.nombre.replace(/ \d+$/, ""));
+        if (sonido) soundSunk();
+        // las casillas que rodean un barco hundido son agua (los barcos no se tocan)
+        b.celdas.forEach(function (c) { for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+          var nx = c[0] + dx, ny = c[1] + dy, nk = clave(nx, ny);
+          if (Math.abs(nx) <= R && Math.abs(ny) <= R && !mapa[nk] && !disparados[nk]) { disparados[nk] = "agua"; pintar(nx, ny); } } });
+        b.celdas.forEach(function (c) { pintar(c[0], c[1]); });
+      } else if (sonido) soundHit();
+      radar(msg, "bien");
+    } else {
+      disparados[k] = "agua";
+      if (sonido) soundMiss();
+      radar(T.agua(par(x, y)), "");
+    }
+    pintar(x, y); flota(); cifras();
+    if (hundidos === barcos.length) setTimeout(fin, 900);
+    return !!b;
+  }
+
+  // Clasifica el error entre el par buscado (x, y) y el elegido (a, b)
+  function tipoError(x, y, a, b) {
+    if (a === y && b === x && x !== y) return "cambio";
+    if (a === -x && b === y && x !== 0) return "signo_x";
+    if (a === x && b === -y && y !== 0) return "signo_y";
+    if (a === -x && b === -y && x !== 0 && y !== 0) return "signos";
+    return "otro";
+  }
+  function anotar(t) { errores[t] = (errores[t] || 0) + 1; }
+
+  // Modo «Leer»: si el par escrito es agua, pero una transformación típica cae en un barco no tocado, se da la pista
+  function pistaLeer(a, b) {
+    var cand = [["cambio", b, a], ["signo_x", -a, b], ["signo_y", a, -b], ["signos", -a, -b]];
+    for (var i = 0; i < cand.length; i++) {
+      var c = cand[i], k = clave(c[1], c[2]);
+      if ((c[1] !== a || c[2] !== b) && mapa[k] && !disparados[k]) return c[0];
+    }
+    return null;
+  }
+  function leerValor(v) {
+    v = String(v).trim().replace(/[−–—]/g, "-");
+    return /^[+-]?\d{1,2}$/.test(v) ? parseInt(v, 10) : NaN;
+  }
+  $("formDisparo").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (hundidos === barcos.length) return;
+    var x = leerValor($("inX").value), y = leerValor($("inY").value);
+    if (isNaN(x) || isNaN(y) || Math.abs(x) > R || Math.abs(y) > R) { radar(T.invalido(R), "mal"); return; }
+    var pista = null;
+    if (MODO === "leer" && !mapa[clave(x, y)] && !disparados[clave(x, y)]) pista = pistaLeer(x, y);
+    var dio = disparar(x, y);
+    if (pista && !dio) { anotar(pista); radar($("radar").textContent + " " + T.pistas[pista], "pista"); }
+    else if (MODO === "leer" && !dio && disparados[clave(x, y)] === "agua") anotar("otro");
+    $("inX").value = ""; $("inY").value = ""; $("inX").focus();
+  });
+  ["inX", "inY"].forEach(function (id) {
+    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("formDisparo").requestSubmit(); } });
+  });
+
+  // ── Modo «Ubicar» ────────────────────────────────────────────────────────
+  function nuevoObjetivo() {
+    var pend = [];
+    barcos.forEach(function (b) { b.celdas.forEach(function (c) { if (!disparados[clave(c[0], c[1])]) pend.push(c); }); });
+    if (!pend.length) { objetivo = null; return; }
+    objetivo = pend[Math.floor(Math.random() * pend.length)];
+    $("objetivo").textContent = T.objetivo_es(par(objetivo[0], objetivo[1]));
+  }
+  function clicCelda(x, y) {
+    if (hundidos === barcos.length) return;
+    if (MODO === "leer") { radar(T.leer_clic, "pista"); return; }
+    if (MODO === "clasica") { disparar(x, y); return; }
+    if (!objetivo) return;
+    var ox = objetivo[0], oy = objetivo[1];
+    if (x === ox && y === oy) {
+      disparar(x, y);
+      radar(T.bien_ubicar(par(x, y)) + " " + $("radar").textContent.replace(/^💥[^!]*!\s*/, ""), "bien");
+      nuevoObjetivo();
+    } else {
+      disparos++; cifras();
+      var t = tipoError(ox, oy, x, y); anotar(t);
+      var msg = T.mal_ubicar(par(x, y), par(ox, oy)) + (t !== "otro" ? " " + T.pistas[t] : "");
+      radar(msg, t !== "otro" ? "pista" : "mal");
+      var e = celda(x, y); e.classList.add("marca"); setTimeout(function () { e.classList.remove("marca"); }, 1600);
+      var o = celda(ox, oy); o.classList.remove("objetivo"); void o.offsetWidth; o.classList.add("objetivo");
+      if (sonido) soundMiss();
+    }
+  }
+
+  // ── Tablero: ratón y teclado ─────────────────────────────────────────────
+  $("tablero").addEventListener("click", function (ev) {
+    var e = ev.target.closest(".c"); if (!e) return;
+    moverFoco(+e.dataset.x, +e.dataset.y, false);
+    clicCelda(+e.dataset.x, +e.dataset.y);
+  });
+  function moverFoco(x, y, enfocar) {
+    x = Math.max(-R, Math.min(R, x)); y = Math.max(-R, Math.min(R, y));
+    var viejo = celda(foco[0], foco[1]); if (viejo) viejo.tabIndex = -1;
+    foco = [x, y]; var e = celda(x, y); e.tabIndex = 0; if (enfocar) e.focus();
+  }
+  $("tablero").addEventListener("keydown", function (ev) {
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[ev.key];
+    if (d) { ev.preventDefault(); moverFoco(foco[0] + d[0], foco[1] + d[1], true); }
+    else if (ev.key === "Home") { ev.preventDefault(); moverFoco(0, 0, true); }
+  });
+
+  // ── Partida ──────────────────────────────────────────────────────────────
+  function nueva() {
+    disparados = {}; disparos = impactos = hundidos = 0; errores = {}; objetivo = null;
+    colocar(); dibujar(); flota(); cifras();
+    $("panelDisparo").hidden = MODO === "ubicar";
+    $("panelObjetivo").hidden = MODO !== "ubicar";
+    document.querySelectorAll(".modo").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.modo === MODO ? "true" : "false"); });
+    $("rango").value = String(R);
+    radar(T["inicio_" + MODO], "");
+    if (MODO === "ubicar") nuevoObjetivo();
+    $("dlgFin").classList.remove("abierto");
+  }
+  function fin() {
+    var p = disparos ? Math.round(100 * impactos / disparos) : 0;
+    $("finCifras").innerHTML = T.fin_cifras(disparos, impactos, p).map(function (s) { return '<div class="stat"><b>' + s + "</b></div>"; }).join("");
+    var ks = Object.keys(errores).filter(function (k) { return k !== "otro" || MODO === "ubicar"; });
+    if (MODO === "clasica") $("finErrores").innerHTML = "";
+    else if (!ks.length) $("finErrores").innerHTML = "<p>" + T.fin_sin + "</p>";
+    else $("finErrores").innerHTML = "<p><b>" + T.fin_err + "</b></p><ul style='margin-left:20px'>" +
+      ks.sort(function (a, b) { return errores[b] - errores[a]; }).map(function (k) { return "<li>" + T.err_nom[k] + ": " + errores[k] + "</li>"; }).join("") +
+      "</ul><p style='margin-top:8px'>" + T.fin_consejo + "</p>";
+    abrir("dlgFin");
+  }
+
+  // ── Diálogos dentro de la página ─────────────────────────────────────────
+  var volverFoco = null;
+  function abrir(id) { volverFoco = document.activeElement; var d = $(id); d.classList.add("abierto"); var b = d.querySelector("button"); if (b) setTimeout(function () { b.focus(); }, 30); }
+  function cerrar(d) { d.classList.remove("abierto"); if (volverFoco && volverFoco.focus) volverFoco.focus(); }
+  document.querySelectorAll(".dlg-fondo").forEach(function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.hasAttribute("data-cerrar")) cerrar(d); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(d); });
+  });
+  $("btnAyuda").onclick = function () { abrir("dlgAyuda"); };
+  $("btnOtra").onclick = nueva;
+  $("btnNueva").onclick = nueva;
+  $("rango").onchange = function () { R = +this.value; guardar(); nueva(); };
+  document.querySelectorAll(".modo").forEach(function (b) { b.onclick = function () { MODO = b.dataset.modo; guardar(); nueva(); }; });
+  function rotuloSonido() { $("btnSonido").textContent = sonido ? T.son_si : T.son_no; $("btnSonido").setAttribute("aria-pressed", sonido ? "true" : "false"); }
+  $("btnSonido").onclick = function () { sonido = !sonido; guardar(); rotuloSonido(); };
+  $("btnGrande").onclick = function () { var g = document.body.classList.toggle("grande"); this.setAttribute("aria-pressed", g ? "true" : "false"); };
+  rotuloSonido();
+  nueva();
+  window.__batalla = { mapa: function () { return mapa; }, barcos: function () { return barcos; }, objetivo: function () { return objetivo; } };   // para las pruebas
+})();
+</script>
+</body>
+</html>

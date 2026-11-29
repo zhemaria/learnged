@@ -112,7 +112,8 @@ def pagina(lang):
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
     juegos = [boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
-              boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html")]
+              boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html"),
+              boton(f"{pre}math/level-4/coordinate-battleship.html?lang={lang}", T("Coordinate Battleship · the plane", "Batalla naval · plano cartesiano"), rel_root="math/level-4/coordinate-battleship.html")]
     rapidez = [boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Irrational numbers", "Números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html"))]
     explora = [boton(m + niv(3) + T(a, b), T(c, d), rel_root=mr(3) + T(a, b)) for a, b, c, d in [
         ("explore-angles.html", "explorar-angulos.html", "Angles and parallel lines", "Ángulos y rectas paralelas"),
