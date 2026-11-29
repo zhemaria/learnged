@@ -93,17 +93,16 @@ def pagina(lang):
         fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.")),
     ]
     # ---------- Practique
-    pruebas = [(boton("ciencias/examen.html", "Ciencias · examen de práctica", rel_root="es/ciencias/examen.html") if not en else ""),
-               boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Science · timed practice test", "Ciencias · ensayo previo"), rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")),
-               boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Social studies · timed practice test", "Estudios sociales · ensayo previo"), rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")),
-               *([] if en else [boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · examen de prueba de 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")])]
+    # Exámenes de práctica (interfaz como la del examen oficial). Los ensayos previos viven en «Prepárese para el GED».
+    pruebas = [] if en else [boton("ciencias/examen.html", "Ciencias", "Ciencias, examen de práctica", rel_root="es/ciencias/examen.html")]
     finales = [*([boton("rla/level-1/practice-8-3.html", "Language arts · Level 1", rel_root="rla/level-1/practice-8-3.html"),
                   boton("rla/level-2/practice-8-3.html", "Language arts · Level 2", rel_root="rla/level-2/practice-8-3.html")]
                  + [boton(f"rla/level-{k}/practice-8-3.html", f"Language arts · Level {k}", rel_root=f"rla/level-{k}/practice-8-3.html") for k in (3, 4) if existe(f"rla/level-{k}/practice-8-3.html")] if en else
                  [boton("artes-del-lenguaje/nivel-1/practica-8-6.html", "Artes del lenguaje · Nivel 1", rel_root="es/artes-del-lenguaje/nivel-1/practica-8-6.html"),
                   boton("artes-del-lenguaje/nivel-2/practica-8-3.html", "Artes del lenguaje · Nivel 2", rel_root="es/artes-del-lenguaje/nivel-2/practica-8-3.html"),
                   boton("artes-del-lenguaje/nivel-3/practica-8-3.html", "Artes del lenguaje · Nivel 3", rel_root="es/artes-del-lenguaje/nivel-3/practica-8-3.html"),
-                  boton("artes-del-lenguaje/nivel-4/practica-8-3.html", "Artes del lenguaje · Nivel 4", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html")]),
+                  boton("artes-del-lenguaje/nivel-4/practica-8-3.html", "Artes del lenguaje · Nivel 4", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-3.html"),
+                  boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
     juegos = [boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
@@ -116,8 +115,8 @@ def pagina(lang):
         ("explore-chance.html", "explorar-azar.html", "Dice, cards, and a spinner", "Dados, cartas y ruleta"),
         ("explore-tree.html", "explorar-arbol.html", "Tree diagrams", "Diagramas de árbol")]]
     practica = [
-        fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("Tests with a time limit, like the official one, with a report that tells you what to review.", "Exámenes con tiempo, como el oficial, con un informe que indica qué repasar.")),
-        fila(T("Final checks", "Evaluaciones finales"), finales, T("The check that closes each level: see whether you are ready for the next one.", "La evaluación que cierra cada nivel: compruebe si está listo para el siguiente.")),
+        *([fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("The complete test, with the same screen, tools, and time as the official one, and a report that tells you what to review.", "El examen completo, con la misma pantalla, herramientas y tiempo que el oficial, y un informe que indica qué repasar."))] if pruebas else []),
+        fila(T("Checks", "Evaluaciones"), finales, T("Shorter tests: the check that closes each level and other quick tests.", "Pruebas más cortas: la evaluación que cierra cada nivel y otros exámenes breves.")),
         fila(T("Games", "Juegos"), juegos),
         fila(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock to answer quickly and surely.", "Rondas cortas contra el reloj para responder rápido y seguro.")),
         fila(T("Explore with interactive models", "Explore con modelos interactivos"), explora, T("Math models from Level 3: move the pieces and watch what changes.", "Modelos de matemáticas del Nivel 3: mueva las piezas y observe qué cambia.")),
@@ -131,7 +130,7 @@ def pagina(lang):
     acs = "\n".join([
         acordeon(T("foundation", "bases"), T("bases", "foundation"), T("Build your foundation", "Construya sus bases"), T("Reading, writing, and math, step by step, starting from what you already know.", "Lectura, escritura y matemáticas, paso a paso, a partir de lo que ya sabe."), bases, "--teal"),
         acordeon("ged", "ged", T("Prepare for the GED", "Prepárese para el GED"), T("The four subjects of the test: math, reasoning through language arts, science, and social studies.", "Las cuatro materias: matemáticas, razonamiento a través de las artes del lenguaje, ciencias y estudios sociales."), ged, "--rust"),
-        acordeon(T("practice", "practica"), T("practica", "practice"), T("Practice", "Practique"), T("Practice tests, final checks, games, speed practice, and interactive models.", "Exámenes de práctica, evaluaciones finales, juegos, ejercicios de rapidez y modelos interactivos."), practica, "--mustard"),
+        acordeon(T("practice", "practica"), T("practica", "practice"), T("Practice", "Practique"), T("Checks, games, speed practice, and interactive models.", "Exámenes de práctica, evaluaciones, juegos, ejercicios de rapidez y modelos interactivos."), practica, "--mustard"),
     ])
 
     redirige = """<script>
