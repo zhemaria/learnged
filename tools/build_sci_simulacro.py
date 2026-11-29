@@ -1,4 +1,4 @@
-"""LearnGED · Ciencias · Ensayo previo con tiempo (Lección 8.3) — página en inglés y en español.
+"""LearnGED · Ciencias · Test previo con tiempo (Lección 8.3) — página en inglés y en español.
   science/practice-test.html · es/ciencias/simulacro.html
 Reúne las preguntas tipo GED de las lecciones de contenido (Temas 3 a 7, más las de la 8.1 que no dependen de una tabla de la lección):
 se ejecuta cada builder, se capturan sus llamadas a ciencia.ged_item y se descartan las que remiten a una sección o a otra pregunta de su lección.
@@ -190,16 +190,16 @@ def pagina(items):
                      "resp": t("Answered: ", "Respondidas: "), "marcadas": t("marked: ", "marcadas: "), "respondida": t("answered", "respondida"), "sinresp": t("not answered", "sin responder"), "marcada": t("marked for review", "marcada para revisar"),
                      "ritmo1": t("Pace check: at minute ", "Control de ritmo: en el minuto "), "ritmo2": t(" you should be past question ", " conviene haber pasado la pregunta "), "ritmo3": t(". Speed up and mark the hard ones to come back to.", ". Acelere y marque las difíciles para volver después."),
                      "quedan10": t("10 minutes left. Make sure every question has an answer.", "Quedan 10 minutos. Compruebe que todas las preguntas tienen respuesta."), "quedan5": t("5 minutes left.", "Quedan 5 minutos."), "quedan1": t("1 minute left.", "Queda 1 minuto."),
-                     "tiempo": t("Time is up. Your test was submitted.", "Se acabó el tiempo. Su ensayo se envió."),
+                     "tiempo": t("Time is up. Your test was submitted.", "Se acabó el tiempo. Su test se envió."),
                      "sin1": t("You have ", "Le quedan "), "sin2": t(" questions with no answer. There is no penalty for guessing, so answer them all. Press Submit again to finish anyway.", " preguntas sin responder. No hay penalización por error, así que respóndalas todas. Pulse Enviar otra vez para terminar de todos modos."),
                      "correcto": t("Correct.", "Correcto."), "sinresp2": t("Not answered.", "Sin responder."), "incorrecto": t("Not correct.", "Incorrecto."), "leccion": t("Lesson", "Lección"),
                      "puntaje": t("Score: ", "Resultado: "), "tiempoUsado": t("time used ", "tiempo empleado "),
                      "bien70": t("A strong result. Use the report below to polish your weakest practice, then take the official GED Ready® practice test.", "Buen resultado. Use el informe de abajo para pulir su práctica más débil y después presente la prueba oficial GED Ready®."),
-                     "mal70": t("Use the report below to see where your mistakes are concentrated, review those lessons, and try another practice test.", "Use el informe de abajo para ver dónde se concentran sus errores, repase esas lecciones y haga otro ensayo."),
+                     "mal70": t("Use the report below to see where your mistakes are concentrated, review those lessons, and try another practice test.", "Use el informe de abajo para ver dónde se concentran sus errores, repase esas lecciones y haga otro test."),
                      "dominado": t("Mastered", "Dominado"), "desarrollo": t("Getting there", "En desarrollo"), "repaso": t("Needs review", "Requiere repaso"), "repase": t("Review: ", "Repase: ")}}
-    titulo = t("Science practice test", "Ensayo previo de Ciencias")
+    titulo = t("Science practice test", "Test previo de Ciencias")
     return f'''<!DOCTYPE html>
-<!-- LearnGED · {t("Science · Timed practice test — built by tools/build_sci_simulacro.py", "Ciencias · Ensayo previo con tiempo — construido con tools/build_sci_simulacro.py")}
+<!-- LearnGED · {t("Science · Timed practice test — built by tools/build_sci_simulacro.py", "Ciencias · Test previo con tiempo — construido con tools/build_sci_simulacro.py")}
      José M. Fernández · CC BY-NC-SA 4.0 -->
 <html lang="{L}">
 <head>
@@ -216,7 +216,7 @@ def pagina(items):
 </head>
 <body data-area="ged">
 {C.barra()}
-<a class="saltar" href="#principal">{t("Skip to the practice test", "Saltar al ensayo")}</a>
+<a class="saltar" href="#principal">{t("Skip to the practice test", "Saltar al test")}</a>
 <div class="contenedor" id="principal">
   <header class="principal">
     <div class="ruta">{t("Science · Topic 8 · Lesson 8.3", "Ciencias · Tema 8 · Lección 8.3")}</div>
@@ -229,15 +229,15 @@ def pagina(items):
     <h2>{t("Before you start", "Antes de empezar")}</h2>
     <ul class="condiciones">
       <li>{t("<strong>40 questions</strong>, chosen at random from the GED-style questions of Topics 3 to 8, with the test’s mix: 16 life science, 16 physical science, and 8 Earth and space science. Each attempt is different.", "<strong>40 preguntas</strong>, elegidas al azar entre las preguntas tipo GED de los Temas 3 a 8, con la distribución del examen: 16 de ciencias de la vida, 16 de ciencias físicas y 8 de la Tierra y el espacio. Cada intento es distinto.")}</li>
-      <li>{t("<strong>90 minutes, no break.</strong> The clock starts when you press Start and does not stop. When time runs out, the test is submitted by itself.", "<strong>90 minutos, sin descanso.</strong> El reloj arranca al pulsar Empezar y no se detiene. Al acabarse el tiempo, el ensayo se envía solo.")}</li>
+      <li>{t("<strong>90 minutes, no break.</strong> The clock starts when you press Start and does not stop. When time runs out, the test is submitted by itself.", "<strong>90 minutos, sin descanso.</strong> El reloj arranca al pulsar Empezar y no se detiene. Al acabarse el tiempo, el test se envía solo.")}</li>
       <li>{t("<strong>Allowed:</strong> the on-screen calculator and the formula sheet (buttons at the top of the page). Nothing else: no notes, no lessons, no phone.", "<strong>Material permitido:</strong> la calculadora en pantalla y la hoja de fórmulas (botones en la parte superior). Nada más: ni apuntes, ni lecciones, ni teléfono.")}</li>
       <li>{t("<strong>Pace:</strong> by minute 30, try to be past question 13; by minute 60, past question 27. Mark the hard ones and come back.", "<strong>Ritmo:</strong> en el minuto 30, conviene haber pasado la pregunta 13; en el 60, la 27. Marque las difíciles y vuelva después.")}</li>
       <li>{t("<strong>Never leave a question blank.</strong> There is no penalty for a wrong answer.", "<strong>Nunca deje una pregunta en blanco.</strong> No hay penalización por error.")}</li>
-      <li>{t("This practice test uses multiple-choice questions. Practice the other item types (drag and drop, drop-down, fill in the blank, hot spot) on the <a href=\"practice-8-3.html\">practice page of Lesson 8.3</a>. It is not scored like the official test, which reports a scaled score.", "Este ensayo previo usa preguntas de opción múltiple y se responde todo en una sola página. Cuando se sienta preparado, haga el <a href=\"examen.html\">examen de práctica</a>, que reproduce la pantalla del examen oficial. Practique los demás formatos (arrastrar y soltar, menú desplegable, completar espacios, punto en una imagen) en la <a href=\"practica-8-3.html\">página de práctica de la Lección 8.3</a>. No se califica como el examen oficial, que da una puntuación en escala.")}</li>
+      <li>{t("This practice test uses multiple-choice questions. Practice the other item types (drag and drop, drop-down, fill in the blank, hot spot) on the <a href=\"practice-8-3.html\">practice page of Lesson 8.3</a>. It is not scored like the official test, which reports a scaled score.", "Este test previo usa preguntas de opción múltiple y se responde todo en una sola página. Cuando se sienta preparado, haga el <a href=\"examen.html\">examen de práctica</a>, que reproduce la pantalla del examen oficial. Practique los demás formatos (arrastrar y soltar, menú desplegable, completar espacios, punto en una imagen) en la <a href=\"practica-8-3.html\">página de práctica de la Lección 8.3</a>. No se califica como el examen oficial, que da una puntuación en escala.")}</li>
     </ul>
     <p>{t("Do it in real conditions: a quiet place, ninety minutes in a row, and let people at home know not to interrupt you.", "Hágalo en condiciones reales: un lugar tranquilo, noventa minutos seguidos, y avise en casa de que no lo interrumpan.")}</p>
     <p><label for="nombre"><strong>{t("Your name (optional, for the printed report)", "Su nombre (opcional, para el informe impreso)")}</strong></label><br><input type="text" id="nombre" autocomplete="name" style="font-size:17px;padding:8px;border:2px solid #b0bec5;border-radius:8px;max-width:360px;width:100%;"></p>
-    <p><button class="btn" type="button" id="b-empezar">{t("Start the 90-minute practice test", "Empezar el ensayo de 90 minutos")}</button></p>
+    <p><button class="btn" type="button" id="b-empezar">{t("Start the 90-minute practice test", "Empezar el test de 90 minutos")}</button></p>
   </section>
 
   <section id="examen" hidden>
@@ -260,7 +260,7 @@ def pagina(items):
       <p>{t("<strong>How to review a mistake:</strong> do not just look at the right answer. Ask yourself <em>why the one you chose looked right</em>. There is almost always a reason, and that reason is the real mistake to fix.", "<strong>Cómo se revisa un error:</strong> no basta con mirar cuál era la respuesta correcta. Pregúntese <em>por qué le pareció bien la que eligió</em>. Casi siempre hay una razón, y esa razón es el error real que conviene corregir.")}</p>
       <p>{t("Before you register for the official test, also take <strong>GED Ready®</strong>, the official practice test from GED Testing Service, which tells you whether you are likely to pass.", "Antes de inscribirse en el examen oficial, conviene presentar también el <strong>GED Ready®</strong>, la prueba de práctica oficial de GED Testing Service, que indica si se está preparado para aprobar.")}</p>
     </section>
-    <p class="no-imp" id="acciones-fin" hidden><button class="btn" type="button" id="b-imprimir">{t("Print or save the report as PDF", "Imprimir o guardar el informe en PDF")}</button> <button class="btn btn-sec" type="button" id="b-otra">{t("Take another practice test", "Hacer otro ensayo")}</button></p>
+    <p class="no-imp" id="acciones-fin" hidden><button class="btn" type="button" id="b-imprimir">{t("Print or save the report as PDF", "Imprimir o guardar el informe en PDF")}</button> <button class="btn btn-sec" type="button" id="b-otra">{t("Take another practice test", "Hacer otro test")}</button></p>
   </section>
 
   <footer class="pie">
