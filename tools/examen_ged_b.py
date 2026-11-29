@@ -25,7 +25,7 @@ T = {
                rev_tit="Pantalla de revisión de preguntas", rev_txt="Seleccione una pregunta para volver a ella. Cuando haya terminado, pulse <strong>__FIN__</strong>.",
                filtros="Qué preguntas mostrar", f_todas="Revisar todas", f_pend="Revisar sin responder", f_marc="Revisar marcadas",
                volver="◀ Volver a la pregunta", terminar="Terminar examen", rev_aria="Acciones de la revisión",
-               completa="Completa", incompleta="Incompleta", novista="No vista", si="Sí", respondida="Respondida", sinresp="Sin responder",
+               completa="Completa", incompleta="Incompleta", novista="No vista", si="Sí", respondida="Respondida", respondidas="Respondidas", sinresp="Sin responder",
                leyenda_m="Marcada para revisión", preguntas="preguntas", sin_r="sin responder", marcadas="marcadas", ninguna="No hay preguntas en esta lista.",
                lista="Preguntas del examen", material="Material de la pregunta", opciones="Pregunta y opciones",
                av_sel="Primero seleccione con el ratón el texto que quiere resaltar.", av_fuera="Solo se puede resaltar el texto de la pregunta.",
@@ -47,7 +47,7 @@ T = {
                rev_tit="Question review screen", rev_txt="Select a question to go back to it. When you are done, press <strong>__FIN__</strong>.",
                filtros="Which questions to show", f_todas="Review all", f_pend="Review unanswered", f_marc="Review flagged",
                volver="◀ Back to the question", terminar="End test", rev_aria="Review actions",
-               completa="Complete", incompleta="Incomplete", novista="Not seen", si="Yes", respondida="Answered", sinresp="Unanswered",
+               completa="Complete", incompleta="Incomplete", novista="Not seen", si="Yes", respondida="Answered", respondidas="Answered", sinresp="Unanswered",
                leyenda_m="Flagged for review", preguntas="questions", sin_r="unanswered", marcadas="flagged", ninguna="There are no questions in this list.",
                lista="Test questions", material="Question material", opciones="Question and answer choices",
                av_sel="First select with the mouse the text you want to highlight.", av_fuera="You can only highlight the text of the question.",
@@ -227,7 +227,7 @@ JS = r"""
   function contar() {
     var r = rango(), n = 0, m = 0, k = 0;
     for (var i = r[0]; i <= r[1]; i++) { k++; if (respondida(i)) n++; if (marcada(i)) m++; }
-    $("contadores").textContent = T.respondida + "s: " + n + " " + T.de + " " + k + " · " + T.marcadas.charAt(0).toUpperCase() + T.marcadas.slice(1) + ": " + m;
+    $("contadores").textContent = T.respondidas + ": " + n + " " + T.de + " " + k + " · " + T.marcadas.charAt(0).toUpperCase() + T.marcadas.slice(1) + ": " + m;
   }
 
   var _load = loadQuestion;

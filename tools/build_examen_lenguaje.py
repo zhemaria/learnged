@@ -15,6 +15,7 @@ Uso: python3 tools/build_examen_lenguaje.py   (imprime cómo quedó cada enlace)
 import os, re, unicodedata
 import examen_port as P
 import examen_ged_b
+import traduce
 
 ROOT = P.ROOT
 
@@ -90,5 +91,65 @@ def main(src="lenguaje_lectura.html", base="es/artes-del-lenguaje", out="es/arte
     P.escribir(out, s)
 
 
+# Inglés: los temas de GPH, en el orden de RECURSOS, van a estas lecciones de rla/ (nivel, lección). Los temas de gramática
+# española se cambiaron en la traducción por los equivalentes en inglés (gerundio → modificadores, raya → comillas,
+# tilde diacrítica → palabras que se confunden).
+EN_LECCIONES = [(3, "4-2"), (2, "5-1"), (3, "5-2"), (3, "5-1"), (3, "4-1"), (3, "4-3"), (4, "6-1"), (3, "6-1"), (2, "6-1"),
+                (3, "3-3"), (3, "6-3"), (3, "3-2"), (2, "7-3"), (3, "7-1"), (3, "7-1"), (4, "6-3"), (3, "7-2"), (3, "7-3"),
+                (4, "6-3"), (2, "3-3"), (2, "3-1"), (2, "4-1"), (4, "1-1"), (4, "1-3"), (3, "2-1"), (3, "2-3"), (3, "1-3"),
+                (2, "4-3")]
+
+
+def main_en(out="rla/practice-exam.html"):
+    import leng_en
+    s = traduce.traducir(P.leer("lenguaje_lectura.html"), traduce.cargar("lenguaje_lectura.html"))
+    a0 = s.index("const RECURSOS = {"); b0 = s.index("};", a0)
+    bloque = s[a0:b0]
+    pat = re.compile(r'("[^"]+"):\s*\[(\d),\s*"([^"]+)",\s*"([^"]+)",\s*"clase_[^"]*",\s*"([^"]*)"\]')
+    filas = list(pat.finditer(bloque))
+    assert len(filas) == len(EN_LECCIONES), len(filas)
+    partes, ult = [], 0
+    for m, (nivel, k) in zip(filas, EN_LECCIONES):
+        tema = m.group(1)
+        carpeta = f"rla/level-{nivel}"
+        leccion = f"lesson-{k}.html"
+        html = open(os.path.join(ROOT, carpeta, leccion), encoding="utf-8").read()
+        ancla = mejor_seccion(html, tema.strip('"'), "")
+        prac = f"practice-{k}.html" if os.path.exists(os.path.join(ROOT, carpeta, f"practice-{k}.html")) else ""
+        tit = leng_en.LESSONS[nivel][k].replace('"', "'")
+        destino = leccion + ("#" + ancla if ancla else "")
+        partes.append(bloque[ult:m.start()] + f'{tema}: [{nivel}, "{k.replace("-", ".")}", "{tit}", "{destino}", "{prac}"]')
+        ult = m.end()
+        print(f"  L{nivel} {k} {tema[:44]:<44} → {destino}  ·  {prac or '—'}")
+    s = s[:a0] + "".join(partes) + bloque[ult:] + s[b0:]
+    rep = [('const BASE_SITIO = "https://zhemaria.github.io/";', 'const BASE_SITIO = "/rla/";'),
+           ('const REPO_NIVEL = { 1: "clases_leng1/", 2: "clases_leng2/", 3: "clases_leng3/", 4: "clases_leng4/" };',
+            'const REPO_NIVEL = { 1: "level-1/", 2: "level-2/", 3: "level-3/", 4: "level-4/" };'),
+           ('const BASE_INTERACTIVO = BASE_SITIO + "gramatica/";', 'const BASE_INTERACTIVO = BASE_SITIO;'),
+           ('const RECURSO_GENERAL = [BASE_INTERACTIVO + "n3-repaso.html", "General Language Arts review"];',
+            'const RECURSO_GENERAL = [BASE_SITIO + "level-4/practice-8-3.html", "Level 4 final check"];'),
+           ("practica: r[4] ? (/^https?:/.test(r[4]) ? r[4] : BASE_INTERACTIVO + r[4]) : \"\"",
+            "practica: r[4] ? BASE_SITIO + REPO_NIVEL[r[0]] + r[4] : \"\""),
+           ("<title>GED Language Arts Practice Test — Sections 1 and 3</title>",
+            "<title>GED Reasoning Through Language Arts Practice Test — LearnGED</title>")]
+    for a, b in rep:
+        assert a in s, a
+        s = s.replace(a, b)
+    s = s.replace('<html lang="es">', '<html lang="en">')
+    s = P.marca(s, "en", calculadora=False)
+    s = P.tema_learnged(s)
+    s, pantalla = examen_ged_b.aplicar(s, "Language Arts", calculadora=False, formulas=False, lang="en", fin="entregarParte",
+                                       izq=("passage-panel", "question-context", "stimulus-panel"), rango="rangoParte", fin_texto="gedTextoFin", seccion="Section 1")
+    i = s.rindex("</body>")
+    s = s[:i] + '<script>function gedTextoFin(){ return currentSection === 1 ? "Submit Section 1" : "End test"; }</script>\n' + s[i:]
+    a = '<li>🧠 <strong>DOK levels:</strong> 20% DOK 1, 80% DOK 2/3</li>'
+    assert a in s
+    s = s.replace(a, a + "\n" + pantalla.replace("__HERR__", ""), 1)
+    s = s.replace('<h1 class="start-title">', '<p style="margin:0 0 6px;font-weight:700"><a href="/" style="color:#1E3A5F">LearnGED</a> · <a href="/rla/" style="color:#1E3A5F">Language Arts course</a></p>\n        <h1 class="start-title">', 1)
+    assert "zhemaria.github.io" not in s and "GEDparaHispanos" not in s
+    P.escribir(out, s)
+
+
 if __name__ == "__main__":
     main()
+    main_en()

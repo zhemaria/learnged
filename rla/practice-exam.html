@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<!-- Examen de simulación GED — Razonamiento a través de las Artes del Lenguaje.
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago.
+     Licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago" />
+    <meta name="description" content="GED Reasoning Through Language Arts practice test, sections 1 and 3, with a diagnostic report and email delivery. LearnGED." />
+    <meta name="license" content="CC BY-NC-SA 4.0" />
+    <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" />
+    <title>GED Reasoning Through Language Arts Practice Test — LearnGED</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #01080f; }
+      ul { padding-left: 35px; }
+      .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+      .header { background: white; border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #c0392b; }
+      .timer { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+      .time-display { background: #c0392b; color: white; padding: 10px 20px; border-radius: 25px; font-size: 18px; font-weight: bold; border: 3px solid #a93226; }
+      .section-indicator { background: #1a5276; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+      .progress-container { background: #ecf0f1; border-radius: 10px; padding: 3px; border: 2px solid #95a5a6; }
+      .progress-bar { background: linear-gradient(90deg, #c0392b, #a93226); height: 20px; border-radius: 8px; transition: width 0.3s ease; border: 1px solid #a93226; }
+      .question-card { background: white; border-radius: 15px; padding: 30px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #c0392b; }
+      .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid #c0392b; flex-wrap: wrap; gap: 10px; }
+      .question-number { background: #c0392b; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 16px; border: 2px solid #a93226; }
+      .dok-badge { padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; border: 2px solid; }
+      .dok-1 { background: #d5f4e6; color: #155724; border-color: #155724; }
+      .dok-2 { background: #fff3cd; color: #5C3900; border-color: #5C3900; }
+      .dok-3 { background: #d1ecf1; color: #0c5460; border-color: #17a2b8; }
+      .skill-badge { padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; border: 2px solid; margin-left: 10px; }
+      .reading { background: #ebf3fd; color: #1a5276; border-color: #1a5276; }
+      .language { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+      .argument { background: #d1ecf1; color: #0c5460; border-color: #17a2b8; }
+      .passage-panel { background: #f8f9fa; border: 2px solid #c0392b; border-radius: 10px; padding: 20px; margin: 15px 0; max-height: 400px; overflow-y: auto; }
+      .passage-title { font-weight: bold; color: #c0392b; margin-bottom: 15px; font-size: 16px; }
+      .passage-text { line-height: 1.8; font-size: 16px; }
+      .actual-question { font-size: 18px; font-weight: bold; color: #2c3e50; margin: 20px 0; padding: 15px; background: #fff5f5; border-left: 4px solid #c0392b; border-radius: 5px; }
+      .options { display: flex; flex-direction: column; gap: 12px; }
+      .option { background: #f8f9fa; border: 2px solid #bdc3c7; border-radius: 10px; padding: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: flex-start; gap: 10px; }
+      .option:hover { background: #fff5f5; border-color: #c0392b; transform: translateY(-2px); }
+      /* Durante el examen NO se dice si la respuesta es correcta: la opción
+         elegida se resalta en color neutro, como en el examen oficial. */
+      .option.selected  { background: #fdecea; border-color: #c0392b; color: #7b241c; font-weight: bold; }
+      .option.selected::after { content: " ✓"; color: #c0392b; }
+      .option-letter { background: #c0392b; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid #a93226; flex-shrink: 0; }
+      .dropdown { padding: 10px; border: 2px solid #bdc3c7; border-radius: 5px; font-size: 16px; background: white; width: 100%; }
+      .dropdown:focus { outline: none; border-color: #c0392b; }
+      .navigation { display: flex; justify-content: space-between; align-items: center; background: white; border-radius: 15px; padding: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #c0392b; }
+      .nav-button { background: #c0392b; color: white; border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.3s ease; border: 2px solid #a93226; }
+      .nav-button:hover:not(:disabled) { background: #a93226; transform: translateY(-2px); }
+      .nav-button:disabled { background: #95a5a6; cursor: not-allowed; border-color: #555555; }
+      .start-screen { background: white; border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #c0392b; }
+      .start-title { font-size: 32px; color: #2c3e50; margin-bottom: 20px; font-weight: bold; }
+      .start-description { font-size: 18px; color: #555555; margin-bottom: 30px; line-height: 1.6; text-align: left; }
+      .start-button { background: linear-gradient(45deg, #c0392b, #a93226); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 20px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; border: 3px solid #a93226; }
+      .start-button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(231,76,60,0.3); }
+      .break-screen { background: white; border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #f39c12; }
+      .break-title { font-size: 28px; color: #2c3e50; margin-bottom: 20px; font-weight: bold; }
+      .break-message { font-size: 18px; color: #555555; margin-bottom: 30px; line-height: 1.6; }
+      .break-button { background: linear-gradient(45deg, #f39c12, #e67e22); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 20px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; border: 3px solid #e67e22; }
+      .break-button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(243,156,18,0.3); }
+      .results { background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #1e7e34; }
+      .score { font-size: 48px; font-weight: bold; color: #1e7e34; margin-bottom: 10px; }
+      .drag-drop-container { display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
+      .drag-items { flex: 1; min-width: 300px; }
+      .drop-zones { flex: 1; min-width: 300px; }
+      .drag-item { background: #fff5f5; border: 2px solid #c0392b; border-radius: 8px; padding: 12px; margin: 8px 0; cursor: grab; transition: all 0.3s ease; user-select: none; font-weight: 500; }
+      .drag-item:hover { background: #d5f4e6; border-color: #1e7e34; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+      .drag-item.dragging { opacity: 0.5; cursor: grabbing; }
+      .drop-zone { background: #f8f9fa; border: 2px dashed #bdc3c7; border-radius: 8px; padding: 15px; margin: 8px 0; min-height: 60px; display: flex; align-items: center; transition: all 0.3s ease; }
+      .drop-zone.drag-over { background: #fff5f5; border-color: #c0392b; border-style: solid; }
+      .zone-label { font-weight: bold; color: #555555; margin-right: 10px; min-width: 80px; }
+      .grammar-context { background: #f8f9fa; border: 2px solid #c0392b; border-radius: 8px; padding: 20px; margin: 15px 0; font-size: 16px; line-height: 1.8; }
+
+      /* ====== INFORME DE ERRORES ====== */
+      .report-section { background: white; border-radius: 15px; padding: 30px; margin-top: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); border: 2px solid #c0392b; text-align: left; }
+      .report-section h2 { color: #a93226; margin-bottom: 5px; font-size: 24px; }
+      .report-subtitle { color: #555555; font-size: 14px; margin-bottom: 20px; font-style: italic; }
+      .report-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 25px; }
+      .summary-card { background: #f8f9fa; border-radius: 10px; padding: 15px; text-align: center; border: 2px solid #dee2e6; }
+      .summary-card .card-value { font-size: 28px; font-weight: bold; display: block; }
+      .summary-card .card-label { font-size: 12px; color: #555555; margin-top: 4px; }
+      .summary-correct .card-value { color: #1e7e34; }
+      .summary-incorrect .card-value { color: #c0392b; }
+      .summary-skipped .card-value { color: #555555; }
+      .summary-score .card-value { color: #c0392b; }
+      .error-topic-group { margin-bottom: 20px; border: 2px solid #dee2e6; border-radius: 10px; overflow: hidden; }
+      .error-topic-header { padding: 12px 18px; font-weight: bold; font-size: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .error-topic-header.skill-reading { background: linear-gradient(135deg, #ebf3fd, #d0e8fb); color: #1a5276; }
+      .error-topic-header.skill-language { background: linear-gradient(135deg, #f8d7da, #f5c6cb); color: #721c24; }
+      .error-topic-header.skill-argument { background: linear-gradient(135deg, #d1ecf1, #b8e4ef); color: #0c5460; }
+      .error-topic-header .page-ref { padding: 4px 12px; border-radius: 15px; font-size: 13px; white-space: nowrap; color: white; }
+      .skill-reading .page-ref { background: #1a5276; }
+      .skill-language .page-ref { background: #a93226; }
+      .skill-argument .page-ref { background: #12695f; }
+      .error-question-item { padding: 12px 18px; border-bottom: 1px solid #e9ecef; font-size: 14px; line-height: 1.6; display: flex; gap: 10px; align-items: flex-start; }
+      .error-question-item:last-child { border-bottom: none; }
+      .error-q-number { background: #c0392b; color: white; min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; flex-shrink: 0; }
+      .error-q-detail { flex: 1; }
+      .error-q-detail .error-user-answer { color: #c0392b; font-weight: bold; }
+      .error-q-detail .error-correct-answer { color: #1e7e34; font-weight: bold; }
+      .area-summary { margin-top: 25px; }
+      .area-summary table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .area-summary th { background: #c0392b; color: white; padding: 10px 14px; text-align: left; font-size: 13px; }
+      .area-summary td { padding: 10px 14px; border-bottom: 1px solid #dee2e6; }
+      .area-summary tr:nth-child(even) { background: #f8f9fa; }
+      .area-summary .perf-bar { background: #e9ecef; border-radius: 8px; height: 14px; overflow: hidden; min-width: 80px; }
+      .area-summary .perf-fill { height: 100%; border-radius: 8px; transition: width 0.5s ease; }
+      .perf-high { background: #1e7e34; }
+      .perf-mid { background: #f39c12; }
+      .perf-low { background: #c0392b; }
+      .all-correct-message { text-align: center; padding: 30px; font-size: 18px; color: #1e7e34; }
+      .all-correct-message .trophy { font-size: 64px; display: block; margin-bottom: 15px; }
+      .print-button { background: #555555; color: white; border: 2px solid #5a6268; padding: 10px 24px; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: bold; transition: all 0.3s ease; margin-top: 15px; }
+      .print-button:hover { background: #5a6268; transform: translateY(-2px); }
+
+
+      /* ============================================================
+         ENVÍO DEL INFORME POR CORREO
+         ============================================================ */
+      .acciones-informe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+      .btn-informe { border: 2px solid transparent; padding: 12px 22px; border-radius: 25px; cursor: pointer; font-size: 15px; font-weight: bold; font-family: inherit; transition: background 0.2s ease; }
+      .btn-informe:focus-visible { outline: 3px solid #5C3900; outline-offset: 3px; }
+      .btn-informe-primario { background: #c0392b; color: #ffffff; border-color: #a93226; }
+      .btn-informe-primario:hover:not(:disabled) { background: #a93226; }
+      .btn-informe-secundario { background: #495057; color: #ffffff; border-color: #343a40; }
+      .btn-informe-secundario:hover:not(:disabled) { background: #343a40; }
+      .btn-informe:disabled { opacity: 0.6; cursor: not-allowed; }
+
+      .email-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1100; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 16px; }
+      .email-modal-caja { background: #ffffff; border: 3px solid #c0392b; border-radius: 14px; padding: 26px; max-width: 540px; width: 100%; max-height: 92vh; overflow: auto; }
+      .email-modal-caja h2 { color: #a93226; font-size: 22px; margin-bottom: 8px; }
+      .email-modal-caja p.intro { font-size: 15px; color: #333333; margin-bottom: 18px; line-height: 1.5; }
+
+      /* ── Panel de revisión ─────────────────────────────────────── */
+      .rejilla-revision { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+        gap: 10px; margin: 18px 0; }
+      .celda { border: 2px solid #767676; background: #ffffff; border-radius: 8px; padding: 8px 4px;
+        font-size: 15px; font-weight: bold; font-family: inherit; cursor: pointer; color: #212529; }
+      .celda .estado { display: block; font-size: 11px; font-weight: normal; color: #555555; margin-top: 2px; }
+      .celda.respondida { border-color: #1e7e34; background: #e8f5ec; }
+      .celda.marcada { border-color: #5C3900; background: #fff3d6; }
+      .celda:focus { outline: 3px solid #c0392b; outline-offset: 2px; }
+      .leyenda-revision { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #212529; }
+      .muestra { display: inline-block; width: 16px; height: 16px; border: 2px solid; border-radius: 4px;
+        vertical-align: -3px; margin-right: 6px; }
+      .campo-grupo { margin-bottom: 16px; }
+      .campo-inicio { max-width: 420px; margin: 0 auto 20px; text-align: left; }
+      .campo-grupo label { display: block; font-weight: bold; font-size: 15px; margin-bottom: 6px; color: #212529; }
+      .campo-grupo input { width: 100%; padding: 12px; font-size: 16px; font-family: inherit; border: 2px solid #555555; border-radius: 8px; }
+      .campo-grupo input:focus { outline: none; border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,0.25); }
+      .campo-grupo input[aria-invalid="true"] { border-color: #b02a37; }
+      .campo-grupo input.campo-codigo { width: 9ch; max-width: 100%; text-transform: uppercase;
+        font-family: Consolas, Menlo, monospace; letter-spacing: 0.18em; text-align: center; }
+      .ayuda-campo { font-size: 13px; color: #555555; margin-top: 4px; }
+      .error-msg { color: #b02a37; font-weight: bold; font-size: 14px; margin-top: 6px; }
+      .error-msg:empty { display: none; }
+      .aviso-copia { font-size: 14px; color: #495057; margin-top: 10px; }
+      .aviso-copia:empty { display: none; }
+
+      .estado-envio { font-size: 15px; margin: 14px 0; border-radius: 8px; }
+      .estado-envio:not(:empty) { padding: 12px; border: 2px solid; }
+      .estado-cargando { background: #e7f5ff; border-color: #0056b3; color: #003d80; }
+      .estado-exito { background: #d4edda; border-color: #1e7e34; color: #155724; }
+      .estado-error { background: #f8d7da; border-color: #b02a37; color: #721c24; }
+      .aviso-config { display: none; background: #fff3cd; border: 2px solid #5C3900; color: #5C3900; padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+
+      .email-modal-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+      .separador-modal { border: 0; border-top: 2px solid #dee2e6; margin: 20px 0 16px; }
+      .alternativas-titulo { font-size: 14px; color: #333333; font-weight: bold; margin-bottom: 10px; }
+
+      /* Foco visible para navegación con teclado (DUA) */
+      .option:focus-visible, .drag-item:focus-visible, .drop-zone:focus-visible,
+      .nav-button:focus-visible, .start-button:focus-visible,
+      .break-button:focus-visible, .print-button:focus-visible,
+      .dropdown:focus-visible { outline: 3px solid #5C3900; outline-offset: 3px; }
+
+      .pie-licencia { background: #ffffff; border-radius: 15px; padding: 18px 24px; margin-top: 20px; font-size: 13px; color: #333333; line-height: 1.6; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+      .pie-licencia a { color: #0056b3; }
+
+      @media print { .email-modal, .acciones-informe { display: none !important; } }
+
+      @media (max-width: 768px) {
+        .timer, .question-header, .navigation { flex-direction: column; gap: 15px; }
+        .drag-drop-container { flex-direction: column; }
+        .report-summary { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media print {
+        body { background: white; }
+        .navigation, .start-button, .nav-button, .print-button { display: none !important; }
+        .results, .report-section { box-shadow: none; border: 1px solid #ccc; }
+        .container { max-width: 100%; }
+      }
+@page {
+  margin: 20mm;
+}
+    </style>
+      <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <style>
+      /* ===== Paleta de LearnGED para la portada y el informe ===== */
+      body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:#f4f1ea}
+      .start-screen,#resultsScreen,#breakScreen{background:#fff;border-top:6px solid #1E3A5F}
+      .start-title,.start-screen h1,#resultsScreen h2{color:#1E3A5F}
+      .start-button,.nav-button,.btn-informe{background:#2A7F86!important;border-color:#2A7F86!important;color:#fff!important}
+      .start-button:hover,.nav-button:hover{background:#1F5F66!important}
+      .start-description p[style*="border-left"]{background:#fdf6e6!important;border-left-color:#D9A23B!important}
+    </style>
+
+    <style>
+      /* ===== Modo GED de LearnGED ===== */
+      #gti-barra{display:none!important}
+      .ged{--g-navy:#1E3A5F;--g-teal:#2A7F86;--g-teal-d:#1F5F66;--g-mostaza:#D9A23B;--g-linea:#cfd6de;--g-fondo:#fbfaf7;
+        position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--g-fondo);
+        font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;color:#1f2a37}
+      .ged[hidden]{display:none!important}
+      .ged.grande{font-size:20px}
+      .ged-top{background:var(--g-navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex-wrap:wrap}
+      .ged-titulo{font-weight:700;font-size:1em}.ged-titulo .ged-logo{color:#fff;text-decoration:none;margin-right:6px}
+      .ged-estado{text-align:right;line-height:1.35;font-variant-numeric:tabular-nums}
+      .ged-estado #reloj,.ged-estado .reloj-rev{font-size:1em;font-weight:700;background:none;color:#fff;padding:0;border:0;box-shadow:none}
+      .ged-estado #reloj.alerta,.reloj-rev.alerta{color:#ffd27a}
+      .ged-herr{background:var(--g-teal);display:flex;align-items:center;gap:8px;padding:6px 12px;flex-wrap:wrap}
+      .ged-herr .sep{flex:1}
+      .gbtn{background:#fff;color:var(--g-teal-d);border:2px solid #fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:.9em;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+      .gbtn:hover{background:#eef7f7}.gbtn:focus-visible{outline:3px solid var(--g-mostaza);outline-offset:2px}
+      .gbtn[aria-pressed="true"]{background:var(--g-mostaza);border-color:var(--g-mostaza);color:#1f2a37}
+      .gbtn kbd{font:inherit;font-size:.8em;font-weight:400;opacity:.85}
+      .ged-aviso{color:#fff;font-size:.85em;min-height:1em}
+      .ged-cuerpo{flex:1;min-height:0;overflow:auto;padding:18px 22px;background:#fff;border:0;border-radius:0;box-shadow:none;margin:0;max-width:none}
+      .ged-cuerpo:not(.dividida)>*{max-width:1000px;margin-left:auto;margin-right:auto}
+      .ged-cuerpo.dividida{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+      .ged-izq,.ged-der-p{overflow:auto;padding:18px 22px;min-height:0}
+      .ged-izq{border-right:4px solid var(--g-teal);background:#fbfcfd}
+      .ged-cuerpo .contexto,.ged-cuerpo .enunciado{font-size:1em}
+      .ged-cuerpo mark.resaltado{background:#ffe27a;color:inherit;padding:0 1px;cursor:pointer;border-radius:2px}
+      .ged-pie{background:var(--g-navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap}
+      .ged-pie .contadores{color:#fff;margin:0;font-size:.9em;flex:1}
+      .ged-pie .pista-progreso{flex-basis:100%;order:3;height:6px;margin:2px 0 0;background:rgba(255,255,255,.25)}
+      .ged-pie .relleno-progreso{background:var(--g-mostaza)}
+      .ged-pie .gbtn{background:#fff}
+      .ged-pie .gbtn.prim{background:var(--g-mostaza);border-color:var(--g-mostaza);color:#1f2a37}
+      .ged-pie .gbtn:disabled{opacity:.45;cursor:default}
+      @media (max-width:820px){.ged-cuerpo.dividida{display:block;overflow:auto}.ged-izq{border-right:0;border-bottom:4px solid var(--g-teal)}.ged-izq,.ged-der-p{overflow:visible}}
+      /* Navegador */
+      .ged-nav{display:none;position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px}
+      .ged-nav-caja{background:#fff;border:3px solid var(--g-teal,#2A7F86);border-radius:12px;max-width:720px;width:100%;max-height:86vh;display:flex;flex-direction:column;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+      .ged-nav-cab{background:#2A7F86;color:#fff;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:700}
+      .ged-nav-cab span{font-weight:400}
+      .ged-nav-tabla{overflow:auto;flex:1}
+      .ged-tabla{width:100%;border-collapse:collapse;font-size:16px}
+      .ged-tabla th{background:#1E3A5F;color:#fff;text-align:left;padding:7px 10px;position:sticky;top:0}
+      .ged-tabla td{padding:0;border-bottom:1px solid #e3e7ec}
+      .ged-tabla td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 10px;cursor:pointer}
+      .ged-tabla tr:hover td{background:#eef7f7}.ged-tabla tr.actual td{background:#fff3c4}
+      .ged-tabla td button:focus-visible{outline:3px solid #D9A23B;outline-offset:-3px}
+      .ged-tabla .pend{color:#8a2d12;font-weight:700}
+      .ged-nav-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #e3e7ec;flex-wrap:wrap}
+      .ged-nav-pie .gbtn{border-color:#2A7F86}
+      /* Revisión */
+      #pantallaRevision.ged-rev{position:fixed;inset:0;z-index:50;margin:0;max-width:none;border-radius:0;border:0;padding:0;display:flex;flex-direction:column;background:#fff;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+      #pantallaRevision.ged-rev[hidden]{display:none!important}
+      .ged-rev-cuerpo{flex:1;overflow:auto;padding:16px 22px}
+      .ged-rev-cuerpo>*{max-width:900px;margin-left:auto;margin-right:auto}
+      .ged-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px auto}
+      .ged-filtros .gbtn{border-color:#2A7F86}
+      /* Revisión en recuadros: todo el examen cabe en una pantalla, sin desplazarse */
+      .ged-rev-cuerpo>.ged-cuadros,.ged-rev-cuerpo>.ged-leyenda{max-width:1040px}
+      .ged-cuadros{list-style:none;padding:0;margin:8px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+      .ged-cuadros button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;position:relative;font-family:inherit;line-height:1.15}
+      .ged-cuadros .num{font-size:1.35em;font-weight:700}
+      .ged-cuadros .est{font-size:.8em;font-weight:700}
+      .ged-cuadros .resp{background:#e3f2f1;border:2px solid #2A7F86;color:#1E3A5F}
+      .ged-cuadros .pend{background:#fff;border:2px dashed #8a2d12;color:#8a2d12}
+      .ged-cuadros .bandera{position:absolute;top:3px;right:6px;font-size:.95em;color:#1E3A5F}
+      .ged-cuadros .marc{box-shadow:inset 0 0 0 3px #D9A23B}
+      .ged-cuadros button:hover{filter:brightness(.96)}
+      .ged-cuadros button:focus-visible{outline:3px solid #D9A23B;outline-offset:2px}
+      @media (max-width:600px){.ged-cuadros{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ged-cuadros button{min-height:58px;padding:4px 2px}.ged-cuadros .num{font-size:1.15em}.ged-cuadros .est{font-size:.68em}}
+      .ged-leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.9em;margin:4px auto 0;color:#334}
+      .ged-leyenda span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+      .ged-leyenda .l-resp::before{background:#e3f2f1;border:2px solid #2A7F86}
+      .ged-leyenda .l-pend::before{background:#fff;border:2px dashed #8a2d12}
+      .ged-leyenda .l-marc::before{background:#fff;box-shadow:inset 0 0 0 3px #D9A23B}
+    </style>
+
+    <style>
+      /* ===== Modo GED, motor B: los contenedores del motor se muestran con style.display; la interfaz va dentro ===== */
+      #examInterface>.ged,#reviewScreen>.ged{position:fixed;inset:0}
+      #reviewScreen{padding:0;border:0;box-shadow:none;background:none}
+      .ged .question-header{display:none}
+      .ged-cuerpo .question-context,.ged-cuerpo .stimulus-panel,.ged-cuerpo .passage-panel{margin-top:0}
+      .ged-izq .passage-panel{max-height:none;overflow:visible}
+      .ged-oculto{display:none!important}
+      .solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .ged-dlg{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+      .ged-dlg-caja{background:#fff;border:3px solid #2A7F86;border-radius:12px;max-width:520px;width:100%;padding:0 0 14px}
+      .ged-dlg-caja h2{margin:0 0 10px;background:#2A7F86;color:#fff;font-size:1.1em;padding:10px 14px;border-radius:8px 8px 0 0}
+      .ged-dlg-caja p{margin:0 16px 14px;white-space:pre-line;font-size:1.02em;line-height:1.45}
+      .ged-dlg-bot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0 16px}
+      .ged-dlg-bot .gbtn{border-color:#2A7F86}
+      .ged-dlg-bot .gbtn.prim{background:#D9A23B;border-color:#D9A23B;color:#1f2a37}
+    </style>
+</head>
+  <body>
+    <div class="container">
+      <div id="startScreen" class="start-screen">
+        <p style="margin:0 0 6px;font-weight:700"><a href="/" style="color:#1E3A5F">LearnGED</a> · <a href="/rla/" style="color:#1E3A5F">Language Arts course</a></p>
+        <h1 class="start-title">GED Language Arts Practice Test<br>
+          <span style="font-size:16px">Created by Prof. José M. Fernández with Claude<br>
+          <span style="font-size:16px">Covers sections 1 and 3. Section 2 is practiced separately: <a href="extended-response.html">Extended response</a></span></span></h1>
+        <div class="start-description">
+          <p><strong>The test follows the official GED specifications:</strong></p>
+          <ul style="text-align:left;margin:20px 0">
+            <li>✅ <strong>Reading comprehension</strong> - Informational and literary texts</li>
+            <li>✅ <strong>Analyzing arguments</strong> and evaluating evidence</li>
+            <li>✅ <strong>Grammar and language use</strong> in context</li>
+            <li>✅ <strong>Several formats:</strong> multiple choice, drop-down menus, drag and drop</li>
+          </ul>
+          <p><strong>⏰ How the test is set up:</strong></p>
+          <ul style="text-align:left;margin:20px 0">
+            <li>🔴 <strong>Section 1:</strong> 35 minutes - 18 questions</li>
+            <li>🍵 <strong>Break:</strong> 10 minutes (timer paused)</li>
+            <li>🔵 <strong>Section 3:</strong> 60 minutes - 27 questions</li>
+          </ul>
+          <p><strong>📊 Content:</strong></p>
+          <ul style="text-align:left;margin:20px 0">
+            <li>📖 <strong>Reading comprehension:</strong> ~75% of the questions</li>
+            <li>✏️ <strong>Grammar and language:</strong> ~25% of the questions</li>
+            <li>🧠 <strong>DOK levels:</strong> 20% DOK 1, 80% DOK 2/3</li>
+            <li><strong>The screen looks like the official test.</strong> At the top you will see the time remaining and the question number. If the question has a passage, a table, or a graph, it appears on the left and the question on the right, each side with its own scroll bar. You have the same tools: <em>Highlight</em> (select text and press the button), <em>Flag for review</em>, the <em>Navigator</em> to jump to any question, plus a button to make the text larger. Shortcuts: Alt+N next, Alt+P previous, Alt+F flag, Alt+J highlight, Alt+G navigator.</li>
+
+          </ul>
+          <p style="text-align:center;font-size:18px"><strong>🎯 Total:</strong> 95 minutes | <strong>❓ Questions: </strong>45</p>
+          <p style="margin-top:15px;padding:10px;background:#fff3cd;border-radius:8px;border-left:4px solid #5C3900;font-size:14px">
+            <span aria-hidden="true">📚</span> When you finish you will get a <strong>Mistake Report and Study Guide</strong> that takes you straight to the LearnGED lesson that explains each topic you missed, and to its practice page. Everything is free and online: you do not need any book. You can get it by email, download it, or print it.
+          </p>
+        </div>
+        <div class="campo-grupo campo-inicio">
+          <label for="campoNombreInicio">Type your first and last name to begin</label>
+          <input type="text" id="campoNombreInicio" autocomplete="name" required aria-required="true"
+                 aria-describedby="ayudaNombreInicio errorNombreInicio" placeholder="First and last name">
+          <p class="ayuda-campo" id="ayudaNombreInicio">Your teacher receives your result when you finish, so they can guide you.</p>
+          <p class="error-msg" id="errorNombreInicio" role="alert"></p>
+        </div>
+        <div class="campo-grupo campo-inicio">
+          <label for="campoGrupoInicio">Type your class code (4 characters)</label>
+          <input type="text" id="campoGrupoInicio" class="campo-codigo" maxlength="4"
+                 autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                 required aria-required="true"
+                 aria-describedby="ayudaGrupoInicio errorGrupoInicio" placeholder="3A01">
+          <p class="ayuda-campo" id="ayudaGrupoInicio">These are the four characters your teacher gave you, for example 3A01. If you study on your own, type 9999.</p>
+          <p class="error-msg" id="errorGrupoInicio" role="alert"></p>
+        </div>
+        <button class="start-button" onclick="startExam()">Start Section 1</button>
+      </div>
+
+      <!-- ══════════ PANEL DE REVISIÓN (una por parte) ══════════ -->
+      <!-- ══════════ PANTALLA DE REVISIÓN (modo GED de LearnGED, motor B) ══════════ -->
+      <div id="reviewScreen" style="display:none" tabindex="-1">
+       <div class="ged ged-rev" id="pantallaRevision">
+        <header class="ged-top">
+          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· Practice test · Language Arts</div>
+          <div class="ged-estado"><div>⏱ Time remaining <span class="reloj-rev" id="relojRev"></span></div></div>
+        </header>
+        <div class="ged-rev-cuerpo">
+          <h1 style="font-size:1.4em;margin:6px auto 4px" id="gedRevTit">Question review screen</h1>
+          <p id="gedRevTxt">Select a question to go back to it. When you are done, press <strong>End test</strong>.</p>
+          <p id="resumenRevision" style="font-weight:700"></p>
+          <div class="ged-filtros" role="group" aria-label="Which questions to show">
+            <button type="button" class="gbtn" data-filtro="todas" aria-pressed="true">Review all</button>
+            <button type="button" class="gbtn" data-filtro="pendientes" aria-pressed="false">Review unanswered</button>
+            <button type="button" class="gbtn" data-filtro="marcadas" aria-pressed="false">Review flagged</button>
+          </div>
+          <div id="rejillaRevision"></div>
+        </div>
+        <nav class="ged-pie" aria-label="Review actions">
+          <span class="contadores"></span>
+          <button type="button" class="gbtn" onclick="volverAlExamen()">◀ Back to the question</button>
+          <button type="button" class="gbtn prim" id="gedTerminar" onclick="entregarParte()">End test</button>
+        </nav>
+       </div>
+      </div>
+
+      <!-- ══════════ AVISOS EN LA PÁGINA (en lugar de confirm y alert) ══════════ -->
+      <div id="gedDlg" class="ged-dlg" role="alertdialog" aria-modal="true" aria-labelledby="gedDlgTit" aria-describedby="gedDlgTxt">
+        <div class="ged-dlg-caja"><h2 id="gedDlgTit"></h2><p id="gedDlgTxt"></p>
+          <div class="ged-dlg-bot"><button type="button" class="gbtn" id="gedDlgNo"></button><button type="button" class="gbtn prim" id="gedDlgSi"></button></div></div>
+      </div>
+
+
+      <div id="breakScreen" style="display:none" class="break-screen">
+        <h2 class="break-title">☕ 10-minute break</h2>
+        <div class="break-message">
+          <p><strong>You have finished Section 1!</strong></p>
+          <p>Take a break before you go on to Section 3.</p>
+          <p>The timer is paused. When you are ready, press the button to continue.</p>
+          <div style="margin:20px 0">
+            <p><strong>📈 Progress so far:</strong></p>
+            <p>✅ Section 1 done (18 questions - 35 minutes)</p>
+            <p>🔄 Still to do: Section 3 (27 questions - 60 minutes)</p>
+          </div>
+        </div>
+        <button class="break-button" onclick="startSection3()">Go on to Section 3</button>
+      </div>
+
+      <!-- ══════════ INTERFAZ DEL EXAMEN (modo GED de LearnGED, motor B) ══════════ -->
+      <div id="examInterface" style="display:none">
+       <div class="ged" id="pantallaExamen">
+        <header class="ged-top">
+          <div class="ged-titulo"><span class="ged-logo">LearnGED</span>· Practice test · Language Arts · <span id="sectionIndicator">Section 1</span> · <span id="gedAlumno"></span></div>
+          <div class="ged-estado">
+            <div>⏱ Time remaining <span class="reloj" id="reloj" role="timer" aria-live="off"></span></div>
+            <div id="gedNum">Question 1</div>
+          </div>
+        </header>
+        <div class="ged-herr" role="toolbar" aria-label="Test tools">
+          <button type="button" class="gbtn" id="btnResaltar" title="Select text and press here (Alt+J). Press a highlight to remove it.">🖍 Highlight <kbd>(J)</kbd></button>
+          <button type="button" class="gbtn ged-oculto" id="gedCalc" data-gph-calculadora>🧮 Calculator</button>
+          <button type="button" class="gbtn ged-oculto" data-gph-hoja="formulas">📐 Formula sheet</button>
+          <button type="button" class="gbtn" id="btnTexto" aria-pressed="false">A+ Larger text</button>
+          <span class="ged-aviso" id="gedAviso" role="status" aria-live="polite"></span>
+          <span class="sep"></span>
+          <button type="button" class="gbtn" id="btnMarcar" aria-pressed="false" onclick="alternarMarca()">⚑ Flag for review <kbd>(F)</kbd></button>
+        </div>
+        <main class="ged-cuerpo" id="questionCard" tabindex="-1"></main>
+        <nav class="ged-pie" aria-label="Test navigation">
+          <p class="contadores" id="contadores"></p>
+          <span class="solo-lectores" id="timer"></span><span class="solo-lectores" id="sectionInfo"></span><span class="solo-lectores" id="progressText"></span><span class="solo-lectores" id="contadorRespondidas"></span>
+          <button type="button" class="gbtn" id="prevBtn" onclick="previousQuestion()">◀ Previous <kbd>(P)</kbd></button>
+          <button type="button" class="gbtn" id="btnNavegador">☰ Navigator <kbd>(G)</kbd></button>
+          <button type="button" class="gbtn" id="btnRevision" onclick="abrirRevision()">Go to the review screen</button>
+          <button type="button" class="gbtn prim" id="nextBtn" onclick="nextQuestion()">Next ▶</button>
+          <div class="pista-progreso" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gedProgreso">
+            <div class="relleno-progreso" id="progressBar"></div>
+          </div>
+        </nav>
+       </div>
+      </div>
+
+      <!-- ══════════ NAVEGADOR ══════════ -->
+      <div id="gedNav" class="ged-nav" role="dialog" aria-modal="true" aria-labelledby="gedNavTit">
+        <div class="ged-nav-caja">
+          <div class="ged-nav-cab" id="gedNavTit">☰ Navigator <span>· select a question to go to it</span></div>
+          <div class="ged-nav-tabla"><table class="ged-tabla"><caption class="solo-lectores">Status of the questions</caption>
+            <thead><tr><th scope="col">Question</th><th scope="col">Status</th><th scope="col">Flagged for review</th></tr></thead><tbody id="gedNavFilas"></tbody></table></div>
+          <div class="ged-nav-pie"><span id="gedNavResumen"></span><button type="button" class="gbtn" id="gedNavCerrar">Close <kbd>(C)</kbd></button></div>
+        </div>
+      </div>
+
+
+      <div id="resultsScreen" style="display:none">
+        <div class="results">
+          <h2>🎉 Test Completed!</h2>
+          <div class="score" id="finalScore">0%</div>
+          <p id="resultMessage">You have finished the GED Language Arts test</p>
+          <p class="aviso-copia" id="avisoCopiaDocente" role="status" aria-live="polite"></p>
+          <div style="margin:20px 0;text-align:left">
+            <h3><span aria-hidden="true">📊</span> Results by area:</h3>
+            <div id="skillBreakdown"></div>
+          </div>
+          <button class="nav-button" onclick="restartExam()" style="margin-top:20px"><span aria-hidden="true">🔄</span> Restart the test</button>
+        </div>
+        <div id="errorReport" class="report-section" style="display:none"></div>
+      </div>
+
+      <footer class="pie-licencia">
+        <p>Reasoning Through Language Arts practice test &mdash; LearnGED.</p>
+        <p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College &mdash; City Colleges of Chicago.</p>
+        <p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)</a></p>
+      </footer>
+    </div>
+
+    <!-- Ventana de envío del informe por correo -->
+    <div id="emailModal" class="email-modal" role="dialog" aria-modal="true"
+         aria-labelledby="emailModalTitulo" aria-describedby="emailModalDesc">
+      <div class="email-modal-caja">
+        <h2 id="emailModalTitulo">Send the report by email</h2>
+        <p class="intro" id="emailModalDesc">
+          Type your email address and you will receive the full report: your score,
+          the questions you missed with their explanations, and the topics to review.
+        </p>
+
+        <p class="aviso-config" id="avisoConfig">
+          Automatic sending is not set up on this site yet.
+          In the meantime, use the button <strong>Download the report</strong>.
+        </p>
+
+        <div class="campo-grupo">
+          <label for="campoNombre">Your name (optional)</label>
+          <input type="text" id="campoNombre" autocomplete="name" placeholder="First and last name">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="campoEmail">Your email address (required)</label>
+          <input type="email" id="campoEmail" autocomplete="email" inputmode="email"
+                 required aria-required="true" aria-describedby="ayudaEmail errorEmail"
+                 placeholder="name@email.com">
+          <p class="ayuda-campo" id="ayudaEmail">Example: maria.rodriguez@gmail.com</p>
+          <p class="error-msg" id="errorEmail" role="alert"></p>
+        </div>
+
+        <div class="estado-envio" id="estadoEnvio" role="status" aria-live="polite"></div>
+
+        <div class="email-modal-botones">
+          <button type="button" class="btn-informe btn-informe-primario" id="btnEnviarCorreo"
+                  onclick="enviarInformePorCorreo()">Send report</button>
+          <button type="button" class="btn-informe btn-informe-secundario"
+                  onclick="cerrarModalEmail()">Cancel</button>
+        </div>
+
+        <hr class="separador-modal">
+        <p class="alternativas-titulo">Prefer another option? You can also:</p>
+        <div class="email-modal-botones">
+          <button type="button" class="btn-informe btn-informe-secundario"
+                  onclick="descargarInforme()">Download the report</button>
+          <button type="button" class="btn-informe btn-informe-secundario"
+                  onclick="copiarInforme()">Copy the report</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/email.min.js"></script>
+
+    <script>
+    let currentQuestion = 0;
+    let currentSection = 1;
+    let timeLeft = 2100;
+    let timer;
+    let answers = {};
+    let examStarted = false;
+    let segundosUsados = 0;   // tiempo real de examen, sin contar el descanso
+
+    const questions = [
+      // ========== SECCIÓN 1 (18 PREGUNTAS) ==========
+      {
+        section:1, dok:1, skill:"reading", type:"multiple-choice",
+        topic:"Finding details stated in the text", bookPages:"pp. 2–3",
+        passage:{ title:"Office Memo - Vacation Policy",
+          text:`MEMO\nTo: All staff\nFrom: Human Resources\nDate: March 15, 2024\nSubject: Vacation policy update\n\nPlease be advised that starting April 1, 2024, the following changes to the vacation policy will take effect:\n\n1. Full-time employees will earn 1.5 vacation days for each month worked.\n2. Vacation days must be requested at least two weeks in advance.\n3. No more than 10 vacation days in a row may be taken without a supervisor's approval.\n4. Vacation days not used by the end of the fiscal year (December 31) will be lost.\n\nFor more information, contact the Human Resources department at extension 2150.` },
+        question:"According to the memo, how many vacation days does a full-time employee earn each month?",
+        options:["1 day per month","1.5 days per month","2 days per month","10 days per month"],
+        correct:1,
+        explanation:"The memo clearly states that 'Full-time employees will earn 1.5 vacation days for each month worked.'"
+      },
+      {
+        section:1, dok:1, skill:"language", type:"dropdown",
+        topic:"Verb tenses and forms", bookPages:"pp. 126–127",
+        context:"Complete the sentence by selecting the correct verb form:",
+        question:"Maria __________ to work every day by bus.",
+        options:["goes","go","going","gone"],
+        correct:"goes",
+        explanation:"With the subject 'Maria' (third person singular), the present-tense verb takes -s or -es: 'goes.'"
+      },
+      {
+        section:1, dok:1, skill:"reading", type:"multiple-choice",
+        topic:"Finding details stated in the text", bookPages:"pp. 2–3",
+        passage:{ title:"Recipe - Tropical Fruit Salad",
+          text:`TROPICAL FRUIT SALAD\n\nIngredients:\n- 2 ripe mangoes, peeled and cubed\n- 1 fresh pineapple, peeled and cut into chunks\n- 3 kiwis, peeled and sliced\n- 1 cup of strawberries, stems removed and cut in half\n- 2 tablespoons of honey\n- Juice of 1 lime\n- Mint leaves for garnish\n\nDirections:\n1. In a large bowl, combine all the cut fruit.\n2. In a small bowl, mix the honey with the lime juice.\n3. Pour the honey and lime mixture over the fruit.\n4. Stir gently to coat all the fruit.\n5. Refrigerate for at least 30 minutes before serving.\n6. Garnish with mint leaves when serving.\n\nServes: 6\nPrep time: 20 minutes` },
+        question:"How long should the salad be refrigerated before serving?",
+        options:["20 minutes","At least 30 minutes","1 hour","It does not need to be refrigerated"],
+        correct:1,
+        explanation:"Step 5 clearly says: 'Refrigerate for at least 30 minutes before serving.'"
+      },
+      {
+        section:1, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Determining the author's purpose", bookPages:"pp. 14–15, 60–61",
+        passage:{ title:"The Impact of Social Media on Communication",
+          text:"Social media has radically changed the way we communicate in the twenty-first century. Platforms such as Facebook, Twitter, and Instagram have created new forms of social interaction that cross barriers of distance and time.\n\nOne of the most important advantages of social media is its ability to connect people around the world instantly. Families separated by distance can stay in touch, activists can organize social movements, and businesses can reach customers worldwide with ease.\n\nHowever, this communication revolution has also raised legitimate concerns. Many experts argue that digital communication has reduced the depth of our personal interactions. Face-to-face conversations, which let us read facial expressions and body language, are being replaced by short text exchanges that may lack emotional context.\n\nIn addition, the speed of communication on social media has helped spread false information. Fake news can spread quickly before there is time to check whether it is true, which is a serious challenge for an informed society.\n\nDespite these challenges, there is no denying that social media has made communication more democratic, giving a voice to groups that once had limited access to the mass media." },
+        question:"What is the author's main argument about social media?",
+        options:["Social media is completely bad for society","Social media has transformed communication, with both benefits and challenges","Social media benefits only businesses","Social media should be banned completely"],
+        correct:1,
+        explanation:"The author gives a balanced analysis that recognizes both the benefits (global connection, more democratic communication) and the challenges (shallow communication, false information)."
+      },
+      {
+        section:1, dok:2, skill:"language", type:"dropdown",
+        topic:"Connotation and word choice", bookPages:"pp. 18–19, 26",
+        context:"Select the word that best completes the sentence in meaning and precision:",
+        question:"The scientist __________ that her experiments could revolutionize modern medicine.",
+        options:["thought","believed","stated","guessed"],
+        correct:"stated",
+        explanation:"'Stated' is the most precise choice because it signals a professional, well-founded claim, which fits a scientific context."
+      },
+      {
+        section:1, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Interpreting figurative language", bookPages:"pp. 38–39",
+        passage:{ title:"The Riverside Community Garden",
+          text:"When I first arrived at the Riverside community garden, I did not expect to find an oasis of calm in the middle of the noisy city. It was a Saturday morning, and the early sun gently lit the rows of vegetables that stretched out like a green and gold carpet.\n\nMaria, a woman of about sixty with soil-stained hands, greeted me with a genuine smile. \"Here we grow more than plants,\" she told me as she led me between the rows of tomatoes and squash. \"We grow community.\"\n\nHer words made sense when I watched the families working together. Children ran among sunflowers taller than they were, while their parents traded growing tips and recipes for preserving the harvest. A group of older adults shared makeshift benches in the shade of a leafy tree, their conversations mixing with the buzz of the bees.\n\nThe garden had grown five years earlier out of an abandoned lot. Neighbors had organized to turn the neglected space into something productive and beautiful. Now each plot, rented for $20 a year, not only provided fresh food but had also built ties between generations that had not existed in the neighborhood before.\n\n\"At first, many people thought it was a romantic idea that would never work,\" Maria reflected. \"But look around you. We have shown that when people come together with a common purpose, they can create something extraordinary.\"" },
+        question:"What does the phrase 'We grow more than plants' suggest in the context of the passage?",
+        options:["The garden produces a wide variety of different crops","The gardeners also grow relationships and community ties","The garden is bigger than it looks at first","The crops require special growing techniques"],
+        correct:1,
+        explanation:"The phrase is a metaphor developed throughout the text, showing how the garden has built ties between generations and strengthened the neighborhood."
+      },
+      {
+        section:1, dok:2, skill:"argument", type:"multiple-choice",
+        topic:"Claims in persuasive texts", bookPages:"pp. 62–65, 72–73",
+        passage:{ title:"Letter to the Editor - School Schedules",
+          text:"Dear Editor,\n\nAs the parent of two high school students, I am writing to express my concern about the proposal to change the school day from 8:00 AM - 3:00 PM to 7:30 AM - 2:30 PM.\n\nSupporters of this change argue that by finishing earlier, students would have more time for extracurricular activities and part-time jobs. However, this view does not consider the negative effects of the change.\n\nFirst, several studies from the American Academy of Sleep Medicine show that teenagers need to start school later, not earlier. Their natural body clocks make them fall asleep later and wake up later. Starting at 7:30 AM would make the sleep loss our young people already face even worse.\n\nSecond, the change would hit working families hardest. Many parents depend on the current schedule to take their children to school before going to work. An earlier start would create scheduling and financial problems for these families.\n\nFinally, the evidence shows that school performance improves when students are well rested. The Seattle school district moved to a later schedule in 2016 and saw improvements in grades and attendance.\n\nI urge you to reject this proposal and to consider options that truly benefit our students.\n\nSincerely,\nDr. Patricia González" },
+        question:"What is the main claim the author is trying to support?",
+        options:["Extracurricular activities are less important than sleep","Moving the school day earlier would be harmful","Students in Seattle get better grades","Parents should always take their children to school"],
+        correct:1,
+        explanation:"The whole letter is built to argue against the proposed change, presenting scientific evidence, family concerns, and examples from other districts."
+      },
+      {
+        section:1, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Comparing and contrasting arguments", bookPages:"pp. 96–97, 100",
+        passage:{ title:"Debate: Nuclear Energy vs. Solar Energy",
+          text:"POSITION A: Nuclear energy is the most workable solution for fighting climate change. A single nuclear plant can produce electricity for hundreds of thousands of homes without giving off greenhouse gases while it runs. Countries like France have shown that it is possible to get more than 70% of their electricity safely from nuclear sources. Nuclear accidents are extremely rare when proper safety procedures are followed. In addition, modern nuclear technology includes passive safety systems that shut reactors down automatically in an emergency.\n\nPOSITION B: Solar energy is a safer and more sustainable alternative to nuclear energy. The cost of solar energy has dropped more than 80% in the last decade, making it economically competitive. Unlike nuclear energy, solar does not produce radioactive waste that stays dangerous for thousands of years. Solar installations can be built faster than nuclear plants, which take decades from planning to operation. The possibility of a catastrophic accident, though small, makes solar energy a wiser choice for our energy future." },
+        question:"Which statement best describes the main difference in how the two positions argue?",
+        options:["Position A focuses on energy efficiency, while Position B focuses on cost","Position A stresses capacity and a proven track record, while Position B stresses safety and speed of building","Position A uses international examples, while Position B uses only technical data","Both positions agree on the same basic points"],
+        correct:1,
+        explanation:"Position A highlights generating capacity and past success (France), while Position B focuses on safety (no radioactive waste) and faster construction."
+      },
+      {
+        section:1, dok:2, skill:"language", type:"drag-drop",
+        topic:"Organizing paragraphs", bookPages:"pp. 158–159",
+        context:"Arrange these sentences to form a clear paragraph about the job application process:",
+        question:"Drag the sentences into the correct logical order:",
+        dragItems:[
+          {id:"intro", text:"Looking for a job can be a challenging but orderly process.", correct:0},
+          {id:"research", text:"First, it is essential to research the companies that offer positions in your field.", correct:1},
+          {id:"prepare", text:"Next, you should prepare an updated résumé and personalized cover letters.", correct:2},
+          {id:"apply", text:"The next step is to send in your applications, carefully following the instructions.", correct:3},
+          {id:"conclusion", text:"Finally, persistence and proper follow-up are the keys to success.", correct:4}
+        ],
+        dropZones:[
+          {id:"step1", label:"Sentence 1:", description:"Introduces the topic"},
+          {id:"step2", label:"Sentence 2:", description:"First step of the process"},
+          {id:"step3", label:"Sentence 3:", description:"Second step of the process"},
+          {id:"step4", label:"Sentence 4:", description:"Third step of the process"},
+          {id:"step5", label:"Sentence 5:", description:"Conclusion"}
+        ],
+        explanation:"The paragraph follows a logical structure: an introduction, three steps in order (research, prepare, apply), and a conclusion about persistence."
+      },
+      {
+        section:1, dok:1, skill:"language", type:"multiple-choice",
+        topic:"Subject-verb agreement", bookPages:"pp. 134–135, 152–153",
+        context:"Find the grammar error:",
+        question:"Which sentence has a subject-verb agreement error?",
+        options:["The students study for their final exams.","The group of musicians play in the park on Sundays.","Maria and José work in the same office.","The library closes at eight at night."],
+        correct:1,
+        explanation:"Choice B has an agreement error. The subject is 'group' (singular), so the verb must be 'plays' (singular), not 'play.' The phrase 'of musicians' does not change the subject."
+      },
+      {
+        section:1, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Comparing and contrasting in nonfiction", bookPages:"pp. 12–13",
+        passage:{ title:"The Art of Traditional Pottery",
+          text:"Traditional pottery is one of humanity's oldest art forms, with evidence going back more than 10,000 years. This ancient practice has served not only practical purposes but has also been a way to express culture and art through the centuries.\n\nMaking pottery begins with choosing the clay carefully. Experienced potters know that not all clays are alike; some are softer and easier to shape, while others contain minerals that give unique colors after firing. Preparing the clay is crucial: it must be kneaded to remove air bubbles that could cause cracks during drying or firing.\n\nOnce the clay is ready, the potter can choose among several shaping techniques. The potter's wheel, invented about 4,000 years ago, revolutionized pottery making by allowing smooth, even, refined shapes. However, many potters today also value hand techniques such as coiling and pinching, which allow more personal expression and a closer feel for the material.\n\nThe decorating stage offers endless creative possibilities. Slips (colored liquid clays) can be applied before the first firing, while glazes are applied afterward. Some cultures have developed distinctive techniques: Japanese raku pottery stresses imperfection and naturalness, while Chinese porcelain seeks technical perfection and delicacy.\n\nThe high point is the firing, when intense heat permanently turns clay into ceramic. This change, which cannot be undone, turns a soft material into a lasting one, perhaps symbolizing the human ability to create something permanent in a passing world." },
+        question:"According to the passage, which aspect of Japanese raku pottery contrasts with Chinese porcelain?",
+        options:["The type of clay used to make it","The firing temperature it needs","Its view of beauty: natural imperfection versus technical perfection","The time it takes to finish a piece"],
+        correct:2,
+        explanation:"The text specifically states that 'Japanese raku pottery stresses imperfection and naturalness, while Chinese porcelain seeks technical perfection and delicacy.'"
+      },
+      {
+        section:1, dok:3, skill:"reading", type:"multiple-choice",
+        topic:"Analyzing style and tone", bookPages:"pp. 18–19, 76",
+        passage:{ title:"Excerpt from an original story",
+          text:"Many years later, standing on the platform for the last train out of town, Elena Ruiz would remember the winter afternoon when her grandfather took her to see the river freeze. San Lorenzo was then a handful of adobe houses along a riverbank of smooth white stones, a town so new that some of its streets still had no names, and people gave directions by pointing.\n\nEvery year in March, a traveling fair set up its tents near the plaza, and with a racket of trumpets and drums it showed off the latest wonders. First they brought the radio. A heavy man with a wild beard and small, quick hands, who called himself Professor Altamira, put on a grand show of what he called the eighth wonder of the modern age.\n\nHe went from house to house carrying the humming box, and everyone was amazed to hear music pour out of it from cities they had never seen. Old women crossed themselves, dogs barked at the wood, and children pressed their ears against it as if the singers were hiding inside." },
+        question:"What effect does the author create by beginning with 'Many years later' and then telling events from the past?",
+        options:["To create confusion about the order of events","To set up a sense of fate and nostalgia that frames the whole story","To show that the main character has memory problems","To show that the events did not really happen"],
+        correct:1,
+        explanation:"This technique creates a circular sense of time: the later moment (leaving on the last train) gives a nostalgic meaning, looking back, to the innocence of the past (seeing the river freeze)."
+      },
+      {
+        section:1, dok:2, skill:"language", type:"dropdown",
+        topic:"Conjunctions for combining sentences", bookPages:"pp. 142–147",
+        context:"Select the conjunction that best connects the two ideas in the sentence:",
+        question:"I wanted to go to the concert, __________ I did not have enough money.",
+        options:["and","but","so","because"],
+        correct:"but",
+        explanation:"'But' is a conjunction that introduces a contrast, which fits the link between wanting to go and not being able to."
+      },
+      {
+        section:1, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Determining the author's purpose", bookPages:"pp. 14–15",
+        passage:{ title:"Product Safety Notice",
+          text:"The Food and Drug Administration (FDA) has issued a notice about the voluntary recall of 'Vitality Energy Bars,' lot #A22-45, because they may contain peanuts that are not listed on the label. Consumers with a peanut allergy or severe sensitivity risk a serious or life-threatening allergic reaction if they eat this product.\n\nThe product was sold nationwide in stores and through online orders between January 1 and March 15, 2024. Consumers who bought these energy bars are urged not to eat them and to return them to the place of purchase for a full refund. No illnesses related to this problem have been reported so far." },
+        question:"What is the main purpose of this notice?",
+        options:["To advertise a competitor's new product","To explain the benefits of energy bars","To give a recipe for making bars at home","To warn consumers about a possible health risk and tell them what to do"],
+        correct:3,
+        explanation:"The purpose of the text is clearly to warn about a danger (an allergen not listed on the label) and to give the steps to follow (do not eat it, return the product)."
+      },
+      {
+        section:1, dok:1, skill:"language", type:"multiple-choice",
+        topic:"Punctuation: colons and semicolons", bookPages:"pp. 144–147, 160–161",
+        context:"Choose the option that uses the colon correctly:",
+        question:"Which sentence is punctuated correctly?",
+        options:["I need to buy several things: milk, bread, and eggs.","I need to buy: milk, bread, and eggs.","The things I need are: milk, bread, and eggs.","I will buy: milk, bread, and eggs tomorrow."],
+        correct:0,
+        explanation:"A colon is used correctly after an independent clause to introduce a list. In choice A, 'I need to buy several things' is a complete independent clause. In the other choices, the colon splits a verb from its object."
+      },
+      {
+        section:1, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Comparing and contrasting arguments", bookPages:"pp. 96–97, 100",
+        passage:{ title:"Opinions on Electric Vehicles",
+          text:"AUTHOR 1: The move to electric vehicles (EVs) is a crucial and unavoidable step toward a sustainable future. They sharply reduce air pollution in our cities, lower our dependence on fossil fuels, and, in the long run, cost much less to maintain and 'fuel.' The charging network is growing rapidly, making 'range anxiety' a worry of the past.\n\nAUTHOR 2: Although electric vehicles look like a clean solution, the full picture is more complicated. Mining lithium and cobalt for the batteries has a high environmental and social cost. Also, the electricity that charges them often comes from burning fossil fuels, which simply moves the pollution somewhere else. Until our power grid is truly green and battery recycling is efficient, EVs are not the cure-all many people claim." },
+        question:"Which point do both authors seem to agree on?",
+        options:["Electric vehicles are too expensive for the average buyer.","Reducing dependence on fossil fuels is a worthwhile goal.","The charging network is not good enough yet.","Battery recycling is a solved problem."],
+        correct:1,
+        explanation:"Both authors frame their arguments around sustainability and the impact of fossil fuels. Both assume that using less fossil fuel is an important goal."
+      },
+      {
+        section:1, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Analyzing characters", bookPages:"pp. 34–35",
+        passage:{ title:"Excerpt from an original story",
+          text:"Everything about him was worn and weathered except his eyes, which were the gray-green of the harbor at dawn and still full of mischief.\n\"Mr. Tomás,\" the boy said, \"can I go get the bait for tomorrow?\"\n\"No. Go play ball with your friends. I can still carry the nets, and you have school.\"\n\"I'd like to go. If I can't fish with you, I want to help you some other way.\"\n\"You already bought me coffee this morning,\" the old man said. \"You're a grown man now.\"" },
+        question:"Based on this dialogue, which best describes the relationship between the old man and the boy?",
+        options:["A strictly professional relationship, like boss and employee.","A relationship of rivalry and competition.","A relationship of deep affection and mutual respect, like a grandfather and a grandson.","A distant, formal relationship."],
+        correct:2,
+        explanation:"The boy's wish to 'help you some other way' and the old man's proud reply ('You're a grown man now') suggest a strong personal bond based on affection and respect."
+      },
+      {
+        section:1, dok:2, skill:"language", type:"multiple-choice",
+        topic:"Dangling and misplaced modifiers", bookPages:"",
+        context:"This sentence has a dangling modifier. Which choice fixes it best?",
+        question:"Walking to work, the rain started to fall.",
+        options:["Walking to work, the rain started falling.","While I was walking to work, the rain started to fall.","The rain, walking to work, started to fall.","Walking to work the rain started to fall, on me."],
+        correct:1,
+        explanation:"'Walking to work' has to describe the person who is walking, but the sentence makes it describe 'the rain.' Choice B names the walker: 'While I was walking to work.' The other versions still leave the modifier dangling or put it in the wrong place."
+      },
+
+      // ========== SECCIÓN 3 (27 PREGUNTAS) ==========
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Finding the main idea and details", bookPages:"pp. 2–3",
+        passage:{ title:"The Psychology of Color in Marketing",
+          text:"Color is a powerful tool for communicating without words. In marketing and branding, choosing a color palette is not a random decision; it is a calculated strategy to stir specific emotions and express a brand's values. Research shows that up to 90% of snap judgments about products can be based on color alone.\n\nFor example, red is commonly linked with energy, passion, and urgency. That is why it is often used in clearance sales and in the fast-food industry to stimulate appetite and create a feeling of urgency. Blue, on the other hand, inspires feelings of trust, security, and calm. It is no surprise that many banks, technology companies, and health care providers use it in their logos.\n\nGreen, which brings to mind nature and peace, is the obvious choice for brands that want to be seen as organic, healthy, or eco-friendly. Yellow, cheerful and youthful, is used to catch shoppers' attention in store windows. However, the effect of color can vary greatly from culture to culture. While white stands for purity and weddings in Western cultures, in many Eastern cultures it is linked with mourning. So a successful global color strategy must be sensitive to culture." },
+        question:"What is the main idea of the passage?",
+        options:["Blue is the best color for company logos.","Colors mean the same thing all over the world.","Choosing colors in marketing is a strategic decision meant to shape how customers see and feel about a brand.","Clearance sales must always use red to succeed."],
+        correct:2,
+        explanation:"The whole passage discusses how colors are chosen on purpose in marketing to stir emotions and communicate values, citing several examples and factors such as culture."
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Drawing conclusions", bookPages:"pp. 20–21, 46–47",
+        passage:{ title:"The Psychology of Color in Marketing",
+          text:"Color is a powerful tool for communicating without words. In marketing and branding, choosing a color palette is not a random decision; it is a calculated strategy to stir specific emotions and express a brand's values. Research shows that up to 90% of snap judgments about products can be based on color alone.\n\nFor example, red is commonly linked with energy, passion, and urgency. That is why it is often used in clearance sales and in the fast-food industry to stimulate appetite and create a feeling of urgency. Blue, on the other hand, inspires feelings of trust, security, and calm. It is no surprise that many banks, technology companies, and health care providers use it in their logos.\n\nGreen, which brings to mind nature and peace, is the obvious choice for brands that want to be seen as organic, healthy, or eco-friendly. Yellow, cheerful and youthful, is used to catch shoppers' attention in store windows. However, the effect of color can vary greatly from culture to culture. While white stands for purity and weddings in Western cultures, in many Eastern cultures it is linked with mourning. So a successful global color strategy must be sensitive to culture." },
+        question:"According to the author, why might a bank choose blue for its brand?",
+        options:["To seem youthful and cheerful.","To stimulate its customers' appetite.","To bring out feelings of trust and security.","To show that it is an eco-friendly brand."],
+        correct:2,
+        explanation:"The text states directly that 'blue inspires feelings of trust, security, and calm,' and it names banks as an example of those who use it."
+      },
+      {
+        section:3, dok:3, skill:"reading", type:"multiple-choice",
+        topic:"Determining the author's purpose", bookPages:"pp. 14–15",
+        passage:{ title:"The Psychology of Color in Marketing",
+          text:"Color is a powerful tool for communicating without words. In marketing and branding, choosing a color palette is not a random decision; it is a calculated strategy to stir specific emotions and express a brand's values. Research shows that up to 90% of snap judgments about products can be based on color alone.\n\nFor example, red is commonly linked with energy, passion, and urgency. That is why it is often used in clearance sales and in the fast-food industry to stimulate appetite and create a feeling of urgency. Blue, on the other hand, inspires feelings of trust, security, and calm. It is no surprise that many banks, technology companies, and health care providers use it in their logos.\n\nGreen, which brings to mind nature and peace, is the obvious choice for brands that want to be seen as organic, healthy, or eco-friendly. Yellow, cheerful and youthful, is used to catch shoppers' attention in store windows. However, the effect of color can vary greatly from culture to culture. While white stands for purity and weddings in Western cultures, in many Eastern cultures it is linked with mourning. So a successful global color strategy must be sensitive to culture." },
+        question:"The author includes the example of the color white to...",
+        options:["prove that all colors mean the same thing everywhere.","suggest that white is a bad color for marketing.","support the idea that a color strategy must take cultural differences into account.","argue that weddings and funerals are similar ideas."],
+        correct:2,
+        explanation:"The example of white, with its opposite meanings in different cultures, is direct evidence for the paragraph's conclusion: cultural sensitivity is crucial in a global color strategy."
+      },
+      {
+        section:3, dok:2, skill:"language", type:"multiple-choice",
+        topic:"Commonly confused words", bookPages:"",
+        context:"A salesperson tells a customer that his coworkers can bring her new car to her house. Read the four versions of what he says.",
+        question:"Which version is written correctly?",
+        options:["If your ready, there going to bring the car to you're house tomorrow.","If you're ready, their going to bring the car to your house tomorrow.","If you're ready, they're going to bring the car to your house tomorrow.","If you're ready, they're going to bring the car to you're house tomorrow."],
+        correct:2,
+        explanation:"These words sound alike but are spelled differently. 'You're' means 'you are' (you're ready); 'your' shows ownership (your house). 'They're' means 'they are' (they're going); 'their' shows ownership; 'there' points to a place. Only choice C uses all three correctly."
+      },
+      {
+        section:3, dok:2, skill:"argument", type:"multiple-choice",
+        topic:"Claims in persuasive texts", bookPages:"pp. 62–65, 72–73",
+        passage:{ title:"Speech on Volunteer Work",
+          text:"(1) Friends, neighbors, I ask you today: when was the last time you did something for your community without expecting anything in return? (2) Volunteer work is the heart of a strong community. (3) It is not just about doing a task; it is about weaving the social fabric that holds us all together.\n\n(4) Some might say they are too busy, that their jobs and families take up all their time. (5) I understand. (6) But consider this: even one hour a week can make an enormous difference. (7) A study by the National Center for Volunteering showed that communities with high rates of volunteering have lower crime rates and better school results. (8) It is not about giving away our time; it is about investing it in a better future for our children.\n\n(9) Whether you are serving food at a shelter, cleaning up a local park, or reading to a child at the library, each act of volunteering is a ripple in a pond that spreads far beyond the first action. (10) It is a sign of our character and a beacon of hope. (11) I urge you to find a cause you care about and take the first step today." },
+        question:"Which statement best describes the speaker's main argument?",
+        options:["People should put volunteering ahead of their jobs.","Volunteering is an investment that benefits the whole community.","Only a few people are needed to do volunteer work.","Volunteering is the only way to lower crime rates."],
+        correct:1,
+        explanation:"The speaker consistently argues that volunteering strengthens the community ('the heart of a strong community,' 'investing it in a better future'), using evidence and examples to support this central idea."
+      },
+      {
+        section:3, dok:2, skill:"argument", type:"multiple-choice",
+        topic:"Sorting valid and invalid evidence", bookPages:"pp. 70–71",
+        passage:{ title:"Speech on Volunteer Work",
+          text:"(1) Friends, neighbors, I ask you today: when was the last time you did something for your community without expecting anything in return? (2) Volunteer work is the heart of a strong community. (3) It is not just about doing a task; it is about weaving the social fabric that holds us all together.\n\n(4) Some might say they are too busy, that their jobs and families take up all their time. (5) I understand. (6) But consider this: even one hour a week can make an enormous difference. (7) A study by the National Center for Volunteering showed that communities with high rates of volunteering have lower crime rates and better school results. (8) It is not about giving away our time; it is about investing it in a better future for our children.\n\n(9) Whether you are serving food at a shelter, cleaning up a local park, or reading to a child at the library, each act of volunteering is a ripple in a pond that spreads far beyond the first action. (10) It is a sign of our character and a beacon of hope. (11) I urge you to find a cause you care about and take the first step today." },
+        question:"What kind of evidence does the speaker use in sentence (7)?",
+        options:["A personal story","An expert's opinion","Statistics from a study","An analogy"],
+        correct:2,
+        explanation:"Sentence (7) directly cites 'a study by the National Center for Volunteering' and its findings, which are research data, not a personal story or an opinion."
+      },
+      {
+        section:3, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Analyzing persuasive techniques", bookPages:"pp. 62–63, 74–75",
+        passage:{ title:"Speech on Volunteer Work",
+          text:"(1) Friends, neighbors, I ask you today: when was the last time you did something for your community without expecting anything in return? (2) Volunteer work is the heart of a strong community. (3) It is not just about doing a task; it is about weaving the social fabric that holds us all together.\n\n(4) Some might say they are too busy, that their jobs and families take up all their time. (5) I understand. (6) But consider this: even one hour a week can make an enormous difference. (7) A study by the National Center for Volunteering showed that communities with high rates of volunteering have lower crime rates and better school results. (8) It is not about giving away our time; it is about investing it in a better future for our children.\n\n(9) Whether you are serving food at a shelter, cleaning up a local park, or reading to a child at the library, each act of volunteering is a ripple in a pond that spreads far beyond the first action. (10) It is a sign of our character and a beacon of hope. (11) I urge you to find a cause you care about and take the first step today." },
+        question:"In sentences (4) and (5), the speaker recognizes the counterargument that people are 'too busy.' Why does the speaker include this point?",
+        options:["To agree that most people have no time to volunteer.","To show understanding toward the audience before answering the point.","To suggest that volunteering is only for retired or unemployed people.","To end the speech suddenly."],
+        correct:1,
+        explanation:"This is a common persuasive technique. By recognizing the audience's concern ('I understand'), the speaker builds trust and makes the audience more open to the answer that follows."
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Interpreting figurative language", bookPages:"pp. 38–39",
+        passage:{ title:"Speech on Volunteer Work",
+          text:"(1) Friends, neighbors, I ask you today: when was the last time you did something for your community without expecting anything in return? (2) Volunteer work is the heart of a strong community. (3) It is not just about doing a task; it is about weaving the social fabric that holds us all together.\n\n(4) Some might say they are too busy, that their jobs and families take up all their time. (5) I understand. (6) But consider this: even one hour a week can make an enormous difference. (7) A study by the National Center for Volunteering showed that communities with high rates of volunteering have lower crime rates and better school results. (8) It is not about giving away our time; it is about investing it in a better future for our children.\n\n(9) Whether you are serving food at a shelter, cleaning up a local park, or reading to a child at the library, each act of volunteering is a ripple in a pond that spreads far beyond the first action. (10) It is a sign of our character and a beacon of hope. (11) I urge you to find a cause you care about and take the first step today." },
+        question:"The phrase 'a ripple in a pond' in sentence (9) is an example of figurative language. What does it mean in this context?",
+        options:["Volunteer work causes unexpected problems.","Volunteer actions have a small, limited impact.","Volunteering often involves working near water.","A single act of volunteering can have wide and lasting positive effects."],
+        correct:3,
+        explanation:"The image of a ripple spreading out from one point shows how a small act can grow and affect many more people than intended."
+      },
+      {
+        section:3, dok:2, skill:"language", type:"dropdown",
+        topic:"Subject-verb agreement", bookPages:"pp. 134–135, 152–153",
+        context:"Complete the sentence with the correct form of the verb.",
+        question:"Neither the manager nor the employees __________ happy with the new policy.",
+        options:["is","are","am","was"],
+        correct:"are",
+        explanation:"With 'neither... nor...', the verb agrees with the closer subject. Here 'the employees' is plural, so the verb must be plural ('are')."
+      },
+      {
+        section:3, dok:1, skill:"reading", type:"multiple-choice",
+        topic:"Making inferences in nonfiction", bookPages:"pp. 16–17",
+        passage:{ title:"Electronics Warranty",
+          text:"ONE-YEAR LIMITED WARRANTY. TechCorp warrants this product against defects in materials and workmanship under normal use for a period of ONE (1) YEAR from the date of the original retail purchase. If a defect arises and a valid claim is received within the Warranty Period, TechCorp will, at its option, (1) repair the product at no charge, (2) exchange the product for a new one, or (3) refund the purchase price. This warranty does not apply to: (a) damage caused by accident, abuse, or misuse; (b) damage caused by service performed by anyone other than an Authorized TechCorp Representative; (c) a product that has been modified." },
+        question:"According to the warranty, what will happen if a customer spills a drink on the product and it stops working?",
+        options:["TechCorp will repair the product at no charge.","TechCorp will exchange the product for a new one.","TechCorp will refund the purchase price.","The warranty will not cover the damage."],
+        correct:3,
+        explanation:"The warranty specifically excludes 'damage caused by accident, abuse, or misuse.' Spilling a drink on the product would count as an accident, so the damage would not be covered."
+      },
+      {
+        section:3, dok:2, skill:"language", type:"drag-drop",
+        topic:"Organizing paragraphs", bookPages:"pp. 158–159",
+        context:"A manager is writing an email to announce new software. Put the sentences in order to create a clear, professional message.",
+        question:"Drag the sentences into the correct order.",
+        dragItems:[
+          {id:"greeting", text:"Dear team,", correct:0},
+          {id:"main_point", text:"I am pleased to announce that we will start using new project management software, 'ProjecTrack,' on August 1.", correct:1},
+          {id:"details", text:"There will be required training sessions next week; you will receive a separate invitation with the times.", correct:2},
+          {id:"call_to_action", text:"In the meantime, you can get to know the software through the online tutorials at this link: [link].", correct:3},
+          {id:"closing", text:"Thank you for your cooperation during this important change. Best regards, The Manager.", correct:4}
+        ],
+        dropZones:[
+          {id:"z1", label:"Part 1:", description:"Greeting"},
+          {id:"z2", label:"Part 2:", description:"Main announcement"},
+          {id:"z3", label:"Part 3:", description:"Important details"},
+          {id:"z4", label:"Part 4:", description:"Suggested action"},
+          {id:"z5", label:"Part 5:", description:"Closing"}
+        ],
+        explanation:"The logical structure of a professional email is: greeting → main idea → key details → action to take → closing."
+      },
+      {
+        section:3, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Identifying weak or invalid evidence", bookPages:"pp. 68–69",
+        passage:{ title:"On Artificial Intelligence",
+          text:"The main story told about artificial intelligence (AI) often swings between two extremes: a paradise of efficiency and free time, or a nightmare of mass unemployment and loss of control. Both views, though dramatic, oversimplify a change that will probably be much more complex. The real challenge is not whether AI will 'take over,' but how we can bring it into society in an ethical and fair way.\n\nInstead of seeing AI as a replacement for people, we should see it as a tool that adds to what people can do. A radiologist who uses AI to analyze medical images does not become useless; she becomes more accurate and faster, able to see more patients. A writer who uses AI for research does not lose his creativity; it frees him from tedious tasks. The focus should be on retraining and adapting the workforce, not on panic. Government regulation will be key, not to choke off innovation, but to make sure its benefits are widely shared and that there are safeguards against misuse and biased algorithms." },
+        question:"Which statement, if true, would most weaken the author's argument that AI is a tool that 'adds to' human work?",
+        options:["A study shows that companies that adopt AI tend to invest more in training their employees.","New AI systems can do creative work and complex diagnosis without any human involvement.","Government regulation has proven effective at managing new technologies in the past.","Most workers say they are excited to learn new AI tools."],
+        correct:1,
+        explanation:"The author's central argument is that AI is a tool to 'add to' human abilities, not to replace them. If new AI could do complex tasks completely on its own, the 'replacement' view would become more believable."
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Finding the main idea and details", bookPages:"pp. 2–3",
+        passage:{ title:"Digital Marketing Strategies",
+          text:"Digital marketing has changed the way businesses connect with their customers. Unlike traditional marketing, which relies on television, radio, and newspapers, digital marketing uses online platforms to reach specific audiences. Businesses can now target their messages by age, location, interests, and buying habits. This precision makes campaigns more effective and gives a better return on investment. However, digital overload also creates challenges, since consumers are constantly bombarded with ads." },
+        question:"According to the passage, what is the main advantage of digital marketing over traditional marketing?",
+        options:["It is cheaper than traditional media","It allows audiences to be targeted precisely","It does not require special technical knowledge","It guarantees better results in every campaign"],
+        correct:1,
+        explanation:"The passage specifically says that 'businesses can now target their messages by age, location, interests, and buying habits' as the feature that sets digital marketing apart."
+      },
+      {
+        section:3, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Analyzing how arguments are built", bookPages:"pp. 72–73",
+        passage:{ title:"Letter to the Editor - Renewable Energy",
+          text:"Dear Editor: The debate about renewable energy in our city has ignored a crucial factor: reliability. While supporters of solar and wind power point to the environmental benefits, they rarely mention that these sources come and go. The sun does not always shine and the wind does not always blow. Until we develop more efficient and affordable storage technology, we depend on traditional energy sources as a backup. Instead of getting rid of coal and natural gas completely, we should take a gradual approach that combines renewable and traditional sources. This would guarantee a steady energy supply while we protect the environment. Sincerely, Dr. María González, Electrical Engineer" },
+        question:"What is the author's main argument?",
+        options:["Renewable energy does not work at all","We should take a gradual approach that combines renewable and traditional energy","Storage technology is already developed enough","The environmental benefits of renewable energy are exaggerated"],
+        correct:1,
+        explanation:"The author clearly states that 'we should take a gradual approach that combines renewable and traditional sources' as her main proposal."
+      },
+      {
+        section:3, dok:1, skill:"language", type:"multiple-choice",
+        topic:"Subject-verb agreement", bookPages:"pp. 134–135",
+        passage:{ title:"Verb agreement",
+          text:"The students at the university _____ very motivated to finish their studies. Each of them _____ worked hard during the semester." },
+        question:"Select the correct choices to complete the sentences:",
+        options:["are / has","are / have","is / has","is / have"],
+        correct:0,
+        explanation:"The first sentence needs 'are' (plural) to agree with 'students.' The second needs 'has' (singular) to agree with 'each.'"
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Determining the author's purpose", bookPages:"pp. 14–15",
+        passage:{ title:"Smart Cities",
+          text:"Smart cities use advanced technology to improve their residents' quality of life. Sensors placed in key spots track traffic, air quality, and energy use in real time. This information is processed by programs that adjust traffic lights, bus routes, and street lighting. Barcelona, for example, has installed parking sensors that guide drivers to open spaces, reducing traffic jams. However, these technologies also raise privacy concerns, since they collect large amounts of data about people's movements and habits." },
+        question:"What is the main purpose of the sensors in smart cities?",
+        options:["To collect data about residents for business purposes","To track and improve several city systems","To replace city workers completely","To create a surveillance system for public safety"],
+        correct:1,
+        explanation:"The passage says the sensors 'track traffic, air quality, and energy use,' and this information is used to 'adjust' several city systems."
+      },
+      {
+        section:3, dok:3, skill:"reading", type:"multiple-choice",
+        topic:"Analyzing style and tone", bookPages:"pp. 18–19, 76",
+        passage:{ title:"Literary excerpt",
+          text:"It was one of those January mornings when the heat clings to your skin like a second nature and the air hums with promises that will not be kept. Clara woke before dawn, as she had every day for the last thirty years, not out of discipline but out of a restlessness that had lived in her since childhood. She went to the window and looked out at the garden, where the flowers seemed to wilt before they had fully bloomed. Everything in that house spoke of buried memories, of secrets that seeped through the cracks in the walls like underground water." },
+        question:"Which mood is strongest in this excerpt?",
+        options:["Joy and hope for a new day","Sadness and the weight of the past","Morning energy and liveliness","Calm and peace at home"],
+        correct:1,
+        explanation:"The excerpt uses images like 'promises that will not be kept,' 'flowers that wilt,' 'buried memories,' and 'secrets' to create a sad mood heavy with the weight of the past."
+      },
+      {
+        section:3, dok:1, skill:"language", type:"multiple-choice",
+        topic:"Commas with dependent clauses", bookPages:"pp. 142–143",
+        passage:{ title:"Using Commas",
+          text:"Although it was raining hard we decided to go on with the picnic." },
+        question:"Where does a comma need to be added in this sentence?",
+        options:["After 'Although'","After 'hard'","After 'decided'","No comma is needed"],
+        correct:1,
+        explanation:"A dependent clause that begins a sentence is separated from the main clause with a comma. The comma goes after 'hard.'"
+      },
+      {
+        section:3, dok:2, skill:"argument", type:"multiple-choice",
+        topic:"Claims in persuasive texts", bookPages:"pp. 62–65, 72–73",
+        passage:{ title:"Editorial - Remote Work",
+          text:"Remote work has proven to be more than a passing trend; it is a basic change in work culture. Studies show that remote employees report greater job satisfaction and better work-life balance. In addition, companies have cut operating costs significantly by spending less on offices. However, some managers argue that in-person teamwork cannot be replaced and that productivity has dropped. Still, these arguments rest more on traditional beliefs than on objective data. The evidence suggests that the future of work will be hybrid, combining the flexibility of remote work with occasional in-person teamwork." },
+        question:"What is the author's position on remote work?",
+        options:["It is completely negative and should be ended","It is positive, but the author accepts some valid challenges","It is mostly positive, and the author questions the arguments against it","It is neutral; the author presents both sides without taking a position"],
+        correct:2,
+        explanation:"The author presents positive evidence and then questions the arguments against it, saying they rest on 'traditional beliefs' rather than 'objective data.'"
+      },
+      {
+        section:3, dok:3, skill:"reading", type:"multiple-choice",
+        topic:"Drawing conclusions", bookPages:"pp. 20–21, 46–47",
+        passage:{ title:"Consumer Psychology and Color",
+          text:"The psychology of color in marketing is no accident; it is a carefully studied science. Red stirs urgency and appetite, which is why fast-food restaurants and clearance sales use it. Blue signals trust and security and is often used by banks and technology companies. Green brings to mind nature and health and is preferred by organic and environmental brands. However, how people see color also depends on culture. While white stands for purity in the West, it symbolizes mourning in some Asian cultures. Successful marketers consider both the general psychology of color and the specific cultural differences of their target market." },
+        question:"What conclusion can be drawn about using color effectively in marketing?",
+        options:["Colors have universal effects that work in every culture","Only the psychology of color matters, not culture","Effective marketing must consider both psychological and cultural factors","Cultural differences make the psychology of color irrelevant"],
+        correct:2,
+        explanation:"The passage says that 'successful marketers consider both the general psychology of color and the specific cultural differences,' showing that both factors matter."
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Finding the main idea and details", bookPages:"pp. 2–3",
+        passage:{ title:"Laboratory Safety Rules",
+          text:"Safety rules in science laboratories have changed a great deal since the early 1900s. In the past, researchers worked with dangerous substances without proper protection, which led to many accidents and work-related illnesses. Today, strict regulations require personal protective equipment, special ventilation systems, and clear emergency procedures. These measures have cut workplace accidents by 75% in the last thirty years. However, research in new fields such as nanotechnology brings new safety challenges that require rules that are constantly updated." },
+        question:"What is the main idea of this passage?",
+        options:["Laboratories in the past were more dangerous than today's","How lab safety rules have developed and how well they work","New fields of science need different rules","Lab accidents have dropped by 75%"],
+        correct:1,
+        explanation:"The passage covers the history of the rules, how well they work today, and future challenges, which makes their development and effectiveness the central idea."
+      },
+      {
+        section:3, dok:2, skill:"language", type:"multiple-choice",
+        topic:"Personal and possessive pronouns", bookPages:"pp. 124–125, 150–151",
+        passage:{ title:"Using Pronouns",
+          text:"Maria and Ana went to the market. _____ bought fresh vegetables for dinner." },
+        question:"Which pronoun correctly completes the sentence?",
+        options:["She","They","Them","It"],
+        correct:1,
+        explanation:"'Maria and Ana' are two people, so the sentence needs a plural subject pronoun: 'They.' 'Them' is an object pronoun and cannot be the subject."
+      },
+      {
+        section:3, dok:3, skill:"argument", type:"multiple-choice",
+        topic:"Comparing and contrasting arguments", bookPages:"pp. 96–97, 100",
+        passage:{ title:"Debate on Artificial Intelligence",
+          text:"Participant A: 'Artificial intelligence will change our lives for the better, automating repetitive tasks and letting people focus on more creative and meaningful work.' Participant B: 'Although AI can be helpful, we must move carefully. Mass automation could lead to widespread unemployment and greater economic inequality.' Moderator: 'Both views have merit. The key is to use AI in a way that gets the most benefits while reducing the possible risks.'" },
+        question:"What is the main difference between the positions of participants A and B?",
+        options:["A is completely against AI, while B supports it","A stresses possible benefits, while B stresses possible risks","A talks about technical issues, while B talks about economic issues","There is no real difference between their positions"],
+        correct:1,
+        explanation:"Participant A focuses on the benefits (automation, more time for creativity), while B focuses on the risks (unemployment, inequality)."
+      },
+      {
+        section:3, dok:1, skill:"language", type:"multiple-choice",
+        topic:"Punctuating dialogue", bookPages:"",
+        passage:{ title:"Dialogue Punctuation",
+          text:"Are you coming to the meeting tomorrow asked Carlos" },
+        question:"This line of dialogue from a story has no punctuation. How should it be written in standard English?",
+        options:["\"Are you coming to the meeting tomorrow?\", asked Carlos.","\"Are you coming to the meeting tomorrow,\" asked Carlos?","\"Are you coming to the meeting tomorrow?\" Asked Carlos.","\"Are you coming to the meeting tomorrow?\" asked Carlos."],
+        correct:3,
+        explanation:"In English, a character's exact words go inside quotation marks, and the question mark goes inside the closing quotation mark because it belongs to the question. No comma is added after it. The narrator's words that follow ('asked Carlos') start with a lowercase letter, because they continue the same sentence."
+      },
+      {
+        section:3, dok:2, skill:"reading", type:"multiple-choice",
+        topic:"Finding the main idea and details", bookPages:"pp. 2–3",
+        passage:{ title:"The Vertical Farming Revolution",
+          text:"Vertical farming is a promising innovation for improving the world's food security. By growing crops in stacked layers inside controlled buildings, this method can produce harvests all year, no matter the weather outside. It uses 95% less water than traditional farming and does away with pesticides. Singapore, which has very little farmland, has adopted this technology to depend less on imported food. However, the high energy costs of LED lighting and climate control systems are still major obstacles to wide use." },
+        question:"According to the passage, what is the main limitation of vertical farming?",
+        options:["The small number of crops that can be grown","The high energy costs of running it","Resistance from traditional farmers","Dependence on the weather outside"],
+        correct:1,
+        explanation:"The passage specifically names 'the high energy costs of LED lighting and climate control systems' as 'major obstacles to wide use.'"
+      },
+      {
+        section:3, dok:3, skill:"reading", type:"multiple-choice",
+        topic:"Identifying the theme", bookPages:"pp. 44–45",
+        passage:{ title:"Excerpt: The Impact of Social Media",
+          text:"Social media has woven an invisible web that connects billions of people, but it has also created a modern paradox: we have never been so connected and, at the same time, so alone. Users build carefully polished online identities, showing only the best parts of their lives. This selective picture leads to constant comparison with others, feeding feelings of not being good enough and anxiety. Ironically, platforms designed to bring people together can pull them away from real, meaningful connections. The challenge is not to give up these technologies, but to learn to use them in ways that enrich our human relationships instead of weakening them." },
+        question:"What central theme does this passage develop?",
+        options:["The benefits of social media for global communication","The paradox of digital connection and emotional isolation","The dangers of sharing personal information online","The need to regulate social media platforms"],
+        correct:1,
+        explanation:"The passage develops the paradox it states directly: 'we have never been so connected and, at the same time, so alone,' exploring how social media connects people but also isolates them."
+      },
+      // PREGUNTA 45 - nueva
+      {
+        section:3, dok:1, skill:"reading", type:"multiple-choice",
+        topic:"Determining the sequence of events", bookPages:"pp. 6–7",
+        passage:{ title:"Instructions: How to Prepare a Résumé",
+          text:"To prepare an effective résumé, follow these steps. First, gather all your personal information, including up-to-date contact details. Next, list your work experience, starting with your most recent job. After that, include your formal education and any relevant certifications. Then, add special skills such as languages or computer programs you know well. Finally, check the whole document carefully to remove spelling or grammar errors before you send it to employers." },
+        question:"Which step comes AFTER listing work experience?",
+        options:["Gather personal information and contact details","Check the document to remove errors","Include formal education and relevant certifications","Add special skills such as languages"],
+        correct:2,
+        explanation:"According to the text, the order is: (1) personal information, (2) work experience, (3) education and certifications, (4) special skills, (5) checking. So education comes after work experience."
+      }
+    ]; // fin questions
+
+    // ====================================================
+    // FUNCIONES DEL EXAMEN
+    // ====================================================
+    function startExam() {
+      // El nombre es obligatorio: el informe del docente se identifica con él.
+      const campo = document.getElementById("campoNombreInicio");
+      const errorEl = document.getElementById("errorNombreInicio");
+      const valor = campo ? campo.value.trim().replace(/\s+/g, " ") : "";
+      if (valor.length < 3) {
+        if (errorEl) { errorEl.textContent = "Type your first and last name to start the test."; }
+        if (campo) { campo.setAttribute("aria-invalid", "true"); campo.focus(); }
+        return;
+      }
+      if (errorEl) { errorEl.textContent = ""; }
+      if (campo) { campo.removeAttribute("aria-invalid"); }
+      nombreEstudiante = valor;
+
+      // El grupo es igual de obligatorio que el nombre: un informe sin grupo
+      // no se puede clasificar y termina perdiéndose.
+      const campoG = document.getElementById("campoGrupoInicio");
+      const errorG = document.getElementById("errorGrupoInicio");
+      const valorG = normalizarGrupo(campoG ? campoG.value : "");
+      if (!FORMATO_GRUPO.test(valorG)) {
+        if (errorG) {
+          errorG.textContent = valorG === ""
+            ? "Type your group code to start the test."
+            : "The group code has 4 characters, for example 3A01. Check it with your teacher or, if you study on your own, type 9999.";
+        }
+        if (campoG) { campoG.value = valorG; campoG.setAttribute("aria-invalid", "true"); campoG.focus(); }
+        return;
+      }
+      if (errorG) { errorG.textContent = ""; }
+      if (campoG) { campoG.removeAttribute("aria-invalid"); }
+      grupoEstudiante = valorG;
+      try { localStorage.setItem(CLAVE_GRUPO, grupoEstudiante); } catch (e) { }
+
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("examInterface").style.display = "block";
+      examStarted = true;
+      currentSection = 1;
+      timeLeft = 2100;
+      segundosUsados = 0;
+      startTimer();
+      loadQuestion(0);
+    }
+
+    function startSection3() {
+      // Parte nueva, pantalla de revisión nueva: la etiqueta vuelve a "Ir a".
+      const btnRev0 = document.getElementById("btnRevision");
+      if (btnRev0) { btnRev0.textContent = "Go to the review screen"; }
+      document.getElementById("breakScreen").style.display = "none";
+      document.getElementById("examInterface").style.display = "block";
+      currentSection = 3;
+      timeLeft = 3600;
+      document.getElementById("sectionInfo").textContent = "Section 3: Advanced Analysis and Arguments (60 min)";
+      document.getElementById("sectionIndicator").textContent = "Section 3";
+      startTimer();
+      loadQuestion(18);
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        segundosUsados++;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateTimerDisplay();
+          clearInterval(timer);
+          if (currentSection === 1) showBreak();
+          else endExam();
+        }
+      }, 1000);
+    }
+
+    function showBreak() {
+      clearInterval(timer);
+      document.getElementById("examInterface").style.display = "none";
+      document.getElementById("breakScreen").style.display = "block";
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeLeft/60), s = timeLeft%60;
+      document.getElementById("timer").textContent = `${m}:${s.toString().padStart(2,"0")}`;
+    }
+
+    function loadQuestion(index) {
+      if (index >= questions.length || index < 0) { endExam(); return; }
+      currentQuestion = index;
+      const q = questions[index];
+
+      let progressPercent, navText;
+      if (currentSection === 1) {
+        progressPercent = ((index+1)/18)*100;
+        navText = `Question ${index+1} of 18`;
+      } else {
+        const qInSec = index - 18 + 1;
+        progressPercent = (qInSec/27)*100;
+        navText = `Question ${qInSec} of 27`;
+      }
+      document.getElementById("progressBar").style.width = `${progressPercent}%`;
+      document.getElementById("progressText").textContent = navText;
+
+      const skillNames = {reading:"Reading Comprehension", language:"Grammar and Language", argument:"Argument Analysis"};
+      let html = `<div class="question-header">
+        <div class="question-number">${navText}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div class="dok-badge dok-${q.dok}">DOK ${q.dok}</div>
+          <div class="skill-badge ${q.skill}">${skillNames[q.skill]}</div>
+        </div></div>`;
+
+      if (q.context) html += `<div class="grammar-context">${q.context}</div>`;
+      if (q.passage) html += `<div class="passage-panel"><div class="passage-title">📖 ${q.passage.title}</div><div class="passage-text">${q.passage.text}</div></div>`;
+      if (q.question) html += `<div class="actual-question">${q.question}</div>`;
+
+      if (q.type === "multiple-choice") {
+        html += '<div class="options">';
+        q.options.forEach((opt,i) => {
+          html += `<div class="option" id="opt-${i}" onclick="selectOption(${index},${i})"><div class="option-letter">${String.fromCharCode(65+i)}</div><span>${opt}</span></div>`;
+        });
+        html += '</div>';
+      } else if (q.type === "dropdown") {
+        const parts = q.question.split("__________");
+        html = html.replace(q.question, '');
+        html += parts[0];
+        html += `<select class="dropdown" onchange="saveDropdownAnswer(${index},this.value)"><option value="">Select...</option>`;
+        q.options.forEach(opt => { html += `<option value="${opt}">${opt}</option>`; });
+        html += `</select>${parts[1]||''}`;
+      } else if (q.type === "drag-drop") {
+        html += renderDragDrop(q, index);
+      }
+
+      document.getElementById("questionCard").innerHTML = html;
+      if (q.type === "drag-drop") setupDragAndDrop(index);
+
+      const isFirstSec = (currentSection===1&&index===0)||(currentSection===3&&index===18);
+      const isLastSec = (currentSection===1&&index===17)||(currentSection===3&&index===44);
+      document.getElementById("prevBtn").disabled = isFirstSec;
+      document.getElementById("nextBtn").textContent = isLastSec ? (currentSection===1?"Finish Section 1 ➡️":"Finish Test ➡️") : "Next ➡️";
+
+      if (answers[index] !== undefined) restoreAnswer(q, index);
+      actualizarIndicadores();
+    }
+
+    function renderDragDrop(q, index) {
+      let html = `<div class="drag-drop-container"><div class="drag-items"><h4 style="color:#c0392b;margin-bottom:15px"><span aria-hidden="true">📋</span> Items to arrange:</h4><div id="dragItems-${index}">`;
+      const shuffled = [...q.dragItems].sort(()=>Math.random()-0.5);
+      shuffled.forEach(item => {
+        html += `<div class="drag-item" draggable="true" data-item-id="${item.id}" data-correct="${item.correct}" data-qidx="${index}">${item.text}</div>`;
+      });
+      html += `</div></div><div class="drop-zones"><h4 style="color:#c0392b;margin-bottom:15px"><span aria-hidden="true">🎯</span> Drop zones:</h4><div id="dropZones-${index}">`;
+      q.dropZones.forEach((zone,i) => {
+        html += `<div class="drop-zone" data-zone="${i}" data-qidx="${index}"><span class="zone-label">${zone.label}</span><span>${zone.description}</span></div>`;
+      });
+      html += `</div></div></div>`;
+      return html;
+    }
+
+    function setupDragAndDrop(qIndex) {
+      const dragItems = document.querySelectorAll(`#dragItems-${qIndex} .drag-item`);
+      const dropZones = document.querySelectorAll(`#dropZones-${qIndex} .drop-zone`);
+      let draggedItem = null;
+      dragItems.forEach(item => {
+        item.addEventListener("dragstart", e => { draggedItem = item; setTimeout(()=>item.style.display="none",0); });
+        item.addEventListener("dragend", () => { setTimeout(()=>{if(draggedItem){draggedItem.style.display="block";draggedItem=null;}},0); });
+      });
+      dropZones.forEach(zone => {
+        zone.addEventListener("dragover", e => e.preventDefault());
+        zone.addEventListener("dragenter", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          if (zone.querySelector(".drag-item")) return;
+          zone.appendChild(draggedItem);
+          const qi = parseInt(draggedItem.dataset.qidx);
+          if (!answers[qi]) answers[qi] = {dropped:{}, type:"drag-drop", isCorrect:false};
+          const zoneIdx = parseInt(zone.dataset.zone);
+          const correctIdx = parseInt(draggedItem.dataset.correct);
+          answers[qi].dropped[zoneIdx] = (zoneIdx === correctIdx);
+          // Check if all correct
+          const q = questions[qi];
+          const allDropped = Object.keys(answers[qi].dropped).length === q.dragItems.length;
+          if (allDropped) {
+            answers[qi].isCorrect = Object.values(answers[qi].dropped).every(v=>v);
+          }
+        });
+      });
+    }
+
+    /* Guarda la respuesta y resalta la elegida. No dice si es correcta ni
+       bloquea el cambio: el alumno rectifica hasta entregar la parte.
+       isCorrect se sigue guardando porque endExam() lo usa al corregir. */
+    function selectOption(qIndex, optIndex) {
+      const q = questions[qIndex];
+      answers[qIndex] = {value:optIndex, isCorrect:(optIndex === q.correct), type:"multiple-choice"};
+      pintarSeleccion(qIndex);
+      actualizarIndicadores();
+    }
+
+    function pintarSeleccion(index) {
+      const q = questions[index], a = answers[index];
+      if (!q) return;
+      if (q.type === "multiple-choice") {
+        document.querySelectorAll(".option").forEach(function (opt, i) {
+          const elegida = !!a && i === a.value;
+          opt.classList.toggle("selected", elegida);
+          opt.setAttribute("aria-pressed", elegida ? "true" : "false");
+        });
+      } else if (q.type === "dropdown") {
+        const dd = document.querySelector(".dropdown");
+        if (dd && a && a.value) { dd.value = a.value; }
+      }
+    }
+
+    function saveDropdownAnswer(qIndex, value) {
+      if (!value) { delete answers[qIndex]; actualizarIndicadores(); return; }
+      const q = questions[qIndex];
+      answers[qIndex] = {value:value, isCorrect:(value === q.correct), type:"dropdown"};
+      actualizarIndicadores();
+    }
+
+    /* La corrección se hace toda al terminar, en endExam(). */
+    function restoreAnswer(q, index) { pintarSeleccion(index); }
+
+    function previousQuestion() {
+      if (currentSection===1&&currentQuestion>0) loadQuestion(currentQuestion-1);
+      else if (currentSection===3&&currentQuestion>18) loadQuestion(currentQuestion-1);
+    }
+
+    /* Ya no se obliga a completar el arrastre para avanzar: una secuencia
+       incompleta cuenta como pregunta sin responder, igual que las demás. */
+    function nextQuestion() {
+      if (currentSection===1) {
+        if (currentQuestion<17) loadQuestion(currentQuestion+1);
+        else abrirRevision();
+      } else {
+        if (currentQuestion<44) loadQuestion(currentQuestion+1);
+        else abrirRevision();
+      }
+    }
+
+    /* ── MARCADO Y PANEL DE REVISIÓN, UNO POR PARTE ───────────────────
+       La parte 1 son las preguntas 0-17 y la parte 2 las 18-44. Como tras
+       el descanso no se puede volver atrás, cada parte se revisa antes de
+       entregarla. */
+    let marcadas = {};
+
+    function rangoParte() {
+      return currentSection === 1 ? [0, 17] : [18, 44];
+    }
+
+    function respondida(i) {
+      const a = answers[i], q = questions[i];
+      if (!a || !q) return false;
+      if (q.type === "drag-drop") {
+        return Object.keys(a.dropped || {}).length === q.dragItems.length;
+      }
+      return a.value !== undefined && a.value !== null && String(a.value).trim() !== "";
+    }
+
+    function actualizarIndicadores() {
+      const btn = document.getElementById("btnMarcar");
+      if (!btn) return;
+      const m = !!marcadas[currentQuestion];
+      btn.setAttribute("aria-pressed", m ? "true" : "false");
+      btn.textContent = m ? "Remove flag" : "Flag for review";
+    }
+
+    function alternarMarca() {
+      marcadas[currentQuestion] = !marcadas[currentQuestion];
+      actualizarIndicadores();
+    }
+
+    function abrirRevision() {
+      const r = rangoParte();
+      let h = "", sinResp = 0, nMarc = 0;
+      for (let i = r[0]; i <= r[1]; i++) {
+        const clases = ["celda"];
+        const resp = respondida(i);
+        if (resp) clases.push("respondida"); else sinResp++;
+        if (marcadas[i]) { clases.push("marcada"); nMarc++; }
+        const estado = marcadas[i] ? "Flagged" : (resp ? "Answered" : "Unanswered");
+        h += '<button type="button" class="' + clases.join(" ") + '" onclick="volverA(' + i + ')" ' +
+             'aria-label="Question ' + (i + 1) + ', ' + estado + '">' + (i + 1) +
+             '<span class="estado">' + estado + '</span></button>';
+      }
+      document.getElementById("rejillaRevision").innerHTML = h;
+
+      const total = r[1] - r[0] + 1;
+      document.getElementById("reviewTitulo").textContent =
+        currentSection === 1 ? "Section 1 Review" : "Section 3 Review";
+      document.getElementById("btnEntregarParte").textContent =
+        currentSection === 1 ? "Submit Section 1" : "Submit the test";
+      document.getElementById("resumenRevision").textContent =
+        (sinResp === 0 && nMarc === 0)
+          ? "You have answered all " + total + " questions in this part and none are flagged."
+          : "In this part you have " + sinResp + " unanswered questions and " + nMarc + " flagged for review.";
+
+      // A partir de la primera visita de ESTA parte, el botón dice "Volver".
+      const btnRev = document.getElementById("btnRevision");
+      if (btnRev) { btnRev.textContent = "Back to the review screen"; }
+
+      document.getElementById("examInterface").style.display = "none";
+      const panel = document.getElementById("reviewScreen");
+      panel.style.display = "block";
+      panel.focus();
+    }
+
+    function volverA(i) {
+      document.getElementById("reviewScreen").style.display = "none";
+      document.getElementById("examInterface").style.display = "block";
+      loadQuestion(i);
+    }
+
+    function volverAlExamen() { volverA(currentQuestion); }
+
+    function entregarParte() {
+      const r = rangoParte();
+      let sinResp = 0;
+      for (let i = r[0]; i <= r[1]; i++) { if (!respondida(i)) sinResp++; }
+      const queEs = currentSection === 1 ? "this part" : "the test";
+      const aviso = sinResp === 0
+        ? "You are about to submit " + queEs + ". You will not be able to return to these questions. Continue?"
+        : "You still have " + sinResp + " unanswered questions in this part. You will not be able to return to them. Continue?";
+      if (!window.__gedSi) { gedConfirmar(aviso, function () { window.__gedSi = true; try { entregarParte(); } finally { window.__gedSi = false; } }); return; }
+      document.getElementById("reviewScreen").style.display = "none";
+      if (currentSection === 1) { showBreak(); } else { endExam(); }
+    }
+
+    // ====================================================
+    // FIN DEL EXAMEN E INFORME
+    // ====================================================
+    function getUserAnswerText(q, ans) {
+      if (!ans || ans.value === undefined) return "(no answer)";
+      if (q.type === "multiple-choice") return q.options[ans.value] || "N/A";
+      if (q.type === "dropdown") return ans.value;
+      if (q.type === "drag-drop") return "(wrong order)";
+      return "(no answer)";
+    }
+
+    function getCorrectText(q) {
+      if (q.type === "multiple-choice") return q.options[q.correct];
+      if (q.type === "dropdown") return q.correct;
+      if (q.type === "drag-drop") {
+        const ordered = [...q.dragItems].sort((a,b)=>a.correct-b.correct);
+        return ordered.map(it=>it.text.substring(0,40)+"...").join(" → ");
+      }
+      return String(q.correct);
+    }
+
+    function endExam() {
+      clearInterval(timer);
+      let correctCount = 0, skippedCount = 0;
+      let incorrectQuestions = [], areaStats = {};
+      let skillScores = {reading:{c:0,t:0}, language:{c:0,t:0}, argument:{c:0,t:0}};
+      // El DOK se cuenta PREGUNTA A PREGUNTA: un tema puede reunir varios niveles.
+      let dokStats = {};
+
+      questions.forEach((q, index) => {
+        if (!areaStats[q.topic]) areaStats[q.topic] = {total:0,correct:0,incorrect:0,pages:q.bookPages,skill:q.skill,dok:q.dok,doks:{}};
+        if (q.dok) { areaStats[q.topic].doks[q.dok] = true; }
+        const clDok = q.dok ? "DOK " + q.dok : "DOK not classified";
+        if (!dokStats[clDok]) { dokStats[clDok] = { correctas:0, total:0 }; }
+        dokStats[clDok].total++;
+        areaStats[q.topic].total++;
+        if (q.skill && skillScores[q.skill]) skillScores[q.skill].t++;
+
+        const ans = answers[index];
+        let isCorrect = false;
+
+        // Un drag-drop sin completar deja un objeto sin dragDropAnswers:
+        // eso es no haber respondido, no haber fallado.
+        const vacia = !ans ||
+          (q.type === "drag-drop" ? (!ans.dragDropAnswers && ans.correct === undefined)
+                                  : ans.value === undefined);
+        if (vacia) {
+          skippedCount++;
+          areaStats[q.topic].incorrect++;
+          incorrectQuestions.push({
+            number:index+1, question:q.question||"(see passage)", topic:q.topic,
+            bookPages:q.bookPages, skill:q.skill, dok:q.dok,
+            userAnswer:"(no answer)", correctAnswer:getCorrectText(q), explanation:q.explanation
+          });
+          return;
+        }
+
+        if (q.type === "drag-drop") {
+          if (ans && ans.dropped) {
+            const allCorrect = Object.keys(ans.dropped).length===q.dragItems.length &&
+              Object.values(ans.dropped).every(v=>v);
+            isCorrect = allCorrect;
+          }
+        } else {
+          isCorrect = ans.isCorrect;
+        }
+
+        if (isCorrect) {
+          correctCount++;
+          areaStats[q.topic].correct++;
+          dokStats[clDok].correctas++;
+          if (q.skill && skillScores[q.skill]) skillScores[q.skill].c++;
+        } else {
+          areaStats[q.topic].incorrect++;
+          incorrectQuestions.push({
+            number:index+1, question:q.question||"(see passage)", topic:q.topic,
+            bookPages:q.bookPages, skill:q.skill, dok:q.dok,
+            userAnswer:getUserAnswerText(q,ans), correctAnswer:getCorrectText(q), explanation:q.explanation
+          });
+        }
+      });
+
+      const answeredCount = questions.length - skippedCount;
+      const percentage = Math.round((correctCount/questions.length)*100);
+
+      document.getElementById("examInterface").style.display = "none";
+      document.getElementById("resultsScreen").style.display = "block";
+      document.getElementById("finalScore").textContent = `${percentage}%`;
+
+      const skillNames2 = {reading:"Reading Comprehension", language:"Grammar and Language", argument:"Argument Analysis"};
+      const skillIcons = {reading:"📖", language:"✏️", argument:"🎯"};
+      let breakdown = '<div style="text-align:left;margin:15px 0">';
+      ["reading","language","argument"].forEach(sk => {
+        const s = skillScores[sk];
+        const p = s.t>0 ? Math.round((s.c/s.t)*100) : 0;
+        breakdown += `<p><strong>${skillIcons[sk]} ${skillNames2[sk]}:</strong> ${s.c}/${s.t} (${p}%)</p>`;
+      });
+      breakdown += `<p style="margin-top:10px"><strong>Questions answered:</strong> ${answeredCount} of ${questions.length} | <strong>Unanswered:</strong> ${skippedCount}</p>`;
+      breakdown += '</div>';
+      document.getElementById("skillBreakdown").innerHTML = breakdown;
+
+      let msg;
+      if (percentage>=85) msg="Excellent! You show strong reading comprehension and analysis skills. You are well prepared for the GED Reasoning Through Language Arts test.";
+      else if (percentage>=70) msg="Good work. Your reading comprehension is solid. Keep practicing argument analysis and grammar in context.";
+      else if (percentage>=55) msg="Good progress. Focus on analyzing complex texts and identifying arguments in passages.";
+      else msg="You need more practice. Focus on reading comprehension strategies, passage analysis, and grammar in context. Don't give up!";
+      document.getElementById("resultMessage").textContent = msg;
+
+      // incorrectQuestions incluye tambien las preguntas en blanco, asi que
+      // se descuentan: las tres cuentas deben sumar el total de preguntas.
+      guardarDatosInforme(correctCount, incorrectQuestions.length - skippedCount, skippedCount, percentage,
+                          incorrectQuestions, areaStats, skillScores, segundosUsados, dokStats);
+      generateErrorReport(correctCount, incorrectQuestions.length - skippedCount, skippedCount, percentage, incorrectQuestions, areaStats, skillScores);
+      enviarCopiaDocente(0);
+    }
+
+    function generateErrorReport(correctCount, incorrectCount, skippedCount, percentage, incorrectQuestions, areaStats, skillScores) {
+      const div = document.getElementById("errorReport");
+      if (incorrectQuestions.length === 0) {
+        div.style.display = "block";
+        div.innerHTML = `<div class="all-correct-message"><span class="trophy" aria-hidden="true">🏆</span><h2>Congratulations! All correct!</h2><p>You have shown full mastery of GED Language Arts.</p></div>` + botonesInforme();
+        return;
+      }
+
+      let errorsByTopic = {};
+      incorrectQuestions.forEach(iq => {
+        if (!errorsByTopic[iq.topic]) errorsByTopic[iq.topic] = {pages:iq.bookPages, skill:iq.skill, questions:[]};
+        errorsByTopic[iq.topic].questions.push(iq);
+      });
+
+      const skillLabels = {reading:"📖 Reading Comprehension", language:"✏️ Grammar and Language", argument:"🎯 Argument Analysis"};
+
+      let html = `<h2>📋 Error Report and Study Guide</h2>
+        <p class="report-subtitle">Each topic links to its lesson and practice in <strong>LearnGED</strong>. Open them in the order shown: the hardest topics come first.</p>
+        <div class="report-summary">
+          <div class="summary-card summary-correct"><span class="card-value">${correctCount}</span><span class="card-label">✅ Correct</span></div>
+          <div class="summary-card summary-incorrect"><span class="card-value">${incorrectCount}</span><span class="card-label">❌ Incorrect</span></div>
+          <div class="summary-card summary-skipped"><span class="card-value">${skippedCount}</span><span class="card-label">⏭️ Unanswered</span></div>
+          <div class="summary-card summary-score"><span class="card-value">${percentage}%</span><span class="card-label">📊 Score</span></div>
+        </div>
+        <h3 style="margin-bottom:15px;color:#c0392b">📕 Topics to Review</h3>`;
+
+      Object.entries(errorsByTopic).sort((a,b)=>b[1].questions.length-a[1].questions.length).forEach(([topic, data]) => {
+        const skLabel = skillLabels[data.skill] || topic;
+        html += `<div class="error-topic-group">
+          <div class="error-topic-header skill-${data.skill}">
+            <span>${skLabel} — ${topic} (${data.questions.length} error${data.questions.length>1?'es':''})</span>
+            <span class="page-ref"><span aria-hidden="true">📖</span> ${recursoHTML(topic, data.pages)}</span>
+          </div>`;
+        data.questions.forEach(q => {
+          html += `<div class="error-question-item">
+            <div class="error-q-number">${q.number}</div>
+            <div class="error-q-detail"><strong>${q.question}</strong><br>
+            Your answer: <span class="error-user-answer">${q.userAnswer}</span> | 
+            Correct: <span class="error-correct-answer">${q.correctAnswer}</span><br>
+            <em style="font-size:13px;color:#555">💡 ${q.explanation}</em></div>
+          </div>`;
+        });
+        html += `</div>`;
+      });
+
+      // Area summary table
+      html += `<div class="area-summary"><h3 style="margin-bottom:15px;color:#a93226"><span aria-hidden="true">📊</span> Performance by Topic</h3>
+        <table><caption style="text-align:left;color:#555555;font-size:13px;padding-bottom:8px">Correct answers by topic, from weakest to strongest, with the material to review.</caption>
+        <thead><tr>
+          <th scope="col">Topic</th><th scope="col">Area</th><th scope="col" style="text-align:center">Correct</th><th scope="col" style="text-align:center">Total</th><th scope="col">Performance</th><th scope="col">Study in</th>
+        </tr></thead><tbody>`;
+      Object.entries(areaStats).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total)).forEach(([topic, s]) => {
+        const p = s.total>0 ? Math.round((s.correct/s.total)*100) : 0;
+        const cls = p>=75?"perf-high":p>=50?"perf-mid":"perf-low";
+        const skLabel = (skillLabels[s.skill]||s.skill).replace(/^[^\s]+\s/,'');
+        html += `<tr><td>${topic}</td><td>${skLabel}</td>
+          <td style="text-align:center">${s.correct}</td><td style="text-align:center">${s.total}</td>
+          <td><div class="perf-bar"><div class="perf-fill ${cls}" style="width:${p}%"></div></div><span style="font-size:12px;color:#555555">${p}%</span></td>
+          <td style="font-size:12px">${p<100?recursoHTML(topic, s.pages):'Dominado'}</td></tr>`;
+      });
+      html += `</tbody></table></div>` + botonesInforme();
+
+      div.style.display = "block";
+      div.innerHTML = html;
+    }
+
+    function restartExam() {
+      currentQuestion = 0; currentSection = 1; answers = {}; marcadas = {}; examStarted = false; clearInterval(timer);
+      segundosUsados = 0; datosInforme = null; copiaDocenteEnviada = false;
+      const avisoCopia = document.getElementById("avisoCopiaDocente");
+      if (avisoCopia) { avisoCopia.textContent = ""; }
+      document.getElementById("resultsScreen").style.display = "none";
+      document.getElementById("errorReport").style.display = "none";
+      document.getElementById("startScreen").style.display = "block";
+      document.getElementById("sectionInfo").textContent = "Section 1: Reading and grammar (35 min)";
+      document.getElementById("sectionIndicator").textContent = "Section 1";
+      document.getElementById("timer").textContent = "35:00";
+      document.getElementById("progressBar").style.width = "0%";
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      document.addEventListener("keydown", function(e) {
+        if (!examStarted) return;
+        if (e.key==="ArrowLeft" && !document.getElementById("prevBtn").disabled) previousQuestion();
+        else if (e.key==="ArrowRight") nextQuestion();
+      });
+    });
+
+/* ============================================================
+   ENVÍO DEL INFORME POR CORREO — Bloque C
+   José M. Fernández — LearnGED
+   Mismo sistema que el examen de Razonamiento matemático:
+   usa las mismas variables de plantilla de EmailJS, así que la
+   plantilla del servicio no hay que tocarla.
+   ============================================================ */
+
+    // ---------- CONFIGURACIÓN (editar estas 4 líneas) ----------
+    const EMAILJS_PUBLIC_KEY  = "toJewFtYhkZ804NAz";
+    const EMAILJS_SERVICE_ID  = "service_nuhjoni";
+    const EMAILJS_TEMPLATE_ID = "template_cuejyjn";
+    const CORREO_DOCENTE      = "jm481213@gmail.com"; // copia automática al instructor
+
+    // Copia automática al docente en cuanto termina el examen, sin que el
+    // alumno tenga que hacer nada. Si la plantilla del servicio exigiera un
+    // Cc no vacío, poner CC_EN_COPIA_DOCENTE = CORREO_DOCENTE.
+    const ENVIO_AUTOMATICO_DOCENTE = true;
+    const CC_EN_COPIA_DOCENTE      = "";
+    const CLAVE_PENDIENTES         = "ged_rla_envios_pendientes";
+    const MAX_PENDIENTES           = 12;
+
+    // ---------- ESTADO ----------
+    let datosInforme = null;      // se llena al terminar el examen
+    let nombreEstudiante = "";
+
+    /* ─── CÓDIGO DE GRUPO ───────────────────────────────────────────────
+       FORMATO_GRUPO decide qué se acepta. Por defecto, 4 letras o dígitos.
+       Es el mismo bloque que llevan Matemáticas y Ciencias. */
+    const FORMATO_GRUPO = /^[A-Z0-9]{4}$/;
+    const CLAVE_GRUPO   = "ged_grupo_alumno";   // recuerda el grupo entre exámenes
+    let grupoEstudiante = "";
+
+    /* Deja el código en mayúsculas y sin nada que no sea letra o dígito.
+       Así "3a 01" y "3A01" llegan iguales al informe. */
+    function normalizarGrupo(txt) {
+      return String(txt === undefined || txt === null ? "" : txt)
+        .toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+    }
+
+    function prepararCampoGrupo() {
+      const c = document.getElementById("campoGrupoInicio");
+      if (!c) return;
+      c.addEventListener("input", function () {
+        const limpio = normalizarGrupo(c.value);
+        if (c.value !== limpio) { c.value = limpio; }
+      });
+      // Si ya hizo otro examen en este navegador, el código viene puesto.
+      try {
+        const guardado = localStorage.getItem(CLAVE_GRUPO);
+        if (guardado && FORMATO_GRUPO.test(guardado)) { c.value = guardado; }
+      } catch (e) { /* modo privado: no es crítico */ }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", prepararCampoGrupo);
+    } else {
+      prepararCampoGrupo();
+    }
+    let copiaDocenteEnviada = false;
+    let focoPrevio = null;
+
+    const NOMBRES_DESTREZA = {
+      reading:  "Reading comprehension",
+      language: "Grammar and language",
+      argument: "Analyzing arguments"
+    };
+
+    function nombreDestreza(clave) {
+      return NOMBRES_DESTREZA[clave] || "Language Arts";
+    }
+
+    function emailjsListo() {
+      return typeof emailjs !== "undefined" &&
+             EMAILJS_PUBLIC_KEY.indexOf("TU_") !== 0 &&
+             EMAILJS_SERVICE_ID.indexOf("TU_") !== 0 &&
+             EMAILJS_TEMPLATE_ID.indexOf("TU_") !== 0;
+    }
+
+    (function iniciarEmailJS() {
+      if (typeof emailjs !== "undefined" && EMAILJS_PUBLIC_KEY.indexOf("TU_") !== 0) {
+        try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); }
+        catch (e) { console.warn("EmailJS could not start:", e); }
+      }
+    })();
+
+    // ---------- UTILIDADES ----------
+    function escaparHTML(s) {
+      return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function quitarEtiquetas(s) {
+      return String(s === undefined || s === null ? "" : s)
+        .replace(/<[^>]*>/g, "")
+        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+        .replace(/&nbsp;/g, " ")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    function pesoEnBytes(obj) {
+      const txt = JSON.stringify(obj);
+      if (typeof TextEncoder !== "undefined") { return new TextEncoder().encode(txt).length; }
+      return unescape(encodeURIComponent(txt)).length;
+    }
+
+    function formatearTiempo(seg) {
+      const m = Math.floor(seg / 60), s = seg % 60;
+      return m + " min " + String(s).padStart(2, "0") + " s";
+    }
+
+    function nombreArchivoSeguro(txt) {
+      return String(txt || "estudiante")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase() || "estudiante";
+    }
+
+    // ================= RECURSOS DE GEDPARAHISPANOS =================
+    // Cada tema del examen lleva al alumno a la LECCIÓN de Artes del Lenguaje
+    // de LearnGED donde se explica, abierta en la sección exacta
+    // (ancla #), y al INTERACTIVO de esa lección para practicar.
+    // Formato de cada línea:
+    //   "Tema": [nivel, "lección", "título corto", "archivo#ancla", "interactivo"]
+    // El interactivo puede quedar vacío ("") si la lección no tiene uno.
+    // Para cambiar un enlace basta con editar su línea.
+    const BASE_SITIO = "/rla/";
+    const REPO_NIVEL = { 1: "level-1/", 2: "level-2/", 3: "level-3/", 4: "level-4/" };
+    const BASE_INTERACTIVO = BASE_SITIO;
+    // Si algún día un tema quedara sin lección, se manda al índice de repaso.
+    const RECURSO_GENERAL = [BASE_SITIO + "level-4/practice-8-3.html", "Level 4 final check"];
+
+    const RECURSOS = {
+      // ── Comprensión de lectura ──
+      "Finding details stated in the text": [3, "4.2", "Citing text evidence", "lesson-4-2.html", "practice-4-2.html"],
+      "Finding the main idea and details": [2, "5.1", "The main idea of a paragraph", "lesson-5-1.html#s1", "practice-5-1.html"],
+      "Determining the author's purpose": [3, "5.2", "Author's purpose and point of view", "lesson-5-2.html#s3", "practice-5-2.html"],
+      "Determining the sequence of events": [3, "5.1", "Patterns of organization", "lesson-5-1.html", "practice-5-1.html"],
+      "Making inferences in nonfiction": [3, "4.1", "Making inferences", "lesson-4-1.html", "practice-4-1.html"],
+      "Drawing conclusions": [3, "4.3", "Drawing conclusions and making generalizations", "lesson-4-3.html#s1", "practice-4-3.html"],
+      "Comparing and contrasting in nonfiction": [4, "6.1", "Paired passages: same topic, different views", "lesson-6-1.html", "practice-6-1.html"],
+      "Identifying the theme": [3, "6.1", "Theme in stories and poems", "lesson-6-1.html#s1", "practice-6-1.html"],
+      "Analyzing characters": [2, "6.1", "Characters: traits and motives", "lesson-6-1.html#s3", "practice-6-1.html"],
+      "Analyzing style and tone": [3, "3.3", "Tone and formal language", "lesson-3-3.html#s1", "practice-3-3.html"],
+      "Interpreting figurative language": [3, "6.3", "Figurative language and imagery", "lesson-6-3.html#s1", "practice-6-3.html"],
+      "Connotation and word choice": [3, "3.2", "Connotation and word choice", "lesson-3-2.html#s2", "practice-3-2.html"],
+      "Organizing paragraphs": [2, "7.3", "Transitions: writing a paragraph that flows", "lesson-7-3.html", "practice-7-3.html"],
+
+      // ── Análisis de argumentos ──
+      "Claims in persuasive texts": [3, "7.1", "Claims, reasons, and evidence", "lesson-7-1.html", "practice-7-1.html"],
+      "Analyzing how arguments are built": [3, "7.1", "Claims, reasons, and evidence", "lesson-7-1.html", "practice-7-1.html"],
+      "Analyzing persuasive techniques": [4, "6.3", "Two arguments: which is better supported?", "lesson-6-3.html", "practice-6-3.html"],
+      "Sorting valid and invalid evidence": [3, "7.2", "Strong and weak evidence: facts and opinions", "lesson-7-2.html#s2", "practice-7-2.html"],
+      "Identifying weak or invalid evidence": [3, "7.3", "Faulty reasoning: common fallacies", "lesson-7-3.html", "practice-7-3.html"],
+      "Comparing and contrasting arguments": [4, "6.3", "Two arguments: which is better supported?", "lesson-6-3.html#s1", "practice-6-3.html"],
+
+      // ── Gramática y lenguaje ──
+      "Verb tenses and forms": [2, "3.3", "Present, past, and future", "lesson-3-3.html#s1", "practice-3-3.html"],
+      "Subject-verb agreement": [2, "3.1", "Subject–verb agreement", "lesson-3-1.html#s3", "practice-3-1.html"],
+      "Personal and possessive pronouns": [2, "4.1", "Pronouns: I or me, he or him, they or them", "lesson-4-1.html#s1", "practice-4-1.html"],
+      "Dangling and misplaced modifiers": [4, "1.1", "Misplaced and dangling modifiers", "lesson-1-1.html#s1", "practice-1-1.html"],
+      "Conjunctions for combining sentences": [4, "1.3", "Subordination, coordination, and harder agreement", "lesson-1-3.html", "practice-1-3.html"],
+      "Commas with dependent clauses": [3, "2.1", "Commas in series, introductions, and compound sentences", "lesson-2-1.html#s1", "practice-2-1.html"],
+      "Punctuating dialogue": [3, "2.3", "Capital letters, apostrophes, and other punctuation traps", "lesson-2-3.html", "practice-2-3.html"],
+      "Punctuation: colons and semicolons": [3, "1.3", "Run-ons and comma splices", "lesson-1-3.html", "practice-1-3.html"],
+      "Commonly confused words": [2, "4.3", "Confusing words: their, there, they're, and more", "lesson-4-3.html#s2", "practice-4-3.html"]
+    };
+
+    // Datos ya armados de un tema: URL de la lección, del interactivo y rótulos.
+    function datosRecurso(tema) {
+      const r = RECURSOS[tema];
+      if (!r) { return null; }
+      return {
+        referencia: "Level " + r[0] + " · Lesson " + r[1],
+        titulo: r[2],
+        leccion: BASE_SITIO + REPO_NIVEL[r[0]] + r[3],
+        practica: r[4] ? BASE_SITIO + REPO_NIVEL[r[0]] + r[4] : ""
+      };
+    }
+
+    // Enlaces listos para el informe del alumno (pantalla, correo y descarga).
+    // El segundo parámetro (páginas del libro) ya no se usa; se mantiene para
+    // no tener que cambiar las llamadas.
+    function recursoHTML(tema) {
+      const d = datosRecurso(tema);
+      const estilo = 'style="color:#0056b3;font-weight:bold;"';
+      if (!d) {
+        return '<a href="' + RECURSO_GENERAL[0] + '" target="_blank" rel="noopener noreferrer" ' + estilo + '>' +
+               escaparHTML(RECURSO_GENERAL[1]) + '</a>';
+      }
+      let h = '<a href="' + d.leccion + '" target="_blank" rel="noopener noreferrer" ' + estilo + '>' +
+              escaparHTML(d.referencia + ": " + d.titulo) + '</a>';
+      if (d.practica) {
+        h += ' · <a href="' + d.practica + '" target="_blank" rel="noopener noreferrer" style="color:#0056b3;" ' +
+             'aria-label="Practicar: ' + escaparHTML(d.titulo) + '" title="Interactivo para practicar">Practice</a>';
+      }
+      return h;
+    }
+
+    function recursoTexto(tema) {
+      const d = datosRecurso(tema);
+      if (!d) { return RECURSO_GENERAL[1] + " — " + RECURSO_GENERAL[0]; }
+      return d.referencia + " (" + d.titulo + ") — " + d.leccion +
+             (d.practica ? " | Practice: " + d.practica : "");
+    }
+
+    // Referencia corta para el bloque de datos del docente: "N2 L4.1".
+    function recursoCorto(tema) {
+      const r = RECURSOS[tema];
+      return r ? ("N" + r[0] + " L" + r[1]) : "no lesson";
+    }
+
+    // Control de calidad: avisa en la consola si algún tema del examen
+    // se quedó sin lección asignada (por ejemplo, tras renombrar un tema).
+    (function () {
+      const faltan = questions.map(function (q) { return q.topic; })
+        .filter(function (t, i, a) { return a.indexOf(t) === i && !RECURSOS[t]; });
+      if (faltan.length) { console.warn("Topics with no lesson in RECURSOS:", faltan); }
+    })();
+
+    // ---------- CAPTURA DE DATOS AL FINALIZAR ----------
+    // Se invoca desde endExam(). Guarda TODO el informe en memoria,
+    // de modo que el envío no dependa de leer el DOM.
+    function guardarDatosInforme(correctas, incorrectas, sinResponder, porcentaje,
+                                 listaErrores, estadisticas, destrezas, segundos, porDok) {
+      const ahora = new Date();
+      datosInforme = {
+        fecha: ahora.toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" }),
+        fechaISO: fechaLocalISO(ahora),
+        tiempo: formatearTiempo(segundos),
+        tiempoSeg: segundos,
+        cierrePorTiempo: (typeof timeLeft !== "undefined" && timeLeft <= 0),
+        totalPreguntas: correctas + incorrectas + sinResponder,
+        correctas: correctas,
+        incorrectas: incorrectas,
+        sinResponder: sinResponder,
+        porcentaje: porcentaje,
+        errores: listaErrores.slice(),
+        estadisticas: estadisticas,
+        destrezas: destrezas,
+        porDok: porDok || {}
+      };
+    }
+
+    // ---------- INFORME EN HTML (compatible con correo e impresión) ----------
+    // Usa tablas y estilos en línea: los clientes de correo ignoran
+    // flexbox, grid y variables CSS.
+    // nivel 0 = completo (con explicaciones)
+    // nivel 1 = compacto (tabla de errores, sin explicaciones)
+    // nivel 2 = mínimo  (solo el diagnóstico por tema)
+    // El servicio de correo limita el TOTAL de variables a 50 KB.
+    function construirInformeHTML(compacto) {
+      const minimo = compacto >= 2;
+      const d = datosInforme;
+      if (!d) { return "<p>No report is available yet.</p>"; }
+
+      const nombre = escaparHTML(nombreEstudiante || "Estudiante");
+      const base = "font-family:Arial,Helvetica,sans-serif;color:#212529;font-size:14px;line-height:1.55;";
+      const tdCaja = "border:1px solid #adb5bd;padding:12px;text-align:center;background:#f8f9fa;";
+
+      let h = '<div style="' + base + '">';
+      h += '<h1 style="font-size:20px;color:#a93226;margin:0 0 6px;">Results Report &mdash; Reasoning Through Language Arts (GED)</h1>';
+      h += '<p style="margin:0 0 18px;color:#555555;font-size:13px;">Student: <strong>' + nombre + '</strong><br>' +
+           'Group: <strong>' + escaparHTML(grupoEstudiante || "No group") + '</strong><br>' +
+           'Date: ' + escaparHTML(d.fecha) + '<br>' +
+           'Time used: ' + escaparHTML(d.tiempo) + '</p>';
+
+      // Resumen
+      h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 22px;"><tr>' +
+           '<td style="' + tdCaja + '"><span style="font-size:24px;font-weight:bold;color:#1e7e34;">' + d.correctas + '</span><br><span style="font-size:12px;color:#555555;">Correct</span></td>' +
+           '<td style="' + tdCaja + '"><span style="font-size:24px;font-weight:bold;color:#b02a37;">' + d.incorrectas + '</span><br><span style="font-size:12px;color:#555555;">Incorrect</span></td>' +
+           '<td style="' + tdCaja + '"><span style="font-size:24px;font-weight:bold;color:#555555;">' + d.sinResponder + '</span><br><span style="font-size:12px;color:#555555;">Unanswered</span></td>' +
+           '<td style="' + tdCaja + '"><span style="font-size:24px;font-weight:bold;color:#a93226;">' + d.porcentaje + '%</span><br><span style="font-size:12px;color:#555555;">Score</span></td>' +
+           '</tr></table>';
+
+      // Resultado por destreza
+      if (d.destrezas) {
+        h += '<h2 style="font-size:17px;color:#a93226;margin:0 0 10px;">Results by Skill</h2>';
+        h += '<table width="100%" cellpadding="7" cellspacing="0" border="1" ' +
+             'style="border-collapse:collapse;border-color:#adb5bd;font-size:13px;margin:0 0 22px;">';
+        h += '<caption style="text-align:left;font-size:13px;color:#555555;padding-bottom:6px;">The three skills the official test measures.</caption>';
+        h += '<thead style="background:#a93226;color:#ffffff;"><tr>' +
+             '<th scope="col" align="left">Skill</th>' +
+             '<th scope="col" align="left">Correct</th>' +
+             '<th scope="col" align="left">Mastery</th></tr></thead><tbody>';
+        ["reading", "language", "argument"].forEach(function (k) {
+          const e = d.destrezas[k];
+          if (!e || !e.t) { return; }
+          const pct = Math.round((e.c / e.t) * 100);
+          const color = pct >= 75 ? "#1e7e34" : (pct >= 50 ? "#5C3900" : "#b02a37");
+          h += '<tr><td>' + escaparHTML(nombreDestreza(k)) + '</td><td align="center">' +
+               e.c + " / " + e.t + '</td><td style="color:' + color + '"><strong>' + pct + '%</strong></td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+
+      // Rendimiento por tema
+      h += '<h2 style="font-size:17px;color:#a93226;margin:0 0 10px;">Diagnosis by Topic</h2>';
+      h += '<table width="100%" cellpadding="7" cellspacing="0" border="1" ' +
+           'style="border-collapse:collapse;border-color:#adb5bd;font-size:13px;">';
+      h += '<caption style="text-align:left;font-size:13px;color:#555555;padding-bottom:6px;">Correct answers by topic, from weakest to strongest, with the material to review.</caption>';
+      h += '<thead style="background:#a93226;color:#ffffff;"><tr>' +
+           '<th scope="col" align="left">Topic</th>' +
+           '<th scope="col" align="left">Skill</th>' +
+           '<th scope="col" align="left">Correct</th>' +
+           '<th scope="col" align="left">Mastery</th>' +
+           '<th scope="col" align="left">Study</th>' +
+           '</tr></thead><tbody>';
+
+      Object.keys(d.estadisticas).sort(function (a, b) {
+        const sa = d.estadisticas[a], sb = d.estadisticas[b];
+        return (sa.correct / sa.total) - (sb.correct / sb.total);
+      }).forEach(function (tema) {
+        const s = d.estadisticas[tema];
+        const p = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+        const color = p >= 75 ? "#1e7e34" : (p >= 50 ? "#5C3900" : "#b02a37");
+        h += '<tr><td>' + escaparHTML(tema) + '</td><td>' +
+             escaparHTML(nombreDestreza(s.skill)) + '</td><td align="center">' +
+             s.correct + " / " + s.total + '</td><td style="color:' + color + '"><strong>' +
+             p + '%</strong></td><td>' + (p < 100 ? recursoHTML(tema, s.pages) : "Dominado") + '</td></tr>';
+      });
+      h += '</tbody></table>';
+
+      // Temas a reforzar
+      if (d.errores.length === 0) {
+        h += '<p style="padding:14px;border:2px solid #1e7e34;background:#d4edda;color:#155724;font-weight:bold;">' +
+             'All answers were correct. There are no topics to review.</p>';
+      } else {
+        const porTema = {};
+        d.errores.forEach(function (e) {
+          if (!porTema[e.topic]) { porTema[e.topic] = { paginas: e.bookPages, destreza: e.skill, preguntas: [] }; }
+          porTema[e.topic].preguntas.push(e);
+        });
+
+        h += '<h2 style="font-size:17px;color:#721c24;margin:26px 0 10px;">Missed Questions in Detail</h2>';
+
+        const temasOrdenados = Object.keys(porTema).sort(function (a, b) {
+          return porTema[b].preguntas.length - porTema[a].preguntas.length;
+        });
+
+        if (minimo) {
+          h += '<p style="padding:12px;border:2px solid #5C3900;background:#fff3cd;color:#5C3900;font-size:13px;">' +
+               'The question-by-question detail did not fit in an email. It is complete in the report ' +
+               'that you can download from the test page with the button <strong>Download the report</strong>.</p>';
+        } else if (compacto) {
+          // Vista ligera: una sola tabla, sin estilos repetidos por celda.
+          h += '<table width="100%" cellpadding="6" cellspacing="0" border="1" ' +
+               'style="border-collapse:collapse;border-color:#adb5bd;font-size:13px;">';
+          h += '<caption style="text-align:left;color:#555555;padding-bottom:6px;">Questions to review.</caption>';
+          h += '<thead style="background:#f8d7da;color:#721c24;"><tr>' +
+               '<th scope="col">N.&ordm;</th><th scope="col">Question</th>' +
+               '<th scope="col">Your answer</th><th scope="col">Correct</th>' +
+               '<th scope="col">Study</th></tr></thead><tbody>';
+          temasOrdenados.forEach(function (tema) {
+            porTema[tema].preguntas.forEach(function (q) {
+              h += '<tr><td align="center">' + q.number + '</td>' +
+                   '<td>' + escaparHTML(quitarEtiquetas(q.question)) + '</td>' +
+                   '<td>' + escaparHTML(quitarEtiquetas(q.userAnswer)) + '</td>' +
+                   '<td>' + escaparHTML(quitarEtiquetas(q.correctAnswer)) + '</td>' +
+                   '<td>' + recursoHTML(q.topic, q.bookPages) + '</td></tr>';
+            });
+          });
+          h += '</tbody></table>';
+        } else {
+          // Vista completa: agrupada por tema y con la explicación de cada error.
+          temasOrdenados.forEach(function (tema) {
+            const g = porTema[tema];
+            h += '<table width="100%" cellpadding="8" cellspacing="0" border="1" ' +
+                 'style="border-collapse:collapse;border-color:#adb5bd;font-size:13px;margin:0 0 16px;">';
+            h += '<tr style="background:#f8d7da;color:#721c24;"><td colspan="2"><strong>' +
+                 escaparHTML(nombreDestreza(g.destreza) + " — " + tema) +
+                 ' (' + g.preguntas.length + (g.preguntas.length > 1 ? " errors" : " error") + ')' +
+                 '</strong><br>Study: ' + recursoHTML(tema, g.paginas) + '</td></tr>';
+            g.preguntas.forEach(function (q) {
+              h += '<tr><td align="center" width="34"><strong>' + q.number + '</strong></td><td><strong>' +
+                   escaparHTML(quitarEtiquetas(q.question)) + '</strong><br>Your answer: <span style="color:#b02a37">' +
+                   escaparHTML(quitarEtiquetas(q.userAnswer)) + '</span> &nbsp;|&nbsp; Correct: <span style="color:#1e7e34">' +
+                   escaparHTML(quitarEtiquetas(q.correctAnswer)) + '</span><br><span style="color:#555555">' +
+                   escaparHTML(quitarEtiquetas(q.explanation)) + '</span></td></tr>';
+            });
+            h += '</table>';
+          });
+        }
+      }
+
+      if (compacto && !minimo) {
+        h += '<p style="margin-top:18px;padding:12px;border:2px solid #5C3900;background:#fff3cd;color:#5C3900;font-size:13px;">' +
+             'This short version leaves out the explanations because the full report was larger than an email allows. ' +
+             'To see them, use the button <strong>Download the report</strong> on the test page.</p>';
+      }
+      h += '<p style="margin-top:24px;font-size:12px;color:#555555;border-top:1px solid #adb5bd;padding-top:10px;">' +
+           'GED Reasoning Through Language Arts practice test &mdash; LearnGED.<br>' +
+           'José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College &mdash; City Colleges of Chicago.<br>' +
+           'License CC BY-NC-SA 4.0.</p>';
+      h += '</div>';
+      return h;
+    }
+
+    // ---------- INFORME EN TEXTO PLANO (respaldo garantizado) ----------
+    function construirInformeTexto() {
+      const d = datosInforme;
+      if (!d) { return "No report is available yet."; }
+      const L = [];
+      L.push("RESULTS REPORT - GED LANGUAGE ARTS");
+      L.push("==============================================");
+      L.push("Student: " + (nombreEstudiante || "Estudiante"));
+      L.push("Date: " + d.fecha);
+      L.push("Time used: " + d.tiempo);
+      L.push("");
+      L.push("Correct: " + d.correctas + " / " + d.totalPreguntas);
+      L.push("Incorrect: " + d.incorrectas);
+      L.push("Unanswered: " + d.sinResponder);
+      L.push("Score: " + d.porcentaje + "%");
+      L.push("");
+      if (d.destrezas) {
+        L.push("RESULTS BY SKILL");
+        L.push("----------------------");
+        ["reading", "language", "argument"].forEach(function (k) {
+          const e = d.destrezas[k];
+          if (!e || !e.t) { return; }
+          L.push("- " + nombreDestreza(k) + ": " + e.c + "/" + e.t +
+                 " (" + Math.round((e.c / e.t) * 100) + "%)");
+        });
+        L.push("");
+      }
+      L.push("TOPICS TO REVIEW");
+      L.push("----------------");
+      if (d.errores.length === 0) {
+        L.push("None. All answers were correct.");
+      } else {
+        d.errores.forEach(function (e) {
+          L.push("");
+          L.push("Question " + e.number + " | " + e.topic + " | Study: " + recursoTexto(e.topic, e.bookPages));
+          L.push("  " + quitarEtiquetas(e.question));
+          L.push("  Your answer: " + quitarEtiquetas(e.userAnswer));
+          L.push("  Correct: " + quitarEtiquetas(e.correctAnswer));
+          L.push("  Explanation: " + quitarEtiquetas(e.explanation));
+        });
+      }
+      L.push("");
+      L.push("PERFORMANCE BY TOPIC");
+      L.push("--------------------");
+      Object.keys(d.estadisticas).forEach(function (tema) {
+        const s = d.estadisticas[tema];
+        const p = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+        L.push("- " + tema + ": " + s.correct + "/" + s.total + " (" + p + "%) | Study: " + recursoTexto(tema, s.pages));
+      });
+      L.push("");
+      L.push("LearnGED - Jose M. Fernandez, Harry S. Truman College.");
+      return L.join("\n");
+    }
+
+    function construirDocumentoCompleto() {
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n' +
+             '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+             '<title>GED Report — Language Arts</title>\n</head>\n' +
+             '<body style="margin:0;padding:24px;background:#ffffff;">\n' +
+             construirInformeHTML(false) + '\n</body>\n</html>';
+    }
+
+    // ================= INFORME PARA EL DOCENTE =================
+    // Distinto del que recibe el alumno: sin enlaces ni explicaciones, y con
+    // un bloque de datos delimitado que una herramienta puede leer sin
+    // ambigüedad para armar el resumen del grupo.
+    // Separador: barra vertical. Los nombres de tema llevan comas, la barra no.
+    const MARCA_INICIO = "### GED-DATOS v2 ###";
+    const MARCA_FIN    = "### FIN GED-DATOS v2 ###";
+
+    /* Fecha en hora LOCAL, no UTC: toISOString() desplazaría la marca varias
+       horas y un examen de la noche aparecería fechado al día siguiente. */
+    function fechaLocalISO(f) {
+      const p = function (n) { return String(n).padStart(2, "0"); };
+      return f.getFullYear() + "-" + p(f.getMonth() + 1) + "-" + p(f.getDate()) +
+             "T" + p(f.getHours()) + ":" + p(f.getMinutes());
+    }
+
+    function segundosDesdeTiempo(txt) {
+      const m = /(\d+)\s*min\s*(\d+)/.exec(String(txt || ""));
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 0;
+    }
+
+    function limpiarCampo(txt) {
+      return quitarEtiquetas(String(txt === undefined || txt === null ? "" : txt))
+        .replace(/[|\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    /* ─────────────────────────────────────────────────────────────────
+       FORMATO GED-DATOS v2 — común a las cuatro materias.
+       Cada sección declara sus columnas en la primera fila, de modo que
+       el procesador de grupo lee por nombre y no por posición.
+       ───────────────────────────────────────────────────────────────── */
+    function construirDatosPlanos() {
+      const d = datosInforme;
+      const L = [];
+
+      L.push(MARCA_INICIO);
+      L.push("materia|Artes del Lenguaje");
+      L.push("alumno|" + limpiarCampo(nombreEstudiante || "Estudiante"));
+      L.push("grupo|" + limpiarCampo(grupoEstudiante || "No group"));
+      L.push("fecha|" + limpiarCampo(d.fecha));
+      L.push("fecha_iso|" + (d.fechaISO || ""));
+      L.push("tiempo_seg|" + (d.tiempoSeg || segundosDesdeTiempo(d.tiempo)));
+      L.push("cierre_por_tiempo|" + (d.cierrePorTiempo ? "si" : "no"));
+      L.push("total_preguntas|" + d.totalPreguntas);
+      L.push("correctas|" + d.correctas);
+      L.push("incorrectas|" + d.incorrectas);
+      L.push("sin_responder|" + d.sinResponder);
+      L.push("porcentaje|" + d.porcentaje);
+
+      // El eje DOK viene contado pregunta a pregunta desde endExam().
+      const porDok = d.porDok || {};
+
+      /* Un tema puede reunir preguntas de varios niveles DOK. Si es así se
+         declara "mixto" en vez de mentir con el nivel de la primera. */
+      function nivelTema(e) {
+        const vistos = e.doks ? Object.keys(e.doks) : (e.dok ? [String(e.dok)] : []);
+        if (vistos.length === 0) { return ""; }
+        if (vistos.length === 1) { return "DOK " + vistos[0]; }
+        return "mixto";
+      }
+
+      L.push("--ejes--");
+      L.push("eje|clase|aciertos|total");
+      if (d.destrezas) {
+        ["reading", "language", "argument"].forEach(function (k) {
+          const e = d.destrezas[k];
+          if (!e || !e.t) { return; }
+          L.push(limpiarCampo(nombreDestreza(k)) + "|destreza|" + e.c + "|" + e.t);
+        });
+      }
+      Object.keys(porDok).sort().forEach(function (k) {
+        L.push(k + "|dok|" + porDok[k].correctas + "|" + porDok[k].total);
+      });
+
+      L.push("--temas--");
+      L.push("tema|eje|nivel|aciertos|total|recurso");
+      Object.keys(d.estadisticas).sort(function (a, b) {
+        const sa = d.estadisticas[a], sb = d.estadisticas[b];
+        return (sa.correct / sa.total) - (sb.correct / sb.total);
+      }).forEach(function (tema) {
+        const e = d.estadisticas[tema];
+        L.push(limpiarCampo(tema) + "|" + limpiarCampo(nombreDestreza(e.skill)) + "|" +
+               nivelTema(e) + "|" + e.correct + "|" + e.total + "|" +
+               limpiarCampo(recursoCorto(tema)));
+      });
+
+      L.push("--errores--");
+      L.push("numero|tema|eje|nivel|respuesta_alumno|respuesta_correcta");
+      d.errores.forEach(function (e) {
+        L.push(e.number + "|" + limpiarCampo(e.topic) + "|" +
+               limpiarCampo(nombreDestreza(e.skill)) + "|" +
+               (e.dok ? "DOK " + e.dok : "") + "|" +
+               limpiarCampo(e.userAnswer) + "|" + limpiarCampo(e.correctAnswer));
+      });
+
+      L.push(MARCA_FIN);
+      return L.join("\n");
+    }
+
+    function construirInformeDocente() {
+      const d = datosInforme;
+      if (!d) { return "<p>No report available.</p>"; }
+
+      const base = "font-family:Arial,Helvetica,sans-serif;color:#212529;font-size:14px;line-height:1.5;";
+      const th = "background:#a93226;color:#ffffff;padding:6px 9px;text-align:left;font-size:13px;border:1px solid #a93226;";
+      const td = "padding:6px 9px;border:1px solid #adb5bd;font-size:13px;";
+
+      const enCero = [], aMedias = [];
+      Object.keys(d.estadisticas).forEach(function (tema) {
+        const e = d.estadisticas[tema];
+        if (e.correct === 0) { enCero.push([tema, e]); }
+        else if (e.correct < e.total) { aMedias.push([tema, e]); }
+      });
+      const porNombre = function (a, b) { return a[0].localeCompare(b[0], "es"); };
+      enCero.sort(porNombre); aMedias.sort(porNombre);
+
+      function tabla(titulo, lista) {
+        if (!lista.length) { return '<p style="margin:0 0 16px;color:#555555;">' + titulo + ': none.</p>'; }
+        let t = '<h2 style="font-size:15px;margin:18px 0 8px;">' + titulo +
+                ' <span style="color:#555555;font-weight:normal;">(' + lista.length + ')</span></h2>';
+        t += '<table width="100%" cellpadding="0" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#adb5bd;">';
+        t += '<tr><th style="' + th + '">Topic</th><th style="' + th + '">Skill</th><th style="' + th + '">Correct</th></tr>';
+        lista.forEach(function (par) {
+          t += '<tr><td style="' + td + '">' + escaparHTML(par[0]) + '</td><td style="' + td + '">' +
+               escaparHTML(nombreDestreza(par[1].skill)) + '</td><td style="' + td +
+               'text-align:center;">' + par[1].correct + " / " + par[1].total + '</td></tr>';
+        });
+        return t + '</table>';
+      }
+
+      let h = '<div style="' + base + '">';
+      h += '<h1 style="font-size:18px;color:#a93226;margin:0 0 4px;">' +
+           escaparHTML(nombreEstudiante || "Estudiante") + ' &mdash; Artes del Lenguaje &mdash; ' + d.porcentaje + '%</h1>';
+      h += '<p style="margin:0 0 14px;color:#555555;font-size:13px;">' +
+           escaparHTML(d.fecha) + ' · ' + escaparHTML(d.tiempo) + ' · ' +
+           d.correctas + ' correct, ' + d.incorrectas + ' incorrect, ' +
+           d.sinResponder + ' unanswered</p>';
+
+      if (d.destrezas) {
+        h += '<p style="margin:0 0 14px;font-size:13px;">';
+        h += ["reading", "language", "argument"].filter(function (k) {
+          return d.destrezas[k] && d.destrezas[k].t;
+        }).map(function (k) {
+          const e = d.destrezas[k];
+          return escaparHTML(nombreDestreza(k)) + ": <strong>" + e.c + "/" + e.t + "</strong>";
+        }).join(" &nbsp;·&nbsp; ");
+        h += '</p>';
+      }
+
+      h += tabla("Topics with no correct answers", enCero);
+      h += tabla("Partly mastered topics", aMedias);
+      h += '<h2 style="font-size:15px;margin:22px 0 6px;">Data for analysis</h2>';
+      h += '<p style="margin:0 0 8px;color:#555555;font-size:12px;">Machine-readable block. ' +
+           'You don\'t need to read it: the group summary tool processes it.</p>';
+      h += '<pre style="font-family:Consolas,Menlo,monospace;font-size:12px;background:#f8f9fa;' +
+           'border:1px solid #adb5bd;padding:10px;white-space:pre;">' +
+           escaparHTML(construirDatosPlanos()) + '</pre>';
+      h += '</div>';
+      return h;
+    }
+
+    // ---------- PARÁMETROS DEL CORREO ----------
+    // El servicio rechaza con 413 si el TOTAL de variables supera 50 KB.
+    // Se mide en bytes UTF-8 (los acentos ocupan dos) y se baja de nivel
+    // hasta que quepa, dejando margen para la cabecera de la petición.
+    function construirParametros(destino, copia, nombre, marca, paraDocente) {
+      const LIMITE_BYTES = 46000;
+      const quien = nombre || "Estudiante";
+      const parametros = {
+        to_email: destino,
+        cc_email: copia,
+        student_name: quien,
+        student_group: grupoEstudiante || "No group",
+        subject: (marca ? marca + " " : "") + "GED Language Arts Report — " +
+                 (grupoEstudiante || "No group") + " — " + quien + " — " + datosInforme.porcentaje + "%",
+        score: datosInforme.porcentaje + "%",
+        correctas: String(datosInforme.correctas),
+        incorrectas: String(datosInforme.incorrectas),
+        sin_responder: String(datosInforme.sinResponder),
+        fecha: datosInforme.fecha,
+        report_html: paraDocente ? construirInformeDocente() : construirInformeHTML(0)
+      };
+      let recortado = false;
+      if (paraDocente) { return { parametros: parametros, recortado: false }; }
+      if (pesoEnBytes(parametros) > LIMITE_BYTES) {
+        parametros.report_html = construirInformeHTML(1);
+        recortado = true;
+      }
+      if (pesoEnBytes(parametros) > LIMITE_BYTES) {
+        parametros.report_html = construirInformeHTML(2);
+      }
+      return { parametros: parametros, recortado: recortado };
+    }
+
+    // ---------- COLA DE ENVÍOS PENDIENTES ----------
+    // Si al terminar no hay conexión o el servicio no responde, la copia del
+    // docente queda guardada en el navegador y se reintenta al abrir la página.
+    function leerPendientes() {
+      try {
+        const crudo = window.localStorage.getItem(CLAVE_PENDIENTES);
+        const lista = crudo ? JSON.parse(crudo) : [];
+        return Array.isArray(lista) ? lista : [];
+      } catch (e) { return []; }
+    }
+
+    function escribirPendientes(lista) {
+      try { window.localStorage.setItem(CLAVE_PENDIENTES, JSON.stringify(lista.slice(-MAX_PENDIENTES))); }
+      catch (e) { /* modo privado o almacenamiento lleno: se pierde, no se rompe */ }
+    }
+
+    function guardarPendiente(parametros) {
+      const lista = leerPendientes();
+      lista.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 8), parametros: parametros });
+      escribirPendientes(lista);
+    }
+
+    function reintentarPendientes() {
+      const lista = leerPendientes();
+      if (!lista.length || !emailjsListo() || !navigator.onLine) { return; }
+      const quedan = [];
+      let restantes = lista.length;
+      lista.forEach(function (item) {
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, item.parametros)
+          .catch(function () { quedan.push(item); })
+          .then(function () {
+            restantes--;
+            if (restantes === 0) { escribirPendientes(quedan); }
+          });
+      });
+    }
+
+    window.addEventListener("online", reintentarPendientes);
+    window.addEventListener("load", function () { setTimeout(reintentarPendientes, 3000); });
+
+    // ---------- COPIA AUTOMÁTICA AL DOCENTE ----------
+    // Se dispara desde endExam(). No pide nada al alumno y nunca le muestra
+    // un error técnico: si falla, el informe queda en cola para reintentarlo.
+    function enviarCopiaDocente(intento) {
+      if (!ENVIO_AUTOMATICO_DOCENTE || !datosInforme || copiaDocenteEnviada) { return; }
+      intento = intento || 0;
+
+      // El script del servicio puede tardar en cargar: se espera hasta ~16 s.
+      if (!emailjsListo()) {
+        if (intento < 8) { setTimeout(function () { enviarCopiaDocente(intento + 1); }, 2000); }
+        else { avisarCopiaDocente(false); }
+        return;
+      }
+
+      copiaDocenteEnviada = true;
+      const armado = construirParametros(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE, nombreEstudiante, "[Automatic]", true);
+
+      if (!navigator.onLine) {
+        guardarPendiente(armado.parametros);
+        avisarCopiaDocente(false);
+        return;
+      }
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, armado.parametros)
+        .then(function () { avisarCopiaDocente(true); })
+        .catch(function (err) {
+          console.warn("The teacher's copy could not be sent; it is queued:", err);
+          guardarPendiente(armado.parametros);
+          avisarCopiaDocente(false);
+        });
+    }
+
+    function avisarCopiaDocente(enviada) {
+      const el = document.getElementById("avisoCopiaDocente");
+      if (!el) { return; }
+      el.textContent = enviada
+        ? "Your result was sent to your teacher."
+        : "Your result will be sent to your teacher as soon as there is a connection. You can download your report below.";
+    }
+
+    // ---------- MODAL ACCESIBLE ----------
+    function abrirModalEmail() {
+      if (!datosInforme) { return; }
+      focoPrevio = document.activeElement;
+      const modal = document.getElementById("emailModal");
+      modal.style.display = "flex";
+      document.getElementById("errorEmail").textContent = "";
+      document.getElementById("estadoEnvio").textContent = "";
+      document.getElementById("estadoEnvio").className = "estado-envio";
+      const btn = document.getElementById("btnEnviarCorreo");
+      btn.disabled = false;
+      btn.textContent = "Send report";
+      if (!emailjsListo()) {
+        document.getElementById("avisoConfig").style.display = "block";
+        btn.disabled = true;
+      }
+      const campoNombre = document.getElementById("campoNombre");
+      if (campoNombre && !campoNombre.value.trim() && nombreEstudiante) {
+        campoNombre.value = nombreEstudiante;
+      }
+      setTimeout(function () { document.getElementById("campoEmail").focus(); }, 60);
+    }
+
+    function cerrarModalEmail() {
+      document.getElementById("emailModal").style.display = "none";
+      if (focoPrevio && typeof focoPrevio.focus === "function") { focoPrevio.focus(); }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const modal = document.getElementById("emailModal");
+      if (e.key === "Escape" && modal && modal.style.display === "flex") { cerrarModalEmail(); }
+    });
+
+    function correoValido(v) {
+      return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(String(v).trim());
+    }
+
+    function mostrarEstado(texto, tipo) {
+      const el = document.getElementById("estadoEnvio");
+      el.textContent = texto;
+      el.className = "estado-envio" + (tipo ? " estado-" + tipo : "");
+    }
+
+    // ---------- ENVÍO ----------
+    function enviarInformePorCorreo() {
+      const campoEmail = document.getElementById("campoEmail");
+      const errorEl = document.getElementById("errorEmail");
+      const correo = campoEmail.value.trim();
+
+      const nombreModal = document.getElementById("campoNombre").value.trim();
+      if (nombreModal) { nombreEstudiante = nombreModal; }
+
+      if (!correoValido(correo)) {
+        errorEl.textContent = "Type a valid email address, for example: name@email.com";
+        campoEmail.setAttribute("aria-invalid", "true");
+        campoEmail.focus();
+        return;
+      }
+      errorEl.textContent = "";
+      campoEmail.removeAttribute("aria-invalid");
+
+      if (!emailjsListo()) {
+        mostrarEstado("Email sending is not set up yet. Use the Download report button.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnEnviarCorreo");
+      btn.disabled = true;
+      btn.textContent = "Enviando…";
+      mostrarEstado("Sending the report. Please wait a few seconds.", "cargando");
+
+      // La copia del docente ya salió automáticamente al terminar el examen,
+      // así que este envío va solo al alumno.
+      const armado = construirParametros(correo, "", nombreEstudiante, "");
+      const parametros = armado.parametros;
+      const recortado = armado.recortado;
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, parametros)
+        .then(function () {
+          mostrarEstado("Report sent to " + correo + ". Check your spam folder too." +
+            (recortado ? " Because of its size it was sent without the explanations: download it here if you need them." : ""), "exito");
+          btn.textContent = "Enviado";
+        })
+        .catch(function (err) {
+          console.error("Sending error:", err);
+          // El detalle se muestra en pantalla: la consola no sirve a un estudiante.
+          let detalle = "";
+          if (err && err.status) { detalle = " [" + err.status + (err.text ? ": " + err.text : "") + "]"; }
+          else if (err && err.message) { detalle = " [" + err.message + "]"; }
+
+          if (location.protocol === "file:") {
+            mostrarEstado("Email does not work when the file is opened from your disk: " +
+              "try it from the published website." + detalle, "error");
+          } else {
+            mostrarEstado("The email could not be sent." + detalle +
+              " Download the report with the button below and send it as an attachment.", "error");
+          }
+          btn.disabled = false;
+          btn.textContent = "Try sending again";
+        });
+    }
+
+    // ---------- DESCARGA (siempre funciona, sin internet) ----------
+    function descargarInforme() {
+      if (!datosInforme) { return; }
+      const campoNombreDesc = document.getElementById("campoNombre");
+      if (campoNombreDesc && campoNombreDesc.value.trim()) {
+        nombreEstudiante = campoNombreDesc.value.trim();
+      }
+      const blob = new Blob([construirDocumentoCompleto()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "informe-ged-lenguaje-" + nombreArchivoSeguro(grupoEstudiante || "sin-grupo") +
+                   "-" + nombreArchivoSeguro(nombreEstudiante) + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      if (document.getElementById("estadoEnvio")) {
+        mostrarEstado("Report downloaded. Find it in your Downloads folder and attach it to an email.", "exito");
+      }
+    }
+
+    // ---------- COPIAR (respaldo para quienes prefieren pegar) ----------
+    function copiarInforme() {
+      const texto = construirInformeTexto();
+      function respaldo() {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); mostrarEstado("Report copied. You can now paste it wherever you need it.", "exito"); }
+        catch (e) { mostrarEstado("Your browser does not allow automatic copying. Use the Download report button.", "error"); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto)
+          .then(function () { mostrarEstado("Report copied. You can now paste it wherever you need it.", "exito"); })
+          .catch(respaldo);
+      } else {
+        respaldo();
+      }
+    }
+
+    // ---------- IMPRESIÓN ----------
+    function abrirYImprimir() {
+      if (!datosInforme) { return; }
+      const ventana = window.open("", "_blank", "width=900,height=700");
+      if (!ventana) {
+        gedAlerta("The browser blocked the print window. Allow pop-ups or use the Download report button.");
+        return;
+      }
+      ventana.document.open();
+      ventana.document.write(construirDocumentoCompleto());
+      ventana.document.close();
+      ventana.focus();
+      setTimeout(function () { ventana.print(); }, 400);
+    }
+
+    // ---------- BOTONES DEL INFORME ----------
+    function botonesInforme() {
+      return '<div class="acciones-informe">' +
+        '<button type="button" class="btn-informe btn-informe-primario" onclick="abrirModalEmail()">' +
+        '<span aria-hidden="true">✉️</span> Email report</button>' +
+        '<button type="button" class="btn-informe btn-informe-secundario" onclick="descargarInforme()">' +
+        '<span aria-hidden="true">⬇️</span> Download report</button>' +
+        '<button type="button" class="btn-informe btn-informe-secundario" onclick="abrirYImprimir()">' +
+        '<span aria-hidden="true">🖨️</span> Print report</button>' +
+        '</div>';
+    }
+
+    </script>
+  
+<script>
+/* ===== Modo GED de LearnGED (motor B): envuelve las funciones de presentación del motor ===== */
+(function () {
+  var T = {"examen": "Practice test", "tiempo": "Time remaining", "pregunta": "Question", "de": "of", "herr": "Test tools", "resaltar": "Highlight", "resaltar_t": "Select text and press here (Alt+J). Press a highlight to remove it.", "calc": "Calculator", "hoja": "Formula sheet", "grande": "A+ Larger text", "marcar": "Flag for review", "marcada": "Flagged for review", "anterior": "Previous", "navegador": "Navigator", "revision": "Go to the review screen", "siguiente": "Next", "ir_rev": "Go to review", "nav_aria": "Test navigation", "progreso": "Test progress", "nav_sub": "select a question to go to it", "estado_t": "Status of the questions", "col_p": "Question", "col_e": "Status", "col_m": "Flagged for review", "cerrar": "Close", "rev_tit": "Question review screen", "rev_txt": "Select a question to go back to it. When you are done, press <strong>__FIN__</strong>.", "filtros": "Which questions to show", "f_todas": "Review all", "f_pend": "Review unanswered", "f_marc": "Review flagged", "volver": "◀ Back to the question", "terminar": "End test", "rev_aria": "Review actions", "completa": "Complete", "incompleta": "Incomplete", "novista": "Not seen", "si": "Yes", "respondida": "Answered", "respondidas": "Answered", "sinresp": "Unanswered", "leyenda_m": "Flagged for review", "preguntas": "questions", "sin_r": "unanswered", "marcadas": "flagged", "ninguna": "There are no questions in this list.", "lista": "Test questions", "material": "Question material", "opciones": "Question and answer choices", "av_sel": "First select with the mouse the text you want to highlight.", "av_fuera": "You can only highlight the text of the question.", "av_tabla": "Highlight text only, without tables or boxes.", "av_marc": "Question flagged for review.", "av_desm": "Flag removed.", "quitar": "Press to remove the highlight", "sin_calc": "The calculator is not allowed on this question.", "min": "minutes", "seg": "seconds", "conf_si": "Yes, submit", "conf_no": "No, keep working", "conf_tit": "Submit?", "ok": "OK", "aviso_tit": "Notice", "herr_calc": ", the calculator", "herr_hoja": " and the formula sheet"}, CFG = {"izq": ["passage-panel", "question-context", "stimulus-panel"], "dividir": ["multiple-choice", "dropdown", "fill-in-blank"], "calculadora": false, "total": null, "rango": "rangoParte", "finTexto": "gedTextoFin"};
+  var vistas = {}, resaltes = {}, filtroRev = "todas";
+  var $ = function (id) { return document.getElementById(id); };
+  function aviso(t) { var a = $("gedAviso"); if (a) { a.textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.textContent = ""; }, 4000); } }
+  function glob(n) { return Function("return " + n)(); }   // lee también las variables globales declaradas con let/const
+  function total() { return CFG.total ? glob(CFG.total) : questions.length; }
+  function rango() { return CFG.rango ? glob(CFG.rango)() : [0, total() - 1]; }
+  function marcada(i) { return !!marcadas[i]; }
+
+  // Avisos dentro de la página
+  var dlgFoco = null;
+  function abrirDlg(tit, txt, si, no, alSi) {
+    dlgFoco = document.activeElement;
+    $("gedDlgTit").textContent = tit; $("gedDlgTxt").textContent = txt;
+    $("gedDlgSi").textContent = si; $("gedDlgNo").textContent = no || ""; $("gedDlgNo").style.display = no ? "" : "none";
+    $("gedDlgSi").onclick = function () { cerrarDlg(); if (alSi) alSi(); };
+    $("gedDlgNo").onclick = cerrarDlg;
+    $("gedDlg").style.display = "flex"; setTimeout(function () { (no ? $("gedDlgNo") : $("gedDlgSi")).focus(); }, 30);
+  }
+  function cerrarDlg() { $("gedDlg").style.display = "none"; if (dlgFoco && dlgFoco.focus) dlgFoco.focus(); }
+  window.gedConfirmar = function (txt, alSi) { abrirDlg(T.conf_tit, txt, T.conf_si, T.conf_no, alSi); };
+  window.gedAlerta = function (txt) { abrirDlg(T.aviso_tit, txt, T.ok, null, null); };
+
+  // Reloj en h:mm:ss, también en la pantalla de revisión
+  updateTimerDisplay = function () {
+    var r = Math.max(0, timeLeft), h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), s = r % 60;
+    var txt = h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    [$("reloj"), $("relojRev")].forEach(function (e) { if (e) { e.textContent = txt; e.classList.toggle("alerta", r <= 300); } });
+    $("reloj").setAttribute("aria-label", T.tiempo + ": " + (h * 60 + m) + " " + T.min + " " + s + " " + T.seg);
+  };
+
+  var _start = startExam;
+  startExam = function () {
+    _start.apply(this, arguments);
+    var n = $("campoNombreInicio"); if (n) $("gedAlumno").textContent = n.value.trim();
+    updateTimerDisplay();
+  };
+
+  function guardarResaltes() {
+    var t = $("questionCard"); if (currentQuestion === null || currentQuestion === undefined || !t.firstChild) return;
+    var iz = t.querySelector(".ged-izq"), en = t.querySelector(".actual-question");
+    var r = {};
+    if (iz && iz.querySelector("mark.resaltado") && !iz.querySelector("input,select")) r.iz = iz.innerHTML;
+    if (en && en.querySelector("mark.resaltado") && !en.querySelector("input,select")) r.en = en.innerHTML;
+    if (r.iz || r.en) resaltes[currentQuestion] = r; else delete resaltes[currentQuestion];
+  }
+
+  actualizarIndicadores = function () {
+    var b = $("btnMarcar"), on = marcada(currentQuestion);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = "⚑ " + (on ? T.marcada : T.marcar) + " <kbd>(F)</kbd>";
+    contar();
+  };
+  function contar() {
+    var r = rango(), n = 0, m = 0, k = 0;
+    for (var i = r[0]; i <= r[1]; i++) { k++; if (respondida(i)) n++; if (marcada(i)) m++; }
+    $("contadores").textContent = T.respondidas + ": " + n + " " + T.de + " " + k + " · " + T.marcadas.charAt(0).toUpperCase() + T.marcadas.slice(1) + ": " + m;
+  }
+
+  var _load = loadQuestion;
+  loadQuestion = function (i) {
+    guardarResaltes();
+    _load.apply(this, arguments);
+    if (currentQuestion !== i) return;
+    vistas[i] = true;
+    var q = questions[i], t = $("questionCard"), izqs = [];
+    Array.prototype.forEach.call(t.children, function (c) { CFG.izq.forEach(function (k) { if (c.classList.contains(k)) izqs.push(c); }); });
+    var tipo = q.type || "multiple-choice";
+    // Se divide solo si hay material de verdad (texto largo, tabla, gráfica o imagen); una instrucción corta se queda arriba.
+    var material = izqs.some(function (e) { return e.querySelector("table,svg,img,canvas,blockquote") || !/question-context|grammar-context/.test(e.className) || e.textContent.length > 280; });
+    var dividir = izqs.length && material && CFG.dividir.indexOf(tipo) >= 0;
+    t.classList.toggle("dividida", !!dividir);
+    if (dividir) {
+      var izq = document.createElement("section"), der = document.createElement("section");
+      izq.className = "ged-izq"; izq.setAttribute("aria-label", T.material); izq.tabIndex = 0;
+      der.className = "ged-der-p"; der.setAttribute("aria-label", T.opciones);
+      izqs.forEach(function (e) { izq.appendChild(e); });
+      while (t.firstChild) der.appendChild(t.firstChild);
+      t.appendChild(izq); t.appendChild(der);
+    }
+    var r = resaltes[i];
+    if (r) {
+      var iz = t.querySelector(".ged-izq"), en = t.querySelector(".actual-question");
+      if (r.iz && iz) iz.innerHTML = r.iz;
+      if (r.en && en) en.innerHTML = r.en;
+    }
+    t.scrollTop = 0;
+    updateTimerDisplay();
+    var rg = rango(), pos = i - rg[0] + 1, tot = rg[1] - rg[0] + 1;
+    $("gedNum").textContent = T.pregunta + " " + pos + " " + T.de + " " + tot;
+    $("gedProgreso").setAttribute("aria-valuenow", Math.round(pos / tot * 100));
+    $("nextBtn").innerHTML = i === rg[1] ? T.ir_rev + " ▶" : T.siguiente + " ▶ <kbd>(N)</kbd>";
+    $("prevBtn").innerHTML = "◀ " + T.anterior + " <kbd>(P)</kbd>";
+    if (CFG.calculadora) {
+      var sin = q.calculator === false;
+      $("gedCalc").classList.toggle("ged-oculto", sin);
+      if (sin && window.CalculadoraGPH) CalculadoraGPH.cerrar();
+    }
+    actualizarIndicadores();
+  };
+
+  alternarMarca = function () {
+    marcadas[currentQuestion] = !marcadas[currentQuestion];
+    actualizarIndicadores();
+    aviso(marcada(currentQuestion) ? T.av_marc : T.av_desm);
+  };
+
+  function estado(i) { return respondida(i) ? T.completa : (vistas[i] ? T.incompleta : T.novista); }
+
+  // Navegador
+  function abrirNav() {
+    var h = "", r = rango();
+    for (var i = r[0]; i <= r[1]; i++) {
+      var e = estado(i), b = '<button type="button" data-ir="' + i + '"';
+      h += '<tr class="' + (i === currentQuestion ? "actual" : "") + '"><td>' + b + '>' + T.pregunta + ' ' + (i - r[0] + 1) + '</button></td><td>' + b +
+        (e === T.completa ? "" : ' class="pend"') + '>' + e + '</button></td><td>' + b + '>' + (marcada(i) ? "⚑ " + T.si : "") + '</button></td></tr>';
+    }
+    $("gedNavFilas").innerHTML = h;
+    var sin = 0, mar = 0; for (var j = r[0]; j <= r[1]; j++) { if (!respondida(j)) sin++; if (marcada(j)) mar++; }
+    $("gedNavResumen").textContent = sin + " " + T.sin_r + " · " + mar + " " + T.marcadas;
+    var m = $("gedNav"); m.style.display = "flex";
+    var f = m.querySelector("tr.actual button") || m.querySelector("button"); if (f) setTimeout(function () { f.focus(); }, 50);
+  }
+  function cerrarNav() { $("gedNav").style.display = "none"; var b = $("btnNavegador"); if (b) b.focus(); }
+  $("btnNavegador").addEventListener("click", abrirNav);
+  $("gedNavCerrar").addEventListener("click", cerrarNav);
+  $("gedNavFilas").addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b) { $("gedNav").style.display = "none"; loadQuestion(+b.getAttribute("data-ir")); } });
+
+  // Pantalla de revisión en recuadros, con filtros
+  abrirRevision = function () {
+    guardarResaltes();
+    var r = rango(), h = '<ul class="ged-cuadros" aria-label="' + T.lista + '">', n = 0, sin = 0, mar = 0;
+    for (var i = r[0]; i <= r[1]; i++) {
+      var resp = respondida(i), mc = marcada(i), num = i - r[0] + 1;
+      if (!resp) sin++; if (mc) mar++;
+      if (filtroRev === "pendientes" && resp) continue;
+      if (filtroRev === "marcadas" && !mc) continue;
+      n++;
+      var et = T.pregunta + " " + num + ": " + (resp ? T.respondida : T.sinresp).toLowerCase() + (mc ? ", " + T.leyenda_m.toLowerCase() : "");
+      h += '<li><button type="button" class="' + (resp ? "resp" : "pend") + (mc ? " marc" : "") + '" onclick="volverA(' + i + ')" aria-label="' + et + '">' +
+        (mc ? '<span class="bandera" aria-hidden="true">⚑</span>' : "") +
+        '<span class="num" aria-hidden="true">' + num + '</span><span class="est" aria-hidden="true">' + (resp ? "✓ " + T.respondida : T.sinresp) + '</span></button></li>';
+    }
+    h += "</ul>";
+    h = '<p class="ged-leyenda" aria-hidden="true"><span class="l-resp">' + T.respondida + '</span><span class="l-pend">' + T.sinresp + '</span><span class="l-marc">⚑ ' + T.leyenda_m + '</span></p>' + h;
+    if (!n) h = "<p>" + T.ninguna + "</p>";
+    $("rejillaRevision").innerHTML = h;
+    $("resumenRevision").textContent = "(" + (r[1] - r[0] + 1) + " " + T.preguntas + ", " + sin + " " + T.sin_r + ", " + mar + " " + T.marcadas + ")";
+    document.querySelectorAll(".ged-filtros [data-filtro]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filtro") === filtroRev ? "true" : "false"); });
+    if (CFG.finTexto) { var ft = glob(CFG.finTexto)(); $("gedTerminar").textContent = ft; $("gedRevTxt").innerHTML = T.rev_txt.replace("__FIN__", ft); }
+    updateTimerDisplay();
+    $("examInterface").style.display = "none";
+    var p = $("reviewScreen"); p.style.display = "block"; p.focus();
+  };
+  document.querySelectorAll(".ged-filtros [data-filtro]").forEach(function (b) {
+    b.addEventListener("click", function () { filtroRev = b.getAttribute("data-filtro"); abrirRevision(); });
+  });
+
+  // Resaltar
+  function resaltar() {
+    var sel = window.getSelection(), t = $("questionCard");
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { aviso(T.av_sel); return; }
+    var r = sel.getRangeAt(0);
+    if (!t.contains(r.commonAncestorContainer)) { aviso(T.av_fuera); return; }
+    var frag = r.cloneContents();
+    if (frag.querySelector && frag.querySelector("input,select,button,svg,table")) { aviso(T.av_tabla); return; }
+    var m = document.createElement("mark"); m.className = "resaltado"; m.title = T.quitar;
+    try { r.surroundContents(m); } catch (e) { m.appendChild(r.extractContents()); r.insertNode(m); }
+    sel.removeAllRanges();
+  }
+  $("btnResaltar").addEventListener("mousedown", function (e) { e.preventDefault(); });
+  $("btnResaltar").addEventListener("click", resaltar);
+  $("questionCard").addEventListener("click", function (e) {
+    var m = e.target.closest("mark.resaltado"); if (!m) return;
+    var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize();
+  });
+
+  $("btnTexto").addEventListener("click", function () {
+    var on = $("pantallaExamen").classList.toggle("grande"); this.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  // Atajos de teclado: Alt + letra, como en el examen oficial
+  document.addEventListener("keydown", function (e) {
+    if ($("gedDlg").style.display === "flex") { if (e.key === "Escape" && $("gedDlgNo").style.display !== "none") { e.preventDefault(); cerrarDlg(); } return; }
+    var nav = $("gedNav");
+    if (nav.style.display === "flex") { if (e.key === "Escape" || (e.altKey && (e.key || "").toLowerCase() === "c")) { e.preventDefault(); cerrarNav(); } return; }
+    if ($("examInterface").style.display === "none" || !e.altKey) return;
+    var k = (e.key || "").toLowerCase(), hecho = true;
+    if (k === "n") nextQuestion(); else if (k === "p") { if (!$("prevBtn").disabled) previousQuestion(); } else if (k === "f") alternarMarca(); else if (k === "j") resaltar(); else if (k === "g") abrirNav(); else hecho = false;
+    if (hecho) e.preventDefault();
+  });
+})();
+</script>
+<script>function gedTextoFin(){ return currentSection === 1 ? "Submit Section 1" : "End test"; }</script>
+</body>
+</html>
