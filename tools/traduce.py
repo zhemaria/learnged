@@ -215,6 +215,8 @@ def traducir(s, dic, estricto=True):
     for k, v in dic.items():
         if k.startswith("="):
             out = out.replace('"' + k[1:] + '"', '"' + v + '"').replace("'" + k[1:] + "'", "'" + v + "'")
+        elif k.startswith("~"):          # «~texto»: sustitución literal de un trozo que el analizador no aísla
+            out = out.replace(k[1:], v)
     if estricto and faltan:
         raise SystemExit(f"faltan {len(faltan)} segmentos, p. ej.: {faltan[:5]}")
     return out
