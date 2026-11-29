@@ -28,9 +28,11 @@ TEMAS = {
 
 # Extras: (kind, lesson file, practice file or None, text)
 EXTRAS = {
- "en": {"3-1": ("explore", "infinite-decimals.html", None, "Explore: decimals never end"),
+ "en": {"2-1": ("game", "multiplication-bingo.html?lang=en", None, "Game: Multiplication Bingo"),
+        "3-1": ("explore", "infinite-decimals.html", None, "Explore: decimals never end"),
         "4-1": ("complement", "lesson-4-1-gcf-lcm.html", "practice-4-1-gcf-lcm.html", "Complement: GCF and LCM")},
- "es": {"3-1": ("explore", "decimales-infinitos.html", None, "Explorar: los decimales no se acaban"),
+ "es": {"2-1": ("game", "/math/level-1/multiplication-bingo.html?lang=es", None, "Juego: Bingo de multiplicación"),
+        "3-1": ("explore", "decimales-infinitos.html", None, "Explorar: los decimales no se acaban"),
         "4-1": ("complement", "leccion-4-1-mcd-mcm.html", "practica-4-1-mcd-mcm.html", "Complemento: MCD y MCM")}}
 
 TX = {
@@ -195,8 +197,10 @@ TEMAS2 = {
 
 EXTRAS2 = {
  "en": {"1-2": ("complement", "tengo-debo.html?lang=en", None, "Complement: What I have and what I owe"),
+        "3-1": ("game", "order-challenges.html?lang=en", None, "Game: Symbol Challenges"),
         "2-1": ("game", "fracciomania.html?lang=en", None, "Game: Fracciomanía")},
  "es": {"1-2": ("complement", "/math/level-2/tengo-debo.html?lang=es", None, "Complemento: Tengo y debo"),
+        "3-1": ("game", "/math/level-2/order-challenges.html?lang=es", None, "Juego: Retos con símbolos"),
         "2-1": ("game", "/math/level-2/fracciomania.html?lang=es", None, "Juego: Fracciomanía")}}
 
 def _tx2():

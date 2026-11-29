@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!-- LearnGED · Bingo de multiplicación / Multiplication Bingo (English and Spanish: ?lang=en or ?lang=es)
+     Based on «Bingo de multiplicación» of GEDparaHispanos (games/bingo_multi), whose game logic and sounds it keeps.
+     Added: division mode, a hint that teaches a strategy before showing the square, and a review of the facts missed.
+     José M. Fernández · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo · LearnGED</title>
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--teal:#2A7F86;--teal-claro:#dff1f2;--mostaza:#D9A23B;--mostaza-claro:#fbefd6;--verde:#2e7d32;--verde-claro:#e3f4e6;
+        --rojo:#c0392b;--rojo-claro:#fde3df;--tinta:#1f2a37;--fondo:#f4f1ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:17px;line-height:1.45}
+  body.grande{font-size:20px}
+  :focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  .pantalla{max-width:1100px;margin:0 auto;padding:10px 14px 30px}
+  .barra-lg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+  .barra-lg a{color:var(--navy)}
+  header.cab{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.cab img{width:64px;height:64px;flex:none}
+  header.cab h1{font-size:1.55em;line-height:1.15}
+  header.cab p{opacity:.9;font-size:.95em}
+  .cab-botones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--navy)}
+  .btn:hover{background:var(--teal-claro)}
+  .btn.prim{background:var(--mostaza);border-color:var(--mostaza);color:#1b1b1b}
+  .btn.prim:hover{background:#c58f2c}
+  .cab .btn{border-color:#fff}
+  .config{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+  .grupo{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .grupo b{color:var(--navy);margin-right:4px}
+  .chip{font:inherit;font-size:.92em;border:2px solid #c9d6e0;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--navy);font-weight:700}
+  .chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-claro)}
+  .juego{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:18px;align-items:start}
+  @media (max-width:860px){.juego{grid-template-columns:1fr}}
+  .panel{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px}
+  .panel h2{font-size:1.05em;color:var(--navy);margin-bottom:8px}
+  .problema{font-size:2.6em;font-weight:700;color:var(--navy);text-align:center;padding:4px 0 8px;letter-spacing:.02em}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  #mensaje{margin-top:12px;border-radius:10px;padding:10px 12px;min-height:2.6em;background:var(--teal-claro);border-left:5px solid var(--teal)}
+  #mensaje.ok{background:var(--verde-claro);border-color:var(--verde)}
+  #mensaje.error{background:var(--rojo-claro);border-color:var(--rojo)}
+  #mensaje.pista{background:var(--mostaza-claro);border-color:var(--mostaza)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat{background:var(--fondo);border-radius:10px;padding:6px;text-align:center}
+  .stat b{display:block;font-size:1.4em;color:var(--navy)}
+  .stat small{font-size:.75em;color:#4a5b68;text-transform:uppercase;letter-spacing:.04em}
+  .tarjeta-caja{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);justify-self:center}
+  .letras,.tablero{display:grid;grid-template-columns:repeat(5,clamp(54px,15vw,84px));gap:6px}
+  .letras{margin-bottom:6px}
+  .letras span{background:var(--navy);color:#fff;font-weight:700;text-align:center;border-radius:8px;padding:4px 0;font-size:1.2em}
+  .casilla{height:clamp(54px,15vw,84px);border:2px solid #c9d6e0;background:#fff;border-radius:10px;font:inherit;font-size:1.45em;font-weight:700;color:var(--navy);cursor:pointer}
+  .casilla:hover{background:var(--teal-claro)}
+  .casilla.marcada{background:var(--teal);border-color:var(--teal);color:#fff}
+  .casilla.libre{background:var(--mostaza-claro);border-color:var(--mostaza);color:#6b4d10;font-size:.85em;cursor:default}
+  .casilla.linea{background:var(--verde);border-color:var(--verde);color:#fff}
+  .casilla.error{animation:sacudir .35s}
+  .casilla.resalta{box-shadow:0 0 0 4px var(--mostaza);animation:latido 1.2s ease-in-out 1}
+  @keyframes sacudir{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @keyframes latido{50%{transform:scale(1.08)}}
+  .banner{display:none;text-align:center;font-size:2.2em;font-weight:700;color:#fff;background:var(--verde);border-radius:12px;padding:6px;margin-bottom:10px}
+  .banner.visible{display:block}
+  details{margin-top:6px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  .historial{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .historial span{background:var(--fondo);border-radius:999px;padding:2px 10px;font-size:.9em}
+  .historial span.fallo{background:var(--rojo-claro)}
+  .dlg-fondo{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .dlg-fondo.abierto{display:flex}
+  .dlg{background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--navy)}
+  .dlg header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+  .dlg header h2{color:var(--navy);font-size:1.25em}
+  .dlg header .btn{margin-left:auto}
+  .dlg header img{width:80px;height:80px}
+  .dlg .cuerpo{padding:4px 18px 18px}
+  .dlg .cuerpo h3{color:var(--teal);margin:12px 0 4px;font-size:1em}
+  .dlg .cuerpo ul,.dlg .cuerpo ol{margin-left:22px}
+  .pie{margin-top:18px;font-size:.78em;color:#5b6b78;text-align:center}
+  @media (prefers-reduced-motion:reduce){.casilla.error,.casilla.resalta{animation:none}}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><a id="lnkVolver" href="/es/" data-tx="volver"></a></nav>
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 data-tx="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnSonido" aria-pressed="true"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+  <div class="config">
+    <div class="grupo" role="group" id="grupoOp"><b data-tx="op_l"></b>
+      <button type="button" class="chip" data-op="mult" data-tx="op_mult"></button><button type="button" class="chip" data-op="div" data-tx="op_div"></button></div>
+    <div class="grupo" role="group" id="grupoDif"><b data-tx="tablas_l"></b>
+      <button type="button" class="chip" data-dif="facil" data-tx="dif1"></button><button type="button" class="chip" data-dif="medio" data-tx="dif2"></button><button type="button" class="chip" data-dif="dificil" data-tx="dif3"></button></div>
+    <div class="grupo"><button type="button" class="chip" id="btnLibre" aria-pressed="true" data-tx="libre"></button>
+      <button type="button" class="btn" id="btnNueva" data-tx="nueva"></button></div>
+  </div>
+  <div class="juego">
+    <div>
+      <section class="panel">
+        <h2 data-tx="actual"></h2>
+        <div class="problema" id="problema" aria-live="polite">—</div>
+        <div class="acciones"><button type="button" class="btn prim" id="btnLlamar" data-tx="mostrar"></button><button type="button" class="btn" id="btnPista" data-tx="pista"></button></div>
+        <div id="mensaje" role="status" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <div class="stats">
+          <div class="stat"><b id="stLlamados">0</b><small data-tx="s_prob"></small></div>
+          <div class="stat"><b id="stAciertos">0</b><small data-tx="s_ok"></small></div>
+          <div class="stat"><b id="stErrores">0</b><small data-tx="s_err"></small></div>
+          <div class="stat"><b id="stBingos">0</b><small data-tx="s_bingo"></small></div>
+        </div>
+        <details><summary data-tx="hist"></summary><div class="historial" id="historial"></div></details>
+      </section>
+    </div>
+    <div class="tarjeta-caja">
+      <div class="banner" id="banner" role="status">¡BINGO!</div>
+      <div class="letras" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div class="tablero" id="tablero" role="grid"></div>
+    </div>
+  </div>
+  <p class="pie" data-tx="marca"></p>
+</div>
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg"><header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+  <div class="cuerpo" id="ayudaCuerpo"></div></div>
+</div>
+<div class="dlg-fondo" id="dlgFin" role="dialog" aria-modal="true" aria-labelledby="finTit">
+  <div class="dlg"><header><img src="/img/leo-felicidades.svg" alt=""><h2 id="finTit" data-tx="fin_tit"></h2></header>
+  <div class="cuerpo"><p id="finCifras" style="font-weight:700"></p><div id="finRepaso"></div>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn prim" id="btnFinNueva" data-tx="nueva"></button><button type="button" class="btn" data-cerrar data-tx="ver"></button></p></div></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var LANG = (function () { var l = null; try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (l !== "en" && l !== "es") l = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en"; return l; })();
+  var T = LANG === "en" ? {
+    titulo: "Multiplication Bingo", subtitulo: "Practice your times tables and complete a line to call BINGO!",
+    volver: "← Lesson 2.1: Multiplying whole numbers", ayuda: "❓ How to play", grande: "A+ Larger text", son_si: "🔊 Sound on", son_no: "🔇 Sound off",
+    op_l: "Game:", op_mult: "Multiplication", op_div: "Division", tablas_l: "Tables:", dif1: "1 to 10", dif2: "2 to 12", dif3: "3 to 12",
+    libre: "Free center", nueva: "↺ New card", actual: "Current problem", mostrar: "▶ Show problem", pista: "💡 Hint",
+    s_prob: "Problems", s_ok: "Correct", s_err: "Mistakes", s_bingo: "Bingos", hist: "Problems shown", libre_txt: "FREE",
+    empezar: "Press “Show problem” to start.", busca: "Find the answer on your card and press it.", ya: "That square is already marked.",
+    primero: "First press “Show problem”.", bien: "Correct!", mal: "That is not the answer. Try again.", mal2: " Press “Hint” if you need it.",
+    pista_mira: "Look at the highlighted square.", completa: "Card complete! Excellent work.",
+    estrategia: function (a, b, op) {
+      if (op === "div") return "💡 " + a * b + " ÷ " + a + " asks: " + a + " times what is " + a * b + "? Go through the table of " + a + ": " + tabla(a, b) + "…";
+      var m = Math.max(a, b), n = Math.min(a, b);
+      if (n === 1) return "💡 Any number times 1 is the same number.";
+      if (n === 10) return "💡 Times 10: write a 0 after the number.";
+      if (n === 2) return "💡 Times 2 is the double: " + m + " + " + m + ".";
+      if (n === 5) return "💡 Times 5 is half of times 10: " + m + " × 10 = " + m * 10 + ", and half is…";
+      if (n === 9) return "💡 Times 9 is times 10 minus the number: " + m * 10 + " − " + m + ".";
+      if (n === 3) return "💡 Times 3 is the double plus one more: " + m + " + " + m + " + " + m + ".";
+      if (n === 4) return "💡 Times 4 is the double of the double: " + m + " × 2 = " + m * 2 + ", and double that…";
+      if (n >= 11) return "💡 Break it into easy parts: " + m + " × 10 + " + m + " × " + (n - 10) + " → " + m * 10 + " + " + m * (n - 10) + ".";
+      return "💡 Break it into easy parts: " + m + " × " + n + " = " + m + " × 5 + " + m + " × " + (n - 5) + " → " + m * 5 + " + " + m * (n - 5) + ".";
+    },
+    aria: function (v, m) { return "Square " + v + (m ? ", marked" : ""); }, aria_libre: "Free square, already marked",
+    fin_tit: "BINGO!", cifras: function (b, a, e) { return "Bingos: " + b + " · Correct: " + a + " · Mistakes: " + e; },
+    repaso: "Facts to practice (you missed them at least once):", sin_repaso: "No mistakes. Excellent!", ver: "See the card", cerrar: "Close", ayuda_tit: "How to play",
+    ayuda_html: "<ol><li>Press <b>Show problem</b> to see a multiplication (or a division).</li><li>Work out the answer and press the square of your card with that number.</li><li>If you are right, the square turns green and the next problem comes.</li><li>If not, try again. <b>Hint</b> first gives you a strategy; press it again and the square is highlighted.</li><li>Complete five squares in a row, a column, or a diagonal to call <b>BINGO!</b></li></ol>" +
+      "<h3>What you practice</h3><p>Quick, accurate multiplication facts, and that the same product can come from different factors (24 = 4 × 6 = 3 × 8). Division is the inverse of multiplication.</p>",
+    marca: "GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with ACE or GED Testing Service."
+  } : {
+    titulo: "Bingo de multiplicación", subtitulo: "Practique las tablas y complete una línea para cantar ¡BINGO!",
+    volver: "← Lección 2.1: Multiplicación de números enteros", ayuda: "❓ Cómo se juega", grande: "A+ Texto más grande", son_si: "🔊 Sonido", son_no: "🔇 Sin sonido",
+    op_l: "Juego:", op_mult: "Multiplicación", op_div: "División", tablas_l: "Tablas:", dif1: "del 1 al 10", dif2: "del 2 al 12", dif3: "del 3 al 12",
+    libre: "Centro libre", nueva: "↺ Nueva tarjeta", actual: "Problema actual", mostrar: "▶ Mostrar problema", pista: "💡 Pista",
+    s_prob: "Problemas", s_ok: "Aciertos", s_err: "Errores", s_bingo: "Bingos", hist: "Problemas que han salido", libre_txt: "LIBRE",
+    empezar: "Pulse «Mostrar problema» para comenzar.", busca: "Busque el resultado en su tarjeta y púlselo.", ya: "Esa casilla ya está marcada.",
+    primero: "Primero pulse «Mostrar problema».", bien: "¡Correcto!", mal: "Ese no es el resultado. Inténtelo otra vez.", mal2: " Pulse «Pista» si la necesita.",
+    pista_mira: "Fíjese en la casilla resaltada.", completa: "¡Tarjeta completa! Excelente trabajo.",
+    estrategia: function (a, b, op) {
+      if (op === "div") return "💡 " + a * b + " ÷ " + a + " pregunta: ¿" + a + " por cuánto da " + a * b + "? Recorra la tabla del " + a + ": " + tabla(a, b) + "…";
+      var m = Math.max(a, b), n = Math.min(a, b);
+      if (n === 1) return "💡 Todo número por 1 da el mismo número.";
+      if (n === 10) return "💡 Por 10: se escribe un 0 detrás del número.";
+      if (n === 2) return "💡 Por 2 es el doble: " + m + " + " + m + ".";
+      if (n === 5) return "💡 Por 5 es la mitad de por 10: " + m + " × 10 = " + m * 10 + ", y la mitad es…";
+      if (n === 9) return "💡 Por 9 es por 10 menos el número: " + m * 10 + " − " + m + ".";
+      if (n === 3) return "💡 Por 3 es el doble y una vez más: " + m + " + " + m + " + " + m + ".";
+      if (n === 4) return "💡 Por 4 es el doble del doble: " + m + " × 2 = " + m * 2 + ", y el doble de eso…";
+      if (n >= 11) return "💡 Divídalo en partes fáciles: " + m + " × 10 + " + m + " × " + (n - 10) + " → " + m * 10 + " + " + m * (n - 10) + ".";
+      return "💡 Divídalo en partes fáciles: " + m + " × " + n + " = " + m + " × 5 + " + m + " × " + (n - 5) + " → " + m * 5 + " + " + m * (n - 5) + ".";
+    },
+    aria: function (v, m) { return "Casilla " + v + (m ? ", marcada" : ""); }, aria_libre: "Casilla libre, ya marcada",
+    fin_tit: "¡BINGO!", cifras: function (b, a, e) { return "Bingos: " + b + " · Aciertos: " + a + " · Errores: " + e; },
+    repaso: "Tablas para practicar (se equivocó al menos una vez):", sin_repaso: "Ningún error. ¡Excelente!", ver: "Ver la tarjeta", cerrar: "Cerrar", ayuda_tit: "Cómo se juega",
+    ayuda_html: "<ol><li>Pulse <b>Mostrar problema</b> para ver una multiplicación (o una división).</li><li>Calcule el resultado y pulse la casilla de su tarjeta que tiene ese número.</li><li>Si acierta, la casilla se marca y sale el problema siguiente.</li><li>Si no, inténtelo otra vez. <b>Pista</b> primero le da una estrategia; si la pulsa otra vez, se resalta la casilla.</li><li>Complete cinco casillas seguidas en una fila, una columna o una diagonal para cantar <b>¡BINGO!</b></li></ol>" +
+      "<h3>Qué se practica</h3><p>Las tablas de multiplicar con rapidez y precisión, y que un mismo producto puede salir de distintos factores (24 = 4 × 6 = 3 × 8). La división es la operación inversa de la multiplicación.</p>",
+    marca: "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service."
+  };
+  function tabla(a, b) { var s = []; for (var i = 1; i <= Math.min(b, 4); i++) s.push(a + " × " + i + " = " + a * i); return s.join(", "); }
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-tx]").forEach(function (e) { e.textContent = T[e.dataset.tx]; });
+  document.title = T.titulo + " · LearnGED";
+  $("ayudaCuerpo").innerHTML = T.ayuda_html;
+  $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
+  $("lnkVolver").href = LANG === "en" ? "/math/level-1/lesson-2-1.html" : "/es/matematicas/nivel-1/leccion-2-1.html";
+  $("tablero").setAttribute("aria-label", LANG === "en" ? "Bingo card, five by five" : "Tarjeta de bingo de cinco por cinco");
+  $("btnGrande").onclick = function () { var g = document.body.classList.toggle("grande"); this.setAttribute("aria-pressed", g ? "true" : "false"); };
+
+  // ── Lógica del bingo de GEDparaHispanos ──
+  var RANGOS = { facil: { min: 1, max: 10 }, medio: { min: 2, max: 12 }, dificil: { min: 3, max: 12 } };
+  var estado = { op: "mult", dificultad: "facil", centroLibre: true, valores: [], marcadas: [], restantes: [], problema: null, fallosProblema: 0, pistas: 0,
+                 llamados: 0, aciertos: 0, errores: 0, bingos: 0, lineasGanadas: {}, falladas: {} };
+  var celdas = [], CENTRO = 12, sonido = true;
+  try { sonido = localStorage.getItem("learnged_sonido") !== "no"; } catch (e) {}
+  var audioCtx = null;
+  function ctx() { if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; } } return audioCtx; }
+  function tono(freq, dur, tipo, retraso) {
+    if (!sonido) return; var c = ctx(); if (!c) return;
+    var t0 = c.currentTime + (retraso || 0), osc = c.createOscillator(), gan = c.createGain();
+    osc.type = tipo || "sine"; osc.frequency.value = freq;
+    gan.gain.setValueAtTime(0.0001, t0); gan.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02); gan.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gan); gan.connect(c.destination); osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+  function sonidoAcierto() { tono(660, 0.12, "sine", 0); tono(880, 0.16, "sine", 0.1); }
+  function sonidoError() { tono(180, 0.22, "sawtooth", 0); }
+  function sonidoBingo() { [523, 659, 784, 1047].forEach(function (n, i) { tono(n, 0.22, "triangle", i * 0.12); }); }
+  function rotuloSonido() { $("btnSonido").textContent = sonido ? T.son_si : T.son_no; $("btnSonido").setAttribute("aria-pressed", sonido ? "true" : "false"); }
+  $("btnSonido").onclick = function () { sonido = !sonido; try { localStorage.setItem("learnged_sonido", sonido ? "si" : "no"); } catch (e) {} rotuloSonido(); };
+  rotuloSonido();
+
+  function aleatorio(n) { return Math.floor(Math.random() * n); }
+  function mezclar(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = aleatorio(i + 1), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  // Valores de la tarjeta: productos (multiplicación) o cocientes (división)
+  function valoresDisponibles() {
+    var r = RANGOS[estado.dificultad], set = {};
+    for (var a = r.min; a <= r.max; a++) for (var b = r.min; b <= r.max; b++) set[estado.op === "div" ? b : a * b] = true;
+    return Object.keys(set).map(Number);
+  }
+  // Un problema (dentro del rango) cuyo resultado es v
+  function problemaDe(v) {
+    var r = RANGOS[estado.dificultad], parejas = [];
+    if (estado.op === "div") { for (var a = r.min; a <= r.max; a++) parejas.push([a, v]); }
+    else for (a = r.min; a <= r.max; a++) if (v % a === 0 && v / a >= r.min && v / a <= r.max) parejas.push([a, v / a]);
+    return parejas[aleatorio(parejas.length)];
+  }
+  function generarTarjeta() {
+    var disp = mezclar(valoresDisponibles()), n = estado.centroLibre ? 24 : 25, elegidos = [];
+    // En división solo hay tantos cocientes distintos como números en la tabla: se repiten si hace falta
+    while (elegidos.length < n) elegidos = elegidos.concat(mezclar(disp.slice()));
+    elegidos = elegidos.slice(0, n);
+    estado.valores = []; estado.marcadas = []; estado.restantes = []; estado.problema = null; estado.fallosProblema = 0; estado.lineasGanadas = {};
+    var idx = 0;
+    for (var i = 0; i < 25; i++) {
+      if (estado.centroLibre && i === CENTRO) { estado.valores[i] = null; estado.marcadas[i] = true; }
+      else { estado.valores[i] = elegidos[idx++]; estado.marcadas[i] = false; estado.restantes.push(i); }
+    }
+    renderTablero(); $("banner").classList.remove("visible"); $("problema").textContent = "—"; fijarMensaje(T.empezar, "");
+  }
+  function renderTablero() {
+    var t = $("tablero"); t.innerHTML = ""; celdas = [];
+    for (var i = 0; i < 25; i++) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "casilla"; c.setAttribute("role", "gridcell");
+      (function (k) { c.addEventListener("click", function () { clicCasilla(k); }); })(i);
+      if (estado.valores[i] === null) { c.classList.add("libre", "marcada"); c.textContent = T.libre_txt; c.setAttribute("aria-label", T.aria_libre); c.disabled = true; }
+      else { c.textContent = estado.valores[i]; c.setAttribute("aria-label", T.aria(estado.valores[i], false)); }
+      celdas.push(c); t.appendChild(c);
+    }
+  }
+  function texto(p) { return estado.op === "div" ? p.a * p.b + " ÷ " + p.a : p.a + " × " + p.b; }
+  function llamarProblema() {
+    if (ctx() && audioCtx.state === "suspended") audioCtx.resume();
+    if (!estado.restantes.length) { fijarMensaje(T.completa, "ok"); return; }
+    var indice = estado.restantes[aleatorio(estado.restantes.length)], v = estado.valores[indice], par = problemaDe(v);
+    estado.problema = { a: par[0], b: par[1], v: v, indice: indice }; estado.fallosProblema = 0; estado.pistas = 0;
+    estado.llamados++; $("stLlamados").textContent = estado.llamados;
+    $("problema").textContent = texto(estado.problema) + " = ?";
+    fijarMensaje(T.busca, ""); agregarHistorial(texto(estado.problema), false);
+  }
+  function clicCasilla(i) {
+    if (estado.valores[i] === null) return;
+    if (estado.marcadas[i]) { fijarMensaje(T.ya, ""); return; }
+    if (!estado.problema) { fijarMensaje(T.primero, ""); return; }
+    if (estado.valores[i] === estado.problema.v) { marcar(i); return; }
+    estado.errores++; estado.fallosProblema++; $("stErrores").textContent = estado.errores;
+    estado.falladas[texto(estado.problema) + " = " + estado.problema.v] = true;
+    var h = $("historial").lastChild; if (h) h.classList.add("fallo");
+    sonidoError(); celdas[i].classList.remove("error"); void celdas[i].offsetWidth; celdas[i].classList.add("error");
+    fijarMensaje(T.mal + (estado.fallosProblema >= 2 ? T.mal2 : ""), "error");
+  }
+  function marcar(i) {
+    estado.marcadas[i] = true; celdas[i].classList.add("marcada"); celdas[i].setAttribute("aria-label", T.aria(estado.valores[i], true));
+    var pos = estado.restantes.indexOf(i); if (pos !== -1) estado.restantes.splice(pos, 1);
+    estado.aciertos++; $("stAciertos").textContent = estado.aciertos; estado.problema = null;
+    sonidoAcierto(); fijarMensaje(T.bien, "ok");
+    if (!revisarBingo()) {
+      if (estado.restantes.length) setTimeout(llamarProblema, 950); else setTimeout(function () { fijarMensaje(T.completa, "ok"); }, 950);
+    }
+  }
+  function darPista() {
+    if (!estado.problema) { fijarMensaje(T.primero, ""); return; }
+    estado.pistas++;
+    if (estado.pistas === 1) { fijarMensaje(T.estrategia(estado.problema.a, estado.problema.b, estado.op), "pista"); return; }
+    var c = celdas[estado.problema.indice]; c.classList.remove("resalta"); void c.offsetWidth; c.classList.add("resalta");
+    setTimeout(function () { c.classList.remove("resalta"); }, 1300);
+    fijarMensaje(T.pista_mira, "pista");
+  }
+  function lineas() {
+    var ls = [], i, j;
+    for (i = 0; i < 5; i++) { var f = [], c = []; for (j = 0; j < 5; j++) { f.push(i * 5 + j); c.push(j * 5 + i); } ls.push({ k: "f" + i, c: f }, { k: "c" + i, c: c }); }
+    ls.push({ k: "d1", c: [0, 6, 12, 18, 24] }, { k: "d2", c: [4, 8, 12, 16, 20] });
+    return ls;
+  }
+  function revisarBingo() {
+    var nuevas = 0;
+    lineas().forEach(function (l) {
+      if (estado.lineasGanadas[l.k]) return;
+      if (l.c.every(function (k) { return estado.marcadas[k]; })) { estado.lineasGanadas[l.k] = true; l.c.forEach(function (k) { celdas[k].classList.add("linea"); }); nuevas++; }
+    });
+    if (!nuevas) return false;
+    estado.bingos += nuevas; $("stBingos").textContent = estado.bingos;
+    $("banner").classList.add("visible"); setTimeout(function () { $("banner").classList.remove("visible"); }, 2600);
+    sonidoBingo();
+    var fall = Object.keys(estado.falladas);
+    $("finCifras").textContent = T.cifras(estado.bingos, estado.aciertos, estado.errores);
+    $("finRepaso").innerHTML = fall.length ? "<p>" + T.repaso + "</p><ul>" + fall.map(function (f) { return "<li><b>" + f + "</b></li>"; }).join("") + "</ul>" : "<p>" + T.sin_repaso + "</p>";
+    setTimeout(function () { abrir("dlgFin"); }, 700);
+    return true;
+  }
+  function fijarMensaje(t, cls) { $("mensaje").textContent = t; $("mensaje").className = cls || ""; }
+  function agregarHistorial(t, f) { var s = document.createElement("span"); s.textContent = t; if (f) s.className = "fallo"; $("historial").appendChild(s); }
+  function reiniciar() {
+    estado.llamados = estado.aciertos = estado.errores = estado.bingos = 0; estado.falladas = {};
+    ["stLlamados", "stAciertos", "stErrores", "stBingos"].forEach(function (id) { $(id).textContent = "0"; });
+    $("historial").innerHTML = ""; $("dlgFin").classList.remove("abierto"); generarTarjeta();
+  }
+  function marcarChips(sel, attr, val) { document.querySelectorAll(sel).forEach(function (c) { c.setAttribute("aria-pressed", c.dataset[attr] === val ? "true" : "false"); }); }
+  document.querySelectorAll("#grupoOp .chip").forEach(function (c) { c.onclick = function () { estado.op = c.dataset.op; marcarChips("#grupoOp .chip", "op", estado.op); reiniciar(); }; });
+  document.querySelectorAll("#grupoDif .chip").forEach(function (c) { c.onclick = function () { estado.dificultad = c.dataset.dif; marcarChips("#grupoDif .chip", "dif", estado.dificultad); reiniciar(); }; });
+  $("btnLibre").onclick = function () { estado.centroLibre = !estado.centroLibre; this.setAttribute("aria-pressed", estado.centroLibre ? "true" : "false"); reiniciar(); };
+  $("btnNueva").onclick = reiniciar; $("btnFinNueva").onclick = reiniciar;
+  $("btnLlamar").onclick = llamarProblema; $("btnPista").onclick = darPista;
+
+  var volverFoco = null;
+  function abrir(id) { volverFoco = document.activeElement; var d = $(id); d.classList.add("abierto"); var b = d.querySelector("button"); if (b) setTimeout(function () { b.focus(); }, 30); }
+  function cerrar(d) { d.classList.remove("abierto"); if (volverFoco && volverFoco.focus) volverFoco.focus(); if (d.id === "dlgFin" && estado.restantes.length && !estado.problema) llamarProblema(); }
+  document.querySelectorAll(".dlg-fondo").forEach(function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.hasAttribute("data-cerrar")) cerrar(d); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(d); });
+  });
+  $("btnAyuda").onclick = function () { abrir("dlgAyuda"); };
+  marcarChips("#grupoOp .chip", "op", "mult"); marcarChips("#grupoDif .chip", "dif", "facil");
+  generarTarjeta();
+  window.__bingo = estado;   // para las pruebas
+})();
+</script>
+</body>
+</html>

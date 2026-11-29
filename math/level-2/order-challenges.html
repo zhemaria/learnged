@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- LearnGED · Retos con símbolos: el orden de las operaciones / Symbol Challenges: the order of operations (?lang=en or ?lang=es)
+     Based on «Generador de Retos Matemáticos con Emojis» of GEDparaHispanos (games/orden_operaciones). Rewritten so that every
+     challenge has one exact whole-number answer (the original could round divisions), with two levels (Level 2 adds parentheses and
+     powers), a hint that recognizes the most common mistake (working from left to right), and the step-by-step solution.
+     José M. Fernández · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retos · LearnGED</title>
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{--navy:#1E3A5F;--teal:#2A7F86;--teal-claro:#dff1f2;--mostaza:#D9A23B;--mostaza-claro:#fbefd6;--verde:#2e7d32;--verde-claro:#e3f4e6;
+        --rojo:#c0392b;--rojo-claro:#fde3df;--tinta:#1f2a37;--fondo:#f4f1ea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:17px;line-height:1.45}
+  body.grande{font-size:20px}
+  :focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .pantalla{max-width:1000px;margin:0 auto;padding:10px 14px 30px}
+  .barra-lg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-bottom:8px}
+  .barra-lg a{color:var(--navy)}
+  header.cab{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.cab img{width:64px;height:64px;flex:none}
+  header.cab h1{font-size:1.55em;line-height:1.15}
+  header.cab p{opacity:.9;font-size:.95em}
+  .cab-botones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--teal);background:#fff;color:var(--navy)}
+  .btn:hover{background:var(--teal-claro)}
+  .btn.prim{background:var(--mostaza);border-color:var(--mostaza);color:#1b1b1b}
+  .btn.prim:hover{background:#c58f2c}
+  .btn.verde{background:var(--teal);border-color:var(--teal);color:#fff}
+  .cab .btn{border-color:#fff}
+  .config{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+  .chip{font:inherit;font-size:.92em;border:2px solid #c9d6e0;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--navy);font-weight:700}
+  .chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-claro)}
+  .stats{margin-left:auto;display:flex;gap:8px}
+  .stat{background:#fff;border-radius:10px;padding:4px 12px;border-left:5px solid var(--teal);text-align:center}
+  .stat b{display:block;font-size:1.25em;color:var(--navy)}
+  .stat small{font-size:.72em;color:#4a5b68;text-transform:uppercase;letter-spacing:.04em}
+  .panel{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:12px}
+  .panel h2{font-size:1.05em;color:var(--navy);margin-bottom:8px}
+  .pistas{display:grid;gap:8px}
+  .ec{font-size:1.7em;font-weight:700;color:var(--navy);background:var(--fondo);border-radius:10px;padding:6px 14px;letter-spacing:.02em}
+  .ec.final{background:var(--mostaza-claro);border:2px dashed var(--mostaza)}
+  .op{color:var(--teal)}
+  .valores{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:4px 0 2px;font-size:1.2em}
+  .valores input{width:3.6em;font:inherit;text-align:center;padding:4px;border:2px solid #c9d6e0;border-radius:8px}
+  .valores input.mal{border-color:var(--rojo);background:var(--rojo-claro)}
+  .valores input.bien{border-color:var(--verde);background:var(--verde-claro)}
+  .responder{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .responder input{width:7em;font:inherit;font-size:1.4em;text-align:center;padding:6px;border:2px solid var(--teal);border-radius:10px}
+  #aviso{margin-top:12px;border-radius:10px;padding:10px 12px;min-height:2.6em;background:var(--teal-claro);border-left:5px solid var(--teal)}
+  #aviso.bien{background:var(--verde-claro);border-color:var(--verde)}
+  #aviso.mal{background:var(--rojo-claro);border-color:var(--rojo)}
+  #aviso.pista{background:var(--mostaza-claro);border-color:var(--mostaza)}
+  #solucion h3{color:var(--teal);font-size:1em;margin:10px 0 4px}
+  #solucion .paso{font-family:inherit;font-size:1.1em;padding:3px 0}
+  #solucion .paso b{color:var(--navy)}
+  .regla{font-size:.92em;color:#3d4b57;margin-top:4px}
+  .dlg-fondo{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .dlg-fondo.abierto{display:flex}
+  .dlg{background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto;border-top:6px solid var(--navy)}
+  .dlg header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+  .dlg header h2{color:var(--navy);font-size:1.25em}
+  .dlg header .btn{margin-left:auto}
+  .dlg header img{width:80px;height:80px}
+  .dlg .cuerpo{padding:4px 18px 18px}
+  .dlg .cuerpo h3{color:var(--teal);margin:12px 0 4px;font-size:1em}
+  .dlg .cuerpo ol,.dlg .cuerpo ul{margin-left:22px}
+  .pie{margin-top:18px;font-size:.78em;color:#5b6b78;text-align:center}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><a id="lnkVolver" href="/es/" data-tx="volver"></a></nav>
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 data-tx="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+  <div class="config">
+    <div role="group" id="grupoNivel" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="chip" data-nivel="1" data-tx="nivel1"></button><button type="button" class="chip" data-nivel="2" data-tx="nivel2"></button>
+    </div>
+    <div class="stats"><div class="stat"><b id="sPuntos">0</b><small data-tx="s_puntos"></small></div><div class="stat"><b id="sRacha">0</b><small data-tx="s_racha"></small></div><div class="stat"><b id="sRetos">0</b><small data-tx="s_retos"></small></div></div>
+  </div>
+  <section class="panel">
+    <h2 data-tx="pistas_tit"></h2>
+    <div class="pistas" id="pistas"></div>
+  </section>
+  <section class="panel">
+    <h2 data-tx="reto_tit"></h2>
+    <div class="ec final" id="final"></div>
+    <p class="regla" data-tx="valores_tit" style="margin-top:12px"></p>
+    <div class="valores" id="valores"></div>
+    <form class="responder" id="form" autocomplete="off">
+      <label for="respuesta" data-tx="resp_l" style="font-weight:700"></label>
+      <input id="respuesta" inputmode="numeric">
+      <button type="submit" class="btn verde" data-tx="comprobar"></button>
+      <button type="button" class="btn prim" id="btnNuevo" data-tx="nuevo"></button>
+    </form>
+    <div id="aviso" role="status" aria-live="polite"></div>
+    <div id="solucion"></div>
+  </section>
+  <p class="pie" data-tx="marca"></p>
+</div>
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg"><header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+  <div class="cuerpo" id="ayudaCuerpo"></div></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var LANG = (function () { var l = null; try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (l !== "en" && l !== "es") l = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en"; return l; })();
+  var T = LANG === "en" ? {
+    titulo: "Symbol Challenges", subtitulo: "Find what each symbol is worth, then use the order of operations.",
+    volver: "← Lesson 3.1: Order of operations", ayuda: "❓ How to play", grande: "A+ Larger text",
+    nivel1: "Level 1: × ÷ before + −", nivel2: "Level 2: parentheses and powers", s_puntos: "Points", s_racha: "Streak", s_retos: "Solved",
+    pistas_tit: "🔍 The clues", reto_tit: "🎯 The challenge", valores_tit: "Write what each symbol is worth (optional: it helps you find your mistake).",
+    resp_l: "Answer:", comprobar: "✓ Check", nuevo: "↻ New challenge",
+    inicio: "Use the clues in order: the first one tells you the value of one symbol, and each clue helps with the next.",
+    vacia: "Type a whole number.", bien: function (p) { return "✅ Correct! +" + p + " points."; },
+    mal1: "❌ Not yet. Check your work and try again.",
+    izq: "💡 It looks like you worked from left to right. Remember the order: Parentheses, Exponents, Multiplication and Division, Addition and Subtraction.",
+    sin_par: "💡 It looks like you skipped the parentheses: what is inside them goes first.",
+    potencia: "💡 Check the power: 4² means 4 × 4 = 16, not 4 × 2.",
+    valor_mal: function (e) { return "💡 Check the value of " + e + " in the clues."; },
+    mal2: function (r) { return "❌ The answer is " + r + ". Look at the solution step by step."; },
+    sol_tit: "Solution step by step", sol_valores: "1. What each symbol is worth", sol_reto: "2. The challenge, in order",
+    sabemos: function (e, v) { return "We know that " + e + " = " + v; },
+    reglas: { mult: "First multiplication or division, then addition or subtraction.", izq: "Multiplication and division have the same rank: from left to right.",
+              izq_sum: "Addition and subtraction have the same rank: from left to right.", par: "First what is inside the parentheses.", pot: "First the power (the exponent)." },
+    cerrar: "Close", ayuda_tit: "How to play",
+    ayuda_html: "<ol><li>Each symbol stands for a whole number. The <b>clues</b> tell you what it is worth: solve the first clue, then use that value in the next one.</li><li>Replace each symbol with its value in the <b>challenge</b> and work it out with the <b>order of operations</b>.</li><li>If you make a mistake you get a hint and another try; the second time you see the solution step by step.</li></ol>" +
+      "<h3>The order of operations (PEMDAS)</h3><ol><li><b>P</b>arentheses</li><li><b>E</b>xponents (powers)</li><li><b>M</b>ultiplication and <b>D</b>ivision, from left to right</li><li><b>A</b>ddition and <b>S</b>ubtraction, from left to right</li></ol>",
+    marca: "GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with ACE or GED Testing Service."
+  } : {
+    titulo: "Retos con símbolos", subtitulo: "Descubra cuánto vale cada símbolo y aplique el orden de las operaciones.",
+    volver: "← Lección 3.1: Orden de las operaciones", ayuda: "❓ Cómo se juega", grande: "A+ Texto más grande",
+    nivel1: "Nivel 1: × ÷ antes que + −", nivel2: "Nivel 2: paréntesis y potencias", s_puntos: "Puntos", s_racha: "Racha", s_retos: "Resueltos",
+    pistas_tit: "🔍 Las pistas", reto_tit: "🎯 El reto", valores_tit: "Escriba cuánto vale cada símbolo (opcional: le ayuda a encontrar su error).",
+    resp_l: "Respuesta:", comprobar: "✓ Comprobar", nuevo: "↻ Nuevo reto",
+    inicio: "Use las pistas en orden: la primera le da el valor de un símbolo, y cada pista ayuda con la siguiente.",
+    vacia: "Escriba un número entero.", bien: function (p) { return "✅ ¡Correcto! +" + p + " puntos."; },
+    mal1: "❌ Todavía no. Revise su trabajo e inténtelo otra vez.",
+    izq: "💡 Parece que operó de izquierda a derecha. Recuerde el orden: paréntesis, potencias, multiplicación y división, suma y resta.",
+    sin_par: "💡 Parece que se saltó los paréntesis: lo que está dentro va primero.",
+    potencia: "💡 Revise la potencia: 4² es 4 × 4 = 16, no 4 × 2.",
+    valor_mal: function (e) { return "💡 Revise el valor de " + e + " en las pistas."; },
+    mal2: function (r) { return "❌ La respuesta es " + r + ". Vea la solución paso a paso."; },
+    sol_tit: "Solución paso a paso", sol_valores: "1. Cuánto vale cada símbolo", sol_reto: "2. El reto, en orden",
+    sabemos: function (e, v) { return "Sabemos que " + e + " = " + v; },
+    reglas: { mult: "Primero la multiplicación o la división; después la suma o la resta.", izq: "La multiplicación y la división tienen el mismo rango: de izquierda a derecha.",
+              izq_sum: "La suma y la resta tienen el mismo rango: de izquierda a derecha.", par: "Primero lo que está dentro del paréntesis.", pot: "Primero la potencia (el exponente)." },
+    cerrar: "Cerrar", ayuda_tit: "Cómo se juega",
+    ayuda_html: "<ol><li>Cada símbolo representa un número entero. Las <b>pistas</b> dicen cuánto vale: resuelva la primera y use ese valor en la siguiente.</li><li>Sustituya cada símbolo por su valor en el <b>reto</b> y resuélvalo con el <b>orden de las operaciones</b>.</li><li>Si se equivoca, recibe una pista y otra oportunidad; la segunda vez ve la solución paso a paso.</li></ol>" +
+      "<h3>El orden de las operaciones</h3><ol><li><b>Paréntesis</b></li><li><b>Potencias</b> (exponentes)</li><li><b>Multiplicación y división</b>, de izquierda a derecha</li><li><b>Suma y resta</b>, de izquierda a derecha</li></ol>",
+    marca: "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service."
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-tx]").forEach(function (e) { e.textContent = T[e.dataset.tx]; });
+  document.title = T.titulo + " · LearnGED";
+  $("ayudaCuerpo").innerHTML = T.ayuda_html;
+  $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
+  $("lnkVolver").href = LANG === "en" ? "/math/level-2/lesson-3-1.html" : "/es/matematicas/nivel-2/leccion-3-1.html";
+  $("btnGrande").onclick = function () { var g = document.body.classList.toggle("grande"); this.setAttribute("aria-pressed", g ? "true" : "false"); };
+
+  var SIMBOLOS = ["🍎", "🍌", "🍊", "🍇", "🍍", "🥑", "🌽", "☕", "🔑", "🔨", "💡", "📦", "⚽", "🎲", "🧲", "⭐", "🌙", "🎈", "🧩", "🪙"];
+  function al(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function elige(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function mezclar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = al(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var M = "−";   // signo menos tipográfico
+
+  // ── Pistas: cada una da el valor de un símbolo usando el anterior. Devuelven [texto, resultado, pasos] ──
+  function pista1(e, v) {
+    return elige([
+      function () { return [e + " + " + e + " + " + e, 3 * v, ["3 × " + e + " = " + 3 * v, e + " = " + 3 * v + " ÷ 3 = " + v]]; },
+      function () { return [e + " × 3", 3 * v, [e + " = " + 3 * v + " ÷ 3 = " + v]]; },
+      function () { return [e + " + " + e, 2 * v, [e + " = " + 2 * v + " ÷ 2 = " + v]]; }
+    ])();
+  }
+  function pista2(e, v, k, kv) {
+    return elige([
+      function () { return [e + " + " + k + " + " + e, 2 * v + kv, [T.sabemos(k, kv), "2 × " + e + " = " + (2 * v + kv) + " " + M + " " + kv + " = " + 2 * v, e + " = " + 2 * v + " ÷ 2 = " + v]]; },
+      function () { return [e + " × 2 + " + k, 2 * v + kv, [T.sabemos(k, kv), e + " × 2 = " + (2 * v + kv) + " " + M + " " + kv + " = " + 2 * v, e + " = " + 2 * v + " ÷ 2 = " + v]]; },
+      function () { return ["(" + e + " + " + k + ") × 2", 2 * (v + kv), [T.sabemos(k, kv), e + " + " + kv + " = " + 2 * (v + kv) + " ÷ 2 = " + (v + kv), e + " = " + (v + kv) + " " + M + " " + kv + " = " + v]]; }
+    ])();
+  }
+  function pista3(e, v, k, kv) {
+    var op = [
+      function () { return [e + " + " + e + " + " + k, 2 * v + kv, [T.sabemos(k, kv), "2 × " + e + " = " + (2 * v + kv) + " " + M + " " + kv + " = " + 2 * v, e + " = " + 2 * v + " ÷ 2 = " + v]]; },
+      function () { return [e + " × " + k, v * kv, [T.sabemos(k, kv), e + " = " + v * kv + " ÷ " + kv + " = " + v]]; }
+    ];
+    if (3 * v > kv) op.push(function () { return [e + " × 3 " + M + " " + k, 3 * v - kv, [T.sabemos(k, kv), e + " × 3 = " + (3 * v - kv) + " + " + kv + " = " + 3 * v, e + " = " + 3 * v + " ÷ 3 = " + v]]; });
+    return elige(op)();
+  }
+
+  // ── Retos finales. ver: texto con A, B, C; val: resultado; pasos: lista; err: [tipo, valor del error común] ──
+  var RETOS = {
+    1: [
+      { ver: "A + B × C", ok: function (a, b, c) { return true; }, val: function (a, b, c) { return a + b * c; },
+        pasos: function (a, b, c) { return [[b + " × " + c + " = " + b * c, "mult"], [a + " + " + b * c + " = " + (a + b * c), ""]]; }, err: function (a, b, c) { return ["izq", (a + b) * c]; } },
+      { ver: "A " + M + " B × C", ok: function (a, b, c) { return a > b * c; }, val: function (a, b, c) { return a - b * c; },
+        pasos: function (a, b, c) { return [[b + " × " + c + " = " + b * c, "mult"], [a + " " + M + " " + b * c + " = " + (a - b * c), ""]]; }, err: function (a, b, c) { return ["izq", (a - b) * c]; } },
+      { ver: "A × B + C", ok: function () { return true; }, val: function (a, b, c) { return a * b + c; },
+        pasos: function (a, b, c) { return [[a + " × " + b + " = " + a * b, "mult"], [a * b + " + " + c + " = " + (a * b + c), ""]]; }, err: function (a, b, c) { return ["izq", a * (b + c)]; } },
+      { ver: "A + B ÷ C", ok: function (a, b, c) { return b % c === 0; }, val: function (a, b, c) { return a + b / c; },
+        pasos: function (a, b, c) { return [[b + " ÷ " + c + " = " + b / c, "mult"], [a + " + " + b / c + " = " + (a + b / c), ""]]; }, err: function (a, b, c) { return ["izq", (a + b) % c === 0 ? (a + b) / c : null]; } },
+      { ver: "A × B ÷ C", ok: function (a, b, c) { return (a * b) % c === 0; }, val: function (a, b, c) { return a * b / c; },
+        pasos: function (a, b, c) { return [[a + " × " + b + " = " + a * b, "izq"], [a * b + " ÷ " + c + " = " + a * b / c, ""]]; }, err: function () { return [null, null]; } },
+      { ver: "A ÷ B × C", ok: function (a, b, c) { return a % b === 0; }, val: function (a, b, c) { return a / b * c; },
+        pasos: function (a, b, c) { return [[a + " ÷ " + b + " = " + a / b, "izq"], [a / b + " × " + c + " = " + a / b * c, ""]]; }, err: function (a, b, c) { return ["izq", a % (b * c) === 0 ? a / (b * c) : null]; } },
+      { ver: "A " + M + " B + C", ok: function (a, b, c) { return a > b; }, val: function (a, b, c) { return a - b + c; },
+        pasos: function (a, b, c) { return [[a + " " + M + " " + b + " = " + (a - b), "izq_sum"], [(a - b) + " + " + c + " = " + (a - b + c), ""]]; }, err: function (a, b, c) { return ["izq", a - (b + c)]; } }
+    ],
+    2: [
+      { ver: "(A + B) × C", ok: function () { return true; }, val: function (a, b, c) { return (a + b) * c; },
+        pasos: function (a, b, c) { return [[a + " + " + b + " = " + (a + b), "par"], [(a + b) + " × " + c + " = " + (a + b) * c, ""]]; }, err: function (a, b, c) { return ["sin_par", a + b * c]; } },
+      { ver: "A × (B " + M + " C)", ok: function (a, b, c) { return b > c; }, val: function (a, b, c) { return a * (b - c); },
+        pasos: function (a, b, c) { return [[b + " " + M + " " + c + " = " + (b - c), "par"], [a + " × " + (b - c) + " = " + a * (b - c), ""]]; }, err: function (a, b, c) { return ["sin_par", a * b - c]; } },
+      { ver: "A + B²", ok: function (a, b) { return b <= 12; }, val: function (a, b) { return a + b * b; },
+        pasos: function (a, b) { return [[b + "² = " + b + " × " + b + " = " + b * b, "pot"], [a + " + " + b * b + " = " + (a + b * b), ""]]; }, err: function (a, b) { return ["potencia", a + 2 * b]; } },
+      { ver: "(A " + M + " B)²", ok: function (a, b) { return a > b && a - b <= 12; }, val: function (a, b) { return (a - b) * (a - b); },
+        pasos: function (a, b) { return [[a + " " + M + " " + b + " = " + (a - b), "par"], [(a - b) + "² = " + (a - b) + " × " + (a - b) + " = " + (a - b) * (a - b), ""]]; }, err: function (a, b) { return ["potencia", 2 * (a - b)]; } },
+      { ver: "A² " + M + " B × C", ok: function (a, b, c) { return a <= 12 && a * a > b * c; }, val: function (a, b, c) { return a * a - b * c; },
+        pasos: function (a, b, c) { return [[a + "² = " + a * a, "pot"], [b + " × " + c + " = " + b * c, "mult"], [a * a + " " + M + " " + b * c + " = " + (a * a - b * c), ""]]; }, err: function (a, b, c) { return ["izq", (a * a - b) * c]; } },
+      { ver: "(A + B) ÷ C", ok: function (a, b, c) { return (a + b) % c === 0; }, val: function (a, b, c) { return (a + b) / c; },
+        pasos: function (a, b, c) { return [[a + " + " + b + " = " + (a + b), "par"], [(a + b) + " ÷ " + c + " = " + (a + b) / c, ""]]; }, err: function (a, b, c) { return ["sin_par", b % c === 0 ? a + b / c : null]; } }
+    ]
+  };
+
+  var nivel = 1, reto = null, intentos = 0, puntos = 0, racha = 0, resueltos = 0;
+  try { var g = JSON.parse(localStorage.getItem("learnged_retos") || "{}"); if (g.n) nivel = g.n; } catch (e) {}
+  function nuevo() {
+    var t, v, s;
+    for (var k = 0; k < 500; k++) {
+      t = elige(RETOS[nivel]); v = [al(2, 12), al(2, 12), al(2, 10)];
+      if (t.ok(v[0], v[1], v[2])) break;
+    }
+    s = mezclar(SIMBOLOS).slice(0, 3);
+    var p1 = pista1(s[0], v[0]), p2 = pista2(s[1], v[1], s[0], v[0]), p3 = pista3(s[2], v[2], s[1], v[1]);
+    reto = { t: t, v: v, s: s, p: [p1, p2, p3], r: t.val(v[0], v[1], v[2]) };
+    intentos = 0;
+    function color(x) { return x.replace(/([×÷+−²()])/g, '<span class="op">$1</span>'); }
+    $("pistas").innerHTML = reto.p.map(function (p) { return '<div class="ec">' + color(p[0]) + " = " + p[1] + "</div>"; }).join("");
+    $("final").innerHTML = color(t.ver.replace("A", s[0]).replace("B", s[1]).replace("C", s[2])) + " = ?";
+    $("valores").innerHTML = s.map(function (e, i) { return '<label>' + e + ' = <input id="val' + i + '" inputmode="numeric" aria-label="' + (LANG === "en" ? "Value of symbol " : "Valor del símbolo ") + (i + 1) + '"></label>'; }).join("");
+    $("respuesta").value = ""; $("solucion").innerHTML = ""; aviso(T.inicio, "");
+    document.querySelectorAll("#grupoNivel .chip").forEach(function (c) { c.setAttribute("aria-pressed", +c.dataset.nivel === nivel ? "true" : "false"); });
+    $("respuesta").focus();
+  }
+  function aviso(t, cls) { $("aviso").textContent = t; $("aviso").className = cls || ""; }
+  function entero(x) { x = String(x).trim().replace(/[−–]/g, "-").replace(/,/g, ""); return /^-?\d+$/.test(x) ? parseInt(x, 10) : NaN; }
+  function solucion() {
+    var v = reto.v, s = reto.s, h = "<h3>" + T.sol_tit + "</h3><h3>" + T.sol_valores + "</h3>";
+    reto.p.forEach(function (p, i) { h += '<div class="paso"><b>' + p[0] + " = " + p[1] + "</b></div>" + p[2].map(function (x) { return '<div class="paso">→ ' + x + "</div>"; }).join(""); });
+    h += "<h3>" + T.sol_reto + "</h3>";
+    var ver = reto.t.ver.replace("A", v[0]).replace("B", v[1]).replace("C", v[2]);
+    h += '<div class="paso"><b>' + ver + "</b></div>";
+    reto.t.pasos(v[0], v[1], v[2]).forEach(function (p) { h += '<div class="paso">→ ' + p[0] + (p[1] ? ' <span class="regla">(' + T.reglas[p[1]] + ")</span>" : "") + "</div>"; });
+    $("solucion").innerHTML = h;
+  }
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!reto || intentos >= 2) return;
+    var x = entero($("respuesta").value);
+    if (isNaN(x)) { aviso(T.vacia, "pista"); return; }
+    if (x === reto.r) {
+      var pts = intentos === 0 ? 10 : 5; puntos += pts; racha = intentos === 0 ? racha + 1 : 0; resueltos++;
+      aviso(T.bien(pts), "bien"); solucion(); intentos = 2; cifras(); $("btnNuevo").focus(); return;
+    }
+    intentos++; racha = 0; cifras();
+    // ¿Puso mal el valor de algún símbolo?
+    var malValor = null;
+    reto.s.forEach(function (e, i) { var inp = $("val" + i), y = entero(inp.value); inp.classList.remove("mal", "bien");
+      if (!isNaN(y)) { if (y === reto.v[i]) inp.classList.add("bien"); else { inp.classList.add("mal"); if (!malValor) malValor = e; } } });
+    if (intentos === 1) {
+      var err = reto.t.err(reto.v[0], reto.v[1], reto.v[2]);
+      if (malValor) aviso(T.mal1 + " " + T.valor_mal(malValor), "pista");
+      else if (err[0] && err[1] === x) aviso(T.mal1 + " " + T[err[0]], "pista");
+      else aviso(T.mal1, "mal");
+      $("respuesta").select();
+    } else { aviso(T.mal2(reto.r), "mal"); solucion(); $("btnNuevo").focus(); }
+  });
+  function cifras() { $("sPuntos").textContent = puntos; $("sRacha").textContent = racha; $("sRetos").textContent = resueltos; }
+  $("btnNuevo").onclick = nuevo;
+  document.querySelectorAll("#grupoNivel .chip").forEach(function (c) { c.onclick = function () { nivel = +c.dataset.nivel; try { localStorage.setItem("learnged_retos", JSON.stringify({ n: nivel })); } catch (e) {} nuevo(); }; });
+  var volverFoco = null;
+  function abrir(id) { volverFoco = document.activeElement; var d = $(id); d.classList.add("abierto"); var b = d.querySelector("button"); if (b) setTimeout(function () { b.focus(); }, 30); }
+  function cerrar(d) { d.classList.remove("abierto"); if (volverFoco && volverFoco.focus) volverFoco.focus(); }
+  document.querySelectorAll(".dlg-fondo").forEach(function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.hasAttribute("data-cerrar")) cerrar(d); });
+    d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrar(d); });
+  });
+  $("btnAyuda").onclick = function () { abrir("dlgAyuda"); };
+  nuevo();
+  window.__retos = function () { return reto; };   // para las pruebas
+})();
+</script>
+</body>
+</html>

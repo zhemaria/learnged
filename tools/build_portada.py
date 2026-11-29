@@ -111,7 +111,9 @@ def pagina(lang):
                   boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
-    juegos = [boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
+    juegos = [boton(f"{pre}math/level-1/multiplication-bingo.html?lang={lang}", T("Multiplication Bingo", "Bingo de multiplicación"), rel_root="math/level-1/multiplication-bingo.html"),
+              boton(f"{pre}math/level-2/order-challenges.html?lang={lang}", T("Symbol Challenges · order of operations", "Retos con símbolos · orden de las operaciones"), rel_root="math/level-2/order-challenges.html"),
+              boton(f"{pre}math/level-2/fracciomania.html?lang={lang}", T("Fracciomanía · fractions", "Fracciomanía · fracciones"), rel_root="math/level-2/fracciomania.html"),
               boton(f"{pre}math/level-2/tengo-debo.html?lang={lang}", T("What I have and what I owe · integers", "Tengo y debo · números enteros"), rel_root="math/level-2/tengo-debo.html"),
               boton(f"{pre}math/level-4/coordinate-battleship.html?lang={lang}", T("Coordinate Battleship · the plane", "Batalla naval · plano cartesiano"), rel_root="math/level-4/coordinate-battleship.html"),
               boton(f"{pre}games/rosco.html?materia=ciencias&lang={lang}", T("Letter Wheel · science", "Rosco · ciencias"), rel_root="games/rosco.html"),
