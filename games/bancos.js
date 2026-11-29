@@ -226,6 +226,7 @@ window.LEARNGED_BANCOS = {
         ["H", "empieza", "Paro de los trabajadores para exigir mejores condiciones.", ["Huelga"]],
         ["I", "empieza", "Aumento general y sostenido de los precios.", ["Inflación"]],
         ["J", "empieza", "Poder del gobierno que interpreta las leyes; lo encabeza la Corte Suprema.", ["Judicial", "Poder judicial"]],
+        ["K", "empieza", "Recinto fortificado de Moscú, sede del gobierno soviético durante la Guerra Fría y hoy del gobierno de Rusia.", ["Kremlin"]],
         ["L", "empieza", "Poder del gobierno que hace las leyes: el Congreso.", ["Legislativo", "Poder legislativo"]],
         ["M", "empieza", "Empresa que controla sola un mercado, sin competencia.", ["Monopolio"]],
         ["N", "empieza", "Programa de Franklin D. Roosevelt para salir de la Gran Depresión.", ["Nuevo Trato", "New Deal"]],
