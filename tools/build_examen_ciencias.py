@@ -7,12 +7,14 @@ con el bloque de datos que lee el procesador de grupo). Este builder solo cambia
   · la marca (LearnGED en lugar de GEDparaHispanos);
   · las rutas del plan de estudio: cada tema remite a la lección de LearnGED que lo explica (es/ciencias/leccion-T-N.html);
   · EmailJS se carga desde /js/email.min.js (copia local de @emailjs/browser 4.4.1), para no depender de un CDN;
-  · añade la calculadora TI-30XS en pantalla y la hoja de fórmulas de LearnGED (/js/calculadora.js), como en el examen oficial.
+  · añade la calculadora TI-30XS en pantalla y la hoja de fórmulas de LearnGED (/js/calculadora.js), como en el examen oficial;
+  · viste el examen con el «modo GED» de tools/examen_ged.py (interfaz del examen oficial con los colores de LearnGED).
 Si cambia el examen en GPH, vuelva a copiar el archivo en tools/examen_src/ y corra este builder.
 Salida: es/ciencias/examen.html
 Uso: python3 tools/build_examen_ciencias.py
 """
 import os, re
+import examen_ged
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "examen_src", "ciencias.html")
@@ -58,17 +60,8 @@ def main():
         s = s.replace(a, b)
     # 3. Favicon, calculadora y hoja de fórmulas
     s = s.replace("</head>", '    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n    <script src="/js/calculadora.js" data-color="#1e3a8a" defer></script>\n  </head>', 1)
-    # La calculadora y la hoja van en la barra del examen (como en el examen oficial), no flotando sobre el contenido.
-    barra = ('            <div class="herr-ex">\n              <button type="button" class="btn-herr" data-gph-calculadora>🧮 Calculadora</button>\n'
-             '              <button type="button" class="btn-herr" data-gph-hoja="formulas">📐 Hoja de fórmulas</button>\n            </div>\n')
-    a = '            <div style="text-align: right">\n              <div class="reloj" id="reloj"'
-    assert a in s
-    s = s.replace(a, barra + a, 1)
-    css = ("    <style>#gti-barra{display:none!important}.herr-ex{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;margin-right:14px}"
-           ".btn-herr{background:#fff;color:#003d80;border:2px solid #0056b3;border-radius:8px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}"
-           ".btn-herr:hover{background:#eaf3fb}.btn-herr:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}"
-           "@media (max-width:640px){.herr-ex{margin:8px 0 0;order:3;width:100%}}</style>\n")
-    s = s.replace("  </head>", css + "  </head>", 1)
+    # 4. Modo GED: la interfaz del examen oficial con los colores de LearnGED (tools/examen_ged.py)
+    s = examen_ged.aplicar(s, "Ciencias")
     s = s.replace("Ten a mano la TI-30XS, igual que el día del examen.", "Durante el examen las abres con los botones de la barra superior, como en el examen oficial.")
     a = "Son los cuatro caracteres que te dio tu profesor, por ejemplo 3A01."
     assert a in s
