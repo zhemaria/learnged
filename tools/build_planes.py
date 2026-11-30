@@ -213,7 +213,7 @@ CIEN_TEMAS = {
         ("Ciencias físicas I: materia, átomo y reacciones químicas", ["El átomo, la tabla periódica y los enlaces químicos", "Estados de la materia, densidad y disoluciones", "Ecuaciones químicas, conservación de la materia y termoquímica"]),
         ("Ciencias físicas II: fuerza, movimiento, energía y ondas", ["Las leyes de Newton, fuerza y fricción", "Trabajo, energía y conservación", "Calor, transferencia térmica y ondas"]),
         ("Ciencias de la Tierra y el espacio", ["La Tierra dinámica: tectónica, rocas y tiempo geológico", "Atmósfera, ciclo del agua, tiempo y clima", "El sistema solar, el universo y los recursos energéticos"]),
-        ("Integración, evaluación de conclusiones y preparación para el GED", ["Hallazgos múltiples y evaluación de conclusiones con evidencia", "Proyecto final integrador: mi propia investigación", "Test previo con tiempo y tipos de pregunta"]),
+        ("Integración, evaluación de conclusiones y preparación para el GED", ["Hallazgos múltiples y evaluación de conclusiones con evidencia", "Proyecto final integrador: mi propia investigación", "Test final con tiempo y tipos de pregunta"]),
     ],
 }
 # (anchor, EN name, ES name, weight EN, weight ES, topics, color)
@@ -248,14 +248,14 @@ def ciencias(lang):
     c.append(estado(lang,
         "<strong>The whole course is ready.</strong> Its twenty-four lessons are linked below, each with a practice page, plus the final project (Lesson 8.2) and a timed 40-question practice test (Lesson 8.3)."
         if en else
-        "<strong>El curso completo ya está listo.</strong> Sus veinticuatro lecciones están enlazadas abajo, cada una con su página de práctica, además del proyecto final (Lección 8.2) y un test previo con tiempo de 40 preguntas (Lección 8.3)."))
+        "<strong>El curso completo ya está listo.</strong> Sus veinticuatro lecciones están enlazadas abajo, cada una con su página de práctica, además del proyecto final (Lección 8.2) y un test final con tiempo de 40 preguntas (Lección 8.3)."))
     c.append(indice(lang, [("organization", "How it is organized" if en else "Cómo se organiza")] +
                     [(a[0], a[1] if en else a[2]) for a in CIEN_AREAS] +
                     [("extras", "Labs and simulations" if en else "Laboratorios y simulaciones"), ("how", "How each lesson works" if en else "Cómo es cada lección")]))
     # organization
     org = lista([
         "<strong>24 lessons in 8 topics</strong>, about 4 hours of study each, from the method of science to a final test." if en else
-        "<strong>24 lecciones en 8 temas</strong>, de unas 4 horas de estudio cada una, desde el método científico hasta un test previo con tiempo.",
+        "<strong>24 lecciones en 8 temas</strong>, de unas 4 horas de estudio cada una, desde el método científico hasta un test final con tiempo.",
         "<strong>Not by levels, but by area.</strong> Science is organized by the three content areas of the GED test: life science, physical science, and Earth and space science. The skills topics (1, 2, and 8) come before and after them." if en else
         "<strong>No va por niveles, sino por áreas.</strong> Ciencias se organiza según las tres áreas de contenido del examen del GED: ciencias de la vida, ciencias físicas y ciencias de la Tierra y el espacio. Los temas de destrezas (1, 2 y 8) van antes y después.",
         "<strong>The eight science practices of the GED</strong> (SP.1 to SP.8: reading science, designing investigations, reasoning from data, evaluating conclusions, and more) run through the whole course. Each lesson says which ones it works on." if en else
@@ -303,7 +303,7 @@ SOC_TEMAS = {
         ("Ciudadanía en acción: derechos, elecciones y finanzas públicas", "SSP.3 · SSP.6 · SSP.10", ["La Carta de Derechos y la expansión de la ciudadanía", "El proceso electoral: partidos, campañas y colegio electoral", "Impuestos, presupuesto y política fiscal"]),
         ("Historia de los Estados Unidos: causalidad y cambio", "SSP.3 · SSP.5 · SSP.8", ["Colonia, Revolución y la construcción de la nación", "Expansión, esclavitud, Guerra Civil y Reconstrucción", "Del siglo XX a hoy: industrialización, guerras y derechos civiles"]),
         ("Economía y geografía del mundo conectado", "SSP.3 · SSP.6 · SSP.10", ["Oferta, demanda, mercados y el consumidor", "Población, migración y geografía humana", "Recursos, medio ambiente y sostenibilidad"]),
-        ("Integración, escenarios de varias fuentes y preparación para el GED", "SSP.6 · SSP.7 · SSP.8", ["Escenarios de varias fuentes: texto, gráfica y mapa", "Proyecto final: indagación cívica y acción informada", "Test previo con tiempo, tipos de pregunta y Constitución de Illinois"]),
+        ("Integración, escenarios de varias fuentes y preparación para el GED", "SSP.6 · SSP.7 · SSP.8", ["Escenarios de varias fuentes: texto, gráfica y mapa", "Proyecto final: indagación cívica y acción informada", "Test final con tiempo, tipos de pregunta y Constitución de Illinois"]),
     ],
 }
 SOC_COLORES = ["#8d5a3b", "#2a7f86", "#1e3a5f", "#3949ab", "#00838f", "#b0532c", "#2e7d32", "#6a3fa0"]
@@ -328,7 +328,7 @@ def sociales(lang):
     c.append(estado(lang,
         "<strong>The whole course is ready.</strong> Its twenty-four lessons are linked below, each with a practice page, plus the final civic inquiry project (Lesson 8.2) and a timed 35-question practice test (Lesson 8.3)."
         if en else
-        "<strong>El curso completo ya está listo.</strong> Sus veinticuatro lecciones están enlazadas abajo, cada una con su página de práctica, además del proyecto final de indagación cívica (Lección 8.2) y un test previo con tiempo de 35 preguntas (Lección 8.3)."))
+        "<strong>El curso completo ya está listo.</strong> Sus veinticuatro lecciones están enlazadas abajo, cada una con su página de práctica, además del proyecto final de indagación cívica (Lección 8.2) y un test final con tiempo de 35 preguntas (Lección 8.3)."))
     c.append(indice(lang, [("organization", "How it is organized" if en else "Cómo se organiza")] +
                     [(g[0], g[1] if en else g[2]) for g in SOC_GRUPOS] +
                     [("sources", "Source archive and extras" if en else "Archivo de fuentes y complementos"), ("how", "How each lesson works" if en else "Cómo es cada lección")]))

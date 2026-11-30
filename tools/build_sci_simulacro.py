@@ -1,4 +1,4 @@
-"""LearnGED · Ciencias · Test previo con tiempo (Lección 8.3) — página en inglés y en español.
+"""LearnGED · Ciencias · Test final con tiempo (Lección 8.3) — página en inglés y en español.
   science/practice-test.html · es/ciencias/simulacro.html
 Reúne las preguntas tipo GED de las lecciones de contenido (Temas 3 a 7, más las de la 8.1 que no dependen de una tabla de la lección):
 se ejecuta cada builder, se capturan sus llamadas a ciencia.ged_item y se descartan las que remiten a una sección o a otra pregunta de su lección.
@@ -197,9 +197,9 @@ def pagina(items):
                      "bien70": t("A strong result. Use the report below to polish your weakest practice, then take the official GED Ready® practice test.", "Buen resultado. Use el informe de abajo para pulir su práctica más débil y después presente la prueba oficial GED Ready®."),
                      "mal70": t("Use the report below to see where your mistakes are concentrated, review those lessons, and try another practice test.", "Use el informe de abajo para ver dónde se concentran sus errores, repase esas lecciones y haga otro test."),
                      "dominado": t("Mastered", "Dominado"), "desarrollo": t("Getting there", "En desarrollo"), "repaso": t("Needs review", "Requiere repaso"), "repase": t("Review: ", "Repase: ")}}
-    titulo = t("Science final test", "Test previo de Ciencias")
+    titulo = t("Science final test", "Test final de Ciencias")
     return f'''<!DOCTYPE html>
-<!-- LearnGED · {t("Science · Final test — built by tools/build_sci_simulacro.py", "Ciencias · Test previo con tiempo — construido con tools/build_sci_simulacro.py")}
+<!-- LearnGED · {t("Science · Final test — built by tools/build_sci_simulacro.py", "Ciencias · Test final con tiempo — construido con tools/build_sci_simulacro.py")}
      José M. Fernández · CC BY-NC-SA 4.0 -->
 <html lang="{L}">
 <head>
@@ -233,7 +233,7 @@ def pagina(items):
       <li>{t("<strong>Allowed:</strong> the on-screen calculator and the formula sheet (buttons at the top of the page). Nothing else: no notes, no lessons, no phone.", "<strong>Material permitido:</strong> la calculadora en pantalla y la hoja de fórmulas (botones en la parte superior). Nada más: ni apuntes, ni lecciones, ni teléfono.")}</li>
       <li>{t("<strong>Pace:</strong> by minute 30, try to be past question 13; by minute 60, past question 27. Mark the hard ones and come back.", "<strong>Ritmo:</strong> en el minuto 30, conviene haber pasado la pregunta 13; en el 60, la 27. Marque las difíciles y vuelva después.")}</li>
       <li>{t("<strong>Never leave a question blank.</strong> There is no penalty for a wrong answer.", "<strong>Nunca deje una pregunta en blanco.</strong> No hay penalización por error.")}</li>
-      <li>{t("This practice test uses multiple-choice questions. Practice the other item types (drag and drop, drop-down, fill in the blank, hot spot) on the <a href=\"practice-8-3.html\">practice page of Lesson 8.3</a>. It is not scored like the official test, which reports a scaled score.", "Este test previo usa preguntas de opción múltiple y se responde todo en una sola página. Cuando se sienta preparado, haga el <a href=\"examen.html\">examen de práctica</a>, que reproduce la pantalla del examen oficial. Practique los demás formatos (arrastrar y soltar, menú desplegable, completar espacios, punto en una imagen) en la <a href=\"practica-8-3.html\">página de práctica de la Lección 8.3</a>. No se califica como el examen oficial, que da una puntuación en escala.")}</li>
+      <li>{t("This practice test uses multiple-choice questions. Practice the other item types (drag and drop, drop-down, fill in the blank, hot spot) on the <a href=\"practice-8-3.html\">practice page of Lesson 8.3</a>. It is not scored like the official test, which reports a scaled score.", "Este test final usa preguntas de opción múltiple y se responde todo en una sola página. Cuando se sienta preparado, haga el <a href=\"examen.html\">examen de práctica</a>, que reproduce la pantalla del examen oficial. Practique los demás formatos (arrastrar y soltar, menú desplegable, completar espacios, punto en una imagen) en la <a href=\"practica-8-3.html\">página de práctica de la Lección 8.3</a>. No se califica como el examen oficial, que da una puntuación en escala.")}</li>
     </ul>
     <p>{t("Do it in real conditions: a quiet place, ninety minutes in a row, and let people at home know not to interrupt you.", "Hágalo en condiciones reales: un lugar tranquilo, noventa minutos seguidos, y avise en casa de que no lo interrumpan.")}</p>
     <p><label for="nombre"><strong>{t("Your name (optional, for the printed report)", "Su nombre (opcional, para el informe impreso)")}</strong></label><br><input type="text" id="nombre" autocomplete="name" style="font-size:17px;padding:8px;border:2px solid #b0bec5;border-radius:8px;max-width:360px;width:100%;"></p>

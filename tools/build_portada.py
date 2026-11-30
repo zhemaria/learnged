@@ -79,13 +79,13 @@ def pagina(lang):
     for k, (cen, ces, len_, les) in enumerate(CIEN, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         ciencias.append(boton(sci + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Science, topic {k}: {len_}", f"Ciencias, tema {k}: {les}"), rel_root=scir + f))
-    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Final test", "Test previo"), T("Science, final test of 40 questions", "Ciencias, test previo de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
+    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Final test", "Test final"), T("Science, final test of 40 questions", "Ciencias, test final de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
     soc, socr = T("social-studies/", "estudios-sociales/"), T("social-studies/", "es/estudios-sociales/")
     sociales = [boton(soc, T("Course plan", "Plan del curso"), T("Social studies, plan of the course", "Estudios sociales, plan del curso"), sec=True, rel_root=socr)]
     for k, (cen, ces, len_, les) in enumerate(SOC, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         sociales.append(boton(soc + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Social studies, topic {k}: {len_}", f"Estudios sociales, tema {k}: {les}"), rel_root=socr + f))
-    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Final test", "Test previo"), T("Social studies, final test of 35 questions", "Estudios sociales, test previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
+    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Final test", "Test final"), T("Social studies, final test of 35 questions", "Estudios sociales, test final de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
              T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED."),
@@ -97,11 +97,11 @@ def pagina(lang):
              guia=[(T("Level 3", "Nivel 3"), T("for you if you read with ease and want to practice inference, evidence, and arguments.", "para usted si lee con soltura y quiere practicar las inferencias, la evidencia y los argumentos.")),
                    (T("Level 4", "Nivel 4"), T("for you if you are getting ready for the test: two texts side by side, editing, and the extended response.", "para usted si se prepara para el examen: comparar dos textos, evaluar argumentos y la respuesta extendida."))],
              pronto=("rla/#levels-3-4" if en and not existe("rla/level-3/") else None)),
-        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
-        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
+        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test final</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
+        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test final</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
     ]
     # ---------- Practique
-    # Exámenes de práctica (interfaz como la del examen oficial). Los test previos viven en «Prepárese para el GED».
+    # Exámenes de práctica (interfaz como la del examen oficial). Los test finals viven en «Prepárese para el GED».
     EXAMENES = [("ciencias/examen.html", "Ciencias"), ("estudios-sociales/examen.html", "Estudios sociales"), ("matematicas/examen.html", "Matemáticas"),
                 ("artes-del-lenguaje/examen.html", "Artes del lenguaje"), ("artes-del-lenguaje/respuesta-extendida.html", "Respuesta extendida")] if not en else \
                [("science/practice-exam.html", "Science"), ("social-studies/practice-exam.html", "Social studies"), ("math/practice-exam.html", "Math"),
@@ -208,7 +208,6 @@ def pagina(lang):
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="badge">{T("New: the complete Science course", "Nuevo: el curso completo de Ciencias")}</span>
         <h1>{T("Free GED<sup>®</sup> prep, in English and Spanish, at your own pace.", "Preparación gratuita para el GED<sup>®</sup>, en español e inglés, a su propio ritmo.")}</h1>
         <p class="lead">{T("Build your foundation, study the four GED subjects, and practice with explanations that help you move forward.", "Fortalezca sus bases, estudie las cuatro materias del examen y practique con explicaciones que le ayuden a avanzar.")}</p>
         <p><a class="btn" href="#{T("start", "comenzar")}">{T("Get started", "Comenzar")} <span aria-hidden="true">↓</span></a></p>
