@@ -45,9 +45,11 @@ def pagina(lang):
         a = f' aria-label="{html.escape(aria)}"' if aria else ""
         return f'<a class="btn{" btn-sec" if sec else ""}" href="{href}"{a}>{texto}</a>'
 
-    def fila(titulo, botones, nota=None, pronto=None):
+    def fila(titulo, botones, nota=None, pronto=None, guia=None):
         bs = "".join(b for b in botones if b)
         cuerpo = f'<div class="niveles">{bs}</div>' if bs else ""
+        if guia:   # para quién es cada nivel, en lenguaje cotidiano
+            cuerpo += '<ul class="guia-niveles">' + "".join(f"<li><strong>{n}:</strong> {t}</li>" for n, t in guia) + "</ul>"
         if pronto:
             cuerpo += f'<a class="soon" href="{pronto}">{T("Coming soon · see the plan", "Próximamente · vea el plan")} <span aria-hidden="true">→</span></a>'
         n = f'<p class="fila-nota">{nota}</p>' if nota else ""
@@ -64,9 +66,13 @@ def pagina(lang):
     # ---------- Construya sus bases
     bases = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (1, 2)],
-             T("Whole numbers, fractions, decimals, and the first steps in algebra.", "Números enteros, fracciones, decimales y los primeros pasos del álgebra.")),
+             T("Whole numbers, fractions, decimals, and the first steps in algebra.", "Números enteros, fracciones, decimales y los primeros pasos del álgebra."),
+             guia=[(T("Level 1", "Nivel 1"), T("start here if it has been years since you studied math, or if fractions and decimals make you nervous.", "empiece aquí si hace años que no estudia matemáticas o si las fracciones y los decimales le resultan difíciles.")),
+                   (T("Level 2", "Nivel 2"), T("for you if you already work with fractions and decimals and are ready for negative numbers, percents, and proportions.", "para usted si ya maneja fracciones y decimales y quiere pasar a los números negativos, los porcentajes y las proporciones."))]),
         fila(T("Reading and writing", "Lectura y escritura"), [boton(rl(k), T(f"Level {k}", f"Nivel {k}"), T(f"Reading and writing, level {k}", f"Lectura y escritura, nivel {k}"), rel_root=rlr(k)) for k in (1, 2)],
-             T("Letters and sounds, words, sentences, paragraphs, and everyday texts, step by step.", "Letras y sonidos, palabras, oraciones, párrafos y textos de la vida diaria, paso a paso.")),
+             T("Letters and sounds, words, sentences, paragraphs, and everyday texts, step by step.", "Letras y sonidos, palabras, oraciones, párrafos y textos de la vida diaria, paso a paso."),
+             guia=[(T("Level 1", "Nivel 1"), T("start here if you are beginning to read in English: letters, sounds, everyday words, and short sentences.", "empiece aquí si leer y escribir le cuesta o hace mucho que no lo practica: letras, sonidos, oraciones y textos cortos.")),
+                   (T("Level 2", "Nivel 2"), T("for you if you read short texts and want more vocabulary, correct grammar, the main idea, and good paragraphs.", "para usted si lee textos cortos y quiere mejorar la gramática y la ortografía, encontrar la idea principal y escribir buenos párrafos."))]),
     ]
     # ---------- Prepárese para el GED
     ciencias = [boton(sci, T("Course plan", "Plan del curso"), T("Science, plan of the course", "Ciencias, plan del curso"), sec=True, rel_root=scir)]
@@ -86,13 +92,17 @@ def pagina(lang):
     sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Timed practice test", "Test previo"), T("Social studies, timed practice test of 35 questions", "Estudios sociales, test previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
-             T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED.")),
+             T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED."),
+             guia=[(T("Level 3", "Nivel 3"), T("for you if you handle percents and proportions and want to move on to equations, geometry, and data.", "para usted si maneja porcentajes y proporciones y quiere pasar a las ecuaciones, la geometría y los datos.")),
+                   (T("Level 4", "Nivel 4"), T("for you if you already solve equations and want the hardest topics on the test: quadratics, systems, and functions.", "para usted si ya resuelve ecuaciones y quiere los temas más difíciles del examen: cuadráticas, sistemas y funciones."))]),
         fila(T("Reasoning through language arts", "Razonamiento a través de las artes del lenguaje"),
              [boton(rl(k), T(f"Level {k}", f"Nivel {k}"), T(f"Reasoning through language arts, level {k}", f"Razonamiento a través de las artes del lenguaje, nivel {k}"), rel_root=rlr(k)) for k in (3, 4)],
              T("Analysis, evidence, and argument: reading and writing as on the GED test.", "Análisis, evidencia y argumentación: leer y escribir como en el examen GED."),
+             guia=[(T("Level 3", "Nivel 3"), T("for you if you read with ease and want to practice inference, evidence, and arguments.", "para usted si lee con soltura y quiere practicar las inferencias, la evidencia y los argumentos.")),
+                   (T("Level 4", "Nivel 4"), T("for you if you are getting ready for the test: two texts side by side, editing, and the extended response.", "para usted si se prepara para el examen: comparar dos textos, evaluar argumentos y la respuesta extendida."))],
              pronto=("rla/#levels-3-4" if en and not existe("rla/level-3/") else None)),
-        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.")),
-        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.")),
+        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Practice test</strong>: looks and works like the official test, with all its question types, and gives you a report of what to review. <strong>Timed practice test</strong>: multiple-choice questions against the clock, to check your pace.", "<br><strong>Examen de práctica</strong>: se ve y funciona como el examen oficial, con todos sus tipos de pregunta, y le da un informe de qué repasar. <strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo.")),
+        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Practice test</strong>: looks and works like the official test, with all its question types, and gives you a report of what to review. <strong>Timed practice test</strong>: multiple-choice questions against the clock, to check your pace.", "<br><strong>Examen de práctica</strong>: se ve y funciona como el examen oficial, con todos sus tipos de pregunta, y le da un informe de qué repasar. <strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo.")),
     ]
     # ---------- Practique
     # Exámenes de práctica (interfaz como la del examen oficial). Los test previos viven en «Prepárese para el GED».
@@ -138,7 +148,7 @@ def pagina(lang):
         ("explore-chance.html", "explorar-azar.html", "Dice, cards, and a spinner", "Dados, cartas y ruleta"),
         ("explore-tree.html", "explorar-arbol.html", "Tree diagrams", "Diagramas de árbol")]]
     practica = [
-        *([fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("The complete test, with the same screen, tools, and time as the official one, and a report that tells you what to review.", "El examen completo, con la misma pantalla, herramientas y tiempo que el oficial, y un informe que indica qué repasar."))] if pruebas else []),
+        *([fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("A complete test in a format inspired by the GED test, with similar tools and time limits, and a report that tells you what to review.", "Un examen completo con un formato inspirado en el examen GED, con herramientas y límites de tiempo similares, y un informe que le indica qué repasar."))] if pruebas else []),
         fila(T("Checks", "Evaluaciones"), finales, T("Shorter tests: the check that closes each level and other quick tests.", "Pruebas más cortas: la evaluación que cierra cada nivel y otros exámenes breves.")),
         fila_juegos(T("Games", "Juegos"), juegos, T("Learn while you play, by subject. Every game works in English and in Spanish.", "Aprenda jugando, por materia. Todos los juegos funcionan en español y en inglés.")),
         fila(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock to answer quickly and surely.", "Rondas cortas contra el reloj para responder rápido y seguro.")),
@@ -180,7 +190,7 @@ def pagina(lang):
 <link rel="alternate" hreflang="en" href="https://www.learnged.com/">
 <link rel="alternate" hreflang="es" href="https://www.learnged.com/es/">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="{pre}learnged.css?v=3">
+<link rel="stylesheet" href="{pre}learnged.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">{T("Skip to content", "Saltar al contenido")}</a>
@@ -206,13 +216,33 @@ def pagina(lang):
         <h1>{T("Free GED<sup>®</sup> prep, in English and Spanish, at your own pace.", "Preparación gratuita para el GED<sup>®</sup>, en español e inglés, a su propio ritmo.")}</h1>
         <p class="lead">{T("Build your foundation, study the four GED subjects, and practice with explanations that help you move forward.", "Fortalezca sus bases, estudie las cuatro materias del examen y practique con explicaciones que le ayuden a avanzar.")}</p>
         <p><a class="btn" href="#{T("start", "comenzar")}">{T("Get started", "Comenzar")} <span aria-hidden="true">↓</span></a></p>
+        <p class="sello">{T("Free · No account needed · At your own pace", "Gratis · Sin cuentas · A su propio ritmo")}</p>
         <p>{T("LearnGED offers free study materials. We do not give the official GED test or award the GED credential, and the official test has a fee.", "LearnGED ofrece materiales de estudio gratuitos. No administramos el examen oficial ni expedimos la credencial GED, y el examen oficial tiene un costo.")}</p>
       </div>
       <img src="{pre}img/leo-animado.svg" alt="{T("Leo, the LearnGED owl, wearing glasses and a graduation cap and holding a digital pen", "Leo, el búho de LearnGED, con lentes, birrete y un lápiz digital")}">
     </div>
   </section>
   <div class="wrap">
-    <h2 class="ac-intro" id="{T("start", "comenzar")}">{T("Where do you want to start?", "¿Por dónde quiere empezar?")}</h2>
+    <section class="empezar" aria-labelledby="{T("start", "comenzar")}">
+      <h2 id="{T("start", "comenzar")}">{T("Not sure where to start?", "¿No sabe por dónde empezar?")}</h2>
+      <p>{T("Choose the sentence that sounds most like you.", "Elija la frase que más se parece a usted.")}</p>
+      <ul class="puntos">
+        <li class="punto ac-teal"><p class="si">{T("It has been years since I studied, or reading and math are hard for me.", "Hace años que no estudio, o leer y hacer cuentas me cuesta.")}</p><p>{T("Start with Level 1 of math and of reading and writing. You will move ahead step by step.", "Empiece por el Nivel 1 de Matemáticas y de Lectura y escritura. Avanzará paso a paso.")}</p><a href="#{T("foundation", "bases")}">{T("Build your foundation", "Construya sus bases")} <span aria-hidden="true">→</span></a></li>
+        <li class="punto ac-rust"><p class="si">{T("I read well and can work with fractions and decimals.", "Leo bien y me defiendo con las fracciones y los decimales.")}</p><p>{T("Go to Level 3 of math or language arts, or to science and social studies.", "Vaya al Nivel 3 de Matemáticas o de Artes del lenguaje, o a Ciencias y Estudios sociales.")}</p><a href="#ged">{T("Prepare for the GED", "Prepárese para el GED")} <span aria-hidden="true">→</span></a></li>
+        <li class="punto ac-mustard"><p class="si">{T("I have already studied and want to know how I am doing.", "Ya estudié y quiero saber cómo voy.")}</p><p>{T("Take a practice test. Your report tells you which lessons to review.", "Haga un examen de práctica. Su informe le dirá qué lecciones repasar.")}</p><a href="#{T("practice", "practica")}">{T("Practice", "Practique")} <span aria-hidden="true">→</span></a></li>
+      </ul>
+      <div class="recorrido">
+        <h3>{T("How to study with LearnGED", "Cómo estudiar con LearnGED")}</h3>
+        <ol class="pasos">
+          <li><strong>{T("Choose your starting point", "Elija su punto de partida")}</strong>{T("Use the sentences above or the description of each level.", "Use las frases de arriba o la descripción de cada nivel.")}</li>
+          <li><strong>{T("Study the lesson", "Estudie la lección")}</strong>{T("Explanations and examples, step by step.", "Explicaciones y ejemplos, paso a paso.")}</li>
+          <li><strong>{T("Practice", "Practique")}</strong>{T("New exercises every time. If you make a mistake, you get a hint and another try.", "Ejercicios nuevos cada vez. Si se equivoca, recibe una pista y otra oportunidad.")}</li>
+          <li><strong>{T("Check your progress", "Compruebe su avance")}</strong>{T("With a check or a practice test, in Practice.", "Con una evaluación o un examen de práctica, en Practique.")}</li>
+          <li><strong>{T("Review", "Repase")}</strong>{T("Your report tells you which lessons to see again.", "Su informe le indica qué lecciones volver a ver.")}</li>
+        </ol>
+      </div>
+    </section>
+    <h2 class="ac-intro">{T("All the materials", "Todos los materiales")}</h2>
     <p class="ac-ayuda">{T("Open a section to see its subjects. You can open more than one.", "Abra una sección para ver sus materias. Puede abrir más de una.")}</p>
     <div class="acordeones">
 {acs}
@@ -223,7 +253,8 @@ def pagina(lang):
 <footer>
   <div class="wrap">
     <p><img src="{pre}img/learnged-logo-invertido.svg" alt="LearnGED" style="height:48px;width:auto"></p>
-    <p>{T("Free · No account needed · We do not collect personal data.", "Gratis · Sin cuentas · No recogemos datos personales.")}</p>
+    <p>{T("Free · No account needed · No ads or tracking. The practice tests ask for your name and send your report to your teacher and, if you wish, to your email.", "Gratis · Sin cuentas · Sin publicidad ni rastreadores. Los exámenes de práctica piden su nombre y envían su informe a su profesor y, si usted lo desea, a su correo.")}</p>
+    <p class="acerca"><a href="{T("about.html", "quienes-somos.html")}">{T("About us · How we make the materials · Privacy", "Quiénes somos · Cómo elaboramos los materiales · Privacidad")}</a></p>
     <p class="tm">{T("GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with, endorsed by, or approved by ACE or GED Testing Service.", "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service, ni cuenta con su respaldo o aprobación.")}</p>
   </div>
 </footer>
