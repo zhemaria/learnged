@@ -131,7 +131,7 @@ html = f'''<!DOCTYPE html>
 <title>Lesson 5.3 · One-step word problems with the four operations · LearnGED</title>
 <meta content="CC BY-NC-SA 4.0" name="license"/><link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../lesson.css?v=2">
+<link rel="stylesheet" href="../lesson.css?v=3">
 </head>
 <body>
 <nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home" height="34"></a><a class="lg-link" href="./">Math · Level 1 lessons</a></nav>

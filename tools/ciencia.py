@@ -385,7 +385,7 @@ def pagina_leccion(n, titulo, lema, sp_chips, objetivos, estd, conexion, seccion
 <meta content="CC BY-NC-SA 4.0" name="license"/><link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="alternate" hreflang="{t("es", "en")}" href="/{carpeta("es" if L == "en" else "en")}/{lec(n, "es" if L == "en" else "en")}"/>
-<link rel="stylesheet" href="/math/lesson.css?v=2">
+<link rel="stylesheet" href="/math/lesson.css?v=3">
 {"".join('<link rel="stylesheet" href="' + x + '">' for x in MAT["css"])}
 </head>
 <body data-area="{area}">
@@ -570,7 +570,7 @@ def pagina_practica(n, titulo, meta, modulos, js, scripts=(), calculadora=False)
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{otra}" href="/{carpeta(otra)}/{prac(n, otra)}">
-<link rel="stylesheet" href="/math/practice.css?v=2">
+<link rel="stylesheet" href="/math/practice.css?v=3">
 {"".join('<link rel="stylesheet" href="' + x + '">' for x in MAT["css"])}
 </head>
 <body data-area="{area}">

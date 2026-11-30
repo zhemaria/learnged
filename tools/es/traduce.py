@@ -12,7 +12,7 @@ COMUNES = [
  ('<h2 id="titulo-indice">On this page</h2>', '<h2 id="titulo-indice">En esta página</h2>'),
  ('id="abrir-todo">Open all</button>', 'id="abrir-todo">Abrir todo</button>'),
  ('id="cerrar-todo">Close all</button>', 'id="cerrar-todo">Cerrar todo</button>'),
- ('<link rel="stylesheet" href="../practice.css?v=2">', '<link rel="stylesheet" href="/math/practice.css?v=2">'),
+ ('<link rel="stylesheet" href="../practice.css?v=3">', '<link rel="stylesheet" href="/math/practice.css?v=3">'),
  ('<script src="../practice.js"></script>', '<script src="/math/practice.js"></script>'),
  ('<script src="/js/calculator.js"', '<script src="/js/calculadora.js"'),
  ('<p>This work is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>.</p>',
@@ -33,7 +33,7 @@ TODAS = [
  ('>Start over</button>', '>Empezar de nuevo</button>'),
 ]
 LECCION = [
- ('<link rel="stylesheet" href="../lesson.css?v=2">', '<link rel="stylesheet" href="/math/lesson.css?v=2">'),
+ ('<link rel="stylesheet" href="../lesson.css?v=3">', '<link rel="stylesheet" href="/math/lesson.css?v=3">'),
  ('<script src="../lesson.js"></script>', '<script src="/math/lesson.js"></script>'),
  ('<a class="saltar" href="#indice">Skip to the lesson contents</a>', '<a class="saltar" href="#indice">Saltar al contenido de la lección</a>'),
  ('<h2><span aria-hidden="true" class="num-seccion">🎯</span>What you will learn</h2>', '<h2><span aria-hidden="true" class="num-seccion">🎯</span>Lo que va a aprender</h2>'),

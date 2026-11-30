@@ -195,9 +195,9 @@ def pagina(items):
                      "r75": t("65% to 75%: close. Sort each mistake into the four kinds of Lesson 8.3 (content, skill, wording, time). If wording and time dominate, practice with a clock instead of studying more.", "Entre el 65 y el 75 %: cerca. Clasifique cada error en las cuatro clases de la Lección 8.3 (contenido, destreza, enunciado, tiempo). Si dominan las de enunciado y tiempo, practique con reloj en vez de estudiar más."),
                      "rmas": t("Over 75%: ready, with a margin. Review only what the report marks lower, then take the official GED Ready® practice test.", "Más del 75 %: preparado, con margen. Repase solo lo que el informe marque más bajo y después presente el GED Ready® oficial."),
                      "dominado": t("Mastered", "Dominado"), "desarrollo": t("Getting there", "En desarrollo"), "repaso": t("Needs review", "Requiere repaso"), "repase": t("Review: ", "Repase: ")}}
-    titulo = t("Social Studies practice test", "Test previo de Estudios Sociales")
+    titulo = t("Social Studies final test", "Test previo de Estudios Sociales")
     return f'''<!DOCTYPE html>
-<!-- LearnGED · {t("Social studies · Timed practice test — built by tools/build_soc_simulacro.py", "Estudios sociales · Test previo con tiempo — construido con tools/build_soc_simulacro.py")}
+<!-- LearnGED · {t("Social studies · Final test — built by tools/build_soc_simulacro.py", "Estudios sociales · Test previo con tiempo — construido con tools/build_soc_simulacro.py")}
      José M. Fernández · CC BY-NC-SA 4.0 -->
 <html lang="{L}">
 <head>
@@ -207,7 +207,7 @@ def pagina(items):
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"es" if L == "en" else "en"}" href="{otro}">
-<link rel="stylesheet" href="/math/practice.css?v=2">
+<link rel="stylesheet" href="/math/practice.css?v=3">
 <link rel="stylesheet" href="/science/science.css">
 <link rel="stylesheet" href="/social-studies/social.css">
 <style>{ESTILO}

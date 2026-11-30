@@ -14,7 +14,7 @@ N = "8-3"
 
 
 def titulo():
-    return t("Timed practice test and item types", "Test previo con tiempo y tipos de pregunta")
+    return t("Final test and item types", "Test previo con tiempo y tipos de pregunta")
 
 
 def anc(en, es):
@@ -88,7 +88,7 @@ def leccion():
   [t("Allowed", "Material permitido"), t("The on-screen calculator and the formula sheet", "La calculadora en pantalla y la hoja de fórmulas")], [t("Content mix", "Distribución de dominios"), t("16 life · 16 physical · 8 Earth and space", "16 de vida · 16 de físicas · 8 de la Tierra y el espacio")],
   [t("Result", "Resultado"), t("A report by content area and by science practice, with the lessons to review", "Un informe por dominio y por práctica científica, con las lecciones que conviene repasar")]])}
 {C.caja("ojo", t("Do it in real conditions", "Hágalo en condiciones reales"), "<p>" + t("Ninety minutes in a row, with no break, no notes, and no interruptions. Choose a quiet time and place, and let people at home know not to interrupt you. A practice test with pauses does not measure what it needs to measure, which includes stamina and managing your time.", "Noventa minutos seguidos, sin descanso, sin consultas y sin interrupciones. Elija un momento y un lugar tranquilos, y avise en casa de que no lo interrumpan. Un test previo con pausas no mide lo que hay que medir, que es también la resistencia y la administración del tiempo.") + "</p>")}
-<p class="boton-centro"><a class="btn" href="{sim()}">{t("Open the timed practice test", "Abrir el test previo con tiempo")}</a></p>
+<p class="boton-centro"><a class="btn" href="{sim()}">{t("Open the final test", "Abrir el test previo con tiempo")}</a></p>
 <p>{t("Before you register for the official test, also take <strong>GED Ready®</strong>, the official practice test from GED Testing Service, which tells you whether you are likely to pass.", "Antes de inscribirse en el examen oficial, conviene presentar también el <strong>GED Ready®</strong>, la prueba de práctica oficial de GED Testing Service, que indica si se está preparado para aprobar.")}</p>"""
 
     secciones = [
@@ -100,7 +100,7 @@ def leccion():
     ]
     tarea = [
         (t("The five formats.", "Los cinco formatos."), t("Do every activity on the practice page until each format feels familiar.", "Haga todas las actividades de la página de práctica hasta que cada formato le resulte familiar.")),
-        (t("The practice test.", "El test previo."), t(f'Take the <a href="{sim()}">timed practice test</a> in real conditions, and print or save the report.', f'Presente el <a href="{sim()}">test previo con tiempo</a> en condiciones reales e imprima o guarde el informe.')),
+        (t("The practice test.", "El test previo."), t(f'Take the <a href="{sim()}">final test</a> in real conditions, and print or save the report.', f'Presente el <a href="{sim()}">test previo con tiempo</a> en condiciones reales e imprima o guarde el informe.')),
         (t("Your review plan.", "Su plan de repaso."), t("With the report in hand, write down your two weakest practices and the lessons you will review, and for three of your mistakes write why the wrong answer looked right.", "Con el informe en la mano, anote sus dos prácticas más débiles y las lecciones que repasará, y escriba en tres de sus errores por qué le pareció bien la respuesta equivocada.")),
     ]
     Q = t
@@ -320,7 +320,7 @@ def practica():
     js = (C.js_datos("OM", banco_om()) + C.js_datos("TRO", clasif_troficos()) + C.js_datos("ORD", ordenes()) + C.js_datos("HUE", huecos()) + C.js_datos("COM", completar()) + C.js_datos("PUN", banco_punto()) + PUNTO_JS +
           f"var sacaC = mazo(COM), PC = {C.json.dumps(pista, ensure_ascii=False)};\nfunction gC(){{ var q = sacaC(); return {{enun: q.enun, resp: leeNumero(q.r), explica: q.exp, pista: function(){{ return PC; }}}}; }}\n" +
           'creaBanco("m1", OM);\ncreaClasifica("m2", TRO);\ncreaOrden("m3", ORD);\ncreaHuecos("m4", HUE);\ncreaPracticaDec("m5", gC);\ncreaPunto("m6", PUN);\n')
-    meta = t(f'Five activities, one for each item type · then take the <a href="{sim()}">timed practice test</a> · calculator included', f'Cinco actividades, una por cada formato · después, el <a href="{sim()}">test previo con tiempo</a> · con calculadora')
+    meta = t(f'Five activities, one for each item type · then take the <a href="{sim()}">final test</a> · calculator included', f'Cinco actividades, una por cada formato · después, el <a href="{sim()}">test previo con tiempo</a> · con calculadora')
     return C.pagina_practica(N, titulo(), meta, mods, js, scripts=("/math/scinot.js",), calculadora=True)
 
 

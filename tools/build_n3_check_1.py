@@ -204,7 +204,7 @@ def pagina():
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="alternate" hreflang="{"es" if lang == "en" else "en"}" href="{otro}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../practice.css?v=2">
+<link rel="stylesheet" href="../practice.css?v=3">
 <link rel="stylesheet" href="{"../" if lang == "en" else "../../../math/"}practice.css" media="not all">
 <style>
 {ESTILO}
@@ -271,8 +271,8 @@ def pagina():
 </html>
 '''
     if lang == "es":
-        html = html.replace('href="../practice.css?v=2"', 'href="/math/practice.css?v=2"').replace('src="../practice.js"', 'src="/math/practice.js"')
-    html = html.replace('\n<link rel="stylesheet" href="../practice.css?v=2" media="not all">', "").replace('\n<link rel="stylesheet" href="../../../math/practice.css?v=2" media="not all">', "")
+        html = html.replace('href="../practice.css?v=3"', 'href="/math/practice.css?v=3"').replace('src="../practice.js"', 'src="/math/practice.js"')
+    html = html.replace('\n<link rel="stylesheet" href="../practice.css?v=3" media="not all">', "").replace('\n<link rel="stylesheet" href="../../../math/practice.css?v=3" media="not all">', "")
     open(os.path.join(ROOT, archivo), "w", encoding="utf-8").write(html)
     print("ok", archivo)
 

@@ -202,7 +202,7 @@ def pagina():
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="alternate" hreflang="{"es" if lang == "en" else "en"}" href="{otro}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{pre}practice.css?v=2">
+<link rel="stylesheet" href="{pre}practice.css?v=3">
 <style>
 {ESTILO}
 </style>

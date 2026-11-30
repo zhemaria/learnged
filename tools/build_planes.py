@@ -203,7 +203,7 @@ CIEN_TEMAS = {
         ("Physical science I: matter, atoms, and chemical reactions", ["The atom, the periodic table, and chemical bonds", "States of matter, density, and solutions", "Chemical equations, conservation of matter, and thermochemistry"]),
         ("Physical science II: force, motion, energy, and waves", ["Newton's laws, force, and friction", "Work, energy, and conservation", "Heat, heat transfer, and waves"]),
         ("Earth and space science", ["The dynamic Earth: plate tectonics, rocks, and geologic time", "The atmosphere, the water cycle, weather, and climate", "The solar system, the universe, and energy resources"]),
-        ("Putting it together: evaluating conclusions and GED preparation", ["Multiple findings and evaluating conclusions with evidence", "Final project: my own investigation", "Timed practice test and item types"]),
+        ("Putting it together: evaluating conclusions and GED preparation", ["Multiple findings and evaluating conclusions with evidence", "Final project: my own investigation", "Final test and item types"]),
     ],
     "es": [
         ("El método científico y el diseño de investigación", ["Del fenómeno a la hipótesis: la anatomía de una investigación", "Variables, grupos de control y fuentes de error", "Leer ciencia: vocabulario técnico y procedimientos de pasos múltiples"]),
@@ -254,7 +254,7 @@ def ciencias(lang):
                     [("extras", "Labs and simulations" if en else "Laboratorios y simulaciones"), ("how", "How each lesson works" if en else "Cómo es cada lección")]))
     # organization
     org = lista([
-        "<strong>24 lessons in 8 topics</strong>, about 4 hours of study each, from the method of science to a timed practice test." if en else
+        "<strong>24 lessons in 8 topics</strong>, about 4 hours of study each, from the method of science to a final test." if en else
         "<strong>24 lecciones en 8 temas</strong>, de unas 4 horas de estudio cada una, desde el método científico hasta un test previo con tiempo.",
         "<strong>Not by levels, but by area.</strong> Science is organized by the three content areas of the GED test: life science, physical science, and Earth and space science. The skills topics (1, 2, and 8) come before and after them." if en else
         "<strong>No va por niveles, sino por áreas.</strong> Ciencias se organiza según las tres áreas de contenido del examen del GED: ciencias de la vida, ciencias físicas y ciencias de la Tierra y el espacio. Los temas de destrezas (1, 2 y 8) van antes y después.",
@@ -293,7 +293,7 @@ SOC_TEMAS = {
         ("Citizenship in action: rights, elections, and public finance", "SSP.3 · SSP.6 · SSP.10", ["The Bill of Rights and the expansion of citizenship", "The election process: parties, campaigns, and the Electoral College", "Taxes, the budget, and fiscal policy"]),
         ("U.S. history: cause and change", "SSP.3 · SSP.5 · SSP.8", ["Colonies, the Revolution, and building a nation", "Expansion, slavery, the Civil War, and Reconstruction", "From the 20th century to today: industrialization, wars, and civil rights"]),
         ("Economics and geography of a connected world", "SSP.3 · SSP.6 · SSP.10", ["Supply, demand, markets, and the consumer", "Population, migration, and human geography", "Resources, the environment, and sustainability"]),
-        ("Putting it together: multiple-source scenarios and GED preparation", "SSP.6 · SSP.7 · SSP.8", ["Multiple-source scenarios: text, graph, and map", "Final project: civic inquiry and informed action", "Timed practice test, item types, and the Illinois Constitution"]),
+        ("Putting it together: multiple-source scenarios and GED preparation", "SSP.6 · SSP.7 · SSP.8", ["Multiple-source scenarios: text, graph, and map", "Final project: civic inquiry and informed action", "Final test, item types, and the Illinois Constitution"]),
     ],
     "es": [
         ("Indagación, fuentes y alfabetización analítica", "SSP.1 · SSP.2 · SSP.5 · SSP.7 · SSP.8", ["Preguntas convincentes y de apoyo: el arco de indagación", "Fuentes primarias y secundarias: origen, propósito y contexto", "Sesgo, punto de vista y lenguaje persuasivo"]),

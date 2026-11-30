@@ -180,7 +180,7 @@ def leccion():
     ]
     cierre = ("<p>" + t("This lesson went under markets and people to the land: resources concentrated in a few places, trade that creates dependence, maps that show one number and hide another, and two texts that disagree less than people say. It ended with the hardest exercise of the course, which is about character more than content: building the best version of a position you do not share.",
                      "Esta lección bajó por debajo de los mercados y las personas, hasta el territorio: recursos concentrados en pocos lugares, un comercio que crea dependencia, mapas que muestran una cifra y esconden otra, y dos textos que discrepan menos de lo que se dice. Terminó con el ejercicio más difícil del curso, que es más de carácter que de contenido: construir la mejor versión de una postura que uno no comparte.") + "</p><p>" +
-              t("This ends Topic 7 and the content of the course. Topic 8 puts everything together: scenarios with several sources at once, a final civic inquiry project, and a timed practice test.",
+              t("This ends Topic 7 and the content of the course. Topic 8 puts everything together: scenarios with several sources at once, a final civic inquiry project, and a final test.",
                 "Con esto termina el Tema 7 y el contenido del curso. El Tema 8 lo junta todo: escenarios con varias fuentes a la vez, un proyecto final de indagación cívica y un examen de práctica cronometrado.") + "</p>")
     glosario = [
         (t("Natural resource", "Recurso natural"), t("Something taken from nature that people use: water, minerals, oil, land.", "Algo que se obtiene de la naturaleza y que la gente usa: agua, minerales, petróleo, tierra.")),

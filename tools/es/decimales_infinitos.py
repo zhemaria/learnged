@@ -4,7 +4,7 @@ t = Traductor("math/level-1/infinite-decimals.html")
 R = t.r
 lic = [p for p in LECCION if p[0].startswith('<p class="licencia">© 2026.')][0]
 R(*lic)
-R('<link rel="stylesheet" href="../lesson.css?v=2">', '<link rel="stylesheet" href="/math/lesson.css?v=2">')
+R('<link rel="stylesheet" href="../lesson.css?v=3">', '<link rel="stylesheet" href="/math/lesson.css?v=3">')
 R("<title>Decimals never end · Lesson 3.1 · LearnGED</title>", "<title>Los decimales no se acaban · Lección 3.1 · LearnGED</title>")
 R('<a class="lg-logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home" height="34"></a><a class="lg-link" href="lesson-3-1.html">← Back to Lesson 3.1</a>',
   '<a class="lg-logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED" height="34"></a><a class="lg-link" href="leccion-3-1.html">← Volver a la Lección 3.1</a>')

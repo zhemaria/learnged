@@ -79,17 +79,13 @@ def pagina(lang):
     for k, (cen, ces, len_, les) in enumerate(CIEN, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         ciencias.append(boton(sci + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Science, topic {k}: {len_}", f"Ciencias, tema {k}: {les}"), rel_root=scir + f))
-    if existe(T("science/practice-exam.html", "es/ciencias/examen.html")):
-        ciencias.append(boton(T("science/practice-exam.html", "ciencias/examen.html"), T("Practice test", "Examen de práctica"), T("Science, practice test of 34 questions, like the official one", "Ciencias, examen de práctica de 34 preguntas, como el oficial"), rel_root=T("science/practice-exam.html", "es/ciencias/examen.html")))
-    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Timed practice test", "Test previo"), T("Science, timed practice test of 40 questions", "Ciencias, test previo de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
+    ciencias.append(boton(T("science/practice-test.html", "ciencias/simulacro.html"), T("Final test", "Test previo"), T("Science, final test of 40 questions", "Ciencias, test previo de 40 preguntas"), sec=True, rel_root=T("science/practice-test.html", "es/ciencias/simulacro.html")))
     soc, socr = T("social-studies/", "estudios-sociales/"), T("social-studies/", "es/estudios-sociales/")
     sociales = [boton(soc, T("Course plan", "Plan del curso"), T("Social studies, plan of the course", "Estudios sociales, plan del curso"), sec=True, rel_root=socr)]
     for k, (cen, ces, len_, les) in enumerate(SOC, 1):
         f = T(f"lesson-{k}-1.html", f"leccion-{k}-1.html")
         sociales.append(boton(soc + f, f'<span class="tn">{k}</span> {T(cen, ces)}', T(f"Social studies, topic {k}: {len_}", f"Estudios sociales, tema {k}: {les}"), rel_root=socr + f))
-    if existe(T("social-studies/practice-exam.html", "es/estudios-sociales/examen.html")):
-        sociales.append(boton(T("social-studies/practice-exam.html", "estudios-sociales/examen.html"), T("Practice test", "Examen de práctica"), T("Social studies, practice test of 35 questions, like the official one", "Estudios sociales, examen de práctica de 35 preguntas, como el oficial"), rel_root=T("social-studies/practice-exam.html", "es/estudios-sociales/examen.html")))
-    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Timed practice test", "Test previo"), T("Social studies, timed practice test of 35 questions", "Estudios sociales, test previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
+    sociales.append(boton(T("social-studies/practice-test.html", "estudios-sociales/simulacro.html"), T("Final test", "Test previo"), T("Social studies, final test of 35 questions", "Estudios sociales, test previo de 35 preguntas"), sec=True, rel_root=T("social-studies/practice-test.html", "es/estudios-sociales/simulacro.html")))
     ged = [
         fila(T("Math", "Matemáticas"), [boton(m + niv(k), T(f"Level {k}", f"Nivel {k}"), T(f"Math, level {k}", f"Matemáticas, nivel {k}"), rel_root=mr(k)) for k in (3, 4)],
              T("Algebra, geometry, functions, data, and probability, as on the GED Mathematical Reasoning test.", "Álgebra, geometría, funciones, datos y probabilidad, como en el examen de Razonamiento Matemático del GED."),
@@ -101,8 +97,8 @@ def pagina(lang):
              guia=[(T("Level 3", "Nivel 3"), T("for you if you read with ease and want to practice inference, evidence, and arguments.", "para usted si lee con soltura y quiere practicar las inferencias, la evidencia y los argumentos.")),
                    (T("Level 4", "Nivel 4"), T("for you if you are getting ready for the test: two texts side by side, editing, and the extended response.", "para usted si se prepara para el examen: comparar dos textos, evaluar argumentos y la respuesta extendida."))],
              pronto=("rla/#levels-3-4" if en and not existe("rla/level-3/") else None)),
-        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Practice test</strong>: looks and works like the official test, with all its question types, and gives you a report of what to review. <strong>Timed practice test</strong>: multiple-choice questions against the clock, to check your pace.", "<br><strong>Examen de práctica</strong>: se ve y funciona como el examen oficial, con todos sus tipos de pregunta, y le da un informe de qué repasar. <strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo.")),
-        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Practice test</strong>: looks and works like the official test, with all its question types, and gives you a report of what to review. <strong>Timed practice test</strong>: multiple-choice questions against the clock, to check your pace.", "<br><strong>Examen de práctica</strong>: se ve y funciona como el examen oficial, con todos sus tipos de pregunta, y le da un informe de qué repasar. <strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo.")),
+        fila(T("Science", "Ciencias"), ciencias, T("Eight topics, from the scientific method to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, del método científico a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
+        fila(T("Social studies", "Estudios sociales"), sociales, T("Eight topics, from reading sources to test preparation. Each button opens the first lesson of the topic.", "Ocho temas, de la lectura de fuentes a la preparación del examen. Cada botón abre la primera lección del tema.") + T("<br><strong>Final test</strong>: multiple-choice questions against the clock, to check your pace when you finish the course. The practice test, which looks and works like the official one, is in Practice.", "<br><strong>Test previo</strong>: preguntas de opción múltiple contra el reloj, para medir su ritmo al terminar el curso. El examen de práctica, que se ve y funciona como el oficial, está en Practique.")),
     ]
     # ---------- Practique
     # Exámenes de práctica (interfaz como la del examen oficial). Los test previos viven en «Prepárese para el GED».
@@ -190,7 +186,7 @@ def pagina(lang):
 <link rel="alternate" hreflang="en" href="https://www.learnged.com/">
 <link rel="alternate" hreflang="es" href="https://www.learnged.com/es/">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="{pre}learnged.css?v=4">
+<link rel="stylesheet" href="{pre}learnged.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">{T("Skip to content", "Saltar al contenido")}</a>
@@ -223,25 +219,30 @@ def pagina(lang):
     </div>
   </section>
   <div class="wrap">
-    <section class="empezar" aria-labelledby="{T("start", "comenzar")}">
-      <h2 id="{T("start", "comenzar")}">{T("Not sure where to start?", "¿No sabe por dónde empezar?")}</h2>
-      <p>{T("Choose the sentence that sounds most like you.", "Elija la frase que más se parece a usted.")}</p>
-      <ul class="puntos">
-        <li class="punto ac-teal"><p class="si">{T("It has been years since I studied, or reading and math are hard for me.", "Hace años que no estudio, o leer y hacer cuentas me cuesta.")}</p><p>{T("Start with Level 1 of math and of reading and writing. You will move ahead step by step.", "Empiece por el Nivel 1 de Matemáticas y de Lectura y escritura. Avanzará paso a paso.")}</p><a href="#{T("foundation", "bases")}">{T("Build your foundation", "Construya sus bases")} <span aria-hidden="true">→</span></a></li>
-        <li class="punto ac-rust"><p class="si">{T("I read well and can work with fractions and decimals.", "Leo bien y me defiendo con las fracciones y los decimales.")}</p><p>{T("Go to Level 3 of math or language arts, or to science and social studies.", "Vaya al Nivel 3 de Matemáticas o de Artes del lenguaje, o a Ciencias y Estudios sociales.")}</p><a href="#ged">{T("Prepare for the GED", "Prepárese para el GED")} <span aria-hidden="true">→</span></a></li>
-        <li class="punto ac-mustard"><p class="si">{T("I have already studied and want to know how I am doing.", "Ya estudié y quiero saber cómo voy.")}</p><p>{T("Take a practice test. Your report tells you which lessons to review.", "Haga un examen de práctica. Su informe le dirá qué lecciones repasar.")}</p><a href="#{T("practice", "practica")}">{T("Practice", "Practique")} <span aria-hidden="true">→</span></a></li>
-      </ul>
-      <div class="recorrido">
-        <h3>{T("How to study with LearnGED", "Cómo estudiar con LearnGED")}</h3>
-        <ol class="pasos">
-          <li><strong>{T("Choose your starting point", "Elija su punto de partida")}</strong>{T("Use the sentences above or the description of each level.", "Use las frases de arriba o la descripción de cada nivel.")}</li>
-          <li><strong>{T("Study the lesson", "Estudie la lección")}</strong>{T("Explanations and examples, step by step.", "Explicaciones y ejemplos, paso a paso.")}</li>
-          <li><strong>{T("Practice", "Practique")}</strong>{T("New exercises every time. If you make a mistake, you get a hint and another try.", "Ejercicios nuevos cada vez. Si se equivoca, recibe una pista y otra oportunidad.")}</li>
-          <li><strong>{T("Check your progress", "Compruebe su avance")}</strong>{T("With a check or a practice test, in Practice.", "Con una evaluación o un examen de práctica, en Practique.")}</li>
-          <li><strong>{T("Review", "Repase")}</strong>{T("Your report tells you which lessons to see again.", "Su informe le indica qué lecciones volver a ver.")}</li>
-        </ol>
-      </div>
-    </section>
+    <div class="acordeones guia">
+      <details class="acordeon ac-navy" id="{T("start", "comenzar")}" data-alias="{T("comenzar", "start")}">
+        <summary><span class="ac-tit">{T("Not sure where to start?", "¿No sabe por dónde empezar?")}</span><span class="ac-desc">{T("Choose the sentence that sounds most like you.", "Elija la frase que más se parece a usted.")}</span></summary>
+        <div class="ac-cuerpo">
+          <ul class="puntos">
+            <li class="punto ac-teal"><p class="si">{T("It has been years since I studied, or reading and math are hard for me.", "Hace años que no estudio, o leer y hacer cuentas me cuesta.")}</p><p>{T("Start with Level 1 of math and of reading and writing. You will move ahead step by step.", "Empiece por el Nivel 1 de Matemáticas y de Lectura y escritura. Avanzará paso a paso.")}</p><a href="#{T("foundation", "bases")}">{T("Build your foundation", "Construya sus bases")} <span aria-hidden="true">→</span></a></li>
+            <li class="punto ac-rust"><p class="si">{T("I read well and can work with fractions and decimals.", "Leo bien y me defiendo con las fracciones y los decimales.")}</p><p>{T("Go to Level 3 of math or language arts, or to science and social studies.", "Vaya al Nivel 3 de Matemáticas o de Artes del lenguaje, o a Ciencias y Estudios sociales.")}</p><a href="#ged">{T("Prepare for the GED", "Prepárese para el GED")} <span aria-hidden="true">→</span></a></li>
+            <li class="punto ac-mustard"><p class="si">{T("I have already studied and want to know how I am doing.", "Ya estudié y quiero saber cómo voy.")}</p><p>{T("Take a practice test. Your report tells you which lessons to review.", "Haga un examen de práctica. Su informe le dirá qué lecciones repasar.")}</p><a href="#{T("practice", "practica")}">{T("Practice", "Practique")} <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="acordeon ac-navy" id="{T("how-to-study", "como-estudiar")}" data-alias="{T("como-estudiar", "how-to-study")}">
+        <summary><span class="ac-tit">{T("How to study with LearnGED", "Cómo estudiar con LearnGED")}</span><span class="ac-desc">{T("Five steps, from your starting point to review.", "Cinco pasos, desde su punto de partida hasta el repaso.")}</span></summary>
+        <div class="ac-cuerpo">
+          <ol class="pasos">
+            <li><strong>{T("Choose your starting point", "Elija su punto de partida")}</strong>{T("Use “Not sure where to start?” or the description of each level.", "Use «¿No sabe por dónde empezar?» o la descripción de cada nivel.")}</li>
+            <li><strong>{T("Study the lesson", "Estudie la lección")}</strong>{T("Explanations and examples, step by step.", "Explicaciones y ejemplos, paso a paso.")}</li>
+            <li><strong>{T("Practice", "Practique")}</strong>{T("New exercises every time. If you make a mistake, you get a hint and another try.", "Ejercicios nuevos cada vez. Si se equivoca, recibe una pista y otra oportunidad.")}</li>
+            <li><strong>{T("Check your progress", "Compruebe su avance")}</strong>{T("With a check or a practice test, in Practice.", "Con una evaluación o un examen de práctica, en Practique.")}</li>
+            <li><strong>{T("Review", "Repase")}</strong>{T("Your report tells you which lessons to see again.", "Su informe le indica qué lecciones volver a ver.")}</li>
+          </ol>
+        </div>
+      </details>
+    </div>
     <h2 class="ac-intro">{T("All the materials", "Todos los materiales")}</h2>
     <p class="ac-ayuda">{T("Open a section to see its subjects. You can open more than one.", "Abra una sección para ver sus materias. Puede abrir más de una.")}</p>
     <div class="acordeones">

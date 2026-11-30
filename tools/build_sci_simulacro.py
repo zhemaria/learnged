@@ -197,9 +197,9 @@ def pagina(items):
                      "bien70": t("A strong result. Use the report below to polish your weakest practice, then take the official GED Ready® practice test.", "Buen resultado. Use el informe de abajo para pulir su práctica más débil y después presente la prueba oficial GED Ready®."),
                      "mal70": t("Use the report below to see where your mistakes are concentrated, review those lessons, and try another practice test.", "Use el informe de abajo para ver dónde se concentran sus errores, repase esas lecciones y haga otro test."),
                      "dominado": t("Mastered", "Dominado"), "desarrollo": t("Getting there", "En desarrollo"), "repaso": t("Needs review", "Requiere repaso"), "repase": t("Review: ", "Repase: ")}}
-    titulo = t("Science practice test", "Test previo de Ciencias")
+    titulo = t("Science final test", "Test previo de Ciencias")
     return f'''<!DOCTYPE html>
-<!-- LearnGED · {t("Science · Timed practice test — built by tools/build_sci_simulacro.py", "Ciencias · Test previo con tiempo — construido con tools/build_sci_simulacro.py")}
+<!-- LearnGED · {t("Science · Final test — built by tools/build_sci_simulacro.py", "Ciencias · Test previo con tiempo — construido con tools/build_sci_simulacro.py")}
      José M. Fernández · CC BY-NC-SA 4.0 -->
 <html lang="{L}">
 <head>
@@ -209,7 +209,7 @@ def pagina(items):
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{"es" if L == "en" else "en"}" href="{otro}">
-<link rel="stylesheet" href="/math/practice.css?v=2">
+<link rel="stylesheet" href="/math/practice.css?v=3">
 <link rel="stylesheet" href="/science/science.css">
 <style>{ESTILO}
 </style>

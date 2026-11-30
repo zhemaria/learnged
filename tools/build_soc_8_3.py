@@ -20,7 +20,7 @@ F = 'font-family="Segoe UI, Arial, sans-serif"'
 
 
 def titulo():
-    return t("Timed practice test, item types, and the Illinois Constitution", "Test previo con tiempo, tipos de pregunta y Constitución de Illinois")
+    return t("Final test, item types, and the Illinois Constitution", "Test previo con tiempo, tipos de pregunta y Constitución de Illinois")
 
 
 def sim():
@@ -79,7 +79,7 @@ def leccion():
 
     s3 = f"""<p>{t("This is the full test: 35 questions in 70 minutes, with the official share of each domain. It does not correct as you go. You answer it all, you can go back and change anything while time lasts, and the correction comes at the end, together with the report.", "Este es el examen completo: 35 preguntas en 70 minutos, con el peso oficial de cada dominio. No corrige sobre la marcha. Se responde entero, se puede volver atrás y cambiar lo que sea mientras dure el tiempo, y la corrección llega al final, junto con el informe.")}</p>
 {C.caja("ojo", t("Before you press “Start,” three conditions", "Antes de pulsar «Comenzar», tres condiciones"), "<p>" + t("Seventy minutes in a row without getting up. No notes, not this page, not any lesson. And one attempt per session: if you interrupt it, the result no longer tells you what you need to know. It is uncomfortable on purpose, because test day will be too.", "Setenta minutos seguidos sin levantarse. Sin consultar apuntes, ni esta página, ni ninguna lección. Y un solo intento por sesión: si lo interrumpe, el resultado ya no le dice lo que necesita saber. Es incómodo a propósito, porque el día del examen también lo será.") + "</p>")}
-<p class="boton-centro"><a class="btn" href="{sim()}">{t("Open the timed practice test", "Abrir el test previo con tiempo")}</a></p>
+<p class="boton-centro"><a class="btn" href="{sim()}">{t("Open the final test", "Abrir el test previo con tiempo")}</a></p>
 <p>{t("At the end you get a report by domain and by practice, with an explanation of each mistake and the lesson where that content is studied. The calculator is on the page, as on the real test, where a TI-30XS emulator appears on the screen.", "Al terminar recibirá un informe por dominio y por práctica, con la explicación de cada error y la lección donde se estudia ese contenido. La calculadora está en la página, como en el examen real, donde aparece en la pantalla un emulador de la TI-30XS.")}</p>
 {C.caja("tip", t("A warning about the result", "Una advertencia sobre el resultado"), "<p>" + t("A practice test measures how you did that day, not how much you know. A low score with three interruptions means nothing; a high one done with notes open means nothing either. The number is only worth something if the conditions were real. Before you look at the score, write down how you think you did and which domain you think you missed most. Then compare.", "Un test previo mide cómo le fue ese día, no cuánto sabe. Un resultado bajo con tres interrupciones no significa nada; uno alto hecho consultando apuntes, tampoco. El número solo vale si las condiciones fueron las de verdad. Antes de mirar la nota, anote cómo cree que le fue y en qué dominio cree que falló más. Después compare.") + "</p>")}"""
 
@@ -190,7 +190,7 @@ def leccion():
         (t("HSE records office", "Oficina de expedientes de equivalencia"), t("The office of each Illinois county, at its Regional Office of Education, that keeps high school equivalency records (in Cook County, the Cook County HSE Records Office).", "La oficina de cada condado de Illinois, en su Oficina Regional de Educación, que guarda los expedientes de equivalencia (en el condado de Cook, la Cook County HSE Records Office).")),
     ]
     estd = C.estandares(["SSP.2.b", "SSP.3.c", "SSP.4.a", "SSP.6.b", "SSP.10.a"], ["CG.b", "CG.c", "E.d", "USH.f"], base=["SSP.1.a"])
-    conexion = "<p>" + t("Lesson 8.1 trained scenarios under a clock and 8.2 asked you to investigate on your own. This last lesson is about the test itself: its five item types, how to spread seventy minutes, a full timed practice test, what to do with its report, and the Illinois Constitution requirement for the diploma.",
+    conexion = "<p>" + t("Lesson 8.1 trained scenarios under a clock and 8.2 asked you to investigate on your own. This last lesson is about the test itself: its five item types, how to spread seventy minutes, a full final test, what to do with its report, and the Illinois Constitution requirement for the diploma.",
                          "La Lección 8.1 entrenó los escenarios con reloj y la 8.2 le pidió investigar por su cuenta. Esta última lección trata del propio examen: sus cinco formatos, cómo repartir setenta minutos, un test previo completo, con tiempo, qué hacer con su informe y el requisito de la Constitución de Illinois para el diploma.") + "</p>"
     return C.pagina_leccion(N, titulo(),
         t("Rehearse the machine, watch the clock, and read your mistakes twice.", "Ensayar la máquina, vigilar el reloj y leer los errores dos veces."),
@@ -360,7 +360,7 @@ def practica():
     js = (C.js_datos("OM", banco_om()) + C.js_datos("ERR", clasif_errores()) + C.js_datos("ORD", ordenes()) + C.js_datos("HUE", huecos()) + C.js_datos("COM", completar()) + C.js_datos("PUN", banco_punto()) + S83.PUNTO_JS +
           f"var sacaC = mazo(COM), PC = {C.json.dumps(pista, ensure_ascii=False)};\nfunction gC(){{ var q = sacaC(); return {{enun: q.enun, resp: leeNumero(q.r), explica: q.exp, pista: function(){{ return PC; }}}}; }}\n" +
           'creaBanco("m1", OM);\ncreaClasifica("m2", ERR);\ncreaOrden("m3", ORD);\ncreaHuecos("m4", HUE);\ncreaPracticaDec("m5", gC);\ncreaPunto("m6", PUN);\n')
-    meta = t(f'Five activities, one for each item type · then take the <a href="{sim()}">timed practice test</a> · calculator included', f'Cinco actividades, una por cada formato · después, el <a href="{sim()}">test previo con tiempo</a> · con calculadora')
+    meta = t(f'Five activities, one for each item type · then take the <a href="{sim()}">final test</a> · calculator included', f'Cinco actividades, una por cada formato · después, el <a href="{sim()}">test previo con tiempo</a> · con calculadora')
     return C.pagina_practica(N, titulo(), meta, mods, js, scripts=("/math/scinot.js",), calculadora=True)
 
 
