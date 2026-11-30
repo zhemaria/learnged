@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paginas import pagina, escribe
 import college_datos as D
 
-CSS = ["/college/college.css?v=1"]
+CSS = ["/college/college.css?v=2"]
 REVISADO = ("Checked in November 2026.", "Comprobado en noviembre de 2026.")
 
 FUENTES = [
@@ -262,7 +262,7 @@ def plan(lang):
   function elige(id){ bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.plan===id));}); document.querySelectorAll('.plan').forEach(function(p){p.hidden=p.id!==id;}); set(CL,id); cuenta(); }
   bs.forEach(function(b){b.addEventListener('click',function(){elige(b.dataset.plan);});});
   document.querySelectorAll('.plan input').forEach(function(x){ x.checked=!!marcas[x.dataset.id]; x.addEventListener('change',function(){marcas[x.dataset.id]=x.checked; set(CL+'-marcas',JSON.stringify(marcas)); cuenta();}); });
-  elige(get(CL)==='p8'?'p8':'p4');
+  var h=(location.hash||'').slice(1); elige(h==='p8'||h==='p4'?h:(get(CL)==='p8'?'p8':'p4'));
 })();
 </script>'''
     escribe(f"{D.CARPETA[lang]}/{D.ARCH['plan'][0 if en else 1]}", pagina(lang, T("Study plan: 4 or 8 weeks", "Plan de estudio: 4 u 8 semanas"), cuerpo, otra("plan", lang),

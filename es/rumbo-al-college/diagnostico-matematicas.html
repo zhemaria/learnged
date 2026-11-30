@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- LearnGED · Diagnóstico de matemáticas (estilo ALEKS) — built by tools/build_diagnostico.py
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de matemáticas (estilo ALEKS) · LearnGED</title>
+<meta name="description" content="Un diagnóstico de práctica gratuito para los exámenes de ubicación de matemáticas como ALEKS, con un plan de estudio personal.">
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/college/math-diagnostic.html">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/learnged.css?v=6">
+<link rel="stylesheet" href="/college/college.css?v=2">
+
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED"></a>
+    <div class="tools">
+      <a class="inicio" href="/es/"><span aria-hidden="true">🏠 </span>Inicio</a>
+      <button type="button" id="b-big" data-off="A+ Texto más grande" data-on="A− Texto más pequeño">A+ Texto más grande</button>
+      <button type="button" id="b-hc" data-off="Alto contraste" data-on="Menor contraste">Alto contraste</button>
+      <nav class="lang" aria-label="Language / Idioma"><a href="/college/math-diagnostic.html" lang="en" hreflang="en" data-lang="en">EN</a><a href="#" lang="es" hreflang="es" data-lang="es" aria-current="true">ES</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap col">
+<nav class="migas" aria-label="Ruta"><a href="/es/">Inicio</a> <span aria-hidden="true">›</span> <a href="/es/rumbo-al-college/">Rumbo al college</a> <span aria-hidden="true">›</span> <span aria-current="page">Diagnóstico de matemáticas (estilo ALEKS)</span></nav>
+<h1><img src="/img/leo-piensa.svg" alt="">Diagnóstico de matemáticas (estilo ALEKS)</h1>
+<section class="bloque" id="d-inicio" aria-labelledby="d-ini-t">
+<h2 id="d-ini-t">Antes de empezar</h2>
+<p>Este diagnóstico funciona como un examen de ubicación de matemáticas del college, por ejemplo ALEKS: 30 preguntas sobre las diez áreas que cubren esos exámenes, desde las fracciones hasta los logaritmos y la trigonometría. No es un examen de ALEKS ni da un puntaje de ALEKS. Su valor está en el <strong>plan de estudio</strong> que le da al final.</p>
+<h3>Como en el examen real</h3>
+<ul><li><strong>Usted escribe las respuestas.</strong> Solo algunas preguntas tienen opciones.</li>
+<li><strong>Sin calculadora.</strong> Tenga papel y lápiz.</li>
+<li><strong>Sin reloj, pero sin volver atrás:</strong> una vez que envía una respuesta, no puede cambiarla.</li>
+<li>Si no sabe ni cómo empezar, pulse <strong>«No lo sé»</strong>. Si sabe una parte, inténtelo: eso le dice más al plan.</li>
+<li>Calcule entre 45 y 90 minutos, sin ayuda.</li></ul>
+<details><summary>Las diez áreas</summary><ol type="A"><li>Números reales: fracciones, porcentajes, orden de las operaciones</li><li>Ecuaciones y desigualdades lineales</li><li>Rectas, pendiente y sistemas</li><li>Funciones</li><li>Exponentes, polinomios y factorización</li><li>Ecuaciones y funciones cuadráticas</li><li>Expresiones y ecuaciones racionales</li><li>Radicales y exponentes racionales</li><li>Funciones exponenciales y logarítmicas</li><li>Geometría y trigonometría</li></ol></details>
+<p class="fecha" id="d-previo" hidden></p>
+<div class="campo"><label for="d-nombre">Su nombre <span class="ayuda">Opcional. Aparece en su plan, por si lo imprime o lo envía a su profesor.</span></label><input type="text" id="d-nombre" autocomplete="name"></div>
+<div class="fila-btn"><button type="button" class="btn" id="d-empezar">Empezar el diagnóstico</button></div>
+</section>
+
+<section class="bloque" id="d-prueba" hidden aria-labelledby="d-num">
+<div class="progreso" aria-hidden="true"><div id="d-barra"></div></div>
+<p class="d-numero"><strong id="d-num" tabindex="-1"></strong></p>
+<p class="d-enun" id="d-enun"></p>
+<div id="d-zona"></div>
+<p class="d-ayuda" id="d-ayuda"></p>
+<p class="d-aviso" id="d-aviso" role="alert"></p>
+<div class="fila-btn"><button type="button" class="btn sec" id="d-nose">No lo sé</button><button type="button" class="btn" id="d-sig"></button></div>
+</section>
+
+<section class="bloque" id="d-res" hidden aria-labelledby="d-res-t">
+<h2 id="d-res-t" tabindex="-1">Sus resultados y su plan de estudio</h2>
+<p class="fecha" id="d-meta"></p>
+<div class="resultado-diag"><img src="/img/leo-felicidades.svg" alt=""><div><p>Respuestas correctas</p><p class="grande" id="d-total"></p></div></div>
+<p id="d-band"></p>
+<h3>Su plan, área por área</h3>
+<p>🔴 Estudiar: 0 o 1 de 3. 🟡 Repasar: 2 de 3. 🟢 Listo: 3 de 3. Cada área muestra las lecciones que la enseñan.</p>
+<ol class="d-areas" id="d-areas"></ol>
+<p class="clave" id="d-semanas"></p>
+<h3 class="no-imprimir">Compártalo con su profesor</h3>
+<p class="no-imprimir">Si tiene profesor o tutor, envíele su plan para que lo ayude con él. No se envía nada automáticamente: se abre su programa de correo con el plan ya escrito.</p>
+<div class="campo no-imprimir"><label for="d-correo">Correo de su profesor <span class="ayuda">Opcional. También puede escribirlo en su programa de correo.</span></label><input type="email" id="d-correo" autocomplete="email"></div>
+<div class="fila-btn no-imprimir"><a class="btn" id="d-mail" href="#">✉️ Enviar mi plan por correo</a><button type="button" class="btn sec" id="d-copiar">📋 Copiar mi plan</button><button type="button" class="btn sec" id="d-imprimir">🖨️ Imprimir o guardar en PDF</button></div>
+<p class="no-imprimir" id="d-copia" role="status"></p><textarea id="d-copia-manual" class="no-imprimir" hidden readonly aria-label="Plan para copiar"></textarea>
+<details class="d-det"><summary>Ver cada pregunta con su respuesta</summary>
+<div class="tabla-scroll"><table class="datos"><caption>Sus respuestas</caption><thead><tr><th scope="col">#</th><th scope="col">Pregunta</th><th scope="col">Su respuesta</th><th scope="col">Respuesta correcta</th><th scope="col"><span class="sr">Resultado</span></th></tr></thead><tbody id="d-detalle"></tbody></table></div></details>
+<div class="ojo">Este es un diagnóstico de práctica de LearnGED, no un puntaje de ALEKS, y no decide su ubicación. Su college decide con su propio examen y sus medidas.</div>
+<div class="fila-btn no-imprimir"><button type="button" class="btn sec" id="d-otra">Hacer el diagnóstico otra vez</button><a class="btn sec" href="/es/rumbo-al-college/">Volver a Rumbo al college</a></div>
+</section>
+</main>
+<footer><div class="wrap">
+<p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+<p class="tm">© 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service, ni cuenta con su respaldo o aprobación.</p>
+</div></footer>
+<script>
+(function(){
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var b=document.body;
+  [['b-big','big'],['b-hc','hc']].forEach(function(x){
+    var btn=document.getElementById(x[0]);
+    function pon(on){btn.textContent=on?btn.getAttribute('data-on'):btn.getAttribute('data-off');}
+    if(get('learnged-'+x[1])==='1'){b.classList.add(x[1]);pon(true);}
+    btn.addEventListener('click',function(){ var on=b.classList.toggle(x[1]); pon(on); set('learnged-'+x[1],on?'1':'0'); });
+  });
+  document.querySelectorAll('.lang a').forEach(function(a){ a.addEventListener('click',function(){set('learnged-lang',a.getAttribute('data-lang'));}); });
+  document.querySelectorAll('.lang a[href="#"]').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault();}); });
+})();
+</script>
+<script>window.DIAG = {"areas": [{"k": "A", "nombre": "Números reales: fracciones, porcentajes, orden de las operaciones", "lecciones": [{"t": "Matemáticas, Nivel 2 · Lección 3.2: PEMDAS con potencias, raíces, fracciones y signos", "h": "/es/matematicas/nivel-2/leccion-3-2.html"}, {"t": "Matemáticas, Nivel 2 · Lección 5.1: El porcentaje: conversiones y los tres casos fundamentales", "h": "/es/matematicas/nivel-2/leccion-5-1.html"}, {"t": "Matemáticas, Nivel 2 · Lección 5.2: Cambio porcentual: aumento y disminución", "h": "/es/matematicas/nivel-2/leccion-5-2.html"}, {"t": "Matemáticas, Nivel 3 · Lección 1.2: Regla del cociente, exponente cero y exponentes negativos", "h": "/es/matematicas/nivel-3/leccion-1-2.html"}]}, {"k": "B", "nombre": "Ecuaciones y desigualdades lineales", "lecciones": [{"t": "Matemáticas, Nivel 3 · Lección 4.2: Resolver ecuaciones lineales: propiedades de igualdad y variables en ambos lados", "h": "/es/matematicas/nivel-3/leccion-4-2.html"}, {"t": "Matemáticas, Nivel 3 · Lección 4.3: Ecuaciones con coeficientes fraccionarios, decimales y casos especiales", "h": "/es/matematicas/nivel-3/leccion-4-3.html"}, {"t": "Matemáticas, Nivel 3 · Lección 5.1: Resolver inecuaciones lineales y graficar en la recta numérica", "h": "/es/matematicas/nivel-3/leccion-5-1.html"}, {"t": "Matemáticas, Nivel 3 · Lección 5.3: Despeje de fórmulas literales y estrategia general de resolución", "h": "/es/matematicas/nivel-3/leccion-5-3.html"}]}, {"k": "C", "nombre": "Rectas, pendiente y sistemas", "lecciones": [{"t": "Matemáticas, Nivel 4 · Lección 1.2: La pendiente: concepto, fórmula e interpretación", "h": "/es/matematicas/nivel-4/leccion-1-2.html"}, {"t": "Matemáticas, Nivel 4 · Lección 1.3: Ecuaciones de la recta: pendiente-intercepto, punto-pendiente y forma estándar", "h": "/es/matematicas/nivel-4/leccion-1-3.html"}, {"t": "Matemáticas, Nivel 4 · Lección 6.1: Resolver sistemas de ecuaciones por sustitución", "h": "/es/matematicas/nivel-4/leccion-6-1.html"}, {"t": "Matemáticas, Nivel 4 · Lección 6.2: Resolver sistemas por eliminación y clasificar sistemas", "h": "/es/matematicas/nivel-4/leccion-6-2.html"}]}, {"k": "D", "nombre": "Funciones", "lecciones": [{"t": "Matemáticas, Nivel 4 · Lección 7.2: Relaciones vs. funciones, notación f(x) y dominio/rango", "h": "/es/matematicas/nivel-4/leccion-7-2.html"}, {"t": "Matemáticas, Nivel 4 · Lección 7.3: Tasa de cambio promedio e identificar tipos de funciones", "h": "/es/matematicas/nivel-4/leccion-7-3.html"}, {"t": "Rumbo al college 1 · Funciones: dominio, rango, composición e inversa", "h": "/es/rumbo-al-college/matematicas-1.html"}, {"t": "Rumbo al college 2 · Transformaciones de gráficas", "h": "/es/rumbo-al-college/matematicas-2.html"}]}, {"k": "E", "nombre": "Exponentes, polinomios y factorización", "lecciones": [{"t": "Matemáticas, Nivel 3 · Lección 1.3: Simplificar expresiones exponenciales con múltiples reglas", "h": "/es/matematicas/nivel-3/leccion-1-3.html"}, {"t": "Matemáticas, Nivel 4 · Lección 2.3: Polinomios: clasificación, suma, resta y multiplicación básica", "h": "/es/matematicas/nivel-4/leccion-2-3.html"}, {"t": "Matemáticas, Nivel 4 · Lección 3.1: Multiplicación de binomios: FOIL e identidades notables", "h": "/es/matematicas/nivel-4/leccion-3-1.html"}, {"t": "Matemáticas, Nivel 4 · Lección 3.3: Factorización de trinomios (a = 1 y a ≠ 1)", "h": "/es/matematicas/nivel-4/leccion-3-3.html"}]}, {"k": "F", "nombre": "Ecuaciones y funciones cuadráticas", "lecciones": [{"t": "Matemáticas, Nivel 4 · Lección 4.1: Resolver ecuaciones cuadráticas por factorización", "h": "/es/matematicas/nivel-4/leccion-4-1.html"}, {"t": "Matemáticas, Nivel 4 · Lección 4.3: La fórmula cuadrática, el discriminante y aplicaciones", "h": "/es/matematicas/nivel-4/leccion-4-3.html"}, {"t": "Matemáticas, Nivel 4 · Lección 8.1: Funciones cuadráticas: la parábola, el vértice y los interceptos", "h": "/es/matematicas/nivel-4/leccion-8-1.html"}, {"t": "Rumbo al college 3 · Funciones polinómicas y racionales", "h": "/es/rumbo-al-college/matematicas-3.html"}]}, {"k": "G", "nombre": "Expresiones y ecuaciones racionales", "lecciones": [{"t": "Matemáticas, Nivel 4 · Lección 5.1: Simplificar expresiones racionales: factorizar y cancelar", "h": "/es/matematicas/nivel-4/leccion-5-1.html"}, {"t": "Matemáticas, Nivel 4 · Lección 5.2: Sumar, restar, multiplicar y dividir expresiones racionales", "h": "/es/matematicas/nivel-4/leccion-5-2.html"}, {"t": "Matemáticas, Nivel 4 · Lección 5.3: Resolver ecuaciones con expresiones racionales y modelado", "h": "/es/matematicas/nivel-4/leccion-5-3.html"}, {"t": "Rumbo al college 3 · Funciones polinómicas y racionales", "h": "/es/rumbo-al-college/matematicas-3.html"}]}, {"k": "H", "nombre": "Radicales y exponentes racionales", "lecciones": [{"t": "Matemáticas, Nivel 3 · Lección 3.1: Simplificar radicales: factorización en cuadrados perfectos", "h": "/es/matematicas/nivel-3/leccion-3-1.html"}, {"t": "Matemáticas, Nivel 3 · Lección 3.2: Operaciones con radicales: suma, resta y multiplicación", "h": "/es/matematicas/nivel-3/leccion-3-2.html"}, {"t": "Rumbo al college 4 · Funciones exponenciales y logarítmicas", "h": "/es/rumbo-al-college/matematicas-4.html"}]}, {"k": "I", "nombre": "Funciones exponenciales y logarítmicas", "lecciones": [{"t": "Matemáticas, Nivel 4 · Lección 8.2: Funciones exponenciales, crecimiento/decaimiento e introducción a logaritmos", "h": "/es/matematicas/nivel-4/leccion-8-2.html"}, {"t": "Rumbo al college 4 · Funciones exponenciales y logarítmicas", "h": "/es/rumbo-al-college/matematicas-4.html"}]}, {"k": "J", "nombre": "Geometría y trigonometría", "lecciones": [{"t": "Matemáticas, Nivel 3 · Lección 6.2: Teorema de Pitágoras: demostración, aplicaciones y converso", "h": "/es/matematicas/nivel-3/leccion-6-2.html"}, {"t": "Matemáticas, Nivel 3 · Lección 6.3: Semejanza de figuras y dibujos a escala (teorema de Tales)", "h": "/es/matematicas/nivel-3/leccion-6-3.html"}, {"t": "Matemáticas, Nivel 2 · Lección 7.3: Área del círculo y figuras compuestas con semicírculos", "h": "/es/matematicas/nivel-2/leccion-7-3.html"}, {"t": "Rumbo al college 5 · Ángulos, radianes y trigonometría del triángulo rectángulo", "h": "/es/rumbo-al-college/matematicas-5.html"}]}], "plan4": "/es/rumbo-al-college/plan-de-estudio.html#p4", "plan8": "/es/rumbo-al-college/plan-de-estudio.html#p8"};</script>
+<script src="/college/diagnostic.js?v=1"></script>
+</body>
+</html>

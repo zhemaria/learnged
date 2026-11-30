@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- LearnGED · Math diagnostic (ALEKS style) — built by tools/build_diagnostico.py
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago · CC BY-NC-SA 4.0 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math diagnostic (ALEKS style) · LearnGED</title>
+<meta name="description" content="A free practice diagnostic for college math placement tests like ALEKS, with a personal study plan.">
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="/es/rumbo-al-college/diagnostico-matematicas.html">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/learnged.css?v=6">
+<link rel="stylesheet" href="/college/college.css?v=2">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home"></a>
+    <div class="tools">
+      <a class="inicio" href="/"><span aria-hidden="true">🏠 </span>Home</a>
+      <button type="button" id="b-big" data-off="A+ Larger text" data-on="A− Smaller text">A+ Larger text</button>
+      <button type="button" id="b-hc" data-off="High contrast" data-on="Less contrast">High contrast</button>
+      <nav class="lang" aria-label="Language / Idioma"><a href="#" lang="en" hreflang="en" data-lang="en" aria-current="true">EN</a><a href="/es/rumbo-al-college/diagnostico-matematicas.html" lang="es" hreflang="es" data-lang="es">ES</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap col">
+<nav class="migas" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/college/">Road to College</a> <span aria-hidden="true">›</span> <span aria-current="page">Math diagnostic (ALEKS style)</span></nav>
+<h1><img src="/img/leo-piensa.svg" alt="">Math diagnostic (ALEKS style)</h1>
+<section class="bloque" id="d-inicio" aria-labelledby="d-ini-t">
+<h2 id="d-ini-t">Before you start</h2>
+<p>This diagnostic works like a college math placement test such as ALEKS: 30 questions on the ten areas these tests cover, from fractions to logarithms and trigonometry. It is not an ALEKS test and does not give an ALEKS score. Its value is the <strong>study plan</strong> it gives you at the end.</p>
+<h3>As on the real test</h3>
+<ul><li><strong>You type the answers.</strong> Only a few questions have choices.</li>
+<li><strong>No calculator.</strong> Have paper and a pencil.</li>
+<li><strong>No clock, but no going back:</strong> once you submit an answer, you cannot change it.</li>
+<li>If you have no idea how to start, press <strong>“I don’t know.”</strong> If you know part of it, try it: that tells the plan more.</li>
+<li>Plan for 45 to 90 minutes, without help.</li></ul>
+<details><summary>The ten areas</summary><ol type="A"><li>Real numbers: fractions, percents, order of operations</li><li>Linear equations and inequalities</li><li>Lines, slope, and systems</li><li>Functions</li><li>Exponents, polynomials, and factoring</li><li>Quadratic equations and functions</li><li>Rational expressions and equations</li><li>Radicals and rational exponents</li><li>Exponential and logarithmic functions</li><li>Geometry and trigonometry</li></ol></details>
+<p class="fecha" id="d-previo" hidden></p>
+<div class="campo"><label for="d-nombre">Your name <span class="ayuda">Optional. It appears on your plan, in case you print it or send it to your teacher.</span></label><input type="text" id="d-nombre" autocomplete="name"></div>
+<div class="fila-btn"><button type="button" class="btn" id="d-empezar">Start the diagnostic</button></div>
+</section>
+
+<section class="bloque" id="d-prueba" hidden aria-labelledby="d-num">
+<div class="progreso" aria-hidden="true"><div id="d-barra"></div></div>
+<p class="d-numero"><strong id="d-num" tabindex="-1"></strong></p>
+<p class="d-enun" id="d-enun"></p>
+<div id="d-zona"></div>
+<p class="d-ayuda" id="d-ayuda"></p>
+<p class="d-aviso" id="d-aviso" role="alert"></p>
+<div class="fila-btn"><button type="button" class="btn sec" id="d-nose">I don’t know</button><button type="button" class="btn" id="d-sig"></button></div>
+</section>
+
+<section class="bloque" id="d-res" hidden aria-labelledby="d-res-t">
+<h2 id="d-res-t" tabindex="-1">Your results and your study plan</h2>
+<p class="fecha" id="d-meta"></p>
+<div class="resultado-diag"><img src="/img/leo-felicidades.svg" alt=""><div><p>Correct answers</p><p class="grande" id="d-total"></p></div></div>
+<p id="d-band"></p>
+<h3>Your plan, area by area</h3>
+<p>🔴 Study: 0 or 1 of 3. 🟡 Review: 2 of 3. 🟢 Ready: 3 of 3. Each area shows the lessons that teach it.</p>
+<ol class="d-areas" id="d-areas"></ol>
+<p class="clave" id="d-semanas"></p>
+<h3 class="no-imprimir">Share it with your teacher</h3>
+<p class="no-imprimir">If you have a teacher or a tutor, send them your plan so they can help you with it. Nothing is sent automatically: your email program opens with the plan already written.</p>
+<div class="campo no-imprimir"><label for="d-correo">Your teacher’s email <span class="ayuda">Optional. You can also write it in your email program.</span></label><input type="email" id="d-correo" autocomplete="email"></div>
+<div class="fila-btn no-imprimir"><a class="btn" id="d-mail" href="#">✉️ Email my plan</a><button type="button" class="btn sec" id="d-copiar">📋 Copy my plan</button><button type="button" class="btn sec" id="d-imprimir">🖨️ Print or save as PDF</button></div>
+<p class="no-imprimir" id="d-copia" role="status"></p><textarea id="d-copia-manual" class="no-imprimir" hidden readonly aria-label="Plan to copy"></textarea>
+<details class="d-det"><summary>See every question with its answer</summary>
+<div class="tabla-scroll"><table class="datos"><caption>Your answers</caption><thead><tr><th scope="col">#</th><th scope="col">Question</th><th scope="col">Your answer</th><th scope="col">Correct answer</th><th scope="col"><span class="sr">Result</span></th></tr></thead><tbody id="d-detalle"></tbody></table></div></details>
+<div class="ojo">This is a practice diagnostic from LearnGED, not an ALEKS score, and it does not decide your placement. Your college decides with its own test and measures.</div>
+<div class="fila-btn no-imprimir"><button type="button" class="btn sec" id="d-otra">Take the diagnostic again</button><a class="btn sec" href="/college/">Back to Road to College</a></div>
+</section>
+</main>
+<footer><div class="wrap">
+<p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+<p class="tm">© 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with, endorsed by, or approved by ACE or GED Testing Service.</p>
+</div></footer>
+<script>
+(function(){
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var b=document.body;
+  [['b-big','big'],['b-hc','hc']].forEach(function(x){
+    var btn=document.getElementById(x[0]);
+    function pon(on){btn.textContent=on?btn.getAttribute('data-on'):btn.getAttribute('data-off');}
+    if(get('learnged-'+x[1])==='1'){b.classList.add(x[1]);pon(true);}
+    btn.addEventListener('click',function(){ var on=b.classList.toggle(x[1]); pon(on); set('learnged-'+x[1],on?'1':'0'); });
+  });
+  document.querySelectorAll('.lang a').forEach(function(a){ a.addEventListener('click',function(){set('learnged-lang',a.getAttribute('data-lang'));}); });
+  document.querySelectorAll('.lang a[href="#"]').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault();}); });
+})();
+</script>
+<script>window.DIAG = {"areas": [{"k": "A", "nombre": "Real numbers: fractions, percents, order of operations", "lecciones": [{"t": "Math Level 2 · Lesson 3.2: PEMDAS with powers, roots, fractions, and signs", "h": "/math/level-2/lesson-3-2.html"}, {"t": "Math Level 2 · Lesson 5.1: Percent: conversions and the three basic cases", "h": "/math/level-2/lesson-5-1.html"}, {"t": "Math Level 2 · Lesson 5.2: Percent change: increase and decrease", "h": "/math/level-2/lesson-5-2.html"}, {"t": "Math Level 3 · Lesson 1.2: The quotient rule, zero exponents, and negative exponents", "h": "/math/level-3/lesson-1-2.html"}]}, {"k": "B", "nombre": "Linear equations and inequalities", "lecciones": [{"t": "Math Level 3 · Lesson 4.2: Solving linear equations with variables on both sides", "h": "/math/level-3/lesson-4-2.html"}, {"t": "Math Level 3 · Lesson 4.3: Equations with fractions, decimals, and special cases", "h": "/math/level-3/lesson-4-3.html"}, {"t": "Math Level 3 · Lesson 5.1: Solving and graphing linear inequalities", "h": "/math/level-3/lesson-5-1.html"}, {"t": "Math Level 3 · Lesson 5.3: Solving formulas for a variable, and a general strategy", "h": "/math/level-3/lesson-5-3.html"}]}, {"k": "C", "nombre": "Lines, slope, and systems", "lecciones": [{"t": "Math Level 4 · Lesson 1.2: Slope: idea, formula, and meaning", "h": "/math/level-4/lesson-1-2.html"}, {"t": "Math Level 4 · Lesson 1.3: Equations of a line: slope-intercept, point-slope, and standard form", "h": "/math/level-4/lesson-1-3.html"}, {"t": "Math Level 4 · Lesson 6.1: Solving systems by substitution", "h": "/math/level-4/lesson-6-1.html"}, {"t": "Math Level 4 · Lesson 6.2: Solving systems by elimination, and types of systems", "h": "/math/level-4/lesson-6-2.html"}]}, {"k": "D", "nombre": "Functions", "lecciones": [{"t": "Math Level 4 · Lesson 7.2: Relations and functions, f(x) notation, domain and range", "h": "/math/level-4/lesson-7-2.html"}, {"t": "Math Level 4 · Lesson 7.3: Average rate of change and types of functions", "h": "/math/level-4/lesson-7-3.html"}, {"t": "Road to College 1 · Functions: domain, range, composition, and inverses", "h": "/college/math-1.html"}, {"t": "Road to College 2 · Transformations of graphs", "h": "/college/math-2.html"}]}, {"k": "E", "nombre": "Exponents, polynomials, and factoring", "lecciones": [{"t": "Math Level 3 · Lesson 1.3: Simplifying with several rules", "h": "/math/level-3/lesson-1-3.html"}, {"t": "Math Level 4 · Lesson 2.3: Polynomials: types, adding, subtracting, and multiplying", "h": "/math/level-4/lesson-2-3.html"}, {"t": "Math Level 4 · Lesson 3.1: Multiplying binomials: FOIL and special products", "h": "/math/level-4/lesson-3-1.html"}, {"t": "Math Level 4 · Lesson 3.3: Factoring trinomials (a = 1 and a ≠ 1)", "h": "/math/level-4/lesson-3-3.html"}]}, {"k": "F", "nombre": "Quadratic equations and functions", "lecciones": [{"t": "Math Level 4 · Lesson 4.1: Solving quadratic equations by factoring", "h": "/math/level-4/lesson-4-1.html"}, {"t": "Math Level 4 · Lesson 4.3: The quadratic formula, the discriminant, and applications", "h": "/math/level-4/lesson-4-3.html"}, {"t": "Math Level 4 · Lesson 8.1: Quadratic functions: the parabola, the vertex, and the intercepts", "h": "/math/level-4/lesson-8-1.html"}, {"t": "Road to College 3 · Polynomial and rational functions", "h": "/college/math-3.html"}]}, {"k": "G", "nombre": "Rational expressions and equations", "lecciones": [{"t": "Math Level 4 · Lesson 5.1: Simplifying rational expressions: factor and cancel", "h": "/math/level-4/lesson-5-1.html"}, {"t": "Math Level 4 · Lesson 5.2: Adding, subtracting, multiplying, and dividing rational expressions", "h": "/math/level-4/lesson-5-2.html"}, {"t": "Math Level 4 · Lesson 5.3: Solving rational equations and modeling", "h": "/math/level-4/lesson-5-3.html"}, {"t": "Road to College 3 · Polynomial and rational functions", "h": "/college/math-3.html"}]}, {"k": "H", "nombre": "Radicals and rational exponents", "lecciones": [{"t": "Math Level 3 · Lesson 3.1: Simplifying radicals with perfect-square factors", "h": "/math/level-3/lesson-3-1.html"}, {"t": "Math Level 3 · Lesson 3.2: Adding, subtracting, and multiplying radicals", "h": "/math/level-3/lesson-3-2.html"}, {"t": "Road to College 4 · Exponential and logarithmic functions", "h": "/college/math-4.html"}]}, {"k": "I", "nombre": "Exponential and logarithmic functions", "lecciones": [{"t": "Math Level 4 · Lesson 8.2: Exponential functions, growth and decay, and a first look at logarithms", "h": "/math/level-4/lesson-8-2.html"}, {"t": "Road to College 4 · Exponential and logarithmic functions", "h": "/college/math-4.html"}]}, {"k": "J", "nombre": "Geometry and trigonometry", "lecciones": [{"t": "Math Level 3 · Lesson 6.2: The Pythagorean theorem: proof, uses, and converse", "h": "/math/level-3/lesson-6-2.html"}, {"t": "Math Level 3 · Lesson 6.3: Similar figures and scale drawings", "h": "/math/level-3/lesson-6-3.html"}, {"t": "Math Level 2 · Lesson 7.3: Area of a circle and figures with semicircles", "h": "/math/level-2/lesson-7-3.html"}, {"t": "Road to College 5 · Angles, radians, and right-triangle trigonometry", "h": "/college/math-5.html"}]}], "plan4": "/college/study-plan.html#p4", "plan8": "/college/study-plan.html#p8"};</script>
+<script src="/college/diagnostic.js?v=1"></script>
+</body>
+</html>
