@@ -217,11 +217,6 @@ def pagina(lang):
     <div class="acordeones">
 {acs}
     </div>
-    <aside class="note">
-      <h2>{T("While we build LearnGED", "Mientras construimos LearnGED")}</h2>
-      <p>{T("All our materials in Spanish are available right now, free, at GEDparaHispanos.", "Todos nuestros materiales en español ya están disponibles, gratis, en GEDparaHispanos.")}</p>
-      <a class="btn" href="https://www.gedparahispanos.com/">{T("Go to GEDparaHispanos", "Ir a GEDparaHispanos")}</a>
-    </aside>
   </div>
 </main>
 

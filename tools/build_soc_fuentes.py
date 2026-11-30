@@ -28,7 +28,7 @@ ES2EN = dict(SLUGS)
 ES2EN["index"] = "index"
 TEMA_ANCLA = {"1": "tools", "2": "tools", "3": "civics", "4": "civics", "5": "civics", "6": "history", "7": "economics", "8": "ged"}
 
-LGBAR_CSS = ".lg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e3e7ec;padding:8px 18px;font-family:'Segoe UI',system-ui,sans-serif;position:sticky;top:0;z-index:60}.lg-bar img{display:block;height:34px;width:auto}.lg-link{color:#1E3A5F;font-weight:700;text-decoration:none;font-size:15px}.lg-link:hover,.lg-link:focus{text-decoration:underline}@media print{.lg-bar{display:none}}"
+LGBAR_CSS = ".lg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e3e7ec;padding:8px max(18px,calc((100% - 832px)/2));font-family:'Segoe UI',system-ui,sans-serif;position:sticky;top:0;z-index:60}.lg-bar img{display:block;height:34px;width:auto}.lg-link{color:#1E3A5F;font-weight:700;text-decoration:none;font-size:15px}.lg-link:hover,.lg-link:focus{text-decoration:underline}@media print{.lg-bar{display:none}}"
 
 
 def barra(lang):

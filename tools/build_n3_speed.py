@@ -5,7 +5,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS = open(os.path.join(ROOT, "tools", "speed.css"), encoding="utf-8").read()
 CSS += """  body{font-family:'Segoe UI',system-ui,sans-serif;}
-  .lg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e3e7ec;padding:8px 18px;}
+  .lg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e3e7ec;padding:8px max(18px,calc((100% - 828px)/2));}
   .lg-bar img{display:block;height:34px;width:auto}
   .lg-link{color:#1E3A5F;font-weight:700;text-decoration:none;font-size:15px}
   .lg-link:hover,.lg-link:focus{text-decoration:underline}
