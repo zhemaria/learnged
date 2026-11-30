@@ -189,7 +189,7 @@ try { var g = localStorage.getItem(INFO.clave); if (g){ escribe(JSON.parse(g)); 
 <meta content="CC BY-NC-SA 4.0" name="license"/><link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="alternate" hreflang="{otro}" href="/{C.carpeta(otro)}/{C.lec(N, otro)}"/>
-<link rel="stylesheet" href="/math/lesson.css">
+<link rel="stylesheet" href="/math/lesson.css?v=2">
 <link rel="stylesheet" href="/science/science.css">
 <style>{estilo}
 </style>

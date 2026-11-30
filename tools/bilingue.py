@@ -114,7 +114,7 @@ def pagina_leccion(n, tema_num, tema, titulo, lema, chip, objetivos, secciones, 
 <title>{t("Lesson", "Lección")} {num} · {titulo} · LearnGED</title>
 <meta content="CC BY-NC-SA 4.0" name="license"/><link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../lesson.css">
+<link rel="stylesheet" href="../lesson.css?v=2">
 </head>
 <body>
 <nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home" height="34"></a><a class="lg-link" href="./">Math · Level {NIVEL} lessons</a></nav>
@@ -309,7 +309,7 @@ def pagina_practica(n, tema_num, tema, titulo, meta, modulos, js, estilo="", scr
 <title>{t("Practice · Lesson", "Práctica · Lección")} {num} · {titulo} · LearnGED</title>
 <meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../practice.css">{est}
+<link rel="stylesheet" href="../practice.css?v=2">{est}
 </head>
 <body>
 <nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home" height="34"></a><a class="lg-link" href="./">Math · Level {NIVEL} lessons</a></nav>

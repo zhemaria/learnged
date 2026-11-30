@@ -538,7 +538,7 @@ def page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math standards map (GED® and CCR) · LearnGED</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="lesson.css?v=2">
 </head>
 <body>
 <nav class="lg-bar" aria-label="LearnGED"><a class="lg-logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home" height="34"></a><a class="lg-link" href="level-1/">Math · Level 1 lessons</a></nav>
