@@ -43,6 +43,7 @@ def construir(lang):
 <li>{T("If you have no idea how to start, press <strong>“I don’t know.”</strong> If you know part of it, try it: that tells the plan more.", "Si no sabe ni cómo empezar, pulse <strong>«No lo sé»</strong>. Si sabe una parte, inténtelo: eso le dice más al plan.")}</li>
 <li>{T("Plan for 45 to 90 minutes, without help.", "Calcule entre 45 y 90 minutos, sin ayuda.")}</li></ul>
 <details><summary>{T("The ten areas", "Las diez áreas")}</summary><ol type="A">{lista_areas}</ol></details>
+{D.infografia("aleks", lang)}
 <p class="fecha" id="d-previo" hidden></p>
 <div class="campo"><label for="d-nombre">{T("Your name", "Su nombre")} <span class="ayuda">{T("Optional. It appears on your plan, in case you print it or send it to your teacher.", "Opcional. Aparece en su plan, por si lo imprime o lo envía a su profesor.")}</span></label><input type="text" id="d-nombre" autocomplete="name"></div>
 <div class="fila-btn"><button type="button" class="btn" id="d-empezar">{T("Start the diagnostic", "Empezar el diagnóstico")}</button></div>
@@ -81,7 +82,7 @@ def construir(lang):
     ruta = f"{D.CARPETA[lang]}/{D.ARCH['diagnostico'][0 if en else 1]}"
     escribe(ruta, pagina(lang, titulo, cuerpo, D.url("diagnostico", "es" if en else "en"),
             desc=T("A free practice diagnostic for college math placement tests like ALEKS, with a personal study plan.", "Un diagnóstico de práctica gratuito para los exámenes de ubicación de matemáticas como ALEKS, con un plan de estudio personal."),
-            migas=[(T("Road to College", "Rumbo al college"), D.url("hub", lang)), (titulo, None)], css=["/college/college.css?v=2"], scripts=scripts,
+            migas=[(T("Road to College", "Rumbo al college"), D.url("hub", lang)), (titulo, None)], css=["/college/college.css?v=3"], scripts=scripts,
             constructor="tools/build_diagnostico.py", main_cls="wrap col"))
 
 

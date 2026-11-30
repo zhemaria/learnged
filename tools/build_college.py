@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paginas import pagina, escribe
 import college_datos as D
 
-CSS = ["/college/college.css?v=2"]
+CSS = ["/college/college.css?v=3"]
 REVISADO = ("Checked in November 2026.", "Comprobado en noviembre de 2026.")
 
 FUENTES = [
@@ -161,6 +161,7 @@ def examen(lang):
     ]
     cuerpo = (f'<h1><img src="/img/leo-piensa.svg" alt="">{T("Which test will I take?", "¿Qué examen me toca?")}</h1>'
               f'<p class="lead">{T("The placement tests of the colleges in Illinois, explained step by step.", "Los exámenes de ubicación de los colleges de Illinois, explicados paso a paso.")} <span class="fecha">{T(*REVISADO)}</span></p>'
+              + D.infografia("ubicacion", lang)
               + indice([(a, t.split(". ", 1)[1]) for a, t, _, _ in secc] + [(T("sources", "fuentes"), T("Sources", "Fuentes"))])
               + "".join(bloque(a, t, c, col, T) for a, t, c, col in secc) + fuentes(T))
     escribe(f"{D.CARPETA[lang]}/{D.ARCH['examen'][0 if en else 1]}", pagina(lang, T("Which test will I take?", "¿Qué examen me toca?"), cuerpo, otra("examen", lang),

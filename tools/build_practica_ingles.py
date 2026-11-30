@@ -9,7 +9,7 @@ from paginas import pagina, escribe
 import college_datos as D
 from practica_ingles_datos import ARTICULOS, PROMPT, GUIA, SERIES, PISTAS
 
-CSS = ["/college/college.css?v=2", "/college/ingles.css?v=1"]
+CSS = ["/college/college.css?v=3", "/college/ingles.css?v=1"]
 
 
 def guia_es(contenido):
@@ -26,10 +26,12 @@ def rtw():
 <li><strong>Planifique el ensayo</strong> en los recuadros: idea principal del autor, su propósito, su postura y sus ejemplos.</li>
 <li><strong>Escriba el ensayo</strong> (unos cinco párrafos). Puede activar el reloj de 90 minutos, como en el examen. El borrador se guarda en esta computadora.</li>
 <li><strong>Califíquelo</strong> con la guía de 1 a 6. Si ya tiene una clave gratuita de Groq (la misma del evaluador de la respuesta extendida de LearnGED), puede pedir además una evaluación con inteligencia artificial, con comentarios en inglés y un resumen en español.</li></ol>
-<p>En los City Colleges, un <strong>6</strong> da acceso a English 101. Esta práctica no da un puntaje oficial: le ayuda a saber qué mejorar.</p>""")
+<p>En los City Colleges, un <strong>6</strong> da acceso a English 101. Esta práctica no da un puntaje oficial: le ayuda a saber qué mejorar.</p>""" + D.infografia("lectura", "es") + D.infografia("escritura", "es"))
     cuerpo = f'''<h1><img src="/img/leo-pista.svg" alt="">Reading to Write practice</h1>
 <p class="lead">Read an article, answer questions about it, and write a multi-paragraph essay in response, as on the City Colleges of Chicago Reading to Write (RTW) test. All articles are original LearnGED texts.</p>
 {es}
+{D.infografia("lectura", "en")}
+{D.infografia("escritura", "en")}
 <ul class="indice"><li><a href="#read">1. Read</a></li><li><a href="#questions">2. Questions</a></li><li><a href="#essay">3. Essay</a></li><li><a href="#score">4. Score</a></li><li><a href="#self">5. Self-placement</a></li></ul>
 <section class="bloque" id="read"><h2>1. Choose an article and read it</h2>
 <p>Read it twice: once for the big picture, once to note the main idea and the examples. On the real test, plan about 30 minutes for reading and questions.</p>
@@ -82,10 +84,11 @@ def writing():
 <ul><li>Lea primero el texto completo; después, cada parte subrayada con cada opción.</li>
 <li><strong>NO CHANGE</strong> es la respuesta correcta a veces: no la descarte.</li>
 <li>Si se equivoca, recibe una pista y otra oportunidad; al segundo error, la explicación.</li>
-<li>Para repasar las reglas, vea las lecciones del Nivel 4 de <em>Language arts</em> (modificadores, estructura paralela, transiciones) y del Nivel 3 (oraciones completas y puntuación).</li></ul>""")
+<li>Para repasar las reglas, vea las lecciones del Nivel 4 de <em>Language arts</em> (modificadores, estructura paralela, transiciones) y del Nivel 3 (oraciones completas y puntuación).</li></ul>""" + D.infografia("escritura", "es"))
     cuerpo = f'''<h1><img src="/img/leo-pista.svg" alt="">Writing practice (ACCUPLACER style)</h1>
 <p class="lead">Revise and edit short passages, as on the Next-Generation ACCUPLACER Writing test. Choose the best version of each underlined part, or NO CHANGE if it is already correct. All passages are original LearnGED texts.</p>
 {es}
+{D.infografia("escritura", "en")}
 <div class="selector" role="group" aria-label="Sets">{botones}</div>
 <div class="zona-w"><article class="articulo pasaje" id="pasaje" tabindex="0"></article><div id="w-preguntas"></div></div>
 <p class="resultado-q" id="w-res" role="status"></p>
