@@ -25,6 +25,7 @@ def pagina(lang):
 <li><strong>Written for adults who study on their own.</strong> Explanations use everyday examples (pay, prices, distances) and plain language. When you make a mistake in a practice, you get a hint and another try; if you miss again, you see how to solve it.</li>
 <li><strong>The same content in both languages.</strong> The English and Spanish lessons teach the same methods, so you can switch languages without getting confused.</li>
 <li><strong>Real sources.</strong> In social studies we use real public-domain documents, with a link to the official transcript kept by the archive or library that holds each one.</li>
+<li><strong>With the help of artificial intelligence.</strong> We use Claude, the AI from Anthropic, as a work tool to draft, program, and check the materials. Professor Fernández plans every lesson, decides what it teaches and how, and reviews the result.</li>
 <li><strong>Reviewed in class.</strong> GED teachers at the City Colleges of Chicago review the materials and use them with their students, and we correct what they and the students point out.</li>
 </ul>""",
             """<ul>
@@ -32,20 +33,21 @@ def pagina(lang):
 <li><strong>Escritos para adultos que estudian por su cuenta.</strong> Las explicaciones usan ejemplos de la vida diaria (el sueldo, los precios, las distancias) y un lenguaje sencillo. Si se equivoca en una práctica, recibe una pista y otra oportunidad; si vuelve a fallar, ve cómo se resuelve.</li>
 <li><strong>El mismo contenido en los dos idiomas.</strong> Las lecciones en español y en inglés enseñan los mismos métodos, para que pueda cambiar de idioma sin confundirse.</li>
 <li><strong>Fuentes reales.</strong> En Estudios sociales usamos documentos reales de dominio público, con enlace a la transcripción oficial del archivo o la biblioteca que custodia cada uno.</li>
+<li><strong>Con ayuda de inteligencia artificial.</strong> Usamos Claude, la inteligencia artificial de Anthropic, como herramienta de trabajo para redactar, programar y revisar los materiales. El profesor Fernández planifica cada lección, decide qué enseña y cómo, y revisa el resultado.</li>
 <li><strong>Revisados en clase.</strong> Profesores de GED de los City Colleges of Chicago revisan los materiales y los usan con sus alumnos, y corregimos lo que ellos y los estudiantes nos señalan.</li>
 </ul>""")),
         (T("privacy", "privacidad"), T("Privacy: what data we use", "Privacidad: qué datos usamos"), T(
             """<ul>
 <li><strong>No accounts, no ads, no tracking.</strong> You do not need to sign up, and we do not use analytics or advertising tools.</li>
 <li><strong>Your settings stay on your device.</strong> Your language, larger text, and high contrast are saved only in your browser.</li>
-<li><strong>Practice tests.</strong> They ask for your name and your class code (if you study on your own, you type 9999). At the end, your report is sent by email to your teacher and, if you type your email address, to you. The email is sent through the EmailJS service.</li>
+<li><strong>Practice tests.</strong> They ask for your name and your class code (if you study on your own, you type 9999). If you have a class code, your report is sent by email to your teacher at the end. If you study on your own, it is not sent to anyone unless you press the button to send it to a LearnGED teacher. If you type your email address, you also get a copy. The email is sent through the EmailJS service.</li>
 <li><strong>Extended response evaluator.</strong> If you use it, it works with your own Groq key, and your text is sent to Groq to be evaluated.</li>
 <li>The official GED test is given by GED Testing Service, not by LearnGED. To register for it, you create an account on their site, under their own privacy rules.</li>
 </ul>""",
             """<ul>
 <li><strong>Sin cuentas, sin publicidad y sin rastreadores.</strong> No necesita registrarse, y no usamos herramientas de analítica ni de publicidad.</li>
 <li><strong>Sus preferencias se quedan en su equipo.</strong> El idioma, el texto más grande y el alto contraste se guardan solo en su navegador.</li>
-<li><strong>Exámenes de práctica.</strong> Piden su nombre y el código de su clase (si estudia por su cuenta, escribe 9999). Al terminar, su informe se envía por correo a su profesor y, si escribe su dirección de correo, a usted. El correo se envía mediante el servicio EmailJS.</li>
+<li><strong>Exámenes de práctica.</strong> Piden su nombre y el código de su clase (si estudia por su cuenta, escribe 9999). Si tiene código de clase, al terminar su informe se envía por correo a su profesor. Si estudia por su cuenta, no se envía a nadie, salvo que usted pulse el botón para enviarlo a un profesor de LearnGED. Si escribe su dirección de correo, también le llega una copia. El correo se envía mediante el servicio EmailJS.</li>
 <li><strong>Evaluador de la respuesta extendida.</strong> Si lo usa, funciona con su propia clave de Groq, y su texto se envía a Groq para evaluarlo.</li>
 <li>El examen GED oficial lo administra GED Testing Service, no LearnGED. Para inscribirse, usted crea una cuenta en su sitio, con sus propias normas de privacidad.</li>
 </ul>""")),

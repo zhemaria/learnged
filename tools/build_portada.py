@@ -253,7 +253,7 @@ def pagina(lang):
 <footer>
   <div class="wrap">
     <p><img src="{pre}img/learnged-logo-invertido.svg" alt="LearnGED" style="height:48px;width:auto"></p>
-    <p>{T("Free · No account needed · No ads or tracking. The practice tests ask for your name and send your report to your teacher and, if you wish, to your email.", "Gratis · Sin cuentas · Sin publicidad ni rastreadores. Los exámenes de práctica piden su nombre y envían su informe a su profesor y, si usted lo desea, a su correo.")}</p>
+    <p>{T("Free · No account needed · No ads or tracking. The practice tests ask for your name; your report goes to your class teacher and, if you wish, to your email.", "Gratis · Sin cuentas · Sin publicidad ni rastreadores. Los exámenes de práctica piden su nombre; el informe va a su profesor de clase y, si usted lo desea, a su correo.")}</p>
     <p class="acerca"><a href="{T("about.html", "quienes-somos.html")}">{T("About us · How we make the materials · Privacy", "Quiénes somos · Cómo elaboramos los materiales · Privacidad")}</a></p>
     <p class="tm">{T("GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with, endorsed by, or approved by ACE or GED Testing Service.", "GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service, ni cuenta con su respaldo o aprobación.")}</p>
   </div>

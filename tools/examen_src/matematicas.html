@@ -2402,8 +2402,28 @@ function procesarCola() {
    informe salió es parte del cierre del examen. Nunca se le muestra un
    error técnico; si falla, queda en cola y se le anuncia como un envío
    diferido, no como un fallo suyo. */
+/* ---------- Copia al docente opcional para quien estudia por su cuenta (código 9999) ----------
+   Con código de clase, la copia sale sola, como siempre. Con 9999, el resultado no se envía
+   a nadie salvo que el estudiante pulse el botón. */
+let copiaPedida = null;   // el informe (datosInforme) cuya copia pidió el estudiante
+function esAutodidacta() { return String(grupoEstudiante || "").trim() === "9999"; }
+function ofrecerCopiaDocente() {
+  const el = document.getElementById("avisoCopiaDocente");
+  if (!el) return;
+  const en = (document.documentElement.lang || "").slice(0, 2) === "en";
+  el.textContent = en
+    ? "You are studying on your own, so your result was not sent to anyone. If you want a LearnGED teacher to see it, press the button (optional). "
+    : "Como estudias por tu cuenta, tu resultado no se ha enviado a nadie. Si quieres que un profesor de LearnGED lo vea, pulsa el botón (es opcional). ";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = en ? "Send my result to a teacher" : "Enviar mi resultado a un profesor";
+  b.style.cssText = "font:inherit;font-weight:700;margin-top:6px;padding:6px 14px;border-radius:8px;border:2px solid #1E3A5F;background:#fff;color:#1E3A5F;cursor:pointer";
+  b.onclick = function () { copiaPedida = datosInforme; b.disabled = true; enviarCopiaDocente(0); };
+  el.appendChild(b);
+}
 function enviarCopiaDocente() {
   if (!ENVIO_AUTOMATICO_DOCENTE || !datosInforme) return;
+  if (esAutodidacta() && copiaPedida !== datosInforme) { ofrecerCopiaDocente(); return; }
   const id = idEnvio(datosInforme, nombreEstudiante);
   if (yaEnviado(id)) return;
 
