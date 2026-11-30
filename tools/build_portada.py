@@ -138,7 +138,14 @@ def pagina(lang):
         partes = "".join(f'<h4 class="sub-fila">{t}</h4><div class="niveles">{"".join(b for b in bs if b)}</div>' for t, bs in grupos if any(bs))
         return f'<div class="fila"><h3>{titulo}</h3><p class="fila-nota">{nota}</p>{partes}</div>'
 
-    rapidez = [boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Irrational numbers", "Números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html"))]
+    from build_speed import QUIZ   # speed practice ("against the clock"), grouped by level
+    corto = lambda t: t.replace(" against the clock", "").replace(" contra reloj", "").replace(": everyday problems", "").replace(": problemas de la vida diaria", "")
+    rap = {k: [] for k in (1, 2, 3, 4)}
+    for q in QUIZ:
+        f = T(f"speed-{q[1]}.html", f"rapidez-{q[2]}.html")
+        rap[q[3]].append(boton(m + niv(q[3]) + f, corto(T(q[7], q[8])), rel_root=mr(q[3]) + f))
+    rap[3].insert(4, boton(m + niv(3) + T("speed-irrationals.html", "rapidez-irracionales.html"), T("Irrational numbers", "Números irracionales"), rel_root=mr(3) + T("speed-irrationals.html", "rapidez-irracionales.html")))
+    rapidez = [(T(f"Math · Level {k}", f"Matemáticas · Nivel {k}"), rap[k]) for k in (1, 2, 3, 4)]
     explora = [boton(m + niv(3) + T(a, b), T(c, d), rel_root=mr(3) + T(a, b)) for a, b, c, d in [
         ("explore-angles.html", "explorar-angulos.html", "Angles and parallel lines", "Ángulos y rectas paralelas"),
         ("explore-pythagoras.html", "explorar-pitagoras.html", "The Pythagorean theorem", "El teorema de Pitágoras"),
@@ -149,7 +156,7 @@ def pagina(lang):
         *([fila(T("Practice tests", "Exámenes de práctica"), pruebas, T("A complete test in a format inspired by the GED test, with similar tools and time limits, and a report that tells you what to review.", "Un examen completo con un formato inspirado en el examen GED, con herramientas y límites de tiempo similares, y un informe que le indica qué repasar."))] if pruebas else []),
         fila(T("Checks", "Evaluaciones"), finales, T("Shorter tests: the check that closes each level and other quick tests.", "Pruebas más cortas: la evaluación que cierra cada nivel y otros exámenes breves.")),
         fila_juegos(T("Games", "Juegos"), juegos, T("Learn while you play, by subject. Every game works in English and in Spanish.", "Aprenda jugando, por materia. Todos los juegos funcionan en español y en inglés.")),
-        fila(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock to answer quickly and surely.", "Rondas cortas contra el reloj para responder rápido y seguro.")),
+        fila_juegos(T("Speed practice", "Ejercicios de rapidez"), rapidez, T("Short rounds against the clock, as on the GED test, to answer quickly and surely. Each one is also linked from its level.", "Rondas cortas contra el reloj, como en el GED, para responder rápido y seguro. Cada una está enlazada también desde su nivel.")),
         fila(T("Explore with interactive models", "Explore con modelos interactivos"), explora, T("Math models from Level 3: move the pieces and watch what changes.", "Modelos de matemáticas del Nivel 3: mueva las piezas y observe qué cambia.")),
     ]
 

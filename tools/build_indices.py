@@ -313,6 +313,20 @@ EXTRAS4 = {
         "8-3": [("project", "proyecto-nivel-4.html", None, "Proyecto final: Mi modelo matemático (plantilla)"),
                 ("check", "evaluacion-final-nivel-4.html", None, "Evaluación final del Nivel 4: 30 preguntas")]}}
 
+# Speed practice ("against the clock"), ported from GEDparaHispanos math/fast_*: one line under its lesson (tools/build_speed.py)
+def _rapidez():
+    from build_speed import QUIZ
+    dic = {1: EXTRAS, 2: EXTRAS2, 3: EXTRAS3, 4: EXTRAS4}
+    for bank, sen, ses, niv, lec_en, lec_es, calc, ten, tes, _, _ in QUIZ:
+        k = lec_en[:3]
+        for L, f, txt in (("en", f"speed-{sen}.html", "Speed practice: " + ten[0].lower() + ten[1:]), ("es", f"rapidez-{ses}.html", "Ejercicios de rapidez: " + tes[0].lower() + tes[1:])):
+            E = dic[niv][L]; nuevo = ("speed", f, None, txt); v = E.get(k)
+            if v is None: E[k] = nuevo
+            elif isinstance(v, list):
+                if nuevo not in v: v.append(nuevo)
+            elif v != nuevo: E[k] = [v, nuevo]
+_rapidez()
+
 RE_BARRA = re.compile(r'(<a class="lg-logo" href="(/|/es/)"><img [^>]*></a>)(?!<a class="lg-link lg-inicio")')
 RE_VIEJO = re.compile(r'<a class="lg-link lg-inicio" [^>]*><span aria-hidden="true">🏠 </span>(?:Home|Inicio)</a>')
 def pon_inicio():
@@ -325,6 +339,8 @@ def pon_inicio():
         for a in archivos:
             if not a.endswith(".html"):
                 continue
+            if a.startswith(("speed-", "rapidez-")) and a != "speed-irrationals.html" and a != "rapidez-irracionales.html":
+                continue   # built by tools/build_speed.py, which already puts the Home link
             ruta = os.path.join(base, a)
             s = open(ruta, encoding="utf-8").read()
             if 'class="lg-bar"' not in s:
