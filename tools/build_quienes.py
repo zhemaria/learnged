@@ -70,7 +70,7 @@ def pagina(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{T("es", "en")}" href="{otro}">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="/learnged.css?v=5">
+<link rel="stylesheet" href="/learnged.css?v=6">
 <style>
   main.acercade,.top .wrap,footer .wrap{{max-width:880px}}
   .acercade h1{{color:var(--navy);margin:16px 0 6px;font-size:1.75em;display:flex;align-items:center;gap:14px}}

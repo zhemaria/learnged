@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- LearnGED · Prueba de ubicación de Lectura y escritura — built by tools/build_ubicacion.py
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de ubicación de Lectura y escritura · LearnGED</title>
+<meta name="description" content="Averigüe por qué nivel empezar en LearnGED.">
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/placement/reading-writing.html">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/learnged.css?v=6">
+<link rel="stylesheet" href="/placement/placement.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED"></a>
+    <div class="tools">
+      <a class="inicio" href="/es/"><span aria-hidden="true">🏠 </span>Inicio</a>
+      <button type="button" id="b-big" data-off="A+ Texto más grande" data-on="A− Texto más pequeño">A+ Texto más grande</button>
+      <button type="button" id="b-hc" data-off="Alto contraste" data-on="Menor contraste">Alto contraste</button>
+      <nav class="lang" aria-label="Language / Idioma"><a href="/placement/reading-writing.html" lang="en" hreflang="en" data-lang="en">EN</a><a href="#" lang="es" hreflang="es" data-lang="es" aria-current="true">ES</a></nav>
+    </div>
+  </div>
+</header>
+<div class="ub-cab"><div class="wrap">
+<p class="migas"><a href="/es/">Inicio</a> › <a href="/es/#comenzar">¿No sabe por dónde empezar?</a> › Prueba de ubicación</p>
+<h1>Prueba de ubicación de Lectura y escritura</h1>
+<div class="estado" id="estado" hidden><span class="chip" id="chip-nivel"></span><span class="chip reloj" id="reloj"><span aria-hidden="true">⏱</span> <span id="reloj-t"></span></span></div>
+</div></div>
+<div id="anuncio" aria-live="polite" role="status"></div>
+<main id="main" class="ub">
+
+<section class="tarjeta" id="p-inicio" aria-labelledby="t-ini">
+<h2 id="t-ini">Antes de empezar</h2>
+<p>Esta prueba le indica en qué nivel, del 1 al 4, le conviene empezar a estudiar Lectura y escritura en LearnGED. No es un examen: nadie la califica y el resultado solo lo ve usted.</p>
+<h3>Cómo funciona</h3>
+<ul>
+<li>La prueba tiene <strong>cuatro bloques</strong>, uno por nivel, y empieza por el Nivel 1.</li>
+<li>Cada bloque tiene <strong>10 preguntas</strong>: 6 sobre un texto que usted lee y 4 de vocabulario y gramática.</li>
+<li>Si acierta <strong>8 o más</strong>, se abre el bloque del nivel siguiente. Si no, la prueba termina y ese es el nivel por el que le conviene empezar.</li>
+<li>Cada bloque tiene <strong>su propio tiempo</strong>, como en un examen real. Si se acaba, cuentan las respuestas que tenga en ese momento. El tiempo que le sobre no pasa al bloque siguiente.</li>
+<li>Entre un bloque y otro el reloj se detiene: puede descansar antes de seguir.</li>
+<li>Esta prueba es en español y lo ubica en el <strong>curso de Lectura y escritura en español</strong>. Si quiere estudiar en inglés, haga la prueba en inglés (botón EN | ES, arriba).</li>
+</ul><table class="plan"><caption>Los cuatro bloques</caption>
+<thead><tr><th scope="col">Bloque</th><th scope="col">Preguntas</th><th scope="col">Tiempo</th></tr></thead><tbody>
+<tr><td>Nivel 1</td><td>10</td><td>10 minutos</td></tr><tr><td>Nivel 2</td><td>10</td><td>12 minutos</td></tr><tr><td>Nivel 3</td><td>10</td><td>15 minutos</td></tr><tr><td>Nivel 4</td><td>10</td><td>18 minutos</td></tr></tbody></table>
+<h3>Consejos</h3>
+<ul><li>Busque un lugar tranquilo y entre 30 y 60 minutos.</li>
+<li>Hágala usted solo o sola, sin diccionario ni ayuda, para que el resultado le sirva de verdad.</li></ul>
+<div class="campo"><label for="nombre">Su nombre <span class="ayuda">Opcional. Solo aparece en la hoja de resultados, por si quiere imprimirla.</span></label><input type="text" id="nombre" autocomplete="name"></div>
+<div class="fila-btn"><button type="button" class="btn" id="btn-empezar">Empezar por el Nivel 1</button></div>
+</section>
+
+<section class="tarjeta" id="p-intro" hidden aria-labelledby="t-intro">
+<h2 id="t-intro" tabindex="-1"></h2><p id="intro-texto"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-bloque"></button></div>
+</section>
+
+<div class="zona" id="zona"><div id="p-pregunta" hidden>
+<article class="lectura" id="lectura" tabindex="0" aria-labelledby="lectura-t" hidden></article>
+<section class="tarjeta" aria-labelledby="num">
+<div class="progreso" aria-hidden="true"><div id="barra"></div></div>
+<div class="cabecera-preg"><span id="num" tabindex="-1"></span><span class="tipo" id="tipo"></span><span id="marcadas"></span></div>
+<div id="cita" class="cita" hidden></div>
+<fieldset><legend id="enunciado"></legend><div id="opciones"></div></fieldset>
+<div class="fila-btn">
+<button type="button" class="btn sec" id="btn-ant">Anterior</button>
+<button type="button" class="btn sec marca" id="btn-marcar" aria-pressed="false"></button>
+<div class="derecha"><button type="button" class="btn sec" id="btn-rev">Ir a la revisión</button><button type="button" class="btn" id="btn-sig"></button></div>
+</div>
+</section>
+</div></div>
+
+<section class="tarjeta" id="p-revision" hidden aria-labelledby="t-rev">
+<h2 id="t-rev" tabindex="-1">Revise antes de entregar</h2>
+<p id="rev-resumen"></p>
+<p>Pulse cualquier número para volver a esa pregunta. El reloj sigue corriendo.</p>
+<div class="leyenda" aria-hidden="true"><span>✓ Respondida</span><span>🚩 Marcada</span><span>— Sin responder</span></div>
+<div class="rejilla" id="rejilla"></div>
+<div class="fila-btn"><button type="button" class="btn sec" id="btn-seguir">Seguir respondiendo</button><div class="derecha"><button type="button" class="btn" id="btn-entregar">Entregar</button></div></div>
+</section>
+
+<section class="tarjeta" id="p-bloque" hidden aria-labelledby="t-bloque">
+<h2 id="t-bloque" tabindex="-1"></h2>
+<div id="aviso-tiempo" class="aviso" hidden>Se terminó el tiempo de este bloque. Se contaron las respuestas que tenía en ese momento.</div>
+<div class="sello" id="sello"><p class="grande" id="bloque-grande"></p><p id="bloque-detalle"></p></div>
+<p id="bloque-sig"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-cont"></button></div>
+</section>
+
+<section class="tarjeta" id="p-resultados" hidden aria-labelledby="t-res">
+<h2 id="t-res" tabindex="-1">Sus resultados</h2>
+<div id="aviso-tiempo-final" class="aviso" hidden>Se terminó el tiempo. Se contaron las respuestas que tenía en ese momento.</div>
+<p id="res-meta"></p>
+<div class="resultado-nivel"><img src="/img/leo-felicidades.svg" alt=""><div><p>Le conviene empezar por el</p><p class="grande" id="res-nivel"></p><p id="res-resumen"></p></div></div>
+<h3>Qué significa</h3><p id="res-desc"></p><p id="res-enfoque"></p>
+<h3>Qué hacer ahora</h3><div id="res-pasos"></div>
+<h3>Detalle</h3>
+<div class="tabla-scroll"><table class="desglose"><caption>Resultados de la prueba</caption><thead id="cab-tabla"></thead><tbody id="res-tabla"></tbody></table></div>
+<div class="fila-btn no-imprimir"><button type="button" class="btn" id="btn-imprimir">🖨️ Imprimir o guardar en PDF</button><button type="button" class="btn sec" id="btn-copiar">📋 Copiar los resultados</button><a class="btn sec" href="/es/">Volver a LearnGED</a></div>
+<p class="no-imprimir" id="copia-estado" role="status"></p><textarea id="copia-manual" class="no-imprimir" hidden readonly aria-label="Resultados para copiar"></textarea>
+<p class="nota-pie">Preguntas basadas en los Illinois ABE/ASE English Language Arts Content Standards y en los planes curriculares de Artes del lenguaje, Niveles 1–4 (GEDparaHispanos).</p>
+</section>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dlg-caja"><h2 id="dlg-t"></h2><p id="dlg-x"></p>
+<div class="fila-btn"><button type="button" class="btn sec" id="dlg-no"></button><div class="derecha"><button type="button" class="btn" id="dlg-si"></button></div></div></div></div>
+</main>
+<footer><div class="wrap">
+<p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+<p class="tm">© 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service, ni cuenta con su respaldo o aprobación.</p>
+</div></footer>
+<script>
+(function(){
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var b=document.body;
+  [['b-big','big'],['b-hc','hc']].forEach(function(x){
+    var btn=document.getElementById(x[0]);
+    function pon(on){btn.textContent=on?btn.getAttribute('data-on'):btn.getAttribute('data-off');}
+    if(get('learnged-'+x[1])==='1'){b.classList.add(x[1]);pon(true);}
+    btn.addEventListener('click',function(){ var on=b.classList.toggle(x[1]); pon(on); set('learnged-'+x[1],on?'1':'0'); });
+  });
+  document.querySelectorAll('.lang a').forEach(function(a){ a.addEventListener('click',function(){set('learnged-lang',a.getAttribute('data-lang'));}); });
+  document.querySelectorAll('.lang a[href="#"]').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault();}); });
+})();
+</script>
+<script src="/placement/bank-rla-es.js"></script>
+<script>window.UBICACION = {modo: 'escalera', materia: "Lectura y escritura", bloques: BLOQUES_LECTURA, minutos: {1: 10, 2: 12, 3: 15, 4: 18}, paraAvanzar: 8, niveles: {"1": {"nombre": "Artes del lenguaje · Nivel 1: Iniciación a la lectura y la escritura", "enlace": "/es/artes-del-lenguaje/nivel-1/bienvenida.html", "desc": "El Nivel 1 construye las bases: el alfabeto, los sonidos y las sílabas, la oración completa y las primeras estrategias para comprender lo que se lee.", "enfoque": "Sus primeros temas: el texto impreso y el alfabeto; sonidos, sílabas y palabras; construir oraciones."}, "2": {"nombre": "Artes del lenguaje · Nivel 2: Conectando ideas y textos", "enlace": "/es/artes-del-lenguaje/nivel-2/", "desc": "El Nivel 2 afianza la lectura y la oración: fluidez, gramática, puntuación y ortografía, la idea principal y la escritura de párrafos con estructura.", "enfoque": "Sus primeros temas: fonética avanzada y fluidez lectora; gramática de la oración; puntuación, ortografía y registro."}, "3": {"nombre": "Artes del lenguaje · Nivel 3: Exploración del análisis y la argumentación", "enlace": "/es/artes-del-lenguaje/nivel-3/", "desc": "El Nivel 3 lleva a la lectura inferencial: gramática avanzada, vocabulario académico, evidencia del texto, argumentos y la escritura argumentada.", "enfoque": "Sus primeros temas: gramática avanzada de la oración; puntuación avanzada y vocabulario académico; comprensión inferencial y evidencia textual."}, "4": {"nombre": "Artes del lenguaje · Nivel 4: Dominio del GED y escritura argumentativa", "enlace": "/es/artes-del-lenguaje/nivel-4/", "desc": "El Nivel 4 prepara directamente para el GED: comprensión crítica, retórica y estilo, evaluación de argumentos y fuentes, y el ensayo argumentativo.", "enfoque": "Sus primeros temas: sintaxis compleja y convenciones; vocabulario avanzado y lenguaje figurado; comprensión crítica e inferencia compleja."}}, pasos: function(n, todo){ var h = ''; if (n >= 3) h += '<li>Cuando termine el Nivel 4, mida su ritmo con el <a href="/es/artes-del-lenguaje/examen.html">examen de práctica</a>.</li>'; if (todo) h += '<li>Le fue muy bien. Mire también <a href="/es/rumbo-al-college/">Rumbo al college</a>: los exámenes de ubicación de los colleges de Illinois.</li>'; h += '<li>Haga también la <a href="/es/ubicacion/matematicas.html">prueba de ubicación de matemáticas</a>, si todavía no la hizo.</li>'; return h; }};</script>
+<script src="/placement/placement.js"></script>
+</body>
+</html>

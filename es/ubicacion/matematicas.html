@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- LearnGED · Prueba de ubicación de Matemáticas — built by tools/build_ubicacion.py
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de ubicación de Matemáticas · LearnGED</title>
+<meta name="description" content="Averigüe por qué nivel empezar en LearnGED.">
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/placement/math.html">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/learnged.css?v=6">
+<link rel="stylesheet" href="/placement/placement.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="Inicio de LearnGED"></a>
+    <div class="tools">
+      <a class="inicio" href="/es/"><span aria-hidden="true">🏠 </span>Inicio</a>
+      <button type="button" id="b-big" data-off="A+ Texto más grande" data-on="A− Texto más pequeño">A+ Texto más grande</button>
+      <button type="button" id="b-hc" data-off="Alto contraste" data-on="Menor contraste">Alto contraste</button>
+      <nav class="lang" aria-label="Language / Idioma"><a href="/placement/math.html" lang="en" hreflang="en" data-lang="en">EN</a><a href="#" lang="es" hreflang="es" data-lang="es" aria-current="true">ES</a></nav>
+    </div>
+  </div>
+</header>
+<div class="ub-cab"><div class="wrap">
+<p class="migas"><a href="/es/">Inicio</a> › <a href="/es/#comenzar">¿No sabe por dónde empezar?</a> › Prueba de ubicación</p>
+<h1>Prueba de ubicación de Matemáticas</h1>
+<div class="estado" id="estado" hidden><span class="chip" id="chip-nivel"></span><span class="chip reloj" id="reloj"><span aria-hidden="true">⏱</span> <span id="reloj-t"></span></span></div>
+</div></div>
+<div id="anuncio" aria-live="polite" role="status"></div>
+<main id="main" class="ub">
+
+<section class="tarjeta" id="p-inicio" aria-labelledby="t-ini">
+<h2 id="t-ini">Antes de empezar</h2>
+<p>Esta prueba le indica en qué nivel, del 1 al 4, le conviene empezar a estudiar Matemáticas en LearnGED. No es un examen: nadie la califica y el resultado solo lo ve usted.</p>
+<h3>Cómo funciona</h3>
+<ul>
+<li>La prueba tiene <strong>30 preguntas</strong>, del Nivel 1 al Nivel 4: 8 + 8 + 8 + 6. Van de más fáciles a más difíciles.</li>
+<li>Tiene <strong>30 minutos</strong>. Si se acaba el tiempo, cuentan las respuestas que tenga en ese momento y ya no puede seguir respondiendo: queremos saber lo que usted sabe a ritmo de examen.</li>
+<li>No use calculadora. Tenga a mano papel y lápiz.</li>
+<li>Si duda, pulse <strong>«Marcar para revisar»</strong> y vuelva a esa pregunta antes de entregar la prueba.</li>
+<li>Su nivel sale del total: 0–7 correctas → Nivel 1; 8–14 → Nivel 2; 15–21 → Nivel 3; 22–30 → Nivel 4.</li>
+</ul>
+<h3>Consejos</h3>
+<ul><li>Busque un lugar tranquilo y entre 30 y 60 minutos.</li>
+<li>Hágala usted solo o sola, sin diccionario ni ayuda, para que el resultado le sirva de verdad.</li></ul>
+<div class="campo"><label for="nombre">Su nombre <span class="ayuda">Opcional. Solo aparece en la hoja de resultados, por si quiere imprimirla.</span></label><input type="text" id="nombre" autocomplete="name"></div>
+<div class="fila-btn"><button type="button" class="btn" id="btn-empezar">Empezar la prueba</button></div>
+</section>
+
+<section class="tarjeta" id="p-intro" hidden aria-labelledby="t-intro">
+<h2 id="t-intro" tabindex="-1"></h2><p id="intro-texto"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-bloque"></button></div>
+</section>
+
+<div class="zona" id="zona"><div id="p-pregunta" hidden>
+<article class="lectura" id="lectura" tabindex="0" aria-labelledby="lectura-t" hidden></article>
+<section class="tarjeta" aria-labelledby="num">
+<div class="progreso" aria-hidden="true"><div id="barra"></div></div>
+<div class="cabecera-preg"><span id="num" tabindex="-1"></span><span class="tipo" id="tipo"></span><span id="marcadas"></span></div>
+<div id="cita" class="cita" hidden></div>
+<fieldset><legend id="enunciado"></legend><div id="opciones"></div></fieldset>
+<div class="fila-btn">
+<button type="button" class="btn sec" id="btn-ant">Anterior</button>
+<button type="button" class="btn sec marca" id="btn-marcar" aria-pressed="false"></button>
+<div class="derecha"><button type="button" class="btn sec" id="btn-rev">Ir a la revisión</button><button type="button" class="btn" id="btn-sig"></button></div>
+</div>
+</section>
+</div></div>
+
+<section class="tarjeta" id="p-revision" hidden aria-labelledby="t-rev">
+<h2 id="t-rev" tabindex="-1">Revise antes de entregar</h2>
+<p id="rev-resumen"></p>
+<p>Pulse cualquier número para volver a esa pregunta. El reloj sigue corriendo.</p>
+<div class="leyenda" aria-hidden="true"><span>✓ Respondida</span><span>🚩 Marcada</span><span>— Sin responder</span></div>
+<div class="rejilla" id="rejilla"></div>
+<div class="fila-btn"><button type="button" class="btn sec" id="btn-seguir">Seguir respondiendo</button><div class="derecha"><button type="button" class="btn" id="btn-entregar">Entregar</button></div></div>
+</section>
+
+<section class="tarjeta" id="p-bloque" hidden aria-labelledby="t-bloque">
+<h2 id="t-bloque" tabindex="-1"></h2>
+<div id="aviso-tiempo" class="aviso" hidden>Se terminó el tiempo de este bloque. Se contaron las respuestas que tenía en ese momento.</div>
+<div class="sello" id="sello"><p class="grande" id="bloque-grande"></p><p id="bloque-detalle"></p></div>
+<p id="bloque-sig"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-cont"></button></div>
+</section>
+
+<section class="tarjeta" id="p-resultados" hidden aria-labelledby="t-res">
+<h2 id="t-res" tabindex="-1">Sus resultados</h2>
+<div id="aviso-tiempo-final" class="aviso" hidden>Se terminó el tiempo. Se contaron las respuestas que tenía en ese momento.</div>
+<p id="res-meta"></p>
+<div class="resultado-nivel"><img src="/img/leo-felicidades.svg" alt=""><div><p>Le conviene empezar por el</p><p class="grande" id="res-nivel"></p><p id="res-resumen"></p></div></div>
+<h3>Qué significa</h3><p id="res-desc"></p><p id="res-enfoque"></p>
+<h3>Qué hacer ahora</h3><div id="res-pasos"></div>
+<h3>Detalle</h3>
+<div class="tabla-scroll"><table class="desglose"><caption>Resultados de la prueba</caption><thead id="cab-tabla"></thead><tbody id="res-tabla"></tbody></table></div>
+<div class="fila-btn no-imprimir"><button type="button" class="btn" id="btn-imprimir">🖨️ Imprimir o guardar en PDF</button><button type="button" class="btn sec" id="btn-copiar">📋 Copiar los resultados</button><a class="btn sec" href="/es/">Volver a LearnGED</a></div>
+<p class="no-imprimir" id="copia-estado" role="status"></p><textarea id="copia-manual" class="no-imprimir" hidden readonly aria-label="Resultados para copiar"></textarea>
+<p class="nota-pie">Preguntas basadas en los Illinois ABE/ASE Mathematics Content Standards (revisión de febrero de 2021). Primera versión para GEDparaHispanos, 2025; revisada en 2026.</p>
+</section>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dlg-caja"><h2 id="dlg-t"></h2><p id="dlg-x"></p>
+<div class="fila-btn"><button type="button" class="btn sec" id="dlg-no"></button><div class="derecha"><button type="button" class="btn" id="dlg-si"></button></div></div></div></div>
+</main>
+<footer><div class="wrap">
+<p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+<p class="tm">© 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. GED® es una marca registrada del American Council on Education (ACE), administrada exclusivamente por GED Testing Service LLC bajo licencia. LearnGED no está afiliado a ACE ni a GED Testing Service, ni cuenta con su respaldo o aprobación.</p>
+</div></footer>
+<script>
+(function(){
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var b=document.body;
+  [['b-big','big'],['b-hc','hc']].forEach(function(x){
+    var btn=document.getElementById(x[0]);
+    function pon(on){btn.textContent=on?btn.getAttribute('data-on'):btn.getAttribute('data-off');}
+    if(get('learnged-'+x[1])==='1'){b.classList.add(x[1]);pon(true);}
+    btn.addEventListener('click',function(){ var on=b.classList.toggle(x[1]); pon(on); set('learnged-'+x[1],on?'1':'0'); });
+  });
+  document.querySelectorAll('.lang a').forEach(function(a){ a.addEventListener('click',function(){set('learnged-lang',a.getAttribute('data-lang'));}); });
+  document.querySelectorAll('.lang a[href="#"]').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault();}); });
+})();
+</script>
+<script src="/placement/bank-math.js"></script>
+<script>window.UBICACION = {modo: 'continuo', materia: "Matem\u00e1ticas", bloques: BLOQUES_MATE, minutos: 30, cortes: [0, 8, 15, 22], niveles: {"1": {"nombre": "Matemáticas · Nivel 1 · Iniciación y dominio numérico", "enlace": "/es/matematicas/nivel-1/", "desc": "El Nivel 1 construye la base: números enteros, las cuatro operaciones, fracciones, decimales y las primeras medidas.", "enfoque": "Empezará por el valor posicional, la suma y la resta con números grandes, y la multiplicación."}, "2": {"nombre": "Matemáticas · Nivel 2 · Conectando con el álgebra", "enlace": "/es/matematicas/nivel-2/", "desc": "El Nivel 2 conecta la aritmética con el álgebra: números negativos, orden de las operaciones, razones, porcentajes, interés y estadística básica.", "enfoque": "Empezará por los números enteros: sumar, restar, multiplicar y dividir con signos."}, "3": {"nombre": "Matemáticas · Nivel 3 · Exploración geométrica y estadística", "enlace": "/es/matematicas/nivel-3/", "desc": "El Nivel 3 trabaja los exponentes, la notación científica, las ecuaciones, la geometría, el volumen y el análisis de datos.", "enfoque": "Empezará por las leyes de los exponentes y la notación científica."}, "4": {"nombre": "Matemáticas · Nivel 4 · Dominio del GED y resolución de problemas", "enlace": "/es/matematicas/nivel-4/", "desc": "El Nivel 4 trata los temas más difíciles del examen: el plano cartesiano, las cuadráticas, los sistemas y las funciones.", "enfoque": "Empezará por el plano cartesiano: distancia, punto medio y pendiente."}}, pasos: function(n, todo){ var h = ''; if (n >= 3) h += '<li>Cuando termine el Nivel 4, mida su ritmo con el <a href="/es/matematicas/examen.html">examen de práctica</a>.</li>'; if (todo) h += '<li>Le fue muy bien. Mire también <a href="/es/rumbo-al-college/">Rumbo al college</a>: los exámenes de ubicación de los colleges de Illinois.</li>'; h += '<li>Haga también la <a href="/es/ubicacion/lectura-y-escritura.html">prueba de ubicación de lectura y escritura</a>, si todavía no la hizo.</li>'; return h; }};</script>
+<script src="/placement/placement.js"></script>
+</body>
+</html>

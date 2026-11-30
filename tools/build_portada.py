@@ -186,7 +186,7 @@ def pagina(lang):
 <link rel="alternate" hreflang="en" href="https://www.learnged.com/">
 <link rel="alternate" hreflang="es" href="https://www.learnged.com/es/">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="{pre}learnged.css?v=5">
+<link rel="stylesheet" href="{pre}learnged.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">{T("Skip to content", "Saltar al contenido")}</a>
@@ -220,8 +220,13 @@ def pagina(lang):
   <div class="wrap">
     <div class="acordeones guia">
       <details class="acordeon ac-navy" id="{T("start", "comenzar")}" data-alias="{T("comenzar", "start")}">
-        <summary><span class="ac-tit">{T("Not sure where to start?", "¿No sabe por dónde empezar?")}</span><span class="ac-desc">{T("Choose the sentence that sounds most like you.", "Elija la frase que más se parece a usted.")}</span></summary>
+        <summary><span class="ac-tit">{T("Not sure where to start?", "¿No sabe por dónde empezar?")}</span><span class="ac-desc">{T("Take a placement test, or choose the sentence that sounds most like you.", "Haga una prueba de ubicación o elija la frase que más se parece a usted.")}</span></summary>
         <div class="ac-cuerpo">
+          <div class="ubicacion">
+            <p><strong>{T("Take a placement test.", "Haga una prueba de ubicación.")}</strong> {T("In about 30 minutes it tells you at which level to start. Only you see the result.", "En unos 30 minutos le dice por qué nivel empezar. El resultado solo lo ve usted.")}</p>
+            <div class="niveles">{boton(T("placement/math.html", "ubicacion/matematicas.html"), T("Math", "Matemáticas"), T("Math placement test", "Prueba de ubicación de Matemáticas"), rel_root=T("placement/math.html", "es/ubicacion/matematicas.html"))}{boton(T("placement/reading-writing.html", "ubicacion/lectura-y-escritura.html"), T("Reading and writing", "Lectura y escritura"), T("Reading and writing placement test", "Prueba de ubicación de Lectura y escritura"), rel_root=T("placement/reading-writing.html", "es/ubicacion/lectura-y-escritura.html"))}</div>
+            <p class="o-bien">{T("Or choose the sentence that sounds most like you:", "O elija la frase que más se parece a usted:")}</p>
+          </div>
           <ul class="puntos">
             <li class="punto ac-teal"><p class="si">{T("It has been years since I studied, or reading and math are hard for me.", "Hace años que no estudio, o leer y hacer cuentas me cuesta.")}</p><p>{T("Start with Level 1 of math and of reading and writing. You will move ahead step by step.", "Empiece por el Nivel 1 de Matemáticas y de Lectura y escritura. Avanzará paso a paso.")}</p><a href="#{T("foundation", "bases")}">{T("Build your foundation", "Construya sus bases")} <span aria-hidden="true">→</span></a></li>
             <li class="punto ac-rust"><p class="si">{T("I read well and can work with fractions and decimals.", "Leo bien y me defiendo con las fracciones y los decimales.")}</p><p>{T("Go to Level 3 of math or language arts, or to science and social studies.", "Vaya al Nivel 3 de Matemáticas o de Artes del lenguaje, o a Ciencias y Estudios sociales.")}</p><a href="#ged">{T("Prepare for the GED", "Prepárese para el GED")} <span aria-hidden="true">→</span></a></li>

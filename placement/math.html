@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- LearnGED · Math placement test — built by tools/build_ubicacion.py
+     José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago · CC BY-NC-SA 4.0 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math placement test · LearnGED</title>
+<meta name="description" content="Find out at which level to start in LearnGED.">
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="/es/ubicacion/matematicas.html">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/learnged.css?v=6">
+<link rel="stylesheet" href="/placement/placement.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED home"></a>
+    <div class="tools">
+      <a class="inicio" href="/"><span aria-hidden="true">🏠 </span>Home</a>
+      <button type="button" id="b-big" data-off="A+ Larger text" data-on="A− Smaller text">A+ Larger text</button>
+      <button type="button" id="b-hc" data-off="High contrast" data-on="Less contrast">High contrast</button>
+      <nav class="lang" aria-label="Language / Idioma"><a href="#" lang="en" hreflang="en" data-lang="en" aria-current="true">EN</a><a href="/es/ubicacion/matematicas.html" lang="es" hreflang="es" data-lang="es">ES</a></nav>
+    </div>
+  </div>
+</header>
+<div class="ub-cab"><div class="wrap">
+<p class="migas"><a href="/">Home</a> › <a href="/#start">Not sure where to start?</a> › Placement test</p>
+<h1>Math placement test</h1>
+<div class="estado" id="estado" hidden><span class="chip" id="chip-nivel"></span><span class="chip reloj" id="reloj"><span aria-hidden="true">⏱</span> <span id="reloj-t"></span></span></div>
+</div></div>
+<div id="anuncio" aria-live="polite" role="status"></div>
+<main id="main" class="ub">
+
+<section class="tarjeta" id="p-inicio" aria-labelledby="t-ini">
+<h2 id="t-ini">Before you start</h2>
+<p>This test tells you at which level, from 1 to 4, you should start studying math in LearnGED. It is not an exam: no one grades it, and only you see the result.</p>
+<h3>How it works</h3>
+<ul>
+<li>The test has <strong>30 questions</strong>, from Level 1 to Level 4: 8 + 8 + 8 + 6. They go from easier to harder.</li>
+<li>You have <strong>30 minutes</strong>. When time runs out, the answers you have at that moment count, and you cannot keep answering: we want to know what you can do at test pace.</li>
+<li>Do not use a calculator. Have paper and a pencil ready.</li>
+<li>If you are not sure, press <strong>“Flag for review”</strong> and come back before you hand in the test.</li>
+<li>Your level comes from your total: 0–7 correct → Level 1; 8–14 → Level 2; 15–21 → Level 3; 22–30 → Level 4.</li>
+</ul>
+<h3>Tips</h3>
+<ul><li>Find a quiet place and about 30 to 60 minutes.</li>
+<li>Do it on your own, without a dictionary or help, so the result really helps you.</li></ul>
+<div class="campo"><label for="nombre">Your name <span class="ayuda">Optional. It only appears on the results page, in case you want to print it.</span></label><input type="text" id="nombre" autocomplete="name"></div>
+<div class="fila-btn"><button type="button" class="btn" id="btn-empezar">Start the test</button></div>
+</section>
+
+<section class="tarjeta" id="p-intro" hidden aria-labelledby="t-intro">
+<h2 id="t-intro" tabindex="-1"></h2><p id="intro-texto"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-bloque"></button></div>
+</section>
+
+<div class="zona" id="zona"><div id="p-pregunta" hidden>
+<article class="lectura" id="lectura" tabindex="0" aria-labelledby="lectura-t" hidden></article>
+<section class="tarjeta" aria-labelledby="num">
+<div class="progreso" aria-hidden="true"><div id="barra"></div></div>
+<div class="cabecera-preg"><span id="num" tabindex="-1"></span><span class="tipo" id="tipo"></span><span id="marcadas"></span></div>
+<div id="cita" class="cita" hidden></div>
+<fieldset><legend id="enunciado"></legend><div id="opciones"></div></fieldset>
+<div class="fila-btn">
+<button type="button" class="btn sec" id="btn-ant">Previous</button>
+<button type="button" class="btn sec marca" id="btn-marcar" aria-pressed="false"></button>
+<div class="derecha"><button type="button" class="btn sec" id="btn-rev">Go to review</button><button type="button" class="btn" id="btn-sig"></button></div>
+</div>
+</section>
+</div></div>
+
+<section class="tarjeta" id="p-revision" hidden aria-labelledby="t-rev">
+<h2 id="t-rev" tabindex="-1">Review before you hand it in</h2>
+<p id="rev-resumen"></p>
+<p>Press any number to go back to that question. The clock keeps running.</p>
+<div class="leyenda" aria-hidden="true"><span>✓ Answered</span><span>🚩 Flagged</span><span>— Not answered</span></div>
+<div class="rejilla" id="rejilla"></div>
+<div class="fila-btn"><button type="button" class="btn sec" id="btn-seguir">Keep answering</button><div class="derecha"><button type="button" class="btn" id="btn-entregar">Hand it in</button></div></div>
+</section>
+
+<section class="tarjeta" id="p-bloque" hidden aria-labelledby="t-bloque">
+<h2 id="t-bloque" tabindex="-1"></h2>
+<div id="aviso-tiempo" class="aviso" hidden>Time ran out for this block. The answers you had at that moment were counted.</div>
+<div class="sello" id="sello"><p class="grande" id="bloque-grande"></p><p id="bloque-detalle"></p></div>
+<p id="bloque-sig"></p>
+<div class="fila-btn"><button type="button" class="btn" id="btn-cont"></button></div>
+</section>
+
+<section class="tarjeta" id="p-resultados" hidden aria-labelledby="t-res">
+<h2 id="t-res" tabindex="-1">Your results</h2>
+<div id="aviso-tiempo-final" class="aviso" hidden>Time ran out. The answers you had at that moment were counted.</div>
+<p id="res-meta"></p>
+<div class="resultado-nivel"><img src="/img/leo-felicidades.svg" alt=""><div><p>Your starting point is</p><p class="grande" id="res-nivel"></p><p id="res-resumen"></p></div></div>
+<h3>What it means</h3><p id="res-desc"></p><p id="res-enfoque"></p>
+<h3>What to do now</h3><div id="res-pasos"></div>
+<h3>Details</h3>
+<div class="tabla-scroll"><table class="desglose"><caption>Results of the test</caption><thead id="cab-tabla"></thead><tbody id="res-tabla"></tbody></table></div>
+<div class="fila-btn no-imprimir"><button type="button" class="btn" id="btn-imprimir">🖨️ Print or save as PDF</button><button type="button" class="btn sec" id="btn-copiar">📋 Copy the results</button><a class="btn sec" href="/">Back to LearnGED</a></div>
+<p class="no-imprimir" id="copia-estado" role="status"></p><textarea id="copia-manual" class="no-imprimir" hidden readonly aria-label="Results to copy"></textarea>
+<p class="nota-pie">Questions based on the Illinois ABE/ASE Mathematics Content Standards (revised February 2021). First version for GEDparaHispanos, 2025; revised 2026.</p>
+</section>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dlg-caja"><h2 id="dlg-t"></h2><p id="dlg-x"></p>
+<div class="fila-btn"><button type="button" class="btn sec" id="dlg-no"></button><div class="derecha"><button type="button" class="btn" id="dlg-si"></button></div></div></div></div>
+</main>
+<footer><div class="wrap">
+<p>José M. Fernández, ABE/ASE Math Master Teacher, Harry S. Truman College — City Colleges of Chicago</p>
+<p class="tm">© 2026. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. GED® is a registered trademark of the American Council on Education (ACE) and administered exclusively by GED Testing Service LLC under license. LearnGED is not affiliated with, endorsed by, or approved by ACE or GED Testing Service.</p>
+</div></footer>
+<script>
+(function(){
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  var b=document.body;
+  [['b-big','big'],['b-hc','hc']].forEach(function(x){
+    var btn=document.getElementById(x[0]);
+    function pon(on){btn.textContent=on?btn.getAttribute('data-on'):btn.getAttribute('data-off');}
+    if(get('learnged-'+x[1])==='1'){b.classList.add(x[1]);pon(true);}
+    btn.addEventListener('click',function(){ var on=b.classList.toggle(x[1]); pon(on); set('learnged-'+x[1],on?'1':'0'); });
+  });
+  document.querySelectorAll('.lang a').forEach(function(a){ a.addEventListener('click',function(){set('learnged-lang',a.getAttribute('data-lang'));}); });
+  document.querySelectorAll('.lang a[href="#"]').forEach(function(a){ a.addEventListener('click',function(e){e.preventDefault();}); });
+})();
+</script>
+<script src="/placement/bank-math.js"></script>
+<script>window.UBICACION = {modo: 'continuo', materia: "Math", bloques: BLOQUES_MATE, minutos: 30, cortes: [0, 8, 15, 22], niveles: {"1": {"nombre": "Math · Level 1 · Build your foundation", "enlace": "/math/level-1/", "desc": "Level 1 builds the base: whole numbers, the four operations, fractions, decimals, and your first measurements.", "enfoque": "You will start with place value, adding and subtracting with large numbers, and multiplication."}, "2": {"nombre": "Math · Level 2 · Connecting with algebra", "enlace": "/math/level-2/", "desc": "Level 2 connects arithmetic with algebra: negative numbers, the order of operations, ratios, percents, interest, and basic statistics.", "enfoque": "You will start with integers: adding, subtracting, multiplying, and dividing with signs."}, "3": {"nombre": "Math · Level 3 · Exploring geometry and statistics", "enlace": "/math/level-3/", "desc": "Level 3 works with exponents, scientific notation, equations, geometry, volume, and data analysis.", "enfoque": "You will start with the laws of exponents and scientific notation."}, "4": {"nombre": "Math · Level 4 · Mastering the GED and problem solving", "enlace": "/math/level-4/", "desc": "Level 4 covers the hardest topics on the test: the coordinate plane, quadratics, systems, and functions.", "enfoque": "You will start with the coordinate plane: distance, midpoint, and slope."}}, pasos: function(n, todo){ var h = ''; if (n >= 3) h += '<li>When you finish Level 4, check your pace with the <a href="/math/practice-exam.html">practice test</a>.</li>'; if (todo) h += '<li>You did very well. Look also at <a href="/college/">Road to College</a>: the placement tests of the colleges in Illinois.</li>'; h += '<li>Take the <a href="/placement/reading-writing.html">placement test in reading and writing</a>, if you have not yet.</li>'; return h; }};</script>
+<script src="/placement/placement.js"></script>
+</body>
+</html>
