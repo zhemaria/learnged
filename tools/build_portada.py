@@ -16,6 +16,8 @@ CIEN = [("The scientific method", "El método científico", "The scientific meth
         ("Force and energy", "Fuerza y energía", "Physical science II: force, motion, energy, and waves", "Ciencias físicas II: fuerza, movimiento, energía y ondas"),
         ("Earth and space", "La Tierra y el espacio", "Earth and space science", "Ciencias de la Tierra y el espacio"),
         ("Test preparation", "Preparación del examen", "Putting it together: evaluating conclusions and GED preparation", "Integración, evaluación de conclusiones y preparación para el GED")]
+COLLEGE = [("Functions", "Funciones"), ("Transformations", "Transformaciones"), ("Polynomial and rational", "Polinómicas y racionales"), ("Exponentials and logarithms", "Exponenciales y logaritmos"),
+           ("Right-triangle trigonometry", "Trigonometría del triángulo"), ("The unit circle", "El círculo unitario"), ("Identities and laws", "Identidades y leyes")]
 SOC = [("Inquiry and sources", "Indagación y fuentes", "Inquiry, sources, and analytical literacy", "Indagación, fuentes y alfabetización analítica"),
        ("Data and numbers", "Datos y números", "Quantitative reasoning in social studies", "Razonamiento cuantitativo en estudios sociales"),
        ("Founding documents", "Documentos fundacionales", "Civics I: founding documents and constitutional principles", "Cívica I: documentos fundacionales y principios constitucionales"),
@@ -156,10 +158,30 @@ def pagina(lang):
                 f'<summary><span class="ac-tit">{titulo}</span><span class="ac-desc">{desc}</span></summary>'
                 f'<div class="ac-cuerpo">{"".join(filas)}</div></details>')
 
+    # ---------- Rumbo al college (cuarto acordeón): exámenes de ubicación de los colleges de Illinois
+    cr = T("college/", "rumbo-al-college/"); crr = T("college/", "es/rumbo-al-college/")
+    college = [
+        fila(T("Get ready for the placement test", "Prepárese para el examen de ubicación"),
+             [boton(cr, T("Road to College: start here", "Rumbo al college: empiece aquí"), rel_root=crr),
+              boton(cr + T("which-test.html", "que-examen.html"), T("Which test will I take?", "¿Qué examen me toca?"), sec=True, rel_root=crr + T("which-test.html", "que-examen.html")),
+              boton(cr + T("study-plan.html", "plan-de-estudio.html"), T("Study plan: 4 or 8 weeks", "Plan de estudio: 4 u 8 semanas"), sec=True, rel_root=crr + T("study-plan.html", "plan-de-estudio.html")),
+              boton(cr + T("resources.html", "recursos.html"), T("Official resources", "Recursos oficiales"), sec=True, rel_root=crr + T("resources.html", "recursos.html"))],
+             T("ALEKS, Reading to Write, and ACCUPLACER: what they are, when you do not need them, and how to prepare. With a good GED score you may not need a placement test at all.", "ALEKS, Reading to Write y ACCUPLACER: qué son, cuándo no hacen falta y cómo prepararse. Con un buen puntaje en el GED quizás no necesite examen de ubicación.")),
+        fila(T("Practice", "Practique"),
+             [boton(cr + T("math-diagnostic.html", "diagnostico-matematicas.html"), T("Math diagnostic (ALEKS style)", "Diagnóstico de matemáticas (estilo ALEKS)"), rel_root=crr + T("math-diagnostic.html", "diagnostico-matematicas.html")),
+              boton(pre + "college/reading-to-write.html", T("Reading to Write", "Reading to Write (en inglés)"), rel_root="college/reading-to-write.html"),
+              boton(pre + "college/writing-practice.html", T("Writing (ACCUPLACER style)", "Writing, estilo ACCUPLACER (en inglés)"), rel_root="college/writing-practice.html")],
+             T("The diagnostic gives you a personal study plan. The reading and writing practice is in English, like the tests.", "El diagnóstico le da un plan de estudio personal. La práctica de lectura y escritura es en inglés, como los exámenes.")),
+        fila(T("Math beyond the GED", "Matemáticas más allá del GED"),
+             [boton(cr + T(f"math-{k}.html", f"matematicas-{k}.html"), f'<span class="tn">{k}</span> {T(a, b)}', rel_root=crr + T(f"math-{k}.html", f"matematicas-{k}.html")) for k, (a, b) in enumerate(COLLEGE, 1)],
+             T("Precalculus (1–4) and trigonometry (5–7), for those who aim for courses beyond college algebra.", "Precálculo (1–4) y trigonometría (5–7), para quienes aspiran a cursos más allá del álgebra universitaria.")),
+    ]
+
     acs = "\n".join([
         acordeon(T("foundation", "bases"), T("bases", "foundation"), T("Build your foundation", "Construya sus bases"), T("Reading, writing, and math, step by step, starting from what you already know.", "Lectura, escritura y matemáticas, paso a paso, a partir de lo que ya sabe."), bases, "--teal"),
         acordeon("ged", "ged", T("Prepare for the GED", "Prepárese para el GED"), T("The four subjects of the test: math, reasoning through language arts, science, and social studies.", "Las cuatro materias: matemáticas, razonamiento a través de las artes del lenguaje, ciencias y estudios sociales."), ged, "--rust"),
         acordeon(T("practice", "practica"), T("practica", "practice"), T("Practice", "Practique"), T("Checks, games, speed practice, and interactive models.", "Exámenes de práctica, evaluaciones, juegos, ejercicios de rapidez y modelos interactivos."), practica, "--mustard"),
+        acordeon(T("college", "rumbo-al-college"), T("rumbo-al-college", "college"), T("Road to College", "Rumbo al college"), T("After the GED: the college placement tests in Illinois, and math beyond the GED.", "Después del GED: los exámenes de ubicación de los colleges de Illinois y las matemáticas más allá del GED."), college, "--olive"),
     ])
 
     redirige = """<script>

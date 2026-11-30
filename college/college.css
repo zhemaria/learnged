@@ -1,0 +1,56 @@
+/* LearnGED · Rumbo al college / Road to College (se carga después de /learnged.css) */
+main.col{max-width:960px}
+.col h1{color:var(--navy);margin:16px 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.25;display:flex;align-items:center;gap:14px}
+.col h1 img{width:64px;height:auto;flex:none}
+.col .lead{font-size:1.12rem;margin:0 0 14px}
+.col .indice{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 18px;padding:0}
+.col .indice a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:.92em}
+.col .indice a:hover{background:var(--navy);color:#fff}
+.bloque{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:12px;padding:16px 22px;margin:0 0 18px;scroll-margin-top:12px}
+.bloque.c-rust{--c:#a8481f}.bloque.c-mustard{--c:#94680c}.bloque.c-navy{--c:var(--navy)}.bloque.c-olive{--c:#5f6a1f}
+.bloque h2{margin:0 0 8px;font-size:1.3rem;color:var(--navy)}
+.bloque h3{margin:16px 0 6px;font-size:1.08rem;color:var(--teal-d)}
+.bloque ul,.bloque ol{padding-left:1.25em;margin:4px 0}
+.bloque li{margin:0 0 6px}
+.bloque .arriba{display:inline-block;margin-top:8px;font-size:.88rem}
+.clave{background:#e6f2f3;border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0}
+.ojo{background:#fdf3df;border-left:5px solid #804C00;border-radius:8px;padding:10px 14px;margin:10px 0}
+.fecha{font-size:.9rem;color:var(--muted)}
+.tabla-scroll{overflow-x:auto}
+table.datos{border-collapse:collapse;width:100%;margin:8px 0;font-size:.97rem}
+table.datos caption{text-align:left;font-weight:700;color:var(--navy);padding-bottom:4px}
+table.datos th,table.datos td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.datos thead th{background:#eef2f7;color:var(--navy)}
+table.datos tbody th{background:#f7f9fb;color:var(--navy)}
+/* tarjetas del índice de la sección */
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:12px 0 24px;padding:0;list-style:none}
+.tarjetas li{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c,var(--teal));border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.tarjetas li:nth-child(4n+2){--c:#a8481f}.tarjetas li:nth-child(4n+3){--c:#94680c}.tarjetas li:nth-child(4n+4){--c:var(--navy)}
+.tarjetas h2{margin:0;font-size:1.12rem;color:var(--navy)}
+.tarjetas p{margin:0}
+.tarjetas a.ir{margin-top:auto;font-weight:700}
+.idioma{display:inline-block;font-size:.8rem;font-weight:700;background:#eef2f7;color:var(--navy);border-radius:999px;padding:1px 9px}
+.lecciones-col{list-style:none;padding:0;margin:6px 0}
+.lecciones-col li{padding:6px 0;border-top:1px dashed var(--line)}
+.lecciones-col li:first-child{border-top:0}
+.lecciones-col .n{display:inline-grid;place-items:center;min-width:1.8em;height:1.8em;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-right:8px;font-size:.9em}
+/* plan de estudio */
+.selector{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.selector button{font:inherit;font-weight:700;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 16px;cursor:pointer}
+.selector button[aria-pressed="true"]{background:var(--navy);color:#fff}
+details.semana{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;margin:0 0 12px}
+details.semana>summary{cursor:pointer;padding:12px 18px;font-weight:700;color:var(--navy);font-size:1.08rem}
+details.semana .cuerpo{padding:0 20px 14px}
+ul.tareas{list-style:none;padding:0;margin:6px 0}
+ul.tareas li{padding:6px 0;border-top:1px dashed var(--line)}
+ul.tareas li:first-child{border-top:0}
+ul.tareas label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.tareas input{margin-top:6px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.etq{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px;background:#e6f2f3;color:var(--teal-d)}
+.etq.en{background:#fbeee8;color:#8a3a18}
+.progreso-plan{font-weight:700;color:var(--teal-d)}
+.recurso{border-top:1px dashed var(--line);padding:10px 0}
+.recurso:first-of-type{border-top:0}
+.recurso .truco{background:var(--cream);border-radius:8px;padding:8px 12px;margin-top:6px}
+body.hc .bloque,body.hc .tarjetas li,body.hc details.semana{border-color:#000}
+@media print{.selector,.indice,.arriba,.no-imprimir{display:none!important}details.semana{break-inside:avoid}details.semana:not([open]) .cuerpo{display:block}}
