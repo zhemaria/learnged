@@ -26,7 +26,7 @@ def pagina(lang):
 <li><strong>The same content in both languages.</strong> The English and Spanish lessons teach the same methods, so you can switch languages without getting confused.</li>
 <li><strong>Real sources.</strong> In social studies we use real public-domain documents, with a link to the official transcript kept by the archive or library that holds each one.</li>
 <li><strong>With the help of artificial intelligence.</strong> We use Claude, the AI from Anthropic, as a work tool to draft, program, and check the materials. Professor Fernández plans every lesson, decides what it teaches and how, and reviews the result.</li>
-<li><strong>Reviewed in class.</strong> GED teachers at the City Colleges of Chicago review the materials and use them with their students, and we correct what they and the students point out.</li>
+<li><strong>Reviewed in class.</strong> Some GED teachers at the City Colleges of Chicago take part in reviewing the materials and use them with their students, and we correct what they and the students point out.</li>
 </ul>""",
             """<ul>
 <li><strong>Alineados con los estándares oficiales.</strong> Las lecciones siguen las guías de evaluación del GED para educadores (GED Assessment Guides for Educators) de cada materia y los estándares CCR de preparación para la universidad y el trabajo en la educación de adultos. Los profesores pueden ver qué estándares cubre cada lección en los mapas de estándares.</li>
@@ -34,7 +34,7 @@ def pagina(lang):
 <li><strong>El mismo contenido en los dos idiomas.</strong> Las lecciones en español y en inglés enseñan los mismos métodos, para que pueda cambiar de idioma sin confundirse.</li>
 <li><strong>Fuentes reales.</strong> En Estudios sociales usamos documentos reales de dominio público, con enlace a la transcripción oficial del archivo o la biblioteca que custodia cada uno.</li>
 <li><strong>Con ayuda de inteligencia artificial.</strong> Usamos Claude, la inteligencia artificial de Anthropic, como herramienta de trabajo para redactar, programar y revisar los materiales. El profesor Fernández planifica cada lección, decide qué enseña y cómo, y revisa el resultado.</li>
-<li><strong>Revisados en clase.</strong> Profesores de GED de los City Colleges of Chicago revisan los materiales y los usan con sus alumnos, y corregimos lo que ellos y los estudiantes nos señalan.</li>
+<li><strong>Revisados en clase.</strong> Algunos profesores de GED de los City Colleges of Chicago participan en la revisión de los materiales y los usan con sus alumnos, y corregimos lo que ellos y los estudiantes nos señalan.</li>
 </ul>""")),
         (T("privacy", "privacidad"), T("Privacy: what data we use", "Privacidad: qué datos usamos"), T(
             """<ul>
