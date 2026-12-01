@@ -12,10 +12,15 @@
     @media (prefers-reduced-motion: no-preference) {
       .parpado { animation: parpadeo 5s ease-in-out 1s 6; }
       @keyframes parpadeo { 0%, 92%, 100% { transform: translateY(0); } 95% { transform: translateY(70px); } }
-      .gira { transform-box: view-box; transform-origin: 0 0; animation: saludo .7s ease-in-out .2s 4 alternate; }
+      .ala-saluda { transform-box: view-box; transform-origin: 0 0; animation: saludo .7s ease-in-out .2s 4 alternate; }
       @keyframes saludo {
-        from { transform: translate(432px, 286px) rotate(-8deg) translate(-432px, -286px); }
-        to   { transform: translate(432px, 286px) rotate(8deg) translate(-432px, -286px); }
+        from { transform: translate(372px, 265px) rotate(-6deg) translate(-372px, -265px); }
+        to   { transform: translate(372px, 265px) rotate(6deg) translate(-372px, -265px); }
+      }
+      .puntas { transform-box: view-box; transform-origin: 0 0; animation: plumas .35s ease-in-out .2s 8 alternate; }
+      @keyframes plumas {
+        from { transform: translate(412px, 198px) rotate(-6deg) translate(-412px, -198px); }
+        to   { transform: translate(412px, 198px) rotate(6deg) translate(-412px, -198px); }
       }
       .movimiento { animation: aparece .7s ease-in-out .2s 4 alternate; }
       @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
@@ -37,9 +42,9 @@
     <path d="M 118 245 C 82 285 75 355 112 395 C 122 385 126 375 128 368 C 135 385 145 392 155 396 C 160 382 162 370 162 362 C 170 375 180 380 188 380 C 185 335 162 280 135 245 Z" fill="#3B8983" />
     <path d="M 88 345 C 88 368 98 385 112 395 C 122 385 126 375 128 368 C 135 385 145 392 155 396 C 160 382 162 370 162 362 C 170 375 180 380 188 380 C 186 365 182 350 176 338 C 165 350 155 348 148 338 C 138 352 126 350 118 338 C 108 350 96 348 88 345 Z" fill="#1E3A46" />
   </g>
-  <g id="ala-derecha">
-    <path d="M 365 255 C 405 245 435 255 452 280 C 462 295 455 325 432 338 C 415 348 385 352 355 342 Z" fill="#3B8983" />
-    <path d="M 358 325 C 385 348 415 352 435 342 C 425 362 395 368 352 348 Z" fill="#1E3A46" />
+  <g id="ala-derecha" class="ala-saluda">
+    <path transform="rotate(-152 372 265) translate(500 0) scale(-1 1)" d="M 118 245 C 82 285 75 355 112 395 C 122 385 126 375 128 368 C 135 385 145 392 155 396 C 160 382 162 370 162 362 C 170 375 180 380 188 380 C 185 335 162 280 135 245 Z" fill="#3B8983" />
+    <g class="puntas"><path transform="rotate(-152 372 265) translate(500 0) scale(-1 1)" d="M 88 345 C 88 368 98 385 112 395 C 122 385 126 375 128 368 C 135 385 145 392 155 396 C 160 382 162 370 162 362 C 170 375 180 380 188 380 C 186 365 182 350 176 338 C 165 350 155 348 148 338 C 138 352 126 350 118 338 C 108 350 96 348 88 345 Z" fill="#1E3A46" /></g>
   </g>
   <g id="cuerpo">
     <path d="M 122 215 C 110 290 135 375 250 408 C 365 375 390 290 378 215 C 365 155 315 130 250 130 C 185 130 135 155 122 215 Z" fill="#3B8983" />
@@ -96,18 +101,8 @@
     <line x1="352" y1="168" x2="353" y2="195" stroke="#B8761B" stroke-width="1.5" />
     </g>
   </g>
-  <g class="gira"><g transform="translate(13 82)">
-    <g fill="#3B8983" stroke="#1E3A46" stroke-width="2.5">
-      <rect x="388" y="110" width="15" height="42" rx="7.5" transform="rotate(-20 395 150)" />
-      <rect x="406" y="102" width="15" height="46" rx="7.5" transform="rotate(-5 413 146)" />
-      <rect x="424" y="106" width="15" height="44" rx="7.5" transform="rotate(10 431 148)" />
-      <rect x="440" y="118" width="14" height="38" rx="7" transform="rotate(25 447 154)" />
-      <rect x="380" y="152" width="14" height="30" rx="7" transform="rotate(-60 387 178)" />
-      <ellipse cx="419" cy="172" rx="27" ry="25" />
-    </g>
-  </g></g>
   <g class="movimiento" fill="none" stroke="#E39D35" stroke-width="4" stroke-linecap="round">
-    <path d="M 464 182 Q 476 192 478 208" />
-    <path d="M 470 160 Q 488 172 488 196" />
+    <path d="M 446 92 Q 462 98 468 114" />
+    <path d="M 456 70 Q 478 80 484 104" />
   </g>
 </svg>
