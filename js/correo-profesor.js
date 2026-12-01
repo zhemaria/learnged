@@ -71,8 +71,8 @@
         'aria-describedby="ayudaCorreoProfesor errorCorreoProfesor" placeholder="' + T("teacher@school.edu", "profesor@escuela.edu") + '" ' +
         'style="font:inherit;width:100%;max-width:420px;padding:10px 12px;border:2px solid #9aa5b1;border-radius:8px;box-sizing:border-box">' +
       '<p id="ayudaCorreoProfesor" style="margin:6px 0 0;font-size:.9em;color:#4d5866">' +
-        T("If you write it, your report goes to your teacher when you finish. If you leave it blank, it goes to LearnGED.",
-          "Si lo escribes, tu informe le llega a tu profesor al terminar. Si lo dejas en blanco, llega a LearnGED.") + "</p>" +
+        T("If you write it, your report goes to your teacher when you finish, with a copy to LearnGED. If you leave it blank, it goes only to LearnGED.",
+          "Si lo escribes, tu informe le llega a tu profesor al terminar, con copia a LearnGED. Si lo dejas en blanco, llega solo a LearnGED.") + "</p>" +
       '<p id="errorCorreoProfesor" role="alert" style="margin:6px 0 0;font-weight:700;color:#a4161a"></p>';
     campo = bloque.querySelector("input");
     error = bloque.querySelector("#errorCorreoProfesor");
