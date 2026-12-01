@@ -17,6 +17,7 @@ Uso: python3 tools/build_examen_ciencias.py
 """
 import os, re
 import examen_ged
+from examen_port import correo_profesor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "examen_src", "ciencias.html")
@@ -86,6 +87,7 @@ def main():
     s = s.replace(a, a + " Si estudias por tu cuenta, escribe <strong>9999</strong>.", 1)
     left = [l for l in s.splitlines() if "GEDparaHispanos" in l and "José M. Fernández — GEDparaHispanos" not in l and "GEDparaHispanos — José" not in l]
     assert not left, left
+    s = correo_profesor(s)
     open(OUT, "w", encoding="utf-8").write(s)
     print("ok", os.path.relpath(OUT, ROOT))
 
@@ -114,6 +116,7 @@ def main_en():
     s = examen_ged.aplicar(s, "Science", lang="en")
     s = s.replace("GEDparaHispanos", "LearnGED").replace('<html lang="es">', '<html lang="en">').replace("<html lang=\\\"es\\\">", "<html lang=\\\"en\\\">")
     out = os.path.join(ROOT, "science", "practice-exam.html")
+    s = correo_profesor(s)
     open(out, "w", encoding="utf-8").write(s)
     print("ok", os.path.relpath(out, ROOT))
 

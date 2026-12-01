@@ -21,10 +21,27 @@ def escribir(rel, s):
     # manda por correo, y allí un enlace «/rla/...» no llevaría a ninguna parte.
     s = re.sub(r'const (CURSO|BASE_SITIO) = "(/[^"]*)";',
                r'const \1 = (/^https?:/.test(location.origin) ? location.origin : "https://www.learnged.com") + "\2";', s)
+    s = correo_profesor(s)
     ruta = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     open(ruta, "w", encoding="utf-8").write(s)
     print("ok", rel)
+
+
+def correo_profesor(s):
+    """Correo del profesor (js/correo-profesor.js): el código de clase viene con 9999; si el estudiante pone otro,
+    puede escribir el correo de su profesor, y la copia automática del informe va a ese correo, con copia (Cc) a CORREO_DOCENTE
+    para el procesador de grupo.
+    Solo en los exámenes con pantalla inicial de nombre y código de clase (campoGrupoInicio)."""
+    if "campoGrupoInicio" not in s:
+        return s
+    s, n = re.subn(r'\b(armarParametros|construirParametros)\(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE,',
+                   r'\1(correoDestinoDocente(CORREO_DOCENTE), copiaDocente(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE),', s)
+    assert n == 1, ("copia al docente", n)
+    if "/js/correo-profesor.js" not in s:
+        i = s.rindex("</body>")   # el último: el examen lleva «</body>» dentro de la plantilla del informe
+        s = s[:i] + '<script src="/js/correo-profesor.js"></script>\n' + s[i:]
+    return s
 
 
 def titulos(rel_indice, patron=r'<a href="leccion-(\d-\d)\.html">([^<]+)'):

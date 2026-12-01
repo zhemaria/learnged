@@ -2269,7 +2269,7 @@
       }
 
       copiaDocenteEnviada = true;
-      const armado = construirParametros(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE, nombreEstudiante, "[Automático]", true);
+      const armado = construirParametros(correoDestinoDocente(CORREO_DOCENTE), copiaDocente(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE), nombreEstudiante, "[Automático]", true);
 
       if (!navigator.onLine) {
         guardarPendiente(armado.parametros);
@@ -2668,5 +2668,6 @@
 })();
 </script>
 <script>function gedTextoFin(){ return currentSection === 1 ? "Entregar la Sección 1" : "Terminar examen"; }</script>
+<script src="/js/correo-profesor.js"></script>
 </body>
 </html>

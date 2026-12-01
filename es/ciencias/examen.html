@@ -3486,7 +3486,7 @@ function enviarCopiaDocente() {
   const id = idEnvio(datosInforme, nombreEstudiante);
   if (yaEnviado(id)) return;
 
-  const parametros = armarParametros(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE, asuntoDocente());
+  const parametros = armarParametros(correoDestinoDocente(CORREO_DOCENTE), copiaDocente(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE), asuntoDocente());
   ajustarAlLimite(parametros, nivelesInformeDocente());
 
   if (!emailjsListo() || !navigator.onLine) {
@@ -3808,5 +3808,6 @@ document.getElementById("totalInicio").textContent = Math.min(CONFIG.totalPregun
   });
 })();
 </script>
+<script src="/js/correo-profesor.js"></script>
 </body>
 </html>
