@@ -2362,7 +2362,7 @@
 
       const btn = document.getElementById("btnEnviarCorreo");
       btn.disabled = true;
-      btn.textContent = "Enviando…";
+      btn.textContent = "Sending…";
       mostrarEstado("Sending the report. Please wait a few seconds.", "cargando");
 
       // La copia del docente ya salió automáticamente al terminar el examen,
@@ -2375,7 +2375,7 @@
         .then(function () {
           mostrarEstado("Report sent to " + correo + ". Check your spam folder too." +
             (recortado ? " Because of its size it was sent without the explanations: download it here if you need them." : ""), "exito");
-          btn.textContent = "Enviado";
+          btn.textContent = "Sent";
         })
         .catch(function (err) {
           console.error("Sending error:", err);

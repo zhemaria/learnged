@@ -38,6 +38,12 @@ def correo_profesor(s):
     s, n = re.subn(r'\b(armarParametros|construirParametros)\(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE,',
                    r'\1(correoDestinoDocente(CORREO_DOCENTE), copiaDocente(CORREO_DOCENTE, CC_EN_COPIA_DOCENTE),', s)
     assert n == 1, ("copia al docente", n)
+    # Textos del envío por correo que habían quedado en español en la versión en inglés, y la frase de la copia
+    # al profesor, que ahora depende de que el estudiante haya escrito su correo.
+    if '<html lang="en"' in s:
+        s = s.replace('"Enviando…"', '"Sending…"').replace('"Enviado"', '"Sent"')
+    s = s.replace("Your instructor receives a copy.", "If you gave your teacher’s email, your teacher also receives a copy.")
+    s = s.replace("Tu instructor recibe una copia.", "Si escribiste el correo de tu profesor, tu profesor también recibe una copia.")
     if "/js/correo-profesor.js" not in s:
         i = s.rindex("</body>")   # el último: el examen lleva «</body>» dentro de la plantilla del informe
         s = s[:i] + '<script src="/js/correo-profesor.js"></script>\n' + s[i:]

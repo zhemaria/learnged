@@ -2647,7 +2647,7 @@ function enviarInformePorCorreo() {
   iniciarEmailJS();
   const btn = document.getElementById("btnEnviar");
   btn.disabled = true;
-  btn.textContent = "Enviando…";
+  btn.textContent = "Sending…";
   mostrarEstado("Sending the report. Please wait a few seconds.", "cargando");
 
   const parametros = armarParametros(correo, "", asuntoEstudiante());
@@ -2657,7 +2657,7 @@ function enviarInformePorCorreo() {
     .then(function () {
       mostrarEstado("Report sent to " + correo + ". Check your spam folder too." +
         (nivel > 0 ? " Because of its size, a summary was sent: download it here for the full details." : ""), "exito");
-      btn.textContent = "Enviado";
+      btn.textContent = "Sent";
     })
     .catch(function (err) {
       console.error("Sending error:", err);
