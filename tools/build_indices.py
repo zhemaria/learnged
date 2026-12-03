@@ -327,6 +327,25 @@ def _rapidez():
             elif v != nuevo: E[k] = [v, nuevo]
 _rapidez()
 
+# El salto de la rana (games/frog.html): una línea debajo de la lección, con el tema y el nivel del juego ya elegidos
+RANA = [  # (nivel del curso, lección, tema del juego, nivel del juego)
+    (1, "1-2", "aritmetica", 1), (1, "5-2", "algebra", 1), (1, "7-3", "geometria", 1),
+    (2, "2-1", "aritmetica", 3), (2, "3-1", "aritmetica", 2), (2, "7-3", "geometria", 2),
+    (3, "4-2", "algebra", 2), (3, "5-1", "algebra", 3), (3, "6-2", "geometria", 3), (3, "7-1", "geometria", 3),
+    (4, "1-2", "algebra", 3), (4, "2-1", "geometria", 3)]
+TEMA_RANA = {"aritmetica": ("arithmetic", "aritmética"), "geometria": ("geometry", "geometría"), "algebra": ("algebra", "álgebra")}
+def _rana():
+    dic = {1: EXTRAS, 2: EXTRAS2, 3: EXTRAS3, 4: EXTRAS4}
+    for niv, k, tema, nj in RANA:
+        for L, txt in (("en", "Game: Frog Jump · " + TEMA_RANA[tema][0]), ("es", "Juego: El salto de la rana · " + TEMA_RANA[tema][1])):
+            nuevo = ("game", f"/games/frog.html?materia=matematicas&tema={tema}&nivel={nj}&lang={L}&empezar=1", None, txt)
+            E = dic[niv][L]; v = E.get(k)
+            if v is None: E[k] = nuevo
+            elif isinstance(v, list):
+                if nuevo not in v: v.append(nuevo)
+            elif v != nuevo: E[k] = [v, nuevo]
+_rana()
+
 RE_BARRA = re.compile(r'(<a class="lg-logo" href="(/|/es/)"><img [^>]*></a>)(?!<a class="lg-link lg-inicio")')
 RE_VIEJO = re.compile(r'<a class="lg-link lg-inicio" [^>]*><span aria-hidden="true">🏠 </span>(?:Home|Inicio)</a>')
 def pon_inicio():
