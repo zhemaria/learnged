@@ -63,12 +63,15 @@
     var t = Object.assign({}, BASE[LANG], T);
     document.documentElement.lang = LANG;
     document.querySelectorAll("[data-tx]").forEach(function (e) { if (typeof t[e.dataset.tx] === "string") e.textContent = t[e.dataset.tx]; });
-    var B = BANCOS[MAT] || { nombre: { es: "Matemáticas", en: "Math" }, curso: { es: "/es/matematicas/", en: "/math/" } };
+    var B = BANCOS[MAT] || { nombre: { es: "Matemáticas", en: "Math" }, curso: { es: "/es/#bases", en: "/#foundation" } };
     var titulo = t.juego + (t.sin_materia ? "" : " · " + B.nombre[LANG]);
     $("titulo").textContent = titulo; document.title = titulo + " · LearnGED";
     if ($("ayudaCuerpo")) $("ayudaCuerpo").innerHTML = t.ayuda_html;
     $("lnkInicio").href = LANG === "en" ? "/" : "/es/";
-    $("lnkCurso").href = B.curso[LANG]; $("lnkCurso").textContent = t.curso + ": " + B.nombre[LANG];
+    // Si se llegó desde un índice o una lección del sitio, «← Curso» vuelve allí; si no, al curso de la materia
+    var curso = B.curso[LANG];
+    try { var ref = new URL(document.referrer); if (ref.origin === location.origin && /\/(level|nivel)-\d\//.test(ref.pathname) && (ref.pathname.indexOf("/es/") === 0) === (LANG === "es")) curso = ref.pathname + ref.hash; } catch (e) {}
+    $("lnkCurso").href = curso; $("lnkCurso").textContent = t.curso + ": " + B.nombre[LANG];
     var otro = $("lnkIdioma");
     if (otro) {
       var p = new URLSearchParams(location.search); p.set("lang", LANG === "en" ? "es" : "en"); if (!p.get("materia")) p.set("materia", MAT);

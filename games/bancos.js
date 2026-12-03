@@ -120,7 +120,7 @@ window.LEARNGED_BANCOS = {
   },
   matematicas: {
     nombre: { es: "Matemáticas", en: "Math" },
-    curso: { es: "/es/matematicas/", en: "/math/" },
+    curso: { es: "/es/#bases", en: "/#foundation" },   // Matemáticas no tiene índice propio: los niveles están en la portada
     rosco: {
       es: [
         ["A", "empieza", "Medida de la superficie de una figura; se da en unidades cuadradas.", ["Área"]],
