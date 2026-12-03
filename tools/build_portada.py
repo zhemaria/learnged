@@ -119,9 +119,13 @@ def pagina(lang):
                   boton("artes-del-lenguaje/nivel-4/practica-8-2.html#simulacro", "Artes del lenguaje · 15 preguntas", rel_root="es/artes-del-lenguaje/nivel-4/practica-8-2.html")]),
                boton(m + niv(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html"), T("Math · Level 3", "Matemáticas · Nivel 3"), rel_root=mr(3) + T("final-check-level-3.html", "evaluacion-final-nivel-3.html")),
                boton(m + niv(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"), T("Math · Level 4", "Matemáticas · Nivel 4"), rel_root=mr(4) + T("final-check-level-4.html", "evaluacion-final-nivel-4.html"))]
-    def jg(materia):   # rosco y sopa de letras de una materia (games/bancos.js)
+    def jg(materia):   # juegos de palabras de una materia (games/bancos.js y games/palabras.js)
         return [boton(f"{pre}games/rosco.html?materia={materia}&lang={lang}", T("Letter Wheel", "Rosco de palabras"), rel_root="games/rosco.html"),
-                boton(f"{pre}games/word-search.html?materia={materia}&lang={lang}", T("Word Search", "Sopa de letras"), rel_root="games/word-search.html")]
+                boton(f"{pre}games/word-search.html?materia={materia}&lang={lang}", T("Word Search", "Sopa de letras"), rel_root="games/word-search.html"),
+                # rana, ahorcado y palabras revueltas (games/palabras.js; la rana de Matemáticas usa además sus generadores)
+                boton(f"{pre}games/frog.html?materia={materia}&lang={lang}", T("Frog Jump", "El salto de la rana"), rel_root="games/frog.html"),
+                boton(f"{pre}games/hangman.html?materia={materia}&lang={lang}", T("Hangman", "El ahorcado"), rel_root="games/hangman.html"),
+                boton(f"{pre}games/scramble.html?materia={materia}&lang={lang}", T("Scramble", "Palabras revueltas"), rel_root="games/scramble.html")]
     juegos = [
         (T("Math", "Matemáticas"), [
             boton(f"{pre}math/level-1/multiplication-bingo.html?lang={lang}", T("Multiplication Bingo", "Bingo de multiplicación"), rel_root="math/level-1/multiplication-bingo.html"),

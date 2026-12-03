@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- LearnGED · El ahorcado / Hangman (English and Spanish: ?lang=en or ?lang=es; subject: ?materia=matematicas|ciencias|sociales|lenguaje)
+     Based on «El ahorcado» of GEDparaHispanos. The words and their meanings come from games/palabras.js.
+     José M. Fernández · CC BY-NC-SA 4.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El ahorcado · LearnGED</title>
+<meta name="author" content="José M. Fernández">
+<meta name="license" content="CC BY-NC-SA 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/games/juegos.css" rel="stylesheet">
+<style>
+  .juego{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start;margin-top:14px}
+  @media (max-width:760px){.juego{grid-template-columns:1fr}.horca-caja svg{max-width:150px}}
+  .horca-caja{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:center}
+  .horca-caja svg{width:100%;max-width:260px;height:auto}
+  .vidas{display:flex;justify-content:center;gap:6px;margin-top:6px}
+  .vidas span{width:16px;height:16px;border-radius:50%;background:var(--teal);display:inline-block}
+  .vidas span.perdida{background:#d7dde2}
+  .palabra{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}
+  .palabra .l{width:clamp(28px,7vw,44px);height:clamp(40px,9vw,56px);border-bottom:4px solid var(--navy);display:flex;align-items:flex-end;justify-content:center;
+              font-size:clamp(1.3em,5vw,2em);font-weight:700;color:var(--navy);padding-bottom:2px}
+  .palabra .l.revelada{color:var(--rojo)}
+  .palabra .l.nueva{animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .def{margin-top:10px}
+  .teclado{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+  .teclado button{font:inherit;font-weight:700;width:2.4em;height:2.5em;border-radius:8px;border:2px solid var(--teal);background:#fff;color:var(--navy);cursor:pointer}
+  .teclado button:hover:not(:disabled){background:var(--teal-claro)}
+  .teclado button.si{background:var(--verde);border-color:var(--verde);color:#fff;opacity:1}
+  .teclado button.no{background:#e7e3db;border-color:#c9c3b8;color:#6b6258;text-decoration:line-through}
+  .teclado button:disabled{cursor:default}
+  .acciones-juego{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+</style>
+</head>
+<body>
+<a class="salto-contenido" href="#zonaJuego" data-tx="saltar"></a>
+<div class="pantalla">
+  <nav class="barra-lg" aria-label="LearnGED"><a id="lnkInicio" href="/es/"><img src="/img/learnged-logo-horizontal.svg" alt="LearnGED" height="30"></a><span class="der"><a id="lnkIdioma" href="#"></a><a id="lnkCurso" href="/es/"></a></span></nav>
+  <header class="cab">
+    <img src="/img/leo-saludo.svg" alt="">
+    <div><h1 id="titulo"></h1><p data-tx="subtitulo"></p></div>
+    <div class="cab-botones">
+      <button type="button" class="btn" id="btnAyuda" data-tx="ayuda"></button>
+      <button type="button" class="btn" id="btnSonido" aria-pressed="true"></button>
+      <button type="button" class="btn" id="btnGrande" aria-pressed="false" data-tx="grande"></button>
+    </div>
+  </header>
+
+  <main class="juego" id="zonaJuego" tabindex="-1">
+    <div class="horca-caja">
+      <svg viewBox="0 0 200 220" role="img" id="horca" aria-labelledby="horcaTxt">
+        <title id="horcaTxt"></title>
+        <g stroke="#1E3A5F" stroke-width="6" stroke-linecap="round" fill="none">
+          <line x1="20" y1="210" x2="120" y2="210"/>
+          <line x1="50" y1="210" x2="50" y2="15"/>
+          <line x1="47" y1="15" x2="140" y2="15"/>
+          <line x1="50" y1="50" x2="85" y2="15"/>
+        </g>
+        <line x1="140" y1="15" x2="140" y2="42" stroke="#8a6a3b" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#2A7F86" stroke-width="6" stroke-linecap="round" fill="none">
+          <circle class="parte" cx="140" cy="62" r="20" fill="#fbefd6"/>
+          <line class="parte" x1="140" y1="82" x2="140" y2="140"/>
+          <line class="parte" x1="140" y1="98" x2="112" y2="122"/>
+          <line class="parte" x1="140" y1="98" x2="168" y2="122"/>
+          <line class="parte" x1="140" y1="140" x2="116" y2="180"/>
+          <line class="parte" x1="140" y1="140" x2="164" y2="180"/>
+        </g>
+        <g id="cara" stroke="#1E3A5F" stroke-width="2.5" stroke-linecap="round" fill="none"></g>
+      </svg>
+      <div class="vidas" id="vidas" aria-hidden="true"></div>
+      <p class="marcador" style="justify-content:center;margin-top:10px"><span id="mRonda"></span><span id="mPuntos"></span></p>
+    </div>
+    <div>
+      <section class="panel" style="margin-top:0">
+        <div class="palabra" id="palabra" aria-hidden="true"></div>
+        <p class="sr" id="palabraSr" aria-live="polite"></p>
+        <div class="def aviso" id="aviso" role="status" aria-live="polite"></div>
+        <div class="teclado" id="teclado" role="group"></div>
+        <div class="acciones-juego">
+          <button type="button" class="btn" id="btnPista" data-tx="pista"></button>
+          <button type="button" class="btn prim" id="btnSig" data-tx="siguiente" hidden></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <p class="pie"><span id="pieMarca"></span><br>José M. Fernández · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a></p>
+</div>
+
+<div class="dlg-fondo" id="dlgAyuda" role="dialog" aria-modal="true" aria-labelledby="ayudaTit">
+  <div class="dlg"><header><img src="/img/leo-pista.svg" alt=""><h2 id="ayudaTit" data-tx="ayuda_tit"></h2><button type="button" class="btn" data-cerrar data-tx="cerrar"></button></header>
+  <div class="cuerpo" id="ayudaCuerpo"></div></div>
+</div>
+<div class="dlg-fondo" id="dlgFin" role="dialog" aria-modal="true" aria-labelledby="finTit">
+  <div class="dlg"><header><img src="/img/leo-felicidades.svg" alt="" id="finLeo"><h2 id="finTit"></h2></header>
+  <div class="cuerpo"><p id="finTxt"></p><div id="finRepaso"></div>
+    <p class="acciones"><button type="button" class="btn prim" id="btnOtraRonda" data-tx="otra_ronda"></button><a class="btn" id="finCurso" href="#"></a></p></div></div>
+</div>
+
+<script src="/games/bancos.js"></script>
+<script src="/games/palabras.js"></script>
+<script src="/games/juegos-comun.js"></script>
+<script>
+(function () {
+  "use strict";
+  var G = window.LGJ, $ = G.$, LANG = G.LANG;
+  var T = LANG === "en" ? {
+    juego: "Hangman", subtitulo: "Guess the key word letter by letter, and learn what it means.", saltar: "Skip to the game",
+    pista: "💡 Hint: show the meaning", pista_usada: "Hint shown", siguiente: "➡ Next word", otra_ronda: "🔁 Play another round",
+    ronda: function (n, t) { return "Word " + n + " of " + t; }, puntos: function (p) { return "⭐ " + p + " point" + (p === 1 ? "" : "s"); },
+    inicio: "Choose a letter. You can use the keyboard too.",
+    si: function (l, n) { return "✅ Yes! The word has " + n + " letter" + (n > 1 ? "s" : "") + " " + l + "."; },
+    no: function (l, r) { return "❌ No " + l + ". You have " + r + " tr" + (r === 1 ? "y" : "ies") + " left."; },
+    auto_pista: "Leo gives you a hint. The word means: ",
+    def: "Meaning: ",
+    gana: function (w) { return "🎉 You found it: " + w + "."; }, pierde: function (w) { return "The word was " + w + "."; },
+    horca: function (e) { return "Hangman drawing: " + e + " of 6 parts."; },
+    sr_palabra: function (s, n) { return "Word of " + n + " letters: " + s; }, hueco: "blank",
+    teclado: "Letters", ya: "You already tried that letter.",
+    fin_tit: "Round complete!", fin_txt: function (g, t, p) { return "You found " + g + " of " + t + " words and earned " + p + " points."; },
+    repaso: "Words to review", ir_curso: "Go to the course",
+    ayuda_tit: "How to play",
+    ayuda_html: "<h3>The game</h3><p>Guess the hidden word one letter at a time. Each wrong letter adds a part to the drawing. With six wrong letters, you lose the word.</p>" +
+      "<h3>Help</h3><ul><li>Press <b>Hint</b> to see the meaning of the word.</li><li>After three wrong letters, Leo shows you the meaning.</li><li>Accents do not count: the letter E also reveals É.</li></ul>" +
+      "<h3>Points</h3><ul><li>3 points if you find the word without the hint.</li><li>1 point if you find it with the hint.</li></ul>" +
+      "<h3>Keyboard</h3><p>You can type the letters on your keyboard.</p>",
+    letras: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  } : {
+    juego: "El ahorcado", subtitulo: "Adivine la palabra clave letra por letra y aprenda qué significa.", saltar: "Ir al juego",
+    pista: "💡 Pista: ver el significado", pista_usada: "Pista a la vista", siguiente: "➡ Siguiente palabra", otra_ronda: "🔁 Jugar otra ronda",
+    ronda: function (n, t) { return "Palabra " + n + " de " + t; }, puntos: function (p) { return "⭐ " + p + " punto" + (p === 1 ? "" : "s"); },
+    inicio: "Elija una letra. También puede usar el teclado.",
+    si: function (l, n) { return "✅ ¡Sí! La palabra tiene " + n + " letra" + (n > 1 ? "s" : "") + " " + l + "."; },
+    no: function (l, r) { return "❌ No hay " + l + ". Le queda" + (r === 1 ? "" : "n") + " " + r + " intento" + (r === 1 ? "" : "s") + "."; },
+    auto_pista: "Leo le da una pista. La palabra significa: ",
+    def: "Significado: ",
+    gana: function (w) { return "🎉 La encontró: " + w + "."; }, pierde: function (w) { return "La palabra era " + w + "."; },
+    horca: function (e) { return "Dibujo del ahorcado: " + e + " de 6 partes."; },
+    sr_palabra: function (s, n) { return "Palabra de " + n + " letras: " + s; }, hueco: "espacio",
+    teclado: "Letras", ya: "Ya probó esa letra.",
+    fin_tit: "¡Ronda completa!", fin_txt: function (g, t, p) { return "Encontró " + g + " de " + t + " palabras y ganó " + p + " puntos."; },
+    repaso: "Palabras para repasar", ir_curso: "Ir al curso",
+    ayuda_tit: "Cómo se juega",
+    ayuda_html: "<h3>El juego</h3><p>Adivine la palabra escondida, una letra cada vez. Cada letra que no está añade una parte al dibujo. Con seis letras equivocadas, pierde la palabra.</p>" +
+      "<h3>Ayuda</h3><ul><li>Pulse <b>Pista</b> para ver el significado de la palabra.</li><li>Después de tres letras equivocadas, Leo le muestra el significado.</li><li>Las tildes no cuentan: la letra E descubre también la É.</li></ul>" +
+      "<h3>Puntos</h3><ul><li>3 puntos si encuentra la palabra sin la pista.</li><li>1 punto si la encuentra con la pista.</li></ul>" +
+      "<h3>Teclado</h3><p>Puede escribir las letras con su teclado.</p>",
+    letras: "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+  };
+  T = G.montar(T);
+  var B = G.BANCOS[G.MAT];
+  $("finCurso").href = B ? B.curso[LANG] : "/"; $("finCurso").textContent = T.ir_curso;
+  $("teclado").setAttribute("aria-label", T.teclado);
+
+  var POR_RONDA = 10, MAX = 6;
+  var bolsa = [], n = 0, puntos = 0, ganadas = 0, falladas = [];
+  var actual = null, probadas = {}, errores = 0, pistaVista = false, activa = false;
+  var partes = document.querySelectorAll("#horca .parte");
+
+  function sacar() { if (!bolsa.length) bolsa = G.barajar(G.vocabulario()); return bolsa.pop(); }
+  function letrasDe(w) { return w.split(""); }
+
+  function teclado() {
+    $("teclado").innerHTML = "";
+    T.letras.split("").forEach(function (l) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = l; b.dataset.l = l;
+      b.setAttribute("aria-label", l); b.onclick = function () { probar(l); };
+      $("teclado").appendChild(b);
+    });
+  }
+  function dibujarPalabra(nueva) {
+    var w = actual[0], html = "", sr = [];
+    letrasDe(w).forEach(function (ch) {
+      var vis = probadas[G.base(ch)] || !activa, cls = "l";
+      if (!activa && !probadas[G.base(ch)]) cls += " revelada";
+      if (nueva && G.base(ch) === nueva) cls += " nueva";
+      html += '<span class="' + cls + '">' + (vis ? ch : "") + "</span>";
+      sr.push(vis ? ch : T.hueco);
+    });
+    $("palabra").innerHTML = html;
+    $("palabraSr").textContent = T.sr_palabra(sr.join(", "), w.length);
+  }
+  function dibujarHorca() {
+    partes.forEach(function (p, i) { p.style.display = i < errores ? "" : "none"; });
+    $("horcaTxt").textContent = T.horca(errores);
+    var v = ""; for (var i = 0; i < MAX; i++) v += '<span class="' + (i < MAX - errores ? "" : "perdida") + '"></span>';
+    $("vidas").innerHTML = v;
+    var c = $("cara"); c.innerHTML = "";
+    if (errores >= 1) {
+      if (!activa && errores >= MAX) c.innerHTML = '<path d="M130 55 l6 6 M136 55 l-6 6 M144 55 l6 6 M150 55 l-6 6"/><path d="M132 74 q8 -6 16 0"/>';
+      else if (!activa) c.innerHTML = '<circle cx="133" cy="58" r="2" fill="#1E3A5F"/><circle cx="147" cy="58" r="2" fill="#1E3A5F"/><path d="M131 68 q9 8 18 0"/>';
+      else c.innerHTML = '<circle cx="133" cy="58" r="2" fill="#1E3A5F"/><circle cx="147" cy="58" r="2" fill="#1E3A5F"/><path d="M133 71 h14"/>';
+    }
+  }
+  function aviso(html, cls, leo) {
+    $("aviso").className = "def aviso " + (cls || "");
+    $("aviso").innerHTML = (leo ? '<img src="/img/' + leo + '.svg" alt="">' : "") + html;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function nuevaPalabra() {
+    n++; actual = sacar(); probadas = {}; errores = 0; pistaVista = false; activa = true;
+    teclado(); dibujarPalabra(); dibujarHorca();
+    $("btnPista").disabled = false; $("btnPista").textContent = T.pista; $("btnPista").hidden = false; $("btnSig").hidden = true;
+    $("mRonda").textContent = T.ronda(n, POR_RONDA); $("mPuntos").textContent = T.puntos(puntos);
+    aviso(T.inicio, "", null);
+  }
+  function verPista(auto) {
+    if (pistaVista) return;
+    pistaVista = true; $("btnPista").disabled = true; $("btnPista").textContent = T.pista_usada;
+    G.SND.pista();
+    aviso((auto ? T.auto_pista : T.def) + "<b>" + esc(actual[1]) + "</b>", "pista", "leo-pista");
+  }
+  function probar(l) {
+    if (!activa) return;
+    if (probadas[l]) { aviso(T.ya, "", null); return; }
+    probadas[l] = true;
+    var cuantas = letrasDe(actual[0]).filter(function (ch) { return G.base(ch) === l; }).length;
+    var b = document.querySelector('#teclado button[data-l="' + l + '"]');
+    if (b) { b.disabled = true; b.classList.add(cuantas ? "si" : "no"); }
+    if (cuantas) {
+      G.SND.letra(); dibujarPalabra(l);
+      var completa = letrasDe(actual[0]).every(function (ch) { return probadas[G.base(ch)]; });
+      if (completa) return terminar(true);
+      if (!pistaVista) aviso(T.si(l, cuantas), "bien", null);
+    } else {
+      errores++; G.SND.fallo(); dibujarHorca();
+      if (errores >= MAX) return terminar(false);
+      if (errores === 3 && !pistaVista) verPista(true);
+      else if (!pistaVista) aviso(T.no(l, MAX - errores), "mal", null);
+      else aviso(T.no(l, MAX - errores) + "<br>" + T.def + "<b>" + esc(actual[1]) + "</b>", "pista", "leo-pista");
+    }
+  }
+  function terminar(gano) {
+    activa = false;
+    document.querySelectorAll("#teclado button").forEach(function (b) { b.disabled = true; });
+    dibujarPalabra(); dibujarHorca();
+    if (gano) { ganadas++; puntos += pistaVista ? 1 : 3; G.SND.exito(); aviso(T.gana(actual[0]) + "<br>" + T.def + esc(actual[1]), "bien", "leo-felicidades"); }
+    else { falladas.push(actual); G.SND.fin(); aviso(T.pierde("<b>" + actual[0] + "</b>") + "<br>" + T.def + esc(actual[1]), "mal", "leo-piensa"); }
+    $("mPuntos").textContent = T.puntos(puntos);
+    $("btnPista").hidden = true; $("btnSig").hidden = false; $("btnSig").focus();
+  }
+  function siguiente() {
+    if (n >= POR_RONDA) return finRonda();
+    nuevaPalabra();
+    var p = document.querySelector("#teclado button"); if (p) p.focus();
+  }
+  function finRonda() {
+    $("finTit").textContent = T.fin_tit;
+    $("finTxt").textContent = T.fin_txt(ganadas, POR_RONDA, puntos);
+    $("finLeo").src = ganadas >= POR_RONDA * 0.6 ? "/img/leo-felicidades.svg" : "/img/leo-bien.svg";
+    $("finRepaso").innerHTML = falladas.length ? "<h3>" + T.repaso + "</h3><ul class='repaso'>" +
+      falladas.map(function (p) { return "<li><b>" + p[0] + "</b>: " + esc(p[1]) + "</li>"; }).join("") + "</ul>" : "";
+    G.abrir("dlgFin");
+  }
+  $("btnOtraRonda").onclick = function () { G.cerrar("dlgFin"); n = 0; puntos = 0; ganadas = 0; falladas = []; nuevaPalabra(); };
+  $("btnPista").onclick = function () { verPista(false); };
+  $("btnSig").onclick = siguiente;
+  document.addEventListener("keydown", function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector(".dlg-fondo.abierto")) return;
+    if (ev.key === "Enter" && !activa && !$("btnSig").hidden && document.activeElement !== $("btnSig")) { ev.preventDefault(); siguiente(); return; }
+    if (ev.key.length !== 1) return;
+    var l = G.base(ev.key);
+    if (T.letras.indexOf(l) >= 0) { ev.preventDefault(); probar(l); }
+  });
+  nuevaPalabra();
+  window.__ahorcado = { actual: function () { return actual; }, probar: probar };   // para las pruebas
+})();
+</script>
+</body>
+</html>
