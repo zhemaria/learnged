@@ -37,6 +37,13 @@
   .maq{display:block;width:100%;max-width:560px;height:auto;margin:10px auto;}
   .tabla-lados td.nueva{background:#e8f5e9;font-weight:700;}
   .tabla-lados.centro td,.tabla-lados.centro th{text-align:center;}
+  .maq-fila{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:center;margin:10px 0;}
+  .maq-fila #m-svg{flex:1 1 380px;min-width:0;}
+  .tabla-pares{flex:0 1 300px;border:3px solid var(--tema-d);border-radius:14px;padding:10px 14px;background:#fff;}
+  .tabla-pares .tp-tit{margin:0 0 4px;font-weight:700;font-size:19px;color:var(--tema-d);text-align:center;}
+  .tabla-pares .tabla-lados{width:100%;font-size:20px;margin:4px 0;}
+  .tabla-pares .tabla-lados th{white-space:nowrap;}
+  .tabla-pares td.vacia{font-style:italic;font-size:16px;color:#444;}
 
 </style>
 </head>
@@ -71,9 +78,9 @@
       <p>A number goes in, the rule works on it, and one result comes out. Put several inputs in and watch the table of pairs fill in.</p>
       <div class="panel"><div class="campos"><div class="campo"><label for="m-regla">Rule</label><select id="m-regla"><option value="0">f(x) = 2x + 1</option><option value="1">f(x) = x²</option><option value="2">f(x) = 3x − 4</option><option value="3">f(x) = x² − 2x</option><option value="4">f(x) = 10 − x</option></select></div><div class="campo"><label for="m-x">Input x</label><input type="text" inputmode="decimal" autocomplete="off" id="m-x" value="3" style="width:5em"></div></div>
         <div class="fila-btn"><button type="button" class="btn" id="m-meter">Put it in the machine</button></div></div>
-      <div id="m-svg"></div>
+      <div class="maq-fila"><div id="m-svg"></div>
+        <div class="tabla-pares"><p class="tp-tit" id="m-tabla-tit">Table of pairs</p><div id="m-tabla"></div></div></div>
       <div class="salida" aria-live="polite" id="m-txt"></div>
-      <div id="m-tabla"></div>
       <h3>The broken machine</h3>
       <p>This machine follows the rule y² = x: it looks for the numbers whose square is the input. Try 9, 0, and −4.</p>
       <div class="panel"><div class="campos"><div class="campo"><label for="m-rota-x">Input x</label><input type="text" inputmode="decimal" autocomplete="off" id="m-rota-x" value="9" style="width:5em"></div></div><div class="fila-btn"><button type="button" class="btn-sec" id="m-rota">Try it</button></div></div>
@@ -221,7 +228,10 @@
 function nz(a, b){ var v; do { v = aleatorio(a, b); } while (!v); return v; }
 function conj(l){ var u = []; l.forEach(function(v){ if (u.indexOf(v) < 0) u.push(v); }); u.sort(function(a, b){ return a - b; }); return "{" + u.map(sg).join(", ") + "}"; }
 function paresTxt(l){ return "{" + l.map(function(p){ return par(p[0], p[1]); }).join(", ") + "}"; }
-function maqSVG(x, regla, y, color){ color = color || "#6a1b9a";
+var SUPU = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","−":"⁻","-":"⁻"};
+/* SVG <text> cannot hold HTML tags: turn <sup>n</sup> into Unicode superscripts and drop any other tag */
+function svgTxt(t){ return String(t).replace(/<sup>(.*?)<\/sup>/g, function(m, d){ return d.split("").map(function(c){ return SUPU[c] || c; }).join(""); }).replace(/<[^>]*>/g, ""); }
+function maqSVG(x, regla, y, color){ color = color || "#6a1b9a"; x = svgTxt(x); regla = svgTxt(regla); y = svgTxt(y);
   return '<svg class="maq" viewBox="0 0 520 150" role="img" aria-label="' + T("Function machine: input ", "Máquina de funciones: entrada ") + x + T(", rule ", ", regla ") + regla + T(", output ", ", salida ") + y + '">' +
   '<text x="40" y="82" font-size="28" font-weight="700" fill="#1565c0" text-anchor="middle">' + x + '</text><line x1="72" y1="72" x2="148" y2="72" stroke="#1565c0" stroke-width="4"/><polygon points="160,72 146,64 146,80" fill="#1565c0"/>' +
   '<rect x="164" y="26" width="192" height="92" rx="16" fill="#ede7f6" stroke="' + color + '" stroke-width="3"/><text x="260" y="62" font-size="14" fill="' + color + '" text-anchor="middle">' + T("rule", "regla") + '</text><text x="260" y="92" font-size="18" font-weight="700" fill="#4a148c" text-anchor="middle">' + regla + "</text>" +
@@ -230,17 +240,17 @@ function maqSVG(x, regla, y, color){ color = color || "#6a1b9a";
 /* ===== MODULE 1 · The function machine ===== */
 var REGLAS = [[1, 2], [0, 0, 1], [-4, 3], [0, -2, 1], [10, -1]], mPares = [];
 function mRegla(){ return REGLAS[+$("m-regla").value]; }
-function mTabla(nueva){ $("m-tabla").innerHTML = mPares.length ? '<div class="tabla-scroll"><table class="tabla-lados centro"><caption class="sr-only">' + T("Pairs (input, output) of the machine", "Pares (entrada, salida) de la máquina") + '</caption><thead><tr><th scope="col">' + T("Input x", "Entrada x") + '</th><th scope="col">' + T("Output f(x)", "Salida f(x)") + "</th></tr></thead><tbody>" +
-  mPares.map(function(p, i){ return "<tr><td" + (i === nueva ? ' class="nueva"' : "") + ">" + sg(p[0]) + "</td><td" + (i === nueva ? ' class="nueva"' : "") + ">" + nf(p[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : ""; }
+function mTabla(nueva){ $("m-tabla").innerHTML = '<div class="tabla-scroll"><table class="tabla-lados centro"><caption class="sr-only">' + T("Pairs (input, output) of the machine", "Pares (entrada, salida) de la máquina") + '</caption><thead><tr><th scope="col">' + T("Input x", "Entrada x") + '</th><th scope="col">' + T("Output f(x)", "Salida f(x)") + "</th></tr></thead><tbody>" +
+  (mPares.length ? mPares.map(function(p, i){ return "<tr><td" + (i === nueva ? ' class="nueva"' : "") + ">" + sg(p[0]) + "</td><td" + (i === nueva ? ' class="nueva"' : "") + ">" + nf(p[1]) + "</td></tr>"; }).join("") : '<tr><td colspan="2" class="vacia">' + T("Empty for now: put a number in the machine.", "Todavía vacía: meta un número en la máquina.") + "</td></tr>") + "</tbody></table></div>"; }
 function mMeter(){ var p = mRegla(), x = leeDecimal($("m-x").value);
   if (x === null){ $("m-txt").innerHTML = '<div class="linea">' + T("Type a number for the input.", "Escriba un número como entrada.") + "</div>"; return; }
   var y = pEval(p, x); $("m-svg").innerHTML = maqSVG(sg(x), fDef(p), nf(y));
-  $("m-txt").innerHTML = pasosEval(p, x).map(function(s){ return '<div class="linea">' + s + "</div>"; }).join("");
+  $("m-txt").innerHTML = pasosEval(p, x).map(function(s){ return '<div class="linea">' + s + "</div>"; }).join("") + '<div class="linea"><strong>' + T("New pair in the table: ", "Par nuevo en la tabla: ") + "(" + sg(x) + ", " + nf(y) + ")</strong></div>";
   var i = -1; mPares.forEach(function(q, k){ if (q[0] === x) i = k; }); if (i < 0){ mPares.push([x, y]); mPares.sort(function(a, b){ return a[0] - b[0]; }); mPares.forEach(function(q, k){ if (q[0] === x) i = k; }); }
   mTabla(i); }
 $("m-meter").addEventListener("click", mMeter); $("m-x").addEventListener("keydown", function(e){ if (e.key === "Enter") mMeter(); });
 $("m-regla").addEventListener("change", function(){ mPares = []; mTabla(); $("m-svg").innerHTML = maqSVG("x", fDef(mRegla()), "f(x)"); $("m-txt").innerHTML = ""; });
-$("m-svg").innerHTML = maqSVG("x", fDef(mRegla()), "f(x)");
+$("m-svg").innerHTML = maqSVG("x", fDef(mRegla()), "f(x)"); mTabla();
 function mRota(){ var x = leeDecimal($("m-rota-x").value), out = $("m-rota-txt");
   if (x === null){ out.innerHTML = '<div class="linea">' + T("Type a number.", "Escriba un número.") + "</div>"; return; }
   var s; if (x < 0){ s = T("No number squared gives " + sg(x) + ": no output at all.", "Ningún número al cuadrado da " + sg(x) + ": no hay ninguna salida."); $("m-rota-svg").innerHTML = maqSVG(sg(x), "y² = x", "—", "#b71c1c"); }
