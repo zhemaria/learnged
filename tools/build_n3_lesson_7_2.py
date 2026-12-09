@@ -41,7 +41,7 @@ def leccion():
              t("Draw the whiskers out to the minimum and the maximum.", "Trazar los bigotes hasta el mínimo y el máximo.")]
     s2 = f'''<p>{t("The procedure has five steps in order.", "El procedimiento sigue cinco pasos ordenados.")}</p>
 {tabla(t("Five steps to build a box plot", "Cinco pasos para construir un diagrama de caja"), t("Five steps to build a box plot", "Cinco pasos para construir un diagrama de caja y bigotes"), [t("Step", "Paso"), t("What to do", "Acción")], [[str(i + 1), p] for i, p in enumerate(pasos)])}
-{ejemplo(t("Example 1: for the data 2, 4, 6, 8, 10, what is the median?", "Ejemplo 1 · Para los datos 2, 4, 6, 8, 10, ¿cuál es la mediana?"),
+{ejemplo(t("Example 2: for the data 2, 4, 6, 8, 10, what is the median?", "Ejemplo 2 · Para los datos 2, 4, 6, 8, 10, ¿cuál es la mediana?"),
   [("1", t("They are already in order.", "Ya están ordenados."), t("There are five values, so the middle one is the third.", "Hay cinco valores, así que el central es el tercero.")),
    ("✓", t("Answer.", "Respuesta."), t("The median is <strong>6</strong>.", "La mediana es <strong>6</strong>."))])}
 {caja("tip", t("Odd or even number of data", "Cantidad impar o par de datos"), t("<p>With an odd number of data, the median is the middle value, and it does not go into either half. With an even number, the median is the average of the two middle values, and each half keeps half of the data.</p>", "<p>Con una cantidad impar de datos, la mediana es el dato central y no entra en ninguna de las dos mitades. Con una cantidad par, la mediana es el promedio de los dos centrales, y cada mitad se queda con la mitad de los datos.</p>"))}
@@ -52,7 +52,7 @@ def leccion():
 
     s3 = f'''<p>{t("The <strong>interquartile range</strong> (IQR) measures how spread out the middle half of the data is. Find it by subtracting:", "El <strong>rango intercuartílico</strong> (IQR, por sus siglas en inglés) mide qué tan dispersa está la mitad central de los datos. Se calcula restando:")}</p>
 <p class="formula" style="text-align:center;font-size:1.3rem;font-weight:700;">IQR = Q3 − Q1</p>
-{ejemplo(t("Example 2: in the plot above, Q1 = 25 and Q3 = 55. What is the IQR?", "Ejemplo 2: en el diagrama de arriba, Q1 = 25 y Q3 = 55. ¿Cuál es el IQR?"),
+{ejemplo(t("Example 1: in the plot above, Q1 = 25 and Q3 = 55. What is the IQR?", "Ejemplo 1 · En el diagrama de arriba, Q1 = 25 y Q3 = 55. ¿Cuál es el IQR?"),
   [("1", t("Subtract.", "Se resta."), "55 − 25 = 30."),
    ("✓", t("Answer.", "Respuesta."), t("The IQR is <strong>30</strong>. It is the width of the box.", "El IQR es <strong>30</strong>. Es el ancho de la caja."))])}
 {caja("tip", t("The IQR resists extreme values", "El IQR resiste a los extremos"), t("<p>Unlike the range (max − min), the IQR is not affected by one or two very large or very small values, because it only looks at the middle 50%. That is why it is a reliable measure of spread.</p>", "<p>A diferencia del rango total (máx − mín), el IQR no se ve afectado por uno o dos valores muy grandes o muy pequeños, porque solo mira el 50% central. Por eso es una medida de dispersión confiable.</p>"))}
@@ -78,8 +78,8 @@ def leccion():
 {enlace(n, t("compare", "comparar"), t("reading and comparing", "interpretar y comparar"), t("Compare two box plots: center, spread, and shape.", "Compare dos diagramas de caja: centro, dispersión y forma."))}'''
 
     secciones = [("s-" + t("five-values", "cinco-valores"), t("The five key values", "Los cinco valores clave"), s1),
-                 ("s-" + t("build", "construir"), t("Building the plot", "Construir el diagrama"), s2),
                  ("s-iqr", t("The interquartile range (IQR)", "El rango intercuartílico (IQR)"), s3),
+                 ("s-" + t("build", "construir"), t("Building the plot", "Construir el diagrama"), s2),
                  ("s-" + t("outliers", "atipicos"), t("Outliers", "Valores atípicos"), s4),
                  ("s-" + t("compare", "comparar"), t("Reading and comparing", "Interpretar y comparar"), s5)]
 
@@ -163,12 +163,12 @@ var CV_COLA = [[12, 7, 3, 15, 9, 20, 11], [25, 40, 10, 55, 30, 45, 20, 35]];
 function nuevoCV(){ var d = CV_COLA.length ? CV_COLA.shift() : datosAzar(aleatorio(7, 12), 5, 60); $("cv-datos").textContent = listaN(d); CVS.carga(pasosCinco(d)); }
 var NOMBRE5 = {med: T("the median", "la mediana"), q1: "Q1", q3: "Q3", rango: T("the range", "el rango"), iqr: T("the IQR", "el IQR"), min: T("the minimum", "el mínimo"), max: T("the maximum", "el máximo")};
 function genCinco(){
-  var d = datosAzar(aleatorio(7, 12), 1, 50), c = cinco(d), cual = elige(["med", "q1", "q3", "rango", "iqr", "min", "max"]);
+  var d = datosAzar(aleatorio(7, 12), 1, 50), c = cinco(d), cual = elige(["med", "q1", "q3", "rango", "min", "max"]);
   var res = {med: c.med, q1: c.q1, q3: c.q3, rango: c.max - c.min, iqr: c.q3 - c.q1, min: c.min, max: c.max}[cual];
   var pistas = [];
   if (cual === "med") pistas.push({v: mediana(d), msg: T("Put the data in order from least to greatest first.", "Primero hay que ordenar los datos de menor a mayor.")});
   if (cual === "iqr") pistas.push({v: c.max - c.min, msg: T("That is the range (max − min). The IQR is Q3 − Q1.", "Ese es el rango (máx − mín). El IQR es Q3 − Q1.")});
-  if (cual === "rango") pistas.push({v: c.q3 - c.q1, msg: T("That is the IQR. The range is max − min.", "Ese es el IQR. El rango es máx − mín.")});
+  if (cual === "rango") pistas.push({v: c.q3 - c.q1, msg: T("That is Q3 − Q1. The range is max − min.", "Ese es Q3 − Q1. El rango es máx − mín.")});
   if (cual === "q1") pistas.push({v: c.q3, msg: T("That is Q3. Q1 is the median of the lower half.", "Ese es Q3. Q1 es la mediana de la mitad de abajo.")});
   if (cual === "q3") pistas.push({v: c.q1, msg: T("That is Q1. Q3 is the median of the upper half.", "Ese es Q1. Q3 es la mediana de la mitad de arriba.")});
   return {enun: T("Data: ", "Datos: ") + listaN(d) + T(". What is " + NOMBRE5[cual] + "?", ". ¿Cuánto vale " + NOMBRE5[cual] + "?"),
@@ -298,13 +298,6 @@ def practica_pagina():
       <div class="pasos" id="cv-pasos" aria-live="polite"></div>
       <div class="caja-tip">{t("<strong>Odd number of data:</strong> the median is the middle value and does not go into either half. <strong>Even number:</strong> the median is the average of the two middle values, and each half keeps half of the data.", "<strong>Cantidad impar de datos:</strong> la mediana es el dato central y no entra en ninguna de las dos mitades. <strong>Cantidad par:</strong> la mediana es el promedio de los dos centrales, y cada mitad se queda con la mitad de los datos.")}</div>
 {libre("p1", t("Practice: find the value asked for", "Practique: halle el valor que se pide"), t("Value", "Valor"), t("Type the number; it can be a decimal, like 12.5.", "Escriba el número; puede ser decimal, como 12.5."))}'''),
-     (t("build", "construir"), t("Building the plot", "Construir el diagrama"),
-      f'''      <p>{t("With the five values you draw the box: it goes from Q1 to Q3, with a line at the median, and the whiskers reach the minimum and the maximum. Type or change the five values and watch the plot take shape.", "Con los cinco valores se dibuja la caja: va de Q1 a Q3, con una raya en la mediana, y los bigotes llegan hasta el mínimo y el máximo. Escriba o cambie los cinco valores y mire cómo se forma.")}</p>
-      <div class="panel"><div class="campos">{campos}</div></div>
-      <p class="caja-aviso" id="cd-aviso" role="alert"></p>
-      <div id="cd-svg"></div>
-{n3.salida("cd-salida")}
-{B.om("p2", t("Practice: read the plot", "Practique: lea el diagrama"))}'''),
      ("iqr", t("The interquartile range", "El rango intercuartílico"),
       f'''      <p>{t("The interquartile range measures how spread out the middle half of the data is. It is the width of the box:", "El rango intercuartílico mide qué tan dispersa está la mitad central de los datos. Es el ancho de la caja:")}</p>
 {n3.formula("IQR = Q3 − Q1")}
@@ -317,6 +310,13 @@ def practica_pagina():
       <div id="iq-svg"></div>
 {n3.salida("iq-salida")}
 {B.om("p3", t("Practice: IQR and percents", "Practique: IQR y porcentajes"))}'''),
+     (t("build", "construir"), t("Building the plot", "Construir el diagrama"),
+      f'''      <p>{t("With the five values you draw the box: it goes from Q1 to Q3, with a line at the median, and the whiskers reach the minimum and the maximum. Type or change the five values and watch the plot take shape.", "Con los cinco valores se dibuja la caja: va de Q1 a Q3, con una raya en la mediana, y los bigotes llegan hasta el mínimo y el máximo. Escriba o cambie los cinco valores y mire cómo se forma.")}</p>
+      <div class="panel"><div class="campos">{campos}</div></div>
+      <p class="caja-aviso" id="cd-aviso" role="alert"></p>
+      <div id="cd-svg"></div>
+{n3.salida("cd-salida")}
+{B.om("p2", t("Practice: read the plot", "Practique: lea el diagrama"))}'''),
      (t("outliers", "atipicos"), t("Outliers", "Valores atípicos"),
       f'''      <p>{t("An <strong>outlier</strong> is a value far away from the rest. The most common rule: it is an outlier if it is more than 1.5 × IQR above Q3 or below Q1.", "Un <strong>valor atípico</strong> es un dato muy alejado del resto. La regla más usada: es atípico si queda más allá de 1.5 × IQR por encima de Q3 o por debajo de Q1.")}</p>
 {n3.formula(t("lower limit = Q1 − 1.5 × IQR &nbsp;&nbsp;&nbsp; upper limit = Q3 + 1.5 × IQR", "límite inferior = Q1 − 1.5 × IQR &nbsp;&nbsp;&nbsp; límite superior = Q3 + 1.5 × IQR"))}
