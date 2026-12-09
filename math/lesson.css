@@ -354,5 +354,7 @@ table.division td.act{background:#fff3e0;}
   .tabla-trad th,.tabla-trad td{border:1px solid var(--linea);padding:10px 14px;text-align:left;}
   .tabla-trad th{background:var(--azul-osc);color:#fff;font-size:14px;}
   .tabla-trad td.expr{font-family:Consolas,'Courier New',monospace;font-weight:700;color:var(--azul-osc);font-size:18px;background:var(--azul-cl);text-align:center;white-space:nowrap;}
-/* Botones de calculadora y hoja de referencia alineados con el bloque de la lección */
-html body #gti-barra{right:max(12px,calc((100vw - 840px)/2))}
+/* Calculadora y hoja de referencia: columna a la derecha, fuera del bloque de la lección, para que no tapen nada.
+   Con pantalla ancha cabe en el margen; si no, calculadora.js deja libre esa franja. En el teléfono van abajo. */
+@media (min-width:1100px){html.gti-hay-barra body{padding-right:0!important} html.gti-hay-barra body::after{display:none!important} html body #gti-barra{right:calc((100vw - 840px)/2 - 116px)}}
+@media (min-width:700px) and (max-width:1099px){html body #gti-barra{right:8px}}

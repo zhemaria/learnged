@@ -9,6 +9,9 @@ from build_n3_lesson_7_1 import ESTILO, SCRIPTS, TEMA
 B.NIVEL = 3
 N = "7-2"
 TIT = ("Box plots", "Diagramas de caja y bigotes")
+# Q1 and Q3 found in step 4: light fill in the color of their half (blue = lower half, green = upper half)
+ESTILO_Q = """
+  .dato.q1{background:#bbdefb;} .dato.q3{background:#c8e6c9;}"""
 
 def figura_caja():
     X = lambda v: 40 + v * 5.5
@@ -154,6 +157,10 @@ function pasosCinco(d){
   pasos.push((n % 2 ? T("There are " + n + " values (odd): the median is the middle value, in place " + (m + 1) + ". Median = " + nm(c.med) + ".", "Hay " + n + " datos (impar): la mediana es el dato central, el que ocupa el lugar " + (m + 1) + ". Mediana = " + nm(c.med) + ".")
                     : T("There are " + n + " values (even): the median is the average of the two middle values, (" + nm(o[m - 1]) + " + " + nm(o[m]) + ") ÷ 2 = " + nm(c.med) + ".", "Hay " + n + " datos (par): la mediana es el promedio de los dos centrales, (" + nm(o[m - 1]) + " + " + nm(o[m]) + ") ÷ 2 = " + nm(c.med) + ".")) + chips(o, cm));
   var cq = o.map(function(v, i){ return i < h[0].length ? "baja" : (i >= n - h[1].length ? "alta" : "med"); });
+  /* Q1 and Q3 stand out: light fill in the color of their half */
+  function centros(L, ini){ return L % 2 ? [ini + (L - 1) / 2] : [ini + L / 2 - 1, ini + L / 2]; }
+  centros(h[0].length, 0).forEach(function(i){ cq[i] += " q1"; });
+  centros(h[1].length, n - h[1].length).forEach(function(i){ cq[i] += " q3"; });
   pasos.push(T("Q1 is the median of the lower half (" + listaN(h[0]) + "): Q1 = " + nm(c.q1) + ". Q3 is the median of the upper half (" + listaN(h[1]) + "): Q3 = " + nm(c.q3) + ".", "Q1 es la mediana de la mitad de abajo (" + listaN(h[0]) + "): Q1 = " + nm(c.q1) + ". Q3 es la mediana de la mitad de arriba (" + listaN(h[1]) + "): Q3 = " + nm(c.q3) + ".") + chips(o, cq));
   pasos.push('<span class="veredicto">' + T("The five values: minimum " + nm(c.min) + ", Q1 = " + nm(c.q1) + ", median = " + nm(c.med) + ", Q3 = " + nm(c.q3) + ", maximum " + nm(c.max) + ".", "Los cinco valores: mínimo " + nm(c.min) + ", Q1 = " + nm(c.q1) + ", mediana = " + nm(c.med) + ", Q3 = " + nm(c.q3) + ", máximo " + nm(c.max) + ".") + "</span>" +
              cajaSVG([{c: c}], T("Box plot: minimum ", "Diagrama de caja: mínimo ") + nm(c.min) + ", Q1 " + nm(c.q1) + T(", median ", ", mediana ") + nm(c.med) + ", Q3 " + nm(c.q3) + T(", maximum ", ", máximo ") + nm(c.max), {rotulos: true}));
@@ -337,7 +344,7 @@ def practica_pagina():
       <div class="caja-tip">{t("<strong>Median is not mean:</strong> the line in the box is the median. A box plot does not show the mean.", "<strong>Mediana no es media:</strong> la raya de la caja es la mediana. El diagrama de caja no muestra el promedio.")}</div>''')]
     return B.pagina_practica(n, 7, t(*TEMA), t(*TIT),
         t("Five practice activities on one page. The exercises change every time. If you make a mistake, you get a hint and another try.", "Cinco actividades de práctica en una sola página. Los ejercicios cambian cada vez. Si se equivoca, recibe una pista y otra oportunidad."),
-        mods, LOGICA, estilo=ESTILO, scripts=SCRIPTS)
+        mods, LOGICA, estilo=ESTILO + ESTILO_Q, scripts=SCRIPTS)
 
 if __name__ == "__main__":
     B.construye(N, leccion, practica_pagina, "Diagramas de caja y bigotes")

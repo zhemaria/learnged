@@ -964,8 +964,20 @@
 
   var CSS = [
     /* Barra superior */
-    '#gti-barra{position:fixed;top:10px;right:12px;z-index:2147482999;display:flex;gap:6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}',
-    '#gti-barra button{background:' + opciones.color + ';color:#fff;border:2px solid #fff;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700;',
+    /* The bar lives in its own strip, so it never covers the page: a column on the right on
+       wide screens (the page leaves that space free) and a strip at the bottom on phones. */
+    '#gti-barra{position:fixed;top:10px;right:8px;width:96px;z-index:2147482999;display:flex;flex-direction:column;gap:6px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}',
+    'html.gti-hay-barra body{padding-right:112px;box-sizing:border-box}',
+    'html.gti-hay-barra body::after{content:"";position:fixed;top:0;right:0;bottom:0;width:112px;background:#fff;border-left:1px solid #dfe5ec;z-index:2147482998;pointer-events:none}',
+    '#gti-barra button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;white-space:normal;text-align:center}',
+    '#gti-barra button .gti-ico{font-size:20px;line-height:1}',
+    '@media (max-width:699px){',
+    '#gti-barra{top:auto!important;bottom:0;left:0;right:0;width:auto;flex-direction:row;justify-content:center;padding:6px;background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.18)}',
+    '#gti-barra button{flex-direction:row;width:auto;gap:6px}',
+    'html.gti-hay-barra body{padding-right:0;padding-bottom:64px}',
+    'html.gti-hay-barra body::after{display:none}',
+    '}',
+    '#gti-barra button{background:' + opciones.color + ';color:#fff;border:2px solid #fff;border-radius:8px;padding:7px 8px;font-size:13px;font-weight:700;',
     'cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);font-family:inherit;line-height:1.2}',
     '#gti-barra button:hover{filter:brightness(1.15)}',
     '#gti-barra button[aria-expanded="true"]{background:#fff;color:' + opciones.color + ';border-color:' + opciones.color + '}',
@@ -2830,16 +2842,17 @@
     if (!opciones.boton && !opciones.hoja) return;
     barra = crear('div', { id: 'gti-barra', role: 'toolbar', 'aria-label': 'Math tools' });
     if (opciones.boton) {
-      lanzadorCalc = crear('button', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'gti-calc' }, '<span aria-hidden="true">🧮</span> Calculator');
+      lanzadorCalc = crear('button', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'gti-calc' }, '<span class="gti-ico" aria-hidden="true">🧮</span> <span>Calculator</span>');
       lanzadorCalc.addEventListener('click', function () { ultimoFoco = lanzadorCalc; alternar(); });
       barra.appendChild(lanzadorCalc);
     }
     if (opciones.hoja) {
-      lanzadorHoja = crear('button', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'gti-hoja' }, '<span aria-hidden="true">📐</span> Reference sheet');
+      lanzadorHoja = crear('button', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'gti-hoja' }, '<span class="gti-ico" aria-hidden="true">📐</span> <span>Reference sheet</span>');
       lanzadorHoja.addEventListener('click', function () { ultimoFocoHoja = lanzadorHoja; alternarHoja('formulas'); });
       barra.appendChild(lanzadorHoja);
     }
     document.body.appendChild(barra);
+    document.documentElement.classList.add('gti-hay-barra');
 
     var pendiente = false;
     var programar = function () {
@@ -2878,11 +2891,19 @@
   function abierta() { return ventana && ventana.classList.contains('gti-abierta'); }
   function hojaAbierta() { return hoja && hoja.classList.contains('gti-abierta'); }
 
+  // Where a window opens: next to the column of buttons (wide screens) or at the top (phones).
+  function zonaLibre() {
+    if (!barra) return { derecha: window.innerWidth - 12, top: 12 };
+    var b = barra.getBoundingClientRect();
+    if (window.innerWidth >= 700) return { derecha: b.left - 8, top: b.top };
+    return { derecha: window.innerWidth - 12, top: 12 };
+  }
+
   function posicionInicial(v, clave, ancho) {
     var pos = leerPosicion(clave);
     if (pos) { colocar(v, pos.x, pos.y); return; }
-    var top = barra ? barra.getBoundingClientRect().bottom + 8 : 12;
-    colocar(v, opciones.izquierda ? 4 : window.innerWidth - ancho - 12, top);
+    var z = zonaLibre();
+    colocar(v, opciones.izquierda ? 4 : z.derecha - ancho, z.top);
   }
 
   function abrir() {
@@ -2924,9 +2945,9 @@
       var pos = leerPosicion('lg-pos-hoja');
       if (pos) colocar(hoja, pos.x, pos.y);
       else {
-        var top = barra ? barra.getBoundingClientRect().bottom + 8 : 12;
-        var x = opciones.izquierda ? 4 : abierta() ? ventana.offsetLeft - hoja.offsetWidth - 10 : window.innerWidth - hoja.offsetWidth - 12;
-        colocar(hoja, x, top);
+        var z = zonaLibre();
+        var x = opciones.izquierda ? 4 : abierta() ? ventana.offsetLeft - hoja.offsetWidth - 10 : z.derecha - hoja.offsetWidth;
+        colocar(hoja, x, z.top);
       }
       if (lanzadorHoja) lanzadorHoja.setAttribute('aria-expanded', 'true');
     }

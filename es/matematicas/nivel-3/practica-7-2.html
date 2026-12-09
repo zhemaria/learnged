@@ -38,6 +38,7 @@
   .dato.med{background:var(--tema);border-color:var(--tema-d);color:#fff;}
   .dato.baja{border-color:#1565c0;} .dato.alta{border-color:#2e7d32;}
   .dato.atip{background:#ffebee;border-color:#b71c1c;color:#b71c1c;}
+  .dato.q1{background:#bbdefb;} .dato.q3{background:#c8e6c9;}
 </style>
 </head>
 <body>
@@ -207,6 +208,10 @@ function pasosCinco(d){
   pasos.push((n % 2 ? T("There are " + n + " values (odd): the median is the middle value, in place " + (m + 1) + ". Median = " + nm(c.med) + ".", "Hay " + n + " datos (impar): la mediana es el dato central, el que ocupa el lugar " + (m + 1) + ". Mediana = " + nm(c.med) + ".")
                     : T("There are " + n + " values (even): the median is the average of the two middle values, (" + nm(o[m - 1]) + " + " + nm(o[m]) + ") ÷ 2 = " + nm(c.med) + ".", "Hay " + n + " datos (par): la mediana es el promedio de los dos centrales, (" + nm(o[m - 1]) + " + " + nm(o[m]) + ") ÷ 2 = " + nm(c.med) + ".")) + chips(o, cm));
   var cq = o.map(function(v, i){ return i < h[0].length ? "baja" : (i >= n - h[1].length ? "alta" : "med"); });
+  /* Q1 and Q3 stand out: light fill in the color of their half */
+  function centros(L, ini){ return L % 2 ? [ini + (L - 1) / 2] : [ini + L / 2 - 1, ini + L / 2]; }
+  centros(h[0].length, 0).forEach(function(i){ cq[i] += " q1"; });
+  centros(h[1].length, n - h[1].length).forEach(function(i){ cq[i] += " q3"; });
   pasos.push(T("Q1 is the median of the lower half (" + listaN(h[0]) + "): Q1 = " + nm(c.q1) + ". Q3 is the median of the upper half (" + listaN(h[1]) + "): Q3 = " + nm(c.q3) + ".", "Q1 es la mediana de la mitad de abajo (" + listaN(h[0]) + "): Q1 = " + nm(c.q1) + ". Q3 es la mediana de la mitad de arriba (" + listaN(h[1]) + "): Q3 = " + nm(c.q3) + ".") + chips(o, cq));
   pasos.push('<span class="veredicto">' + T("The five values: minimum " + nm(c.min) + ", Q1 = " + nm(c.q1) + ", median = " + nm(c.med) + ", Q3 = " + nm(c.q3) + ", maximum " + nm(c.max) + ".", "Los cinco valores: mínimo " + nm(c.min) + ", Q1 = " + nm(c.q1) + ", mediana = " + nm(c.med) + ", Q3 = " + nm(c.q3) + ", máximo " + nm(c.max) + ".") + "</span>" +
              cajaSVG([{c: c}], T("Box plot: minimum ", "Diagrama de caja: mínimo ") + nm(c.min) + ", Q1 " + nm(c.q1) + T(", median ", ", mediana ") + nm(c.med) + ", Q3 " + nm(c.q3) + T(", maximum ", ", máximo ") + nm(c.max), {rotulos: true}));
