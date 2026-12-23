@@ -219,7 +219,7 @@ def pagina(lang):
 <link rel="alternate" hreflang="en" href="https://www.learnged.com/">
 <link rel="alternate" hreflang="es" href="https://www.learnged.com/es/">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="{pre}learnged.css?v=6">
+<link rel="stylesheet" href="{pre}learnged.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">{T("Skip to content", "Saltar al contenido")}</a>
@@ -285,6 +285,12 @@ def pagina(lang):
     <div class="acordeones">
 {acs}
     </div>
+    <a class="videoteca" id="videos" href="https://zhemaria.github.io/videoteca/{T("en/", "")}" target="_blank" rel="noopener">
+      <img src="{T("", "../")}img/matematicas-con-historia.webp" width="408" height="360" alt="" loading="lazy">
+      <span class="vt-txt"><span class="vt-tit">{T("Math with a Story", "Matemáticas con historia")}</span>
+      <span>{T("Short animated videos about where math comes from: zero, pi, Pythagoras, and the shadow that measured the Earth. Each one leads you to its lessons.", "Videos animados y cortos sobre el origen de las matemáticas: el cero, pi, Pitágoras y la sombra que midió la Tierra. Cada uno lleva a sus lecciones.")}</span>
+      <span class="vt-ir">{T("Go to the video library", "Ir a la videoteca")} <span aria-hidden="true">→</span><span class="cap-oculto"> {T("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span></span></span>
+    </a>
   </div>
 </main>
 
