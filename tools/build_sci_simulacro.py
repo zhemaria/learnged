@@ -87,6 +87,7 @@ function pinta(){
     m.querySelector("input").addEventListener("change", function(e){ p.marca = e.target.checked; estado(); });
     f.appendChild(m);
     var fb = document.createElement("div"); fb.className = "fb"; fb.setAttribute("role", "status"); f.appendChild(fb);
+    f.querySelectorAll(".enun table").forEach(function(tb){ if(tb.closest(".tabla-scroll")) return; var d = document.createElement("div"), cp = tb.querySelector("caption"); d.className = "tabla-scroll"; d.tabIndex = 0; d.setAttribute("role", "region"); d.setAttribute("aria-label", (cp ? cp.textContent : "") + X.desliza); tb.parentNode.insertBefore(d, tb); d.appendChild(tb); requestAnimationFrame(function(){ if(d.scrollWidth > d.clientWidth + 1){ var h = document.createElement("p"); h.className = "pista-tabla no-imp"; h.textContent = X.pistaTabla; d.parentNode.insertBefore(h, d); } }); });
     c.appendChild(f);
   });
   var nav = $("mapa"); nav.innerHTML = "";
@@ -159,7 +160,8 @@ ESTILO = """
   nav.mapa a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border:2px solid #b0bec5;border-radius:6px;text-decoration:none;color:#26324a;font-weight:700;background:#fff;}
   nav.mapa a.hecha{background:#d9e6ff;border-color:#1e3a8a;}
   nav.mapa a.marcada{box-shadow:inset 0 -5px 0 #f9a825;}
-  fieldset.pregunta-c{border:2px solid #dfe3ee;border-radius:12px;padding:14px 18px;margin:16px 0;background:#fff;scroll-margin-top:70px;}
+  .pista-tabla{font-size:14px;font-weight:400;color:#4a5568;margin:8px 0 0;}
+  fieldset.pregunta-c{min-width:0;border:2px solid #dfe3ee;border-radius:12px;padding:14px 18px;margin:16px 0;background:#fff;scroll-margin-top:70px;}
   fieldset.pregunta-c legend .num{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;background:#26324a;color:#fff;font-weight:700;}
   .opciones{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
   .opcion.elegida{border-color:#1e3a8a;background:#e8efff;font-weight:700;}
@@ -186,7 +188,7 @@ def pagina(items):
     datos = {"es": L == "es", "cuota": CUOTA,
              "items": [{"lec": q["lec"], "dom": q["dom"], "sp": q["sp"], "dok": q["dok"], "q": q["q"][L], "ops": q["ops"][L], "ok": q["ok"], "pistas": {int(k): v for k, v in q["pistas"][L].items()}, "sol": q["sol"][L]} for q in items],
              "doms": [[a, t(b, c)] for a, b, c in DOMS], "sps": [[a, t(b, c)] for a, b, c in SP], "guia": {k: t(*v) for k, v in GUIA.items()},
-             "txt": {"preg": t("Question", "Pregunta"), "de": t(" of ", " de "), "opciones": t("Answer choices for question", "Opciones de la pregunta"), "marcar": t("Mark to review later", "Marcar para revisar"),
+             "txt": {"preg": t("Question", "Pregunta"), "de": t(" of ", " de "), "opciones": t("Answer choices for question", "Opciones de la pregunta"), "desliza": t(" (horizontally scrollable table)", " (tabla desplazable horizontalmente)"), "pistaTabla": t("↔ Swipe the table sideways to see all the columns.", "↔ Deslice la tabla horizontalmente para ver todas las columnas."), "marcar": t("Mark to review later", "Marcar para revisar"),
                      "resp": t("Answered: ", "Respondidas: "), "marcadas": t("marked: ", "marcadas: "), "respondida": t("answered", "respondida"), "sinresp": t("not answered", "sin responder"), "marcada": t("marked for review", "marcada para revisar"),
                      "ritmo1": t("Pace check: at minute ", "Control de ritmo: en el minuto "), "ritmo2": t(" you should be past question ", " conviene haber pasado la pregunta "), "ritmo3": t(". Speed up and mark the hard ones to come back to.", ". Acelere y marque las difíciles para volver después."),
                      "quedan10": t("10 minutes left. Make sure every question has an answer.", "Quedan 10 minutos. Compruebe que todas las preguntas tienen respuesta."), "quedan5": t("5 minutes left.", "Quedan 5 minutos."), "quedan1": t("1 minute left.", "Queda 1 minuto."),
