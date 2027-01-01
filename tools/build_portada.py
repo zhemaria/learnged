@@ -288,7 +288,7 @@ def pagina(lang):
     <a class="videoteca" id="videos" href="https://zhemaria.github.io/videoteca/{T("en/", "")}" target="_blank" rel="noopener">
       <img src="{T("", "../")}img/matematicas-con-historia.webp" width="408" height="360" alt="" loading="lazy">
       <span class="vt-txt"><span class="vt-tit">{T("Math with a Story", "Matemáticas con historia")}</span>
-      <span>{T("Short animated videos about where math comes from: zero, pi, Pythagoras, and the shadow that measured the Earth. Each one leads you to its lessons.", "Videos animados y cortos sobre el origen de las matemáticas: el cero, pi, Pitágoras y la sombra que midió la Tierra. Cada uno lleva a sus lecciones.")}</span>
+      <span>{T("Short animated videos about where math comes from: zero, pi, Pythagoras, and the shadow that measured the Earth. Each one leads you to its lessons.", "Videos cortos animados sobre el origen de las matemáticas: el cero, pi, Pitágoras y la sombra que midió la Tierra. Cada uno lleva a sus lecciones.")}</span>
       <span class="vt-ir">{T("Go to the video library", "Ir a la videoteca")} <span aria-hidden="true">→</span><span class="cap-oculto"> {T("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span></span></span>
     </a>
   </div>
