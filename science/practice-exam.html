@@ -407,6 +407,7 @@
     <style>
       /* ===== Modo GED de LearnGED ===== */
       #gti-barra{display:none!important}
+      html.gti-hay-barra body{padding-right:0!important}html.gti-hay-barra body::after{display:none!important}
       .ged{--g-navy:#1E3A5F;--g-teal:#2A7F86;--g-teal-d:#1F5F66;--g-mostaza:#D9A23B;--g-linea:#cfd6de;--g-fondo:#fbfaf7;
         position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--g-fondo);
         font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;color:#1f2a37}
@@ -496,7 +497,7 @@
           </p>
           <div class="cifras">
             <div class="cifra-clave"><b>90</b><span>minutes, no breaks</span></div>
-            <div class="cifra-clave"><b id="totalInicio">34</b><span>preguntas</span></div>
+            <div class="cifra-clave"><b id="totalInicio">34</b><span>questions</span></div>
             <div class="cifra-clave"><b>5</b><span>question types</span></div>
           </div>
         </div>
@@ -504,9 +505,9 @@
         <section class="tarjeta">
           <h2>What the test covers</h2>
           <div class="composicion" aria-hidden="true">
-            <div class="segmento seg-vida" style="width: 40%">40 %</div>
-            <div class="segmento seg-fisicas" style="width: 40%">40 %</div>
-            <div class="segmento seg-tierra" style="width: 20%">20 %</div>
+            <div class="segmento seg-vida" style="width: 40%">40%</div>
+            <div class="segmento seg-fisicas" style="width: 40%">40%</div>
+            <div class="segmento seg-tierra" style="width: 20%">20%</div>
           </div>
           <ul class="areas">
             <li><span class="punto-color" style="background: var(--vida)"></span>
@@ -956,10 +957,10 @@ const BANCO = [
     <table class="datos"><caption>Students who ate each food and the share who got sick.</caption>
     <thead><tr><th scope="col">Food</th><th scope="col">Ate it</th><th scope="col">Got sick</th><th scope="col">Attack rate</th></tr></thead>
     <tbody>
-      <tr><td>Ham sandwich</td><td>50</td><td>28</td><td>56 %</td></tr>
-      <tr><td>Orange juice</td><td>90</td><td>30</td><td>33 %</td></tr>
-      <tr><td>Fruit salad</td><td>80</td><td>25</td><td>31 %</td></tr>
-      <tr><td>Cookies</td><td>70</td><td>20</td><td>29 %</td></tr>
+      <tr><td>Ham sandwich</td><td>50</td><td>28</td><td>56%</td></tr>
+      <tr><td>Orange juice</td><td>90</td><td>30</td><td>33%</td></tr>
+      <tr><td>Fruit salad</td><td>80</td><td>25</td><td>31%</td></tr>
+      <tr><td>Cookies</td><td>70</td><td>20</td><td>29%</td></tr>
     </tbody></table>`,
   enunciado: "Which food is the most likely source, and why?",
   opciones: [
@@ -978,8 +979,8 @@ const BANCO = [
   contexto: "A student cuts identical potato cylinders, weighs them, soaks them for two hours in sugar solutions of different concentrations, and weighs them again.",
   estimulo: `<div class="estimulo-titulo">Change in mass of the potato cylinders</div>
     <table class="datos"><caption>All cylinders started at 5.0 g and were kept at the same temperature.</caption>
-    <thead><tr><th scope="col">Solution concentration</th><th scope="col">0 %</th><th scope="col">5 %</th><th scope="col">10 %</th><th scope="col">20 %</th></tr></thead>
-    <tbody><tr><th scope="row">Change in mass</th><td>+8 %</td><td>+3 %</td><td>−2 %</td><td>−9 %</td></tr></tbody>
+    <thead><tr><th scope="col">Solution concentration</th><th scope="col">0%</th><th scope="col">5%</th><th scope="col">10%</th><th scope="col">20%</th></tr></thead>
+    <tbody><tr><th scope="row">Change in mass</th><td>+8%</td><td>+3%</td><td>−2%</td><td>−9%</td></tr></tbody>
     </table>`,
   enunciado: "What best explains this pattern of results?",
   opciones: [
@@ -1103,7 +1104,7 @@ const BANCO = [
   estimulo: `<div class="estimulo-titulo">Antibiotic-resistant infections</div>
     <table class="datos"><caption>Percent of cultures in which the bacteria survived the standard treatment.</caption>
     <thead><tr><th scope="col">Year</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
-    <tbody><tr><th scope="row">Resistant cultures</th><td>3 %</td><td>7 %</td><td>14 %</td><td>26 %</td><td>38 %</td><td>52 %</td></tr></tbody>
+    <tbody><tr><th scope="row">Resistant cultures</th><td>3%</td><td>7%</td><td>14%</td><td>26%</td><td>38%</td><td>52%</td></tr></tbody>
     </table>`,
   enunciado: "Which explanation is best supported by these data?",
   opciones: [
@@ -1194,31 +1195,31 @@ const BANCO = [
   unidad: "kcal",
   variantes: [
     {
-      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20 000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
+      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20,000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
       enunciado: "How much energy reaches the tertiary consumers?",
       correcta: "20", alternativas: ["20 kcal"],
       explicacion: "Apply the 10% rule three times: from 20,000 kcal, 2,000 pass to the grasshoppers, 200 to the frogs, and 20 to the snakes. The rest is lost as heat at each step, which is why food chains rarely have more than four or five levels."
     },
     {
-      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>50 000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
+      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>50,000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
       enunciado: "How much energy reaches the tertiary consumers?",
       correcta: "50", alternativas: ["50 kcal"],
       explicacion: "Three steps of the 10% rule: 50,000 kcal gives 5,000, then 500, and finally 50 kcal. The rest is lost as heat at each step, which is why food chains rarely have more than four or five levels."
     },
     {
-      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20 000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
+      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20,000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
       enunciado: "How much energy reaches the secondary consumers?",
       correcta: "200", alternativas: ["200 kcal"],
       explicacion: "Two steps of the 10% rule: from 20,000 kcal, 2,000 pass to the grasshoppers and 200 to the frogs. The rest is lost as heat at each step, which is why food chains rarely have more than four or five levels."
     },
     {
-      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>80 000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
+      estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>80,000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
       enunciado: "How much energy reaches the primary consumers?",
       correcta: "8000", alternativas: ["8,000 kcal"],
       explicacion: "One step of the 10% rule: of the grass's 80,000 kcal, the grasshoppers use 8,000. The rest is lost as heat at each step, which is why food chains rarely have more than four or five levels."
     }
   ],
-  estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20 000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
+  estimulo: `<div class="estimulo-titulo">Energy available at each level</div>\n    <table class="datos"><caption>Yearly energy measured in kilocalories per square meter.</caption>\n    <thead><tr><th scope="col">Trophic level</th><th scope="col">Energy available</th></tr></thead>\n    <tbody>\n      <tr><td>Producers (grass)</td><td>20,000</td></tr>\n      <tr><td>Primary consumers (grasshoppers)</td><td>?</td></tr>\n      <tr><td>Secondary consumers (frogs)</td><td>?</td></tr>\n      <tr><td>Tertiary consumers (snakes)</td><td>?</td></tr>\n    </tbody></table>`,
   enunciado: "How much energy reaches the tertiary consumers?",
   correcta: "20", alternativas: ["20 kcal"],
   explicacion: "Apply the 10% rule once for each level you go up the pyramid."
@@ -1245,7 +1246,7 @@ const BANCO = [
     <table class="datos"><caption>Estimated individuals per square meter.</caption>
     <thead><tr><th scope="col">Year</th><th scope="col">1</th><th scope="col">3</th><th scope="col">5</th><th scope="col">7</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Zebra mussel</th><td>0</td><td>240</td><td>1 100</td><td>2 600</td></tr>
+      <tr><th scope="row">Zebra mussel</th><td>0</td><td>240</td><td>1,100</td><td>2,600</td></tr>
       <tr><th scope="row">Native clam</th><td>85</td><td>61</td><td>28</td><td>9</td></tr>
     </tbody></table>`,
   enunciado: "The team concludes that the zebra mussel caused the decline of the native clam. What additional evidence would make that conclusion stronger?",
@@ -1292,8 +1293,8 @@ const BANCO = [
     <table class="datos"><caption>Cases of the disease recorded in each group.</caption>
     <thead><tr><th scope="col">Group</th><th scope="col">Participants</th><th scope="col">Got sick</th><th scope="col">Rate</th></tr></thead>
     <tbody>
-      <tr><td>Vaccine</td><td>10 000</td><td>45</td><td>0,45 %</td></tr>
-      <tr><td>Placebo</td><td>10 000</td><td>450</td><td>4,50 %</td></tr>
+      <tr><td>Vaccine</td><td>10,000</td><td>45</td><td>0.45%</td></tr>
+      <tr><td>Placebo</td><td>10,000</td><td>450</td><td>4.50%</td></tr>
     </tbody></table>`,
   enunciado: "Why is the group that got the placebo essential?",
   opciones: [
@@ -1313,8 +1314,8 @@ const BANCO = [
     <table class="datos"><caption>Averages in liters, with 200 participants in each cell.</caption>
     <thead><tr><th scope="col">Age group</th><th scope="col">20–29</th><th scope="col">30–39</th><th scope="col">40–49</th><th scope="col">50–59</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Nonsmokers</th><td>4,8</td><td>4,6</td><td>4,3</td><td>3,9</td></tr>
-      <tr><th scope="row">Smokers</th><td>4,5</td><td>4,0</td><td>3,5</td><td>2,9</td></tr>
+      <tr><th scope="row">Nonsmokers</th><td>4.8</td><td>4.6</td><td>4.3</td><td>3.9</td></tr>
+      <tr><th scope="row">Smokers</th><td>4.5</td><td>4.0</td><td>3.5</td><td>2.9</td></tr>
     </tbody></table>`,
   enunciado: "What is the dependent variable in this study?",
   opciones: [
@@ -1483,9 +1484,9 @@ const BANCO = [
     <table class="datos"><caption>Data per bulb, with the same amount of light given off.</caption>
     <thead><tr><th scope="col">Type</th><th scope="col">Power (W)</th><th scope="col">Lifetime (hours)</th><th scope="col">Price per bulb</th><th scope="col">Heat given off</th></tr></thead>
     <tbody>
-      <tr><td>Incandescent</td><td>60</td><td>1 000</td><td>$1</td><td>High</td></tr>
-      <tr><td>Compact fluorescent</td><td>14</td><td>8 000</td><td>$3</td><td>Medium</td></tr>
-      <tr><td>LED</td><td>9</td><td>25 000</td><td>$6</td><td>Low</td></tr>
+      <tr><td>Incandescent</td><td>60</td><td>1,000</td><td>$1</td><td>High</td></tr>
+      <tr><td>Compact fluorescent</td><td>14</td><td>8,000</td><td>$3</td><td>Medium</td></tr>
+      <tr><td>LED</td><td>9</td><td>25,000</td><td>$6</td><td>Low</td></tr>
     </tbody></table>`,
   enunciado: "Which conclusion is best supported by the data for 25,000 hours of use?",
   opciones: [
@@ -1720,7 +1721,7 @@ const BANCO = [
   estimulo: `<div class="estimulo-titulo">Measurements on the string</div>
     <table class="datos"><caption>Wavelength measured at each frequency tested.</caption>
     <thead><tr><th scope="col">Frequency (Hz)</th><th scope="col">10</th><th scope="col">20</th><th scope="col">40</th><th scope="col">80</th></tr></thead>
-    <tbody><tr><th scope="row">Wavelength (m)</th><td>4,0</td><td>2,0</td><td>1,0</td><td>0,5</td></tr></tbody></table>`,
+    <tbody><tr><th scope="row">Wavelength (m)</th><td>4.0</td><td>2.0</td><td>1.0</td><td>0.5</td></tr></tbody></table>`,
   enunciado: "What do these results show?",
   opciones: [
     "The speed stayed at 40 m/s, so doubling the frequency cut the wavelength in half.",
@@ -1900,9 +1901,9 @@ const BANCO = [
     <table class="datos"><caption>Changes recorded between 1990 and 2020.</caption>
     <thead><tr><th scope="col">Region</th><th scope="col">Temp. 1990 (°C)</th><th scope="col">Temp. 2020 (°C)</th><th scope="col">Salinity 1990 (psu)</th><th scope="col">Salinity 2020 (psu)</th><th scope="col">Speed</th></tr></thead>
     <tbody>
-      <tr><td>North Atlantic</td><td>12,5</td><td>14,2</td><td>35,1</td><td>34,6</td><td>−15 %</td></tr>
-      <tr><td>Gulf of Mexico</td><td>26,8</td><td>28,1</td><td>36,2</td><td>35,9</td><td>−8 %</td></tr>
-      <tr><td>Greenland Current</td><td>2,1</td><td>4,3</td><td>34,9</td><td>34,2</td><td>−25 %</td></tr>
+      <tr><td>North Atlantic</td><td>12.5</td><td>14.2</td><td>35.1</td><td>34.6</td><td>−15%</td></tr>
+      <tr><td>Gulf of Mexico</td><td>26.8</td><td>28.1</td><td>36.2</td><td>35.9</td><td>−8%</td></tr>
+      <tr><td>Greenland Current</td><td>2.1</td><td>4.3</td><td>34.9</td><td>34.2</td><td>−25%</td></tr>
     </tbody></table>`,
   enunciado: "What is the most likely explanation for the slowing of the currents?",
   opciones: [
@@ -2043,7 +2044,7 @@ const BANCO = [
     <thead><tr><th scope="col">Year</th><th scope="col">1850</th><th scope="col">1900</th><th scope="col">1950</th><th scope="col">2000</th><th scope="col">2020</th></tr></thead>
     <tbody>
       <tr><th scope="row">CO₂ (ppm)</th><td>285</td><td>296</td><td>311</td><td>369</td><td>414</td></tr>
-      <tr><th scope="row">Temperature anomaly (°C)</th><td>−0,3</td><td>−0,2</td><td>0,0</td><td>+0,6</td><td>+1,0</td></tr>
+      <tr><th scope="row">Temperature anomaly (°C)</th><td>−0.3</td><td>−0.2</td><td>0.0</td><td>+0.6</td><td>+1.0</td></tr>
     </tbody></table>`,
   enunciado: "A researcher wants to argue that rising CO₂ contributes to the warming observed. What would make the argument stronger?",
   opciones: [
